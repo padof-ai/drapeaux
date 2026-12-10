@@ -54,6 +54,8 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 - Bonne réponse : de 500 à 1 000 points selon la rapidité.
 - Série de bonnes réponses : +50, +100, puis +150 points.
 - La question s'arrête dès que tous les joueurs connectés ont répondu.
+- La réponse et le classement restent affichés 8 secondes, puis le drapeau suivant arrive tout seul.
+- L'animateur peut mettre en pause à tout moment, avec le bouton ou la barre d'espace. Le chrono se fige, le drapeau est caché et les réponses sont bloquées.
 - 60 joueurs au maximum par partie.
 
 ## Personnaliser
@@ -61,9 +63,10 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 - **Pays et niveaux** : `countries.js`, une ligne par pays.
 - **Couleurs** : les variables en haut de `public/style.css`.
 - **Vitesse et grille** : `LEVELS` au début de `server.js`.
+- **Durée d'affichage de la réponse** : `REVEAL_MS` au même endroit.
 
 L'Afghanistan et la Syrie ne sont pas inclus, car leurs drapeaux ont changé ou sont contestés selon les sources. Pour les ajouter, il suffit d'une ligne dans `countries.js`.
 
 ## Crédits
 
-Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Polices : TeX Gyre Schola et Comic Relief, licences dans `public/fonts`.
+Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Police : Comic Relief, licence dans `public/fonts`.

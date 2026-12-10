@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+<defs>
+<radialGradient id="sea" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7fdcff"/><stop offset=".55" stop-color="#2b9fe6"/><stop offset="1" stop-color="#125a9e"/></radialGradient>
+<radialGradient id="shade" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#06305c" stop-opacity="0"/><stop offset="1" stop-color="#06305c" stop-opacity=".55"/></radialGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffd978"/><stop offset=".45" stop-color="#f7b32b"/><stop offset="1" stop-color="#b86f0c"/></linearGradient>
+<radialGradient id="foot" cx=".4" cy=".2" r=".9"><stop offset="0" stop-color="#ffdf8c"/><stop offset=".5" stop-color="#f3ab28"/><stop offset="1" stop-color="#a9620a"/></radialGradient>
+<clipPath id="c"><circle cx="120" cy="125" r="90"/></clipPath>
+<g id="land"><path d="M15 25L50 20L85 18L100 25L120 38L110 46L99 60L90 61L83 68L92 74L100 81L85 75L72 66L58 53L55 41L35 30ZM130 28L152 20L148 10L122 12ZM102 82L120 81L130 90L144 97L140 112L125 125L114 140L107 142L108 120L104 104L100 93ZM164 74L172 58L190 55L210 60L216 70L230 79L220 94L218 108L208 123L198 124L192 105L189 87L173 85ZM171 50L178 42L188 35L186 28L205 20L240 20L280 14L320 18L354 23L340 30L320 36L310 48L301 58L290 70L285 80L280 76L272 68L260 81L252 70L240 65L232 74L223 76L217 58L207 50L198 48L190 45L180 48ZM295 112L310 103L322 103L331 117L326 127L312 122L296 124ZM278 87L296 87L298 94L285 96ZM226 105L228 106L226 114L224 113ZM318 54L322 48L320 52ZM175 39L177 33L180 38Z" fill="#7ed14b" stroke="#7ed14b" stroke-width="5" stroke-linejoin="round"/></g>
+</defs>
+<style>.spin{animation:s 26s linear infinite}@keyframes s{from{transform:translateX(-360px)}to{transform:translateX(0)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}</style>
+<ellipse cx="120" cy="286" rx="78" ry="11" fill="#5b2f0a" opacity=".28"/>
+<path d="M120 222v42" stroke="url(#gold)" stroke-width="18"/>
+<path d="M56 276c0-18 30-26 64-26s64 8 64 26c0 12-128 12-128 0z" fill="url(#foot)"/>
+<g transform="rotate(20 120 125)">
+<path d="M120 18a107 107 0 0 1 0 214" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="120" cy="22" r="11" fill="#f7b32b"/><circle cx="120" cy="228" r="11" fill="#c57a10"/>
+<circle cx="120" cy="125" r="90" fill="url(#sea)"/>
+<g clip-path="url(#c)"><g class="spin"><use href="#land" x="30" y="35"/><use href="#land" x="390" y="35"/></g></g>
+</g>
+<circle cx="120" cy="125" r="90" fill="url(#shade)"/>
+<ellipse cx="88" cy="78" rx="24" ry="13" fill="#fff" opacity=".55" transform="rotate(-35 88 78)"/>
+</svg>

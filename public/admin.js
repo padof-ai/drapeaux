@@ -40,6 +40,11 @@ const board = createBoard($('.game'), {
     if (kind === 'question' && n === state.settings.seconds) play('top');
     if (kind === 'question' && n <= 5 && n > 0) play('tick');
   },
+  onNext(n) {
+    const last = state.index + 1 >= state.total;
+    const text = `${last ? 'Podium' : 'Drapeau suivant'} dans ${n} s`;
+    if ($('#next').textContent !== text) $('#next').textContent = text;
+  },
 });
 
 /* ---------- Connexion ---------- */
@@ -67,6 +72,7 @@ function render(s) {
   const changed = lastPhase !== s.phase;
   if (changed) show(s.phase);
   document.querySelectorAll('.code-text').forEach((n) => { n.textContent = s.code; });
+  document.body.classList.toggle('paused', s.paused);
   board.update(s);
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, changed);
@@ -94,14 +100,16 @@ function renderLobby(s) {
     kick.type = 'button';
     kick.setAttribute('aria-label', `Retirer ${p.name}`);
     kick.onclick = () => send({ t: 'kick', id: p.id });
-    li.append(el('span', 'avatar', p.avatar), el('span', 'name', p.name), kick);
+    li.append(ball(p.avatar), el('span', 'name', p.name), kick);
     return li;
   }));
 }
 
 function bookLine(p, mark) {
   const li = el('li', p.online ? '' : 'away');
-  li.append(el('span', 'rank', p.score || state.phase === 'reveal' || state.phase === 'end' ? p.rank : ''), el('span', 'avatar', p.avatar), el('span', 'name', p.name), mark);
+  li.dataset.key = p.id;
+  if (p.score) li.classList.add(`r${p.rank}`);
+  li.append(el('span', 'rank', p.score || state.phase === 'reveal' || state.phase === 'end' ? p.rank : ''), ball(p.avatar), el('span', 'name', p.name), mark);
   return li;
 }
 
@@ -121,19 +129,18 @@ function renderGame(s) {
   }));
 
   const next = $('#next');
-  const last = s.index + 1 >= s.total;
-  next.disabled = phase === 'countdown';
-  next.textContent = phase === 'reveal' ? (last ? 'Voir le podium' : 'Drapeau suivant') : 'Montrer la réponse';
-  next.classList.toggle('quiet', phase !== 'reveal');
+  next.disabled = phase === 'countdown' || s.paused;
+  if (phase !== 'reveal') next.textContent = 'Montrer la réponse';
+  $('#pause').textContent = s.paused ? 'Reprendre' : 'Mettre en pause';
 
   if (phase === 'reveal') {
     const { name, capital, continent } = q.country;
     $('#country').textContent = name;
     $('#facts').textContent = capital ? `Capitale : ${capital}. ${continent}.` : `${continent}.`;
     $('#book-title').textContent = 'Classement';
-    $('#book').replaceChildren(...players.map((p) => {
+    slideList($('#book'), players.map((p) => {
       const mark = el('span', 'score', p.score.toLocaleString('fr-FR'));
-      if (p.gain) mark.prepend(el('em', '', `+${p.gain}`));
+      mark.prepend(p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
       return bookLine(p, mark);
     }));
   } else {
@@ -147,10 +154,9 @@ function renderEnd(s, changed) {
   const top = s.players.slice(0, 3);
   $('#podium').replaceChildren(...top.map((p, i) => {
     const li = el('li', `place p${i + 1}`);
-    const books = el('div', 'books');
-    for (let k = 0; k < [5, 3, 2][i]; k++) books.append(el('i'));
-    books.append(el('b', 'medal', p.rank));
-    li.append(el('span', 'avatar', p.avatar), el('span', 'name', p.name), el('span', 'score', points(p.score)), books);
+    const block = el('div', 'block');
+    block.append(el('b', '', p.rank));
+    li.append(ball(p.avatar), el('span', 'name', p.name), el('span', 'score', points(p.score)), block);
     return li;
   }));
   $('#final-book').replaceChildren(...s.players.map((p) => bookLine(p, el('span', 'score', p.score.toLocaleString('fr-FR')))));
@@ -180,6 +186,17 @@ $('#settings').onchange = () => {
 };
 $('#start').onclick = () => send({ t: 'start' });
 $('#next').onclick = () => send({ t: state.phase === 'reveal' ? 'next' : 'skip' });
+$('#pause').onclick = togglePause;
+function togglePause() {
+  send({ t: 'pause', on: !state.paused });
+}
+// Barre d'espace : pause / reprise
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || e.repeat || !state || !['countdown', 'question', 'reveal'].includes(state.phase)) return;
+  if (e.target.closest('button') && e.target.id !== 'pause') return;
+  e.preventDefault();
+  togglePause();
+});
 $('#again').onclick = () => send({ t: 'lobby' });
 
 // « Terminer » demande un second clic, pour éviter d'arrêter la partie par accident.

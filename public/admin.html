@@ -35,13 +35,13 @@
   </section>
 
   <section class="lobby" data-view="lobby" hidden>
-    <div class="chart join-chart">
+    <div class="card join-chart">
       <h1>Scanne pour entrer en classe</h1>
       <img id="qr" alt="QR code pour rejoindre la partie">
       <p class="or">ou va sur <b id="join-host"></b> avec le code</p>
       <p class="big-code code-text"></p>
     </div>
-    <div class="blackboard">
+    <div class="board blackboard">
       <form id="settings">
         <fieldset>
           <legend>Niveau</legend>
@@ -75,15 +75,16 @@
         <button id="start" class="go" type="button" disabled>Commencer la partie</button>
         <p id="lobby-count" aria-live="polite"></p>
       </div>
-      <div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
     <ul id="pupils" class="pupils" aria-label="Joueurs en classe"></ul>
+    <img class="prop lobby-pot" src="/pot.svg" alt=""><img class="prop lobby-globe" src="/globe.svg" alt="">
   </section>
 
   <section class="game" data-view="countdown question reveal" hidden>
     <div class="stage">
-      <div class="chart flag-chart">
-        <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div></div>
+      <img class="prop left" src="/globe.svg" alt=""><img class="prop right" src="/pot.svg" alt="">
+      <div class="board flag-chart">
+        <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
         <div class="caption">
           <div data-view="countdown question"><div class="ruler"><div class="ruler-body"></div><b class="ruler-left"></b></div></div>
           <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
@@ -91,10 +92,12 @@
       </div>
       <ol id="slates" class="slates"></ol>
     </div>
-    <aside class="notebook">
+    <aside class="card notebook">
       <h2 id="book-title"></h2>
       <ol id="book"></ol>
-      <button id="next" class="go" type="button"></button>
+      <div class="next-bar" data-view="reveal" hidden><i></i></div>
+      <button id="pause" class="go" type="button">Mettre en pause</button>
+      <button id="next" class="go quiet" type="button"></button>
     </aside>
   </section>
 
@@ -103,7 +106,7 @@
       <h1>La classe a ses champions</h1>
       <ol id="podium" class="podium"></ol>
     </div>
-    <aside class="notebook">
+    <aside class="card notebook">
       <h2>Classement final</h2>
       <ol id="final-book"></ol>
       <button id="again" class="go" type="button">Préparer une nouvelle partie</button>

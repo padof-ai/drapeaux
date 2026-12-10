@@ -41,14 +41,28 @@ const send = connect({
   },
 });
 
+function fillStandings(list, rows) {
+  list.replaceChildren(...rows.flatMap((r, k) => {
+    const li = el('li', `${r.me ? 'me' : ''} ${r.score ? `r${r.rank}` : ''}`);
+    li.append(el('span', 'rank', r.rank), ball(r.avatar), el('span', 'name', r.me ? `${r.name} (toi)` : r.name),
+      moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', r.score.toLocaleString('fr-FR')));
+    // Pointillés quand on saute des places entre la tête et le joueur
+    const gap = k && r.i - rows[k - 1].i > 1 ? [el('li', 'gap')] : [];
+    return [...gap, li];
+  }));
+}
+
 function render(s, local) {
   state = s;
   const { me, q } = s;
   const answered = s.phase === 'question' && me.answer !== null;
   show(answered ? 'answered' : s.phase);
+  document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
   $('#my-avatar').textContent = me.avatar;
   $('#my-name').textContent = me.name;
+  $('#my-rank').hidden = s.phase === 'lobby' || (s.index === 0 && s.phase !== 'reveal');
+  $('#my-rank').textContent = `${ordinal(me.rank)} sur ${s.playerCount}`;
   $('#my-score').textContent = points(me.score);
 
   if (s.phase === 'lobby') $('#wait-avatar').textContent = me.avatar;
@@ -57,7 +71,7 @@ function render(s, local) {
     $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
       const b = el('button', `slate s${i}`);
       b.type = 'button';
-      b.disabled = !q.choices || answered;
+      b.disabled = !q.choices || answered || s.paused;
       if (answered) b.classList.add(i === me.answer ? 'mine' : 'wrong');
       b.append(el('b', 'letter', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
       b.onclick = () => send({ t: 'answer', choice: i, token: q.token });
@@ -73,13 +87,15 @@ function render(s, local) {
     $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Temps écoulé' : 'Raté !';
     const streak = me.correct && me.streak > 1 ? `${me.streak} bonnes réponses d’affilée. ` : '';
     const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
-    $('#result-text').textContent = `${streak}${wrong}${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    $('#result-text').textContent = `${streak}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    fillStandings($('#standings'), s.board);
   }
 
   if (s.phase === 'end') {
     $('#end-avatar').textContent = me.avatar;
     $('#end-rank').textContent = me.rank === 1 ? 'Tu gagnes la partie !' : `${ordinal(me.rank)} place sur ${s.playerCount}`;
     $('#end-text').textContent = `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
+    fillStandings($('#end-standings'), s.board);
   }
 }
 

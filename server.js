@@ -14,6 +14,7 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '';
 const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
 const COUNTDOWN_MS = 3500;
+const REVEAL_MS = 8000; // durée d'affichage de la réponse avant le drapeau suivant
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
 // Réglages propres à chaque niveau : grille, et part du temps au bout de laquelle le drapeau est complet.
@@ -108,7 +109,10 @@ function createRoom(joinBase) {
     index: -1,
     questions: [],
     startedAt: 0,
-    timer: null,
+    timer: null, // minuterie en cours, avec son échéance (due) et son action (then)
+    due: 0,
+    then: null,
+    pausedAt: 0, // 0 = pas en pause
     hostSeen: Date.now(),
   };
   rooms.set(room.code, room);
@@ -134,6 +138,29 @@ const send = (ws, msg) => {
   if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
 };
 
+/* Minuterie unique par salle, que la pause peut figer puis relancer */
+function schedule(room, ms, then) {
+  clearTimeout(room.timer);
+  room.due = Date.now() + ms;
+  room.then = then;
+  room.timer = setTimeout(then, ms);
+}
+
+function setPause(room, on) {
+  if (on === !!room.pausedAt || !['countdown', 'question', 'reveal'].includes(room.phase)) return;
+  if (on) {
+    clearTimeout(room.timer);
+    room.pausedAt = Date.now();
+  } else {
+    const left = Math.max(0, room.due - room.pausedAt);
+    room.startedAt += Date.now() - room.pausedAt;
+    room.pausedAt = 0;
+    schedule(room, left, room.then);
+    checkAllAnswered(room);
+  }
+  pushAll(room);
+}
+
 function ranking(room) {
   const list = [...room.players.values()].sort((a, b) => b.score - a.score || a.joined - b.joined);
   let rank = 0;
@@ -152,7 +179,10 @@ function baseState(room) {
     total: room.questions.length,
     index: room.index,
     playerCount: room.players.size,
+    paused: !!room.pausedAt,
   };
+  const now = room.pausedAt || Date.now();
+  if (room.phase === 'reveal') s.next = { left: Math.max(0, room.due - now), total: REVEAL_MS };
   const q = room.questions[room.index];
   if (q && room.phase !== 'lobby' && room.phase !== 'end') {
     const duration = room.settings.seconds * 1000;
@@ -163,7 +193,7 @@ function baseState(room) {
       order: q.order,
       duration,
       revealMs: duration * LEVELS[room.settings.level].revealAt,
-      elapsed: Date.now() - room.startedAt, // négatif pendant le compte à rebours
+      elapsed: now - room.startedAt, // négatif pendant le compte à rebours
     };
     if (room.phase !== 'countdown') s.q.choices = q.choices;
     if (room.phase === 'reveal') {
@@ -181,7 +211,7 @@ function pushHost(room) {
   s.joinUrl = `${room.joinBase}/?c=${room.code}`;
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
-    online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct,
+    online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move,
   }));
   if (room.phase === 'reveal') {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
@@ -189,8 +219,19 @@ function pushHost(room) {
   send(room.host, s);
 }
 
-function pushPlayer(room, p, rank) {
+// Extrait du classement pour un téléphone : la tête, plus le joueur et ses voisins.
+function excerpt(room, list, me) {
+  const at = list.findIndex((r) => r.p === me);
+  const top = room.phase === 'end' ? 10 : 3;
+  return list
+    .map((r, i) => ({ i, rank: r.rank, name: r.p.name, avatar: r.p.avatar, score: r.p.score, move: r.p.move, me: r.p === me }))
+    .filter((r) => r.i < top || Math.abs(r.i - at) <= 1);
+}
+
+function pushPlayer(room, p, list) {
   const s = baseState(room);
+  const { rank } = list.find((r) => r.p === p);
+  if (room.phase === 'reveal' || room.phase === 'end') s.board = excerpt(room, list, p);
   s.me = {
     name: p.name, avatar: p.avatar, score: p.score, streak: p.streak,
     rank, answer: p.answer,
@@ -202,22 +243,24 @@ function pushPlayer(room, p, rank) {
 
 function pushAll(room) {
   pushHost(room);
-  ranking(room).forEach(({ p, rank }) => pushPlayer(room, p, rank));
+  const list = ranking(room);
+  list.forEach(({ p }) => pushPlayer(room, p, list));
 }
 
-const pushOne = (room, player) => pushPlayer(room, player, ranking(room).find((r) => r.p === player).rank);
+const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
 function startGame(room) {
   forgetFlags(room);
   room.questions = buildQuestions(room.settings);
   room.index = -1;
-  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0 });
+  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0 });
   nextQuestion(room);
 }
 
 function nextQuestion(room) {
   clearTimeout(room.timer);
+  room.pausedAt = 0;
   for (const p of room.players.values()) Object.assign(p, { answer: null, gain: 0, correct: false });
   room.index++;
   if (room.index >= room.questions.length) return endGame(room);
@@ -225,18 +268,18 @@ function nextQuestion(room) {
   flagTokens.set(q.token, q.country.code);
   room.phase = 'countdown';
   room.startedAt = Date.now() + COUNTDOWN_MS;
-  room.timer = setTimeout(() => {
+  schedule(room, COUNTDOWN_MS, () => {
     room.phase = 'question';
-    room.timer = setTimeout(() => reveal(room), room.settings.seconds * 1000 + 300);
+    schedule(room, room.settings.seconds * 1000 + 300, () => reveal(room));
     pushAll(room);
-  }, COUNTDOWN_MS);
+  });
   pushAll(room);
 }
 
 function reveal(room) {
   if (room.phase !== 'question') return;
-  clearTimeout(room.timer);
   room.phase = 'reveal';
+  const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
   for (const p of room.players.values()) {
     if (p.correct) {
       p.streak++;
@@ -246,11 +289,15 @@ function reveal(room) {
       p.streak = 0;
     }
   }
+  // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
+  ranking(room).forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
+  schedule(room, REVEAL_MS, () => nextQuestion(room));
   pushAll(room);
 }
 
 function endGame(room) {
   clearTimeout(room.timer);
+  room.pausedAt = 0;
   room.phase = 'end';
   pushAll(room);
 }
@@ -258,7 +305,7 @@ function endGame(room) {
 function answer(room, player, choice) {
   const elapsed = Date.now() - room.startedAt;
   const duration = room.settings.seconds * 1000;
-  if (room.phase !== 'question' || player.answer !== null) return;
+  if (room.phase !== 'question' || room.pausedAt || player.answer !== null) return;
   if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
   const q = room.questions[room.index];
   player.answer = choice;
@@ -271,11 +318,10 @@ function answer(room, player, choice) {
 }
 
 function checkAllAnswered(room) {
-  if (room.phase !== 'question') return;
+  if (room.phase !== 'question' || room.pausedAt) return;
   const online = [...room.players.values()].filter((p) => p.ws);
   if (online.length && online.every((p) => p.answer !== null)) {
-    clearTimeout(room.timer);
-    room.timer = setTimeout(() => reveal(room), 700);
+    schedule(room, 700, () => reveal(room));
   }
 }
 
@@ -294,11 +340,13 @@ function hostMessage(ws, m) {
     case 'start':
       if (room.phase === 'lobby' && room.players.size) startGame(room);
       return;
+    case 'pause':
+      return setPause(room, !!m.on);
     case 'next':
-      if (room.phase === 'reveal') nextQuestion(room);
+      if (room.phase === 'reveal' && !room.pausedAt) nextQuestion(room);
       return;
     case 'skip':
-      if (room.phase === 'question') reveal(room);
+      if (room.phase === 'question' && !room.pausedAt) reveal(room);
       return;
     case 'stop':
       if (['countdown', 'question', 'reveal'].includes(room.phase)) endGame(room);
@@ -379,7 +427,7 @@ function onMessage(ws, m) {
     for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;
     const player = {
       id: token(), secret: token(), name, avatar: pick(m.avatar, AVATARS, AVATARS[0]),
-      ws: null, score: 0, streak: 0, answer: null, gain: 0, correct: false, joined: Date.now(),
+      ws: null, score: 0, streak: 0, move: 0, answer: null, gain: 0, correct: false, joined: Date.now(),
     };
     room.players.set(player.id, player);
     return attachPlayer(ws, room, player);
