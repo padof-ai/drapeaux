@@ -3,7 +3,9 @@ const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒',
 const AVATAR_NAMES = ['Renard', 'Panda', 'Lion', 'Koala', 'Manchot', 'Perroquet', 'Dromadaire', 'Girafe', 'Tigre', 'Tortue', 'Kangourou', 'Pieuvre'];
 let state = null;
 let lastKey = '';
-const PHONE_SOUNDS = ['mauvaise-reponse'];
+const PHONE_SOUNDS = ['mauvaise-reponse', 'joker-5050', 'joker-public'];
+let voteKey = '';
+let voteReadyAt = 0;
 const board = createBoard($('.play'));
 
 const favourite = Math.floor(Math.random() * AVATARS.length);
@@ -54,6 +56,48 @@ function fillStandings(list, rows) {
   }));
 }
 
+/* ---------- Jokers ---------- */
+function renderJokers(s) {
+  const { me, q } = s;
+  const J = me.jokers;
+  const open = (s.phase === 'question' || s.phase === 'countdown') && me.answer === null;
+  $('#jokers').hidden = !J.on || !open;
+  $('#joker-fifty').disabled = !J.fifty || s.phase !== 'question' || s.paused;
+  $('#joker-public').disabled = !J.public || s.phase !== 'question' || s.paused;
+  const note = $('#joker-note');
+  note.hidden = !J.on || !J.used || !['question', 'answered'].includes(document.body.dataset.screen);
+  note.textContent = J.used ? `Joker utilisé : les points de cette question sont divisés par ${2 ** J.used}.` : '';
+  // Vote du public : le public « vote » quelques secondes, puis les barres montent
+  const vote = $('#vote');
+  vote.hidden = !J.vote || !['question', 'answered', 'locked'].includes(document.body.dataset.screen);
+  if (!J.vote) return;
+  const key = `${q.token}`;
+  if (voteKey !== key) {
+    voteKey = key;
+    voteReadyAt = performance.now() + 3500;
+    setTimeout(() => { if (state) render(state, true); }, 3600);
+  }
+  const ready = performance.now() >= voteReadyAt;
+  $('#vote-msg').textContent = ready ? '' : '· le public vote…';
+  $('#vote-bars').replaceChildren(...[0, 1, 2, 3].map((i) => {
+    const col = el('div', `vcol ${J.gone.includes(i) ? 'out' : ''}`);
+    const bar = el('i', ready ? '' : 'wait');
+    bar.style.height = ready ? `${Math.max(2, J.vote[i])}%` : '';
+    col.append(el('b', 'pc', ready && !J.gone.includes(i) ? `${J.vote[i]} %` : ''), el('span', 'track'), el('b', 'L', 'ABCD'[i]));
+    col.querySelector('.track').append(bar);
+    return col;
+  }));
+}
+
+function useJoker(kind) {
+  if (!state) return;
+  Sound.unlock(PHONE_SOUNDS);
+  if (state.settings.phoneSounds) Sound.play(kind === 'fifty' ? 'joker-5050' : 'joker-public');
+  send({ t: 'joker', kind, token: state.q.token });
+}
+$('#joker-fifty').onclick = () => useJoker('fifty');
+$('#joker-public').onclick = () => useJoker('public');
+
 function render(s, local) {
   state = s;
   const { me, q } = s;
@@ -78,9 +122,14 @@ function render(s, local) {
     $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
       const b = el('button', 'ans');
       b.type = 'button';
-      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked';
+      const removed = me.jokers.gone.includes(i); // retirée par le joker 50:50
+      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked' || removed;
       if (me.answer !== null) b.classList.add(i === me.answer ? 'sel' : 'gone');
+      else if (removed) b.classList.add('gone');
       b.append(el('b', 'L', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
+      // Résultat du vote du public, aussi rappelé sur chaque réponse
+      const v = me.jokers.vote;
+      if (v && !removed && performance.now() >= voteReadyAt) b.append(el('span', 'pct', `${v[i]} %`));
       b.onclick = () => {
         Sound.unlock(PHONE_SOUNDS);
         send({ t: 'answer', choice: i, token: q.token });
@@ -89,17 +138,20 @@ function render(s, local) {
     }));
   }
 
+  renderJokers(s);
+
   if (s.phase === 'reveal') {
-    const { name, capital, continent } = q.country;
-    $('#country').textContent = name;
+    $('#country').textContent = q.title;
     $('#reveal-flag').hidden = !q.flag;
     if (q.flag && $('#reveal-flag').getAttribute('src') !== q.flag) $('#reveal-flag').src = q.flag;
-    $('#facts').textContent = capital ? `Capitale : ${capital} · ${continent}` : continent;
+    $('#facts').textContent = q.details;
+    $('#facts').hidden = !q.details;
     $('#result').className = `result ${me.correct ? 'good' : me.answer === null ? '' : 'bad'}`;
-    $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Temps écoulé' : 'Raté !';
+    $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Pas de réponse' : 'Raté !';
     const streak = me.correct && me.streak > 1 ? `${me.streak} bonnes réponses d’affilée. ` : '';
     const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
-    $('#result-text').textContent = `${streak}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    const jokers = me.correct && me.jokers.used ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
+    $('#result-text').textContent = `${streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
     $('.standings-card .next-bar').classList.toggle('off', !s.next);
   }

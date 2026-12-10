@@ -45,32 +45,41 @@ function connect({ onOpen, onMessage }) {
   return send;
 }
 
-/* Drapeau caché sous des carrés, chrono circulaire, compte à rebours */
-function createBoard(root, { onTick, onNext } = {}) {
+/* L'image à deviner, cachée sous des carrés qui s'ouvrent peu à peu ; ou, sans image, le sujet de la question écrit en grand */
+function createBoard(root, { onNext } = {}) {
+  const chart = $('.flag-chart', root);
   const flag = $('.flag', root);
   const img = $('.flag img', root);
   const tiles = $('.tiles', root);
   const count = $('.count', root);
-  const ring = $('.ring', root);
-  const left = $('.ring b', root);
+  const card = $('.subject-card', root);
+  const caption = $('.subject-caption', root);
   let q = null;
   let zero = 0;
-  let still = false; // chrono arrêté (pause ou réponses verrouillées)
+  let still = false; // dévoilement arrêté (pause ou réponses verrouillées)
   let frozen = 0;
   let paused = false;
   let next = null;
   let opened = 0;
   let phase = '';
-  let lastSecond = null;
 
   function setup(fresh) {
     q = fresh;
     opened = 0;
-    flag.style.setProperty('--cols', q.cols);
+    chart.hidden = !q.image;
+    card.hidden = !!q.image || !q.subject;
+    $('.subject', card).textContent = q.subject || '';
+    // Taille du texte selon sa longueur : un nom de ville en très grand, un indice plus petit
+    const len = (q.subject || '').length;
+    card.dataset.size = len > 90 ? 's' : len > 40 ? 'm' : 'l';
+    caption.textContent = q.image && q.subject ? q.subject : '';
+    caption.hidden = !caption.textContent;
+    flag.style.setProperty('--cols', q.cols || 1);
     const frag = document.createDocumentFragment();
     for (let i = 0; i < q.cols * q.rows; i++) frag.append(el('i'));
     tiles.replaceChildren(frag);
-    img.src = `/img/${q.token}`;
+    if (q.image) img.src = `/img/${q.token}`;
+    else img.removeAttribute('src');
   }
 
   function frame() {
@@ -81,6 +90,7 @@ function createBoard(root, { onTick, onNext } = {}) {
     const n = Math.ceil(-t / 1000);
     count.hidden = !waiting;
     if (waiting) count.textContent = n > 0 ? Math.min(n, 3) : 'Top !';
+    root.classList.toggle('waiting', waiting);
 
     const goal = phase === 'reveal' ? q.order.length
       : waiting ? 0 : Math.min(q.order.length, Math.floor((t / q.revealMs) * q.order.length) + 1);
@@ -90,19 +100,6 @@ function createBoard(root, { onTick, onNext } = {}) {
       const rest = Math.max(0, paused ? next.left : next.end - performance.now());
       root.style.setProperty('--next', rest / next.total);
       if (onNext) onNext(Math.ceil(rest / 1000));
-    }
-
-    if (phase !== 'reveal') {
-      const remain = Math.max(0, Math.min(1, 1 - t / q.duration));
-      const seconds = Math.ceil(remain * q.duration / 1000);
-      ring.style.setProperty('--left', remain);
-      ring.classList.toggle('late', seconds <= 5 && !waiting);
-      left.textContent = seconds;
-      const beat = `${phase}${waiting ? n : seconds}`;
-      if (beat !== lastSecond) {
-        lastSecond = beat;
-        if (onTick && !still) onTick(waiting ? 'countdown' : 'question', waiting ? n : seconds);
-      }
     }
   }
   requestAnimationFrame(frame);
@@ -117,7 +114,7 @@ function createBoard(root, { onTick, onNext } = {}) {
       frozen = state.q.elapsed;
       zero = performance.now() - frozen;
       next = state.next && { ...state.next, end: performance.now() + state.next.left };
-      img.alt = state.q.country ? `Réponse : ${state.q.country.name}` : 'Image à deviner';
+      img.alt = state.q.title ? `Réponse : ${state.q.title}` : 'Image à deviner';
     },
   };
 }
@@ -191,6 +188,8 @@ const Sound = (() => {
     fanfare: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, i === 5 ? 0.9 : 0.2, 'triangle', 0.17)); tone(262, 0, 1.4, 'sine', 0.12); },
     bonne: () => { tone(784, 0, 0.12, 'triangle', 0.16); tone(1047, 0.12, 0.4, 'triangle', 0.18); },
     bip: () => tone(1400, 0, 0.04, 'square', 0.05),
+    'joker-5050': () => { tone(880, 0, 0.15, 'sine', 0.18, 440); tone(440, 0.18, 0.3, 'sine', 0.15, 220); noise(0.05, 0.35, 0.08, 2500); },
+    'joker-public': () => { for (let i = 0; i < 18; i++) tone(i % 4 === 0 ? 880 : 660, i * 0.25, 0.08, 'triangle', 0.08); tone(196, 0, 4.4, 'sine', 0.06); [523, 659, 784].forEach((f, i) => tone(f, 4.5 + i * 0.06, 0.9, 'triangle', 0.14)); },
     compte: () => tone(520, 0, 0.18, 'sine', 0.12),
   };
 

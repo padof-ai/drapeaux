@@ -2,7 +2,7 @@
   "name": "carre-drapeau",
   "version": "1.0.0",
   "private": true,
-  "description": "Jeu multijoueur : devine le drapeau qui se dévoile carré par carré",
+  "description": "Jeu de quiz multijoueur façon plateau télé : drapeaux, formes de pays, capitales, personnages célèbres…",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

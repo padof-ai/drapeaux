@@ -39,9 +39,6 @@ function soundtrack(s, changed) {
 }
 
 const board = createBoard($('.game'), {
-  onTick(kind, n) {
-    if (kind === 'question' && n <= 5 && n > 0 && !Sound.has('question')) Sound.play('bip');
-  },
   onNext(n) {
     const text = `${nextLabel()} dans ${n} s`;
     if ($('#next').textContent !== text) $('#next').textContent = text;
@@ -97,8 +94,23 @@ function renderLobby(s) {
   $('#join-host').textContent = new URL(s.joinUrl).host;
   if (s.catalogue) renderThemes(s.catalogue, s.settings);
   $(`[name="level"][value="${s.settings.level}"]`).checked = true;
-  const { count, seconds, autoNext } = s.settings;
-  $('#summary').textContent = `${count} questions · ${seconds} s pour répondre · ${autoNext ? 'enchaînement automatique' : 'question suivante au clic'}`;
+  const { count, imageMode, jokers, jokerScope, autoNext } = s.settings;
+  const quiz = (s.catalogue || []).find((t) => t.id === s.settings.theme);
+  const available = quiz ? quiz.counts.reduce((a, b) => a + b, 0) : count;
+  // Le choix du niveau n'a pas de sens pour un quiz à questions dans l'ordre ou sans niveaux
+  $('#level-field').hidden = !quiz || quiz.ordered || quiz.counts.filter(Boolean).length < 2;
+  if (quiz) {
+    document.querySelectorAll('[name="level"]').forEach((i) => {
+      i.nextElementSibling.dataset.count = `${quiz.counts[i.value - 1]} questions`;
+    });
+  }
+  $('#problems').hidden = !(s.problems && s.problems.length);
+  $('#summary').textContent = [
+    `${Math.min(count, available)} questions`,
+    imageMode === 'progressif' ? 'images dévoilées petit à petit' : 'images affichées d’un coup',
+    jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
+    autoNext ? 'enchaînement automatique' : 'question suivante au clic',
+  ].join(' · ');
   const n = s.players.length;
   $('#start').disabled = !n;
   $('#lobby-count').textContent = n ? `${n} ${n > 1 ? 'joueurs connectés' : 'joueur connecté'}` : 'En attente du premier joueur…';
@@ -152,8 +164,9 @@ function renderSettings(s) {
     });
   }
   $('#delay-field').hidden = !s.settings.autoNext;
+  $('#scope-field').hidden = !s.settings.jokers;
   $('#between-note').hidden = s.phase === 'lobby';
-  form.querySelectorAll('[name="count"], [name="seconds"]').forEach((i) => { i.disabled = s.phase !== 'lobby'; });
+  form.querySelectorAll('[name="count"], [name="jokers"], [name="jokerScope"]').forEach((i) => { i.disabled = s.phase !== 'lobby'; });
 }
 
 function nextLabel() {
@@ -194,11 +207,11 @@ function renderGame(s) {
   $('#pause').textContent = s.paused ? 'Reprendre' : 'Mettre en pause';
 
   if (phase === 'reveal') {
-    const { name, capital, continent } = q.country;
-    $('#country').textContent = name;
+    $('#country').textContent = q.title;
     $('#reveal-flag').hidden = !q.flag;
     if (q.flag && $('#reveal-flag').getAttribute('src') !== q.flag) $('#reveal-flag').src = q.flag;
-    $('#facts').textContent = capital ? `Capitale : ${capital} · ${continent}` : continent;
+    $('#facts').textContent = q.details;
+    $('#facts').hidden = !q.details;
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
       const mark = el('span', 'score', p.score.toLocaleString('fr-FR'));
@@ -208,7 +221,12 @@ function renderGame(s) {
   } else {
     const done = players.filter((p) => p.answered).length;
     $('#book-title').textContent = `Réponses : ${done} sur ${players.length}`;
-    $('#book').replaceChildren(...players.map((p) => rankLine(p, el('span', 'tick', p.answered ? '✓' : ''))));
+    $('#book').replaceChildren(...players.map((p) => {
+      const mark = el('span', 'tick', p.answered ? '✓' : '');
+      // Jokers utilisés sur cette question
+      for (const j of p.jokers) mark.prepend(el('span', 'jk', j === 'fifty' ? '50:50' : 'Public'));
+      return rankLine(p, mark);
+    }));
   }
 }
 
@@ -237,7 +255,7 @@ const local = {
 document.addEventListener('change', (e) => {
   const input = e.target;
   if (!input.matches('[data-setting]')) return;
-  const value = input.type === 'checkbox' ? input.checked : input.name === 'theme' ? input.value : Number(input.value);
+  const value = input.type === 'checkbox' ? input.checked : input.name !== 'theme' && /^\d+$/.test(input.value) ? Number(input.value) : input.value;
   const saved = { ...(local.get('carre-reglages') || {}), [input.name]: value };
   local.set('carre-reglages', saved);
   send({ t: 'settings', [input.name]: value });

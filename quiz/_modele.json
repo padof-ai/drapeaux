@@ -1,0 +1,34 @@
+{
+  "categorie": "Nom de la catégorie (exemple : Histoire)",
+  "titre": "Nom du quiz affiché à l’accueil",
+  "description": "Une courte phrase sous le titre",
+  "ordre_affichage": 20,
+  "ordre": "aleatoire",
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus haute montagne d’Europe occidentale ?",
+      "reponses": [
+        "Le mont Blanc",
+        "Le Cervin",
+        "Le mont Rose",
+        "La Jungfrau"
+      ],
+      "bonne": "A",
+      "explication": "Le mont Blanc culmine à environ 4 805 mètres."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Texte affiché seulement s’il n’y a pas de photo",
+      "image": "nom-de-la-photo.jpg",
+      "reponses": [
+        "Réponse A",
+        "Réponse B",
+        "Réponse C",
+        "Réponse D"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Dépose ici les photos ou images de tes quiz (jpg, png, webp, svg), puis écris leur nom dans le fichier du quiz : "image": "napoleon.jpg".

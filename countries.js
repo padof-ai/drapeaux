@@ -145,7 +145,7 @@ td;Tchad;N’Djamena;Afrique;3
 mr;Mauritanie;Nouakchott;Afrique;3
 gm;Gambie;Banjul;Afrique;3
 gw;Guinée-Bissau;Bissau;Afrique;3
-gq;Guinée équatoriale;Malabo;Afrique;3
+gq;Guinée équatoriale;Ciudad de la Paz;Afrique;3
 sl;Sierra Leone;Freetown;Afrique;3
 lr;Liberia;Monrovia;Afrique;3
 st;Sao Tomé-et-Principe;São Tomé;Afrique;3

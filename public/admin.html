@@ -52,7 +52,7 @@
       <div id="setup" class="panel">
         <h2 class="panel-title">Choisis ton quiz</h2>
         <div id="themes" class="themes"></div>
-        <fieldset>
+        <fieldset id="level-field">
           <legend>Niveau</legend>
           <div class="options levels">
             <label><input type="radio" name="level" value="1" data-setting><span class="hex"><b>Facile</b>Les grands classiques</span></label>
@@ -60,6 +60,7 @@
             <label><input type="radio" name="level" value="3" data-setting><span class="hex"><b>Difficile</b>Pour les experts</span></label>
           </div>
         </fieldset>
+        <p id="problems" class="error" hidden>Certains fichiers de quiz ont un problème : <a href="/apercu" target="_blank" rel="noopener">voir le détail</a></p>
         <p class="summary"><span id="summary"></span> <button id="open-settings-2" class="linkbtn" type="button">Modifier</button></p>
         <div class="start-row">
           <button id="start" class="btn gold big" type="button" disabled>Lancer la partie</button>
@@ -72,9 +73,10 @@
 
   <section class="game" data-view="countdown question locked reveal" hidden>
     <div class="stage">
+      <div class="subject-card hex" hidden><p class="subject"></p></div>
       <div class="flag-chart">
         <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
-        <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44" pathLength="100"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>
+        <p class="subject-caption"></p>
       </div>
       <div class="wire">
         <div class="qbox hex">
@@ -111,7 +113,7 @@
     <div class="ov-head"><h2 id="settings-title">Paramètres</h2><button id="close-settings" class="pill" type="button">Fermer</button></div>
     <section>
       <h3>La partie</h3>
-      <p id="between-note" class="note" hidden>Partie en cours : le nombre de questions et le temps pour répondre changeront à la prochaine partie.</p>
+      <p id="between-note" class="note" hidden>Partie en cours : le nombre de questions et les jokers changeront à la prochaine partie.</p>
       <fieldset>
         <legend>Nombre de questions</legend>
         <div class="options">
@@ -121,19 +123,29 @@
           <label><input type="radio" name="count" value="20" data-setting><span class="hex">20</span></label>
           <label><input type="radio" name="count" value="25" data-setting><span class="hex">25</span></label>
           <label><input type="radio" name="count" value="30" data-setting><span class="hex">30</span></label>
+          <label><input type="radio" name="count" value="40" data-setting><span class="hex">40</span></label>
+          <label><input type="radio" name="count" value="50" data-setting><span class="hex">50</span></label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>Temps pour répondre</legend>
+        <legend>Photo ou image à deviner</legend>
         <div class="options">
-          <label><input type="radio" name="seconds" value="10" data-setting><span class="hex">10 s</span></label>
-          <label><input type="radio" name="seconds" value="15" data-setting><span class="hex">15 s</span></label>
-          <label><input type="radio" name="seconds" value="20" data-setting><span class="hex">20 s</span></label>
-          <label><input type="radio" name="seconds" value="30" data-setting><span class="hex">30 s</span></label>
-          <label><input type="radio" name="seconds" value="45" data-setting><span class="hex">45 s</span></label>
-          <label><input type="radio" name="seconds" value="60" data-setting><span class="hex">60 s</span></label>
+          <label><input type="radio" name="imageMode" value="progressif" data-setting><span class="hex">Apparaît petit à petit</span></label>
+          <label><input type="radio" name="imageMode" value="direct" data-setting><span class="hex">Apparaît d’un coup</span></label>
         </div>
       </fieldset>
+    </section>
+    <section>
+      <h3>Les jokers</h3>
+      <label class="switch"><input type="checkbox" name="jokers" data-setting><span></span>Jokers 50:50 et vote du public sur les téléphones</label>
+      <fieldset id="scope-field">
+        <legend>Chaque joker est utilisable</legend>
+        <div class="options">
+          <label><input type="radio" name="jokerScope" value="partie" data-setting><span class="hex">Une fois par partie</span></label>
+          <label><input type="radio" name="jokerScope" value="question" data-setting><span class="hex">À chaque question</span></label>
+        </div>
+      </fieldset>
+      <p class="note">Chaque joker utilisé divise par deux les points de la question.</p>
     </section>
     <section>
       <h3>Le déroulé</h3>
@@ -165,8 +177,8 @@
     </section>
     <section>
       <h3>Raccourcis</h3>
-      <p class="note">Barre d’espace : pause ou reprise. Entrée : montrer la réponse, puis passer à la question suivante.</p>
-      <p class="note"><a href="/formes" target="_blank" rel="noopener">Voir toutes les formes de pays</a></p>
+      <p class="note">Barre d’espace : pause ou reprise. Entrée : montrer la réponse, puis passer à la question suivante. Il n’y a pas de temps limite : la réponse s’affiche quand tout le monde a répondu, ou quand tu cliques sur « Montrer la réponse ».</p>
+      <p class="note"><a href="/apercu" target="_blank" rel="noopener">Vérifier les quiz chargés</a> · <a href="/formes" target="_blank" rel="noopener">Voir toutes les formes de pays</a></p>
     </section>
   </form>
 </div>

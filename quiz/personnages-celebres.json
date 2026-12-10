@@ -1,0 +1,723 @@
+{
+  "categorie": "Histoire",
+  "titre": "Hommes et femmes célèbres de l’histoire",
+  "description": "Un indice ou une photo : à toi de trouver qui c’est !",
+  "ordre_affichage": 10,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Empereur des Français, il est battu à Waterloo en 1815.",
+      "image": "",
+      "reponses": [
+        "Napoléon Ier",
+        "Charlemagne",
+        "Louis XIV",
+        "Jules César"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Surnommé le « Roi-Soleil », il fait du château de Versailles le siège du pouvoir.",
+      "image": "",
+      "reponses": [
+        "François Ier",
+        "Henri IV",
+        "Louis XIV",
+        "Louis XVI"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Jeune paysanne, elle mène les troupes françaises qui délivrent Orléans en 1429.",
+      "image": "",
+      "reponses": [
+        "Catherine de Médicis",
+        "Marie-Antoinette",
+        "Jeanne d’Arc",
+        "Aliénor d’Aquitaine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Physicien, père de la théorie de la relativité et de la formule E = mc².",
+      "image": "",
+      "reponses": [
+        "Albert Einstein",
+        "Niels Bohr",
+        "Isaac Newton",
+        "Max Planck"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Seule personne récompensée par un prix Nobel dans deux sciences différentes : la physique et la chimie.",
+      "image": "",
+      "reponses": [
+        "Irène Joliot-Curie",
+        "Simone Veil",
+        "Rosalind Franklin",
+        "Marie Curie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Peintre de La Joconde, inventeur et ingénieur de la Renaissance.",
+      "image": "",
+      "reponses": [
+        "Botticelli",
+        "Léonard de Vinci",
+        "Michel-Ange",
+        "Raphaël"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Le 18 juin 1940, il appelle depuis Londres les Français à continuer le combat.",
+      "image": "",
+      "reponses": [
+        "Philippe Pétain",
+        "Charles de Gaulle",
+        "Jean Moulin",
+        "Georges Clemenceau"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Président des États-Unis, il abolit l’esclavage et meurt assassiné en 1865.",
+      "image": "",
+      "reponses": [
+        "Abraham Lincoln",
+        "George Washington",
+        "John F. Kennedy",
+        "Thomas Jefferson"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Enfant prodige autrichien, il compose La Flûte enchantée.",
+      "image": "",
+      "reponses": [
+        "Jean-Sébastien Bach",
+        "Antonio Vivaldi",
+        "Ludwig van Beethoven",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Écrivain, auteur des Misérables et de Notre-Dame de Paris.",
+      "image": "",
+      "reponses": [
+        "Alexandre Dumas",
+        "Victor Hugo",
+        "Honoré de Balzac",
+        "Émile Zola"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Navigateur qui atteint l’Amérique en 1492.",
+      "image": "",
+      "reponses": [
+        "Christophe Colomb",
+        "Vasco de Gama",
+        "Fernand de Magellan",
+        "Marco Polo"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Dernière reine d’Égypte, alliée de Jules César puis de Marc Antoine.",
+      "image": "",
+      "reponses": [
+        "Cléopâtre",
+        "Hatchepsout",
+        "Zénobie",
+        "Néfertiti"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Général romain, conquérant de la Gaule, assassiné en 44 av. J.-C.",
+      "image": "",
+      "reponses": [
+        "Jules César",
+        "Marc Antoine",
+        "Auguste",
+        "Néron"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Pasteur américain, célèbre pour son discours « I have a dream » en 1963.",
+      "image": "",
+      "reponses": [
+        "Nelson Mandela",
+        "Martin Luther King",
+        "Malcolm X",
+        "Barack Obama"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Après 27 ans de prison, il devient le premier président noir d’Afrique du Sud.",
+      "image": "",
+      "reponses": [
+        "Martin Luther King",
+        "Nelson Mandela",
+        "Kofi Annan",
+        "Desmond Tutu"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Figure de la non-violence, il conduit l’Inde vers l’indépendance.",
+      "image": "",
+      "reponses": [
+        "Nehru",
+        "Le dalaï-lama",
+        "Mère Teresa",
+        "Gandhi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Scientifique français, il met au point le vaccin contre la rage.",
+      "image": "",
+      "reponses": [
+        "Claude Bernard",
+        "Louis Pasteur",
+        "Robert Koch",
+        "Alexander Fleming"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Premier homme à marcher sur la Lune, en 1969.",
+      "image": "",
+      "reponses": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Youri Gagarine",
+        "John Glenn"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Star du cinéma muet, créateur du personnage de Charlot.",
+      "image": "",
+      "reponses": [
+        "Charlie Chaplin",
+        "Buster Keaton",
+        "Max Linder",
+        "Harold Lloyd"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est ce personnage ?",
+      "indice": "Peintre des Tournesols et de La Nuit étoilée.",
+      "image": "",
+      "reponses": [
+        "Vincent van Gogh",
+        "Claude Monet",
+        "Paul Cézanne",
+        "Paul Gauguin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Roi des Francs, couronné empereur d’Occident en l’an 800.",
+      "image": "",
+      "reponses": [
+        "Clovis",
+        "Charles Martel",
+        "Pépin le Bref",
+        "Charlemagne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Reine de France d’origine autrichienne, guillotinée en 1793.",
+      "image": "",
+      "reponses": [
+        "Joséphine de Beauharnais",
+        "Catherine de Médicis",
+        "Marie-Antoinette",
+        "Anne d’Autriche"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Dernier roi de l’Ancien Régime, guillotiné en 1793.",
+      "image": "",
+      "reponses": [
+        "Louis XVI",
+        "Louis XVIII",
+        "Charles X",
+        "Louis XV"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Roi qui signe l’édit de Nantes en 1598.",
+      "image": "",
+      "reponses": [
+        "Henri III",
+        "François Ier",
+        "Henri IV",
+        "Louis XIII"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Roi de la Renaissance, vainqueur à Marignan en 1515.",
+      "image": "",
+      "reponses": [
+        "Charles VIII",
+        "Henri II",
+        "Louis XII",
+        "François Ier"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Savant anglais qui énonce la loi de la gravitation universelle.",
+      "image": "",
+      "reponses": [
+        "Isaac Newton",
+        "Johannes Kepler",
+        "René Descartes",
+        "Galilée"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Astronome italien condamné pour avoir défendu que la Terre tourne autour du Soleil.",
+      "image": "",
+      "reponses": [
+        "Nicolas Copernic",
+        "Johannes Kepler",
+        "Galilée",
+        "Giordano Bruno"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Naturaliste anglais, auteur de la théorie de l’évolution des espèces.",
+      "image": "",
+      "reponses": [
+        "Jean-Baptiste de Lamarck",
+        "Gregor Mendel",
+        "Buffon",
+        "Charles Darwin"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Compositeur allemand devenu sourd, auteur de l’Hymne à la joie.",
+      "image": "",
+      "reponses": [
+        "Richard Wagner",
+        "Franz Schubert",
+        "Ludwig van Beethoven",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Dramaturge anglais, auteur de Roméo et Juliette et d’Hamlet.",
+      "image": "",
+      "reponses": [
+        "Miguel de Cervantès",
+        "Molière",
+        "Christopher Marlowe",
+        "William Shakespeare"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Auteur et comédien du Malade imaginaire et du Bourgeois gentilhomme.",
+      "image": "",
+      "reponses": [
+        "Molière",
+        "Pierre Corneille",
+        "Jean de La Fontaine",
+        "Jean Racine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Premier président des États-Unis.",
+      "image": "",
+      "reponses": [
+        "Thomas Jefferson",
+        "John Adams",
+        "Benjamin Franklin",
+        "George Washington"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Premier ministre britannique pendant la Seconde Guerre mondiale.",
+      "image": "",
+      "reponses": [
+        "Winston Churchill",
+        "Clement Attlee",
+        "Neville Chamberlain",
+        "David Lloyd George"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Reine du Royaume-Uni pendant 63 ans, au XIXe siècle.",
+      "image": "",
+      "reponses": [
+        "Élisabeth II",
+        "La reine Victoria",
+        "Élisabeth Ire",
+        "Marie Stuart"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Ingénieur dont la tour domine Paris depuis l’Exposition universelle de 1889.",
+      "image": "",
+      "reponses": [
+        "Le Corbusier",
+        "Auguste Bartholdi",
+        "Le baron Haussmann",
+        "Gustave Eiffel"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Inventeur américain de l’ampoule électrique et du phonographe.",
+      "image": "",
+      "reponses": [
+        "Graham Bell",
+        "Thomas Edison",
+        "Nikola Tesla",
+        "Henry Ford"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Écrivain, auteur du Tour du monde en quatre-vingts jours.",
+      "image": "",
+      "reponses": [
+        "H. G. Wells",
+        "Victor Hugo",
+        "Alexandre Dumas",
+        "Jules Verne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Président américain assassiné à Dallas en 1963.",
+      "image": "",
+      "reponses": [
+        "Dwight Eisenhower",
+        "Richard Nixon",
+        "John F. Kennedy",
+        "Lyndon B. Johnson"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Peintre mexicaine célèbre pour ses autoportraits.",
+      "image": "",
+      "reponses": [
+        "Georgia O’Keeffe",
+        "Tamara de Lempicka",
+        "Diego Rivera",
+        "Frida Kahlo"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est ce personnage ?",
+      "indice": "Peintre espagnol, l’un des inventeurs du cubisme, auteur de Guernica.",
+      "image": "",
+      "reponses": [
+        "Salvador Dalí",
+        "Henri Matisse",
+        "Pablo Picasso",
+        "Joan Miró"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Chef gaulois vaincu par César à Alésia en 52 av. J.-C.",
+      "image": "",
+      "reponses": [
+        "Ambiorix",
+        "Clovis",
+        "Brennus",
+        "Vercingétorix"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Au XIIe siècle, elle est reine de France, puis reine d’Angleterre.",
+      "image": "",
+      "reponses": [
+        "Aliénor d’Aquitaine",
+        "Catherine de Médicis",
+        "Blanche de Castille",
+        "Anne de Bretagne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Cardinal et principal ministre de Louis XIII.",
+      "image": "",
+      "reponses": [
+        "Le cardinal de Richelieu",
+        "Sully",
+        "Le cardinal Mazarin",
+        "Colbert"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Révolutionnaire surnommé « l’Incorruptible », guillotiné en 1794.",
+      "image": "",
+      "reponses": [
+        "Saint-Just",
+        "Robespierre",
+        "Danton",
+        "Marat"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Ingénieur et inventeur, pionnier du courant alternatif.",
+      "image": "",
+      "reponses": [
+        "Thomas Edison",
+        "Michael Faraday",
+        "Nikola Tesla",
+        "Guglielmo Marconi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Surnommé « El Libertador », il libère plusieurs pays d’Amérique du Sud de la domination espagnole.",
+      "image": "",
+      "reponses": [
+        "Miguel Hidalgo",
+        "Bernardo O’Higgins",
+        "Simón Bolívar",
+        "José de San Martín"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Médecin autrichien, fondateur de la psychanalyse.",
+      "image": "",
+      "reponses": [
+        "Carl Jung",
+        "Alfred Adler",
+        "Sigmund Freud",
+        "Jacques Lacan"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Impératrice de Russie surnommée « la Grande ».",
+      "image": "",
+      "reponses": [
+        "Catherine II de Russie",
+        "Marie-Thérèse d’Autriche",
+        "Anne d’Autriche",
+        "Élisabeth Ire"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Vers 1450, il met au point l’imprimerie à caractères mobiles.",
+      "image": "",
+      "reponses": [
+        "Nicolas Copernic",
+        "Érasme",
+        "Martin Luther",
+        "Gutenberg"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Il mène la révolte des esclaves de Saint-Domingue, l’actuel Haïti.",
+      "image": "",
+      "reponses": [
+        "Victor Schœlcher",
+        "Henri Christophe",
+        "Jean-Jacques Dessalines",
+        "Toussaint Louverture"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Devenu aveugle enfant, il invente une écriture en points en relief.",
+      "image": "",
+      "reponses": [
+        "Louis Braille",
+        "Louis Daguerre",
+        "Charles Barbier",
+        "Valentin Haüy"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Artiste de music-hall et résistante, elle entre au Panthéon en 2021.",
+      "image": "",
+      "reponses": [
+        "Mistinguett",
+        "Coco Chanel",
+        "Joséphine Baker",
+        "Édith Piaf"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "En 1955, elle refuse de céder sa place à un passager blanc dans un bus de Montgomery.",
+      "image": "",
+      "reponses": [
+        "Michelle Obama",
+        "Harriet Tubman",
+        "Rosa Parks",
+        "Angela Davis"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Premier homme à voyager dans l’espace, en 1961.",
+      "image": "",
+      "reponses": [
+        "Valentina Terechkova",
+        "Youri Gagarine",
+        "Alexeï Leonov",
+        "Neil Armstrong"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui est ce personnage ?",
+      "indice": "Ministre de la Santé, elle fait adopter en 1975 la loi sur l’IVG.",
+      "image": "",
+      "reponses": [
+        "Olympe de Gouges",
+        "Louise Michel",
+        "Simone Veil",
+        "Simone de Beauvoir"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Carré Drapeau
 
-Un jeu multijoueur en ligne : une image (un drapeau, la forme d'un pays…) se dévoile petit carré par petit carré, et chacun répond sur son téléphone. Plus on répond vite, plus on gagne de points.
+Un jeu de quiz multijoueur en ligne, façon plateau télé : l'animateur projette les questions depuis son PC, chacun répond sur son téléphone, avec jokers 50:50 et vote du public. Plus on répond vite, plus on gagne de points.
 
 - **Animateur (PC)** : `https://ton-adresse/admin`
 - **Joueurs (téléphone)** : en scannant le QR code affiché à l'écran
@@ -47,6 +47,7 @@ Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
 | `revelation.mp3` | Révélation, quand au moins un joueur a trouvé |
 | `mauvaise-reponse.mp3` | Révélation quand personne n'a trouvé, et sur le téléphone de chaque joueur qui s'est trompé |
 | `applaudissements.mp3` | Podium final |
+| `joker-5050.mp3`, `joker-public.mp3` | Sur le téléphone du joueur qui utilise le joker |
 
 S'il manque un fichier, le jeu le remplace par un son fabriqué par le navigateur. La pause interrompt la musique, qui reprend là où elle en était.
 
@@ -61,53 +62,109 @@ npm start
 
 Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même Wi-Fi peuvent scanner le QR code.
 
-## Les quiz
+## Les quiz fournis
 
-À l'accueil, l'animateur choisit le quiz (rangés par catégorie) et le niveau.
-
-| Catégorie | Quiz | Ce qui se dévoile |
+| Catégorie | Quiz | Fichier |
 |---|---|---|
-| Géographie | Drapeaux | Le drapeau du pays (193 pays) |
-| Géographie | Formes de pays | La silhouette du pays, sans ses territoires lointains (166 pays, sans les micro-États) |
+| Géographie | Drapeaux | `quiz/drapeaux.json` |
+| Géographie | Formes de pays | `quiz/formes-de-pays.json` |
+| Géographie | Capitales 1 : on donne la capitale, il faut trouver le pays | `quiz/capitales-1.json` |
+| Géographie | Capitales 2 : on donne le pays, il faut trouver sa capitale | `quiz/capitales-2.json` |
+| Histoire | Hommes et femmes célèbres de l'histoire (55 personnages, avec un indice) | `quiz/personnages-celebres.json` |
 
-Dans « Formes de pays », le drapeau du pays s'affiche à côté de son nom au moment de la réponse.
+Les quiz de géographie sont fabriqués à partir de la liste des pays de `countries.js`. Dans les quiz des capitales, les pays dont la capitale porte le même nom (Luxembourg, Koweït…) ou dont la capitale est discutée (Bolivie, Afrique du Sud, Sri Lanka, Israël, Palestine, Nauru) ne sont pas posés.
 
-Pour vérifier les silhouettes avant de jouer, ouvre `/formes` sur ton site : toutes les formes y sont affichées avec leur niveau.
+## Ajouter un quiz
 
-## Règles
+**Un quiz = un fichier `.json` dans le dossier `quiz`.** Pour en ajouter un :
 
-- Bonne réponse : de 500 à 1 000 points selon la rapidité, plus un bonus pour les séries (+50, +100, puis +150).
-- La question s'arrête quand le temps est écoulé, quand tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
+1. Copie `quiz/_modele.json`, renomme la copie (par exemple `quiz/cinema.json`) et remplis-la.
+2. Si tes questions ont des photos, dépose-les dans `quiz/images`.
+3. Sur GitHub, dépose seulement ce fichier (et ses photos) au même endroit : **Add file**, puis **Upload files**. Render redémarre tout seul en une à deux minutes, et le quiz apparaît à l'accueil, dans sa catégorie.
+
+Tu n'as besoin de redéposer tout le projet que lorsque je modifie les fonctionnalités du jeu. Attention : un redémarrage interrompt une partie en cours.
+
+### Le format d'un fichier de quiz
+
+```json
+{
+  "categorie": "Cinéma",
+  "titre": "Films cultes",
+  "description": "Une courte phrase sous le titre",
+  "ordre_affichage": 20,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Qui a réalisé Le Fabuleux Destin d'Amélie Poulain ?",
+      "reponses": ["Luc Besson", "Jean-Pierre Jeunet", "Jacques Audiard", "François Ozon"],
+      "bonne": "B",
+      "explication": "Sorti en 2001, avec Audrey Tautou."
+    }
+  ]
+}
+```
+
+| Champ | Rôle |
+|---|---|
+| `categorie` | Rubrique de l'accueil (les quiz d'une même catégorie sont regroupés) |
+| `titre`, `description` | Nom du quiz et petite phrase affichés à l'accueil |
+| `ordre_affichage` | Facultatif : un nombre pour placer le quiz avant ou après les autres |
+| `ordre` | Facultatif : `"fixe"` pour poser les questions dans l'ordre du fichier (sinon, ordre au hasard) |
+| `niveau` | 1 (facile), 2 (moyen) ou 3 (difficile). L'animateur choisit le niveau à l'accueil. |
+| `question` | Le texte de la question |
+| `reponses` | Exactement 4 réponses |
+| `bonne` | La bonne réponse : `"A"`, `"B"`, `"C"` ou `"D"` (ou 1 à 4) |
+| `image` | Facultatif : nom d'une photo de `quiz/images`, ou adresse web d'une image |
+| `indice` | Facultatif : texte affiché en grand quand la question n'a pas d'image |
+| `explication` | Facultatif : affichée avec la bonne réponse |
+
+Les fichiers de ton quiz « Qui veut gagner… » (`quiz-configuration-….json`) fonctionnent aussi tels quels : dépose-les dans `quiz`, ils apparaissent dans la catégorie « Autres quiz » (ajoute `"categorie"` pour en choisir une autre), avec leurs questions dans l'ordre et leurs images.
+
+Les fichiers dont le nom commence par `_` (comme `_modele.json`) sont ignorés.
+
+**Pour vérifier un quiz**, ouvre `/apercu` sur ton site (lien aussi dans le menu Paramètres) : chaque quiz chargé y est listé avec ses questions, ses images et ses bonnes réponses, et les erreurs éventuelles sont expliquées (réponse manquante, image introuvable…). Un fichier en erreur est simplement ignoré, il ne bloque pas le jeu.
+
+### Ajouter les photos des personnages célèbres
+
+Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à la place, dépose-la dans `quiz/images` (par exemple `napoleon.jpg`) et écris son nom dans la question correspondante de `quiz/personnages-celebres.json` : `"image": "napoleon.jpg"`. L'indice disparaît alors au profit de la photo, qui se dévoile petit à petit ou d'un coup selon le réglage. Wikimedia Commons propose beaucoup de portraits historiques libres de droits ; vérifie la licence de chaque image.
+
+## Les règles
+
+- **Pas de chrono** : la bonne réponse s'affiche dès que tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
+- Bonne réponse : de 1 000 points (réponse immédiate) à 500 points (après 20 secondes ou plus), plus un bonus pour les séries (+50, +100, puis +150).
+- **Jokers**, sur le téléphone de chaque joueur, avant de répondre :
+  - **50:50** retire deux mauvaises réponses ;
+  - **Public** montre le vote du public, comme à la télévision (plus la question est difficile, plus le public hésite).
+  - Chaque joker utilisé **divise par deux** les points de la question (par quatre avec les deux).
 - Les réponses sont verrouillées quelques secondes, en musique, avant la révélation.
 - Après la réponse, l'animateur clique sur « Question suivante » (ou appuie sur Entrée).
-- Pause à tout moment avec le bouton ou la barre d'espace : le chrono et la musique s'arrêtent, l'image est cachée et les réponses sont bloquées.
+- Pause à tout moment avec le bouton ou la barre d'espace : la musique s'arrête, l'image est cachée et les réponses sont bloquées.
 - 60 joueurs au maximum par partie.
 
 ## Le menu Paramètres
 
-Le bouton **Paramètres** (en haut à droite de l'écran du PC) règle :
-
 | Réglage | Par défaut |
 |---|---|
 | Nombre de questions | 20 |
-| Temps pour répondre | 20 s |
+| Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
+| Jokers 50:50 et vote du public | Oui |
+| Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |
 | Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |
 | Passer tout seul à la question suivante (après 5, 8, 12 ou 20 s) | Non |
 | Suspense avant la bonne réponse | 3 s |
 | Musiques et sons sur le PC, volume | Oui |
-| Sons sur les téléphones | Oui |
+| Sons sur les téléphones (jokers, bonne ou mauvaise réponse) | Oui |
 
-Les réglages sont gardés sur le PC pour les parties suivantes. Pendant une partie, le nombre de questions et le temps pour répondre ne s'appliquent qu'à la partie suivante.
+Les réglages restent enregistrés sur le PC. Pendant une partie, le nombre de questions et les jokers ne changent qu'à la partie suivante.
 
-## Personnaliser
+## Personnaliser le reste
 
-- **Pays et niveaux des drapeaux** : `countries.js`, une ligne par pays.
+- **Pays, capitales et niveaux des quiz de géographie** : `countries.js`, une ligne par pays.
 - **Niveaux des formes de pays** : `SHAPE_LEVELS` à la fin de `countries.js`.
-- **Ajouter un quiz** : une entrée de plus dans `THEMES`, au début de `server.js`.
 - **Couleurs** : les variables en haut de `public/style.css`.
-- **Grille et vitesse de dévoilement** : `LEVELS` au début de `server.js`.
+- **Vitesse du dévoilement des images** : `GRIDS` au début de `server.js`.
 
-L'Afghanistan et la Syrie ne sont pas dans le quiz des drapeaux, car leurs drapeaux ont changé ou sont contestés selon les sources.
+Pour vérifier les silhouettes du quiz « Formes de pays », ouvre `/formes` sur ton site.
 
 ## Crédits
 
