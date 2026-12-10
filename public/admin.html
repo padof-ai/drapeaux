@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carré Drapeau, écran de l’animateur</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin" data-screen="loading">
+<div id="offline" class="offline" role="status" hidden>Connexion perdue, on se reconnecte…</div>
+
+<header class="topbar">
+  <p class="brand">Carré Drapeau</p>
+  <p class="lesson" data-view="countdown question reveal" hidden><span id="progress"></span><span id="level-tag" class="tag"></span></p>
+  <div class="tools">
+    <span class="room" data-view="countdown question reveal end" hidden>Code <b class="code-text"></b></span>
+    <button id="sound" class="plain" type="button" aria-pressed="true">Son activé</button>
+    <button id="stop" class="plain" type="button" data-view="countdown question reveal" hidden>Terminer</button>
+  </div>
+</header>
+
+<main>
+  <section class="center" data-view="pin" hidden>
+    <form id="pin-form" class="label-card">
+      <label for="pin">Code de l’animateur</label>
+      <input id="pin" type="password" autocomplete="current-password" required>
+      <p id="pin-error" class="error" role="alert"></p>
+      <button class="go" type="submit">Ouvrir la classe</button>
+    </form>
+  </section>
+
+  <section class="center" data-view="replaced" hidden>
+    <div class="label-card"><p>Cette partie est maintenant animée depuis un autre onglet.</p></div>
+  </section>
+
+  <section class="lobby" data-view="lobby" hidden>
+    <div class="chart join-chart">
+      <h1>Scanne pour entrer en classe</h1>
+      <img id="qr" alt="QR code pour rejoindre la partie">
+      <p class="or">ou va sur <b id="join-host"></b> avec le code</p>
+      <p class="big-code code-text"></p>
+    </div>
+    <div class="blackboard">
+      <form id="settings">
+        <fieldset>
+          <legend>Niveau</legend>
+          <div class="options levels">
+            <label><input type="radio" name="level" value="1"><span><b>Facile</b>Les grands classiques</span></label>
+            <label><input type="radio" name="level" value="2"><span><b>Moyen</b>Il faut avoir révisé</span></label>
+            <label><input type="radio" name="level" value="3"><span><b>Difficile</b>Rares et pleins de pièges</span></label>
+          </div>
+        </fieldset>
+        <div class="pair">
+          <fieldset>
+            <legend>Questions</legend>
+            <div class="options">
+              <label><input type="radio" name="count" value="5"><span>5</span></label>
+              <label><input type="radio" name="count" value="10"><span>10</span></label>
+              <label><input type="radio" name="count" value="15"><span>15</span></label>
+              <label><input type="radio" name="count" value="20"><span>20</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Temps par drapeau</legend>
+            <div class="options">
+              <label><input type="radio" name="seconds" value="15"><span>15 s</span></label>
+              <label><input type="radio" name="seconds" value="20"><span>20 s</span></label>
+              <label><input type="radio" name="seconds" value="30"><span>30 s</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+      <div class="start-row">
+        <button id="start" class="go" type="button" disabled>Commencer la partie</button>
+        <p id="lobby-count" aria-live="polite"></p>
+      </div>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <ul id="pupils" class="pupils" aria-label="Joueurs en classe"></ul>
+  </section>
+
+  <section class="game" data-view="countdown question reveal" hidden>
+    <div class="stage">
+      <div class="chart flag-chart">
+        <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div></div>
+        <div class="caption">
+          <div data-view="countdown question"><div class="ruler"><div class="ruler-body"></div><b class="ruler-left"></b></div></div>
+          <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
+        </div>
+      </div>
+      <ol id="slates" class="slates"></ol>
+    </div>
+    <aside class="notebook">
+      <h2 id="book-title"></h2>
+      <ol id="book"></ol>
+      <button id="next" class="go" type="button"></button>
+    </aside>
+  </section>
+
+  <section class="final" data-view="end" hidden>
+    <div class="podium-wrap">
+      <h1>La classe a ses champions</h1>
+      <ol id="podium" class="podium"></ol>
+    </div>
+    <aside class="notebook">
+      <h2>Classement final</h2>
+      <ol id="final-book"></ol>
+      <button id="again" class="go" type="button">Préparer une nouvelle partie</button>
+    </aside>
+  </section>
+</main>
+<script src="/common.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

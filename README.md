@@ -1,0 +1,69 @@
+# Carré Drapeau
+
+Un jeu multijoueur en ligne : un drapeau se dévoile petit carré par petit carré, et chacun répond sur son téléphone. Plus on répond vite, plus on gagne de points.
+
+- **Animateur (PC)** : `https://ton-adresse/admin`
+- **Joueurs (téléphone)** : en scannant le QR code affiché à l'écran
+
+## 1. Mettre le projet sur GitHub
+
+1. Sur github.com, crée un dépôt vide, par exemple `carre-drapeau`.
+2. Clique sur **uploading an existing file**.
+3. Décompresse le zip, ouvre le dossier `carre-drapeau`, puis glisse **tout son contenu** (y compris le dossier `public`) dans la page.
+4. Clique sur **Commit changes**.
+
+`package.json` doit apparaître à la racine du dépôt, pas dans un sous-dossier.
+
+## 2. Déployer sur Render
+
+1. Sur render.com : **New**, puis **Web Service**, et choisis ton dépôt GitHub.
+2. Renseigne :
+   - Language : `Node`
+   - Build Command : `npm install`
+   - Start Command : `npm start`
+   - Instance Type : `Free`
+3. Conseillé : ajoute une variable d'environnement `ADMIN_PIN` avec un code secret. Sans elle, n'importe qui peut ouvrir `/admin` et créer sa propre partie.
+4. Lance le déploiement, puis ouvre `/admin` sur l'adresse fournie par Render.
+
+Le fichier `render.yaml` permet aussi de tout régler automatiquement avec **New**, puis **Blueprint**.
+
+### Bon à savoir avec l'offre gratuite
+
+- Le serveur s'endort après 15 minutes sans activité et met environ une minute à se réveiller. Ouvre `/admin` un peu avant de jouer.
+- Les parties sont gardées en mémoire : un redémarrage ou un nouveau déploiement efface la partie en cours.
+
+## Essayer sur son PC
+
+Avec Node.js 20 ou plus récent :
+
+```
+npm install
+npm start
+```
+
+Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même Wi-Fi peuvent scanner le QR code.
+
+## Règles
+
+| Niveau | Drapeaux | Grille | Drapeau complet à | Mauvaises réponses |
+|---|---|---|---|---|
+| Facile | 47 très connus | 8 × 6 | 70 % du temps | au hasard parmi les pays connus |
+| Moyen | 68 | 12 × 9 | 80 % du temps | surtout du même continent |
+| Difficile | 78 rares | 12 × 9 | 92 % du temps | des drapeaux ressemblants |
+
+- Bonne réponse : de 500 à 1 000 points selon la rapidité.
+- Série de bonnes réponses : +50, +100, puis +150 points.
+- La question s'arrête dès que tous les joueurs connectés ont répondu.
+- 60 joueurs au maximum par partie.
+
+## Personnaliser
+
+- **Pays et niveaux** : `countries.js`, une ligne par pays.
+- **Couleurs** : les variables en haut de `public/style.css`.
+- **Vitesse et grille** : `LEVELS` au début de `server.js`.
+
+L'Afghanistan et la Syrie ne sont pas inclus, car leurs drapeaux ont changé ou sont contestés selon les sources. Pour les ajouter, il suffit d'une ligne dans `countries.js`.
+
+## Crédits
+
+Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Polices : TeX Gyre Schola et Comic Relief, licences dans `public/fonts`.
