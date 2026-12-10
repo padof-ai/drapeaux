@@ -18,7 +18,17 @@ function soundtrack(s, changed) {
   if (!changed) return;
   Sound.stopAll(changed === 'reveal' ? 150 : 400);
   if (s.phase === 'countdown') Sound.play('transition');
-  if (s.phase === 'question') Sound.play('question', { loop: true, volume: 0.55 });
+  if (s.phase === 'question') {
+    if (lastPhase === 'countdown') Sound.play('question', { loop: true, volume: 0.55 });
+    else {
+      // Sans compte à rebours : petite transition, puis la musique de la question
+      Sound.play('transition');
+      const at = s.index;
+      setTimeout(() => {
+        if (state.phase === 'question' && state.index === at) Sound.play('question', { loop: true, volume: 0.55 });
+      }, 900);
+    }
+  }
   if (s.phase === 'locked') Sound.play('suspense', { loop: true, volume: 0.9 });
   if (s.phase === 'reveal') Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
   if (s.phase === 'end') {
@@ -33,8 +43,7 @@ const board = createBoard($('.game'), {
     if (kind === 'question' && n <= 5 && n > 0 && !Sound.has('question')) Sound.play('bip');
   },
   onNext(n) {
-    const last = state.index + 1 >= state.total;
-    const text = `${last ? 'Podium' : 'Drapeau suivant'} dans ${n} s`;
+    const text = `${nextLabel()} dans ${n} s`;
     if ($('#next').textContent !== text) $('#next').textContent = text;
   },
 });
@@ -43,7 +52,12 @@ const board = createBoard($('.game'), {
 const send = connect({
   onOpen: () => send({ t: 'host', ...(store.get('host') || {}) }),
   onMessage(m) {
-    if (m.t === 'hosting') store.set('host', { code: m.code, key: m.key });
+    if (m.t === 'hosting') {
+      store.set('host', { code: m.code, key: m.key });
+      // Les réglages de l'animateur, gardés sur ce PC
+      const saved = local.get('carre-reglages');
+      if (saved) send({ t: 'settings', ...saved });
+    }
     if (m.t === 'replaced') show('replaced');
     if (m.t === 'pin') {
       show('pin');
@@ -66,6 +80,7 @@ function render(s) {
   document.querySelectorAll('.code-text').forEach((n) => { n.textContent = s.code; });
   document.body.classList.toggle('paused', s.paused);
   board.update(s);
+  renderSettings(s);
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, fresh);
   else renderGame(s);
@@ -80,9 +95,10 @@ function renderLobby(s) {
   const qr = `/qr/${s.code}`;
   if ($('#qr').getAttribute('src') !== qr) $('#qr').src = qr;
   $('#join-host').textContent = new URL(s.joinUrl).host;
-  for (const [key, value] of Object.entries(s.settings)) {
-    $(`#settings [name="${key}"][value="${value}"]`).checked = true;
-  }
+  if (s.catalogue) renderThemes(s.catalogue, s.settings);
+  $(`[name="level"][value="${s.settings.level}"]`).checked = true;
+  const { count, seconds, autoNext } = s.settings;
+  $('#summary').textContent = `${count} questions · ${seconds} s pour répondre · ${autoNext ? 'enchaînement automatique' : 'question suivante au clic'}`;
   const n = s.players.length;
   $('#start').disabled = !n;
   $('#lobby-count').textContent = n ? `${n} ${n > 1 ? 'joueurs connectés' : 'joueur connecté'}` : 'En attente du premier joueur…';
@@ -95,6 +111,53 @@ function renderLobby(s) {
     li.append(ball(p.avatar), el('span', 'name', p.name), kick);
     return li;
   }));
+}
+
+let themesKey = '';
+function renderThemes(catalogue, settings) {
+  const key = JSON.stringify(catalogue);
+  if (key !== themesKey) {
+    themesKey = key;
+    const categories = [...new Set(catalogue.map((t) => t.category))];
+    $('#themes').replaceChildren(...categories.map((cat) => {
+      const box = el('fieldset', 'category');
+      box.append(el('legend', '', cat));
+      const row = el('div', 'options theme-list');
+      for (const t of catalogue.filter((x) => x.category === cat)) {
+        const label = el('label');
+        const input = el('input');
+        Object.assign(input, { type: 'radio', name: 'theme', value: t.id });
+        input.dataset.setting = '';
+        const card = el('span', 'hex');
+        card.append(el('b', '', t.name), el('span', '', t.text));
+        label.append(input, card);
+        row.append(label);
+      }
+      box.append(row);
+      return box;
+    }));
+  }
+  const input = $(`[name="theme"][value="${settings.theme}"]`);
+  if (input) input.checked = true;
+}
+
+// Le menu Paramètres reflète toujours les réglages en cours sur le serveur
+function renderSettings(s) {
+  const form = $('#settings');
+  for (const [key, value] of Object.entries(s.settings)) {
+    const inputs = form.querySelectorAll(`[name="${key}"]`);
+    inputs.forEach((i) => {
+      if (i.type === 'checkbox') i.checked = !!value;
+      else i.checked = String(i.value) === String(value);
+    });
+  }
+  $('#delay-field').hidden = !s.settings.autoNext;
+  $('#between-note').hidden = s.phase === 'lobby';
+  form.querySelectorAll('[name="count"], [name="seconds"]').forEach((i) => { i.disabled = s.phase !== 'lobby'; });
+}
+
+function nextLabel() {
+  return state.index + 1 >= state.total ? 'Voir le podium' : 'Question suivante';
 }
 
 function rankLine(p, mark) {
@@ -122,12 +185,19 @@ function renderGame(s) {
 
   const next = $('#next');
   next.disabled = phase === 'countdown' || phase === 'locked' || s.paused;
+  next.classList.toggle('gold', phase === 'reveal' && !s.next);
+  $('#pause').classList.toggle('gold', !(phase === 'reveal' && !s.next));
   if (phase !== 'reveal') next.textContent = 'Montrer la réponse';
+  else if (!s.next) next.textContent = nextLabel();
+  $('#prompt').textContent = q.prompt;
+  $('.side .next-bar').classList.toggle('off', !s.next);
   $('#pause').textContent = s.paused ? 'Reprendre' : 'Mettre en pause';
 
   if (phase === 'reveal') {
     const { name, capital, continent } = q.country;
     $('#country').textContent = name;
+    $('#reveal-flag').hidden = !q.flag;
+    if (q.flag && $('#reveal-flag').getAttribute('src') !== q.flag) $('#reveal-flag').src = q.flag;
     $('#facts').textContent = capital ? `Capitale : ${capital} · ${continent}` : continent;
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
@@ -158,23 +228,73 @@ $('#pin-form').onsubmit = (e) => {
   e.preventDefault();
   send({ t: 'host', pin: $('#pin').value });
 };
-$('#settings').onchange = () => {
-  const data = new FormData($('#settings'));
-  send({ t: 'settings', level: +data.get('level'), count: +data.get('count'), seconds: +data.get('seconds') });
+/* ---------- Réglages ---------- */
+const local = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* navigation privée */ } },
 };
+// Tout champ marqué data-setting envoie sa valeur au serveur et la garde pour les prochaines fois
+document.addEventListener('change', (e) => {
+  const input = e.target;
+  if (!input.matches('[data-setting]')) return;
+  const value = input.type === 'checkbox' ? input.checked : input.name === 'theme' ? input.value : Number(input.value);
+  const saved = { ...(local.get('carre-reglages') || {}), [input.name]: value };
+  local.set('carre-reglages', saved);
+  send({ t: 'settings', [input.name]: value });
+});
 $('#settings').onsubmit = (e) => e.preventDefault();
+
+const overlay = $('#settings-ov');
+let opener = null;
+function openSettings(e) {
+  opener = e.currentTarget;
+  overlay.hidden = false;
+  $('#close-settings').focus();
+}
+function closeSettings() {
+  overlay.hidden = true;
+  if (opener) opener.focus();
+}
+$('#open-settings').onclick = openSettings;
+$('#open-settings-2').onclick = openSettings;
+$('#close-settings').onclick = closeSettings;
+overlay.onclick = (e) => { if (e.target === overlay) closeSettings(); };
+
+// Son du PC : bouton rapide en haut, ou case et volume dans les Paramètres
+function setSound(on) {
+  Sound.setMuted(!on);
+  $('#sound').textContent = on ? 'Son activé' : 'Son coupé';
+  $('#sound').setAttribute('aria-pressed', on);
+  $('#sound-on').checked = on;
+  local.set('carre-son', on);
+}
+$('#sound').onclick = () => setSound($('#sound').getAttribute('aria-pressed') !== 'true');
+$('#sound-on').onchange = (e) => setSound(e.target.checked);
+$('#volume').oninput = (e) => {
+  Sound.setVolume(+e.target.value);
+  local.set('carre-volume', +e.target.value);
+};
+if (local.get('carre-son') === false) setSound(false);
+if (local.get('carre-volume') !== null) {
+  $('#volume').value = local.get('carre-volume');
+  Sound.setVolume(+$('#volume').value);
+}
 $('#start').onclick = () => send({ t: 'start' });
 $('#next').onclick = () => send({ t: state.phase === 'reveal' ? 'next' : 'skip' });
 $('#pause').onclick = togglePause;
 function togglePause() {
   send({ t: 'pause', on: !state.paused });
 }
-// Barre d'espace : pause / reprise
+// Raccourcis : Échap ferme les Paramètres, Espace met en pause, Entrée montre la réponse puis passe à la suite
 document.addEventListener('keydown', (e) => {
-  if (e.code !== 'Space' || e.repeat || !state || !['countdown', 'question', 'locked', 'reveal'].includes(state.phase)) return;
-  if (e.target.closest('button') && e.target.id !== 'pause') return;
-  e.preventDefault();
-  togglePause();
+  if (e.key === 'Escape' && !overlay.hidden) return closeSettings();
+  if (!overlay.hidden || e.repeat || !state || !['countdown', 'question', 'locked', 'reveal'].includes(state.phase)) return;
+  if (e.target.closest('button, input, a')) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    togglePause();
+  }
+  if (e.key === 'Enter' && !$('#next').disabled) $('#next').click();
 });
 $('#again').onclick = () => send({ t: 'lobby' });
 
@@ -189,10 +309,4 @@ $('#stop').onclick = () => {
   if (confirmed) return send({ t: 'stop' });
   b.textContent = 'Cliquer encore pour terminer';
   stopTimer = setTimeout(() => { stopTimer = null; b.textContent = 'Terminer'; }, 3000);
-};
-$('#sound').onclick = () => {
-  const on = $('#sound').getAttribute('aria-pressed') !== 'true';
-  Sound.setMuted(!on);
-  $('#sound').textContent = on ? 'Son activé' : 'Son coupé';
-  $('#sound').setAttribute('aria-pressed', on);
 };

@@ -4,11 +4,16 @@
   "private": true,
   "description": "Jeu multijoueur : devine le drapeau qui se dévoile carré par carré",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "flag-icons": "^7.2.3",
     "qrcode-terminal": "0.12.0",
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "world-atlas": "^2.0.2"
   }
 }

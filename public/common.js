@@ -70,7 +70,7 @@ function createBoard(root, { onTick, onNext } = {}) {
     const frag = document.createDocumentFragment();
     for (let i = 0; i < q.cols * q.rows; i++) frag.append(el('i'));
     tiles.replaceChildren(frag);
-    img.src = `/flag/${q.token}`;
+    img.src = `/img/${q.token}`;
   }
 
   function frame() {
@@ -117,7 +117,7 @@ function createBoard(root, { onTick, onNext } = {}) {
       frozen = state.q.elapsed;
       zero = performance.now() - frozen;
       next = state.next && { ...state.next, end: performance.now() + state.next.left };
-      img.alt = state.q.country ? `Drapeau : ${state.q.country.name}` : 'Drapeau à deviner';
+      img.alt = state.q.country ? `Réponse : ${state.q.country.name}` : 'Image à deviner';
     },
   };
 }
@@ -129,6 +129,7 @@ const Sound = (() => {
   let ctx = null;
   let muted = false;
   let held = false;
+  let master = 1; // volume général
   const files = new Set();
   const audios = {};
   const loops = {}; // boucles synthétisées : nom -> minuterie
@@ -152,7 +153,7 @@ const Sound = (() => {
     osc.frequency.setValueAtTime(freq, t);
     if (to) osc.frequency.exponentialRampToValueAtTime(to, t + length);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(volume, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * master), t + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
     osc.connect(gain).connect(c.destination);
     osc.start(t);
@@ -172,7 +173,7 @@ const Sound = (() => {
     filter.frequency.value = freq;
     filter.Q.value = q;
     const t = c.currentTime + at;
-    gain.gain.setValueAtTime(volume, t);
+    gain.gain.setValueAtTime(Math.max(0.0001, volume * master), t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
     src.connect(filter).connect(gain).connect(c.destination);
     src.start(t);
@@ -230,7 +231,8 @@ const Sound = (() => {
       const a = audioFor(name);
       clearInterval(a.fader);
       a.loop = loop;
-      a.volume = volume;
+      a.base = volume;
+      a.volume = volume * master;
       a.currentTime = 0;
       a.onended = () => playing.delete(name);
       a.play().catch(() => {});
@@ -281,6 +283,10 @@ const Sound = (() => {
           }
         }
       }
+    },
+    setVolume(v) {
+      master = v;
+      Object.values(audios).forEach((a) => { if (a.base !== undefined) a.volume = a.base * master; });
     },
     setMuted(on) {
       muted = on;

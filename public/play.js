@@ -61,7 +61,7 @@ function render(s, local) {
   show(answered ? 'answered' : s.phase);
   // Son sur le téléphone à la révélation : petite fanfare si c'est juste, la musique « mauvaise réponse » sinon
   const key = `${s.phase}${s.index}`;
-  if (key !== lastKey && s.phase === 'reveal' && me.answer !== null) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
+  if (key !== lastKey && s.phase === 'reveal' && me.answer !== null && s.settings.phoneSounds) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
   lastKey = key;
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
@@ -72,6 +72,7 @@ function render(s, local) {
   $('#my-score').textContent = points(me.score);
 
   if (s.phase === 'lobby') $('#wait-avatar').textContent = me.avatar;
+  if (q) $('#prompt').textContent = q.prompt;
 
   if (s.phase === 'countdown' || s.phase === 'question' || s.phase === 'locked') {
     $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
@@ -91,6 +92,8 @@ function render(s, local) {
   if (s.phase === 'reveal') {
     const { name, capital, continent } = q.country;
     $('#country').textContent = name;
+    $('#reveal-flag').hidden = !q.flag;
+    if (q.flag && $('#reveal-flag').getAttribute('src') !== q.flag) $('#reveal-flag').src = q.flag;
     $('#facts').textContent = capital ? `Capitale : ${capital} · ${continent}` : continent;
     $('#result').className = `result ${me.correct ? 'good' : me.answer === null ? '' : 'bad'}`;
     $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Temps écoulé' : 'Raté !';
@@ -98,6 +101,7 @@ function render(s, local) {
     const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
     $('#result-text').textContent = `${streak}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
+    $('.standings-card .next-bar').classList.toggle('off', !s.next);
   }
 
   if (s.phase === 'end') {

@@ -1,6 +1,6 @@
 # Carré Drapeau
 
-Un jeu multijoueur en ligne : un drapeau se dévoile petit carré par petit carré, et chacun répond sur son téléphone. Plus on répond vite, plus on gagne de points.
+Un jeu multijoueur en ligne : une image (un drapeau, la forme d'un pays…) se dévoile petit carré par petit carré, et chacun répond sur son téléphone. Plus on répond vite, plus on gagne de points.
 
 - **Animateur (PC)** : `https://ton-adresse/admin`
 - **Joueurs (téléphone)** : en scannant le QR code affiché à l'écran
@@ -61,30 +61,54 @@ npm start
 
 Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même Wi-Fi peuvent scanner le QR code.
 
+## Les quiz
+
+À l'accueil, l'animateur choisit le quiz (rangés par catégorie) et le niveau.
+
+| Catégorie | Quiz | Ce qui se dévoile |
+|---|---|---|
+| Géographie | Drapeaux | Le drapeau du pays (193 pays) |
+| Géographie | Formes de pays | La silhouette du pays, sans ses territoires lointains (166 pays, sans les micro-États) |
+
+Dans « Formes de pays », le drapeau du pays s'affiche à côté de son nom au moment de la réponse.
+
+Pour vérifier les silhouettes avant de jouer, ouvre `/formes` sur ton site : toutes les formes y sont affichées avec leur niveau.
+
 ## Règles
 
-| Niveau | Drapeaux | Grille | Drapeau complet à | Mauvaises réponses |
-|---|---|---|---|---|
-| Facile | 47 très connus | 8 × 6 | 70 % du temps | au hasard parmi les pays connus |
-| Moyen | 68 | 12 × 9 | 80 % du temps | surtout du même continent |
-| Difficile | 78 rares | 12 × 9 | 92 % du temps | des drapeaux ressemblants |
-
-- Bonne réponse : de 500 à 1 000 points selon la rapidité.
-- Série de bonnes réponses : +50, +100, puis +150 points.
-- La question s'arrête dès que tous les joueurs connectés ont répondu. Les réponses sont alors verrouillées, avec 3 secondes de suspense avant la révélation.
-- La réponse et le classement restent affichés 8 secondes, puis le drapeau suivant arrive tout seul.
-- L'animateur peut mettre en pause à tout moment, avec le bouton ou la barre d'espace. Le chrono se fige, le drapeau est caché et les réponses sont bloquées.
+- Bonne réponse : de 500 à 1 000 points selon la rapidité, plus un bonus pour les séries (+50, +100, puis +150).
+- La question s'arrête quand le temps est écoulé, quand tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
+- Les réponses sont verrouillées quelques secondes, en musique, avant la révélation.
+- Après la réponse, l'animateur clique sur « Question suivante » (ou appuie sur Entrée).
+- Pause à tout moment avec le bouton ou la barre d'espace : le chrono et la musique s'arrêtent, l'image est cachée et les réponses sont bloquées.
 - 60 joueurs au maximum par partie.
+
+## Le menu Paramètres
+
+Le bouton **Paramètres** (en haut à droite de l'écran du PC) règle :
+
+| Réglage | Par défaut |
+|---|---|
+| Nombre de questions | 20 |
+| Temps pour répondre | 20 s |
+| Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |
+| Passer tout seul à la question suivante (après 5, 8, 12 ou 20 s) | Non |
+| Suspense avant la bonne réponse | 3 s |
+| Musiques et sons sur le PC, volume | Oui |
+| Sons sur les téléphones | Oui |
+
+Les réglages sont gardés sur le PC pour les parties suivantes. Pendant une partie, le nombre de questions et le temps pour répondre ne s'appliquent qu'à la partie suivante.
 
 ## Personnaliser
 
-- **Pays et niveaux** : `countries.js`, une ligne par pays.
+- **Pays et niveaux des drapeaux** : `countries.js`, une ligne par pays.
+- **Niveaux des formes de pays** : `SHAPE_LEVELS` à la fin de `countries.js`.
+- **Ajouter un quiz** : une entrée de plus dans `THEMES`, au début de `server.js`.
 - **Couleurs** : les variables en haut de `public/style.css`.
-- **Vitesse et grille** : `LEVELS` au début de `server.js`.
-- **Durée du suspense et de l'affichage de la réponse** : `SUSPENSE_MS` et `REVEAL_MS` au même endroit.
+- **Grille et vitesse de dévoilement** : `LEVELS` au début de `server.js`.
 
-L'Afghanistan et la Syrie ne sont pas inclus, car leurs drapeaux ont changé ou sont contestés selon les sources. Pour les ajouter, il suffit d'une ligne dans `countries.js`.
+L'Afghanistan et la Syrie ne sont pas dans le quiz des drapeaux, car leurs drapeaux ont changé ou sont contestés selon les sources.
 
 ## Crédits
 
-Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Polices : Barlow et Barlow Condensed (Google Fonts).
+Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Formes de pays : [world-atlas](https://github.com/topojson/world-atlas), d'après Natural Earth (domaine public). Polices : Barlow et Barlow Condensed (Google Fonts).

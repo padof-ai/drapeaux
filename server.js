@@ -7,15 +7,14 @@ const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode-terminal/vendor/QRCode');
 const QRLevel = require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel');
-const { COUNTRIES, TWINS, LOOKALIKES } = require('./countries');
+const { COUNTRIES, TWINS, LOOKALIKES, ISO_NUM, SHAPE_LEVELS } = require('./countries');
+const { shapeSvg, hasShape, warmUp } = require('./shapes');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '';
 const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
-const COUNTDOWN_MS = 3500;
-const SUSPENSE_MS = 3000; // réponses verrouillées, musique de suspense, avant la révélation
-const REVEAL_MS = 8000; // durée d'affichage de la réponse avant le drapeau suivant
+const COUNTDOWN_MS = 3500; // « 3, 2, 1, Top ! », si l'option est activée
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
 // Réglages propres à chaque niveau : grille, et part du temps au bout de laquelle le drapeau est complet.
@@ -25,13 +24,41 @@ const LEVELS = {
   3: { cols: 12, rows: 9, revealAt: 0.92 },
 };
 
-/* ---------- Drapeaux ---------- */
+/* ---------- Catalogue des quiz, rangés par catégorie ----------
+   Pour ajouter un quiz : une entrée de plus ici, avec sa liste de pays (pool) et son image (image). */
 const FLAG_DIR = path.join(path.dirname(require.resolve('flag-icons/package.json')), 'flags', '4x3');
-const POOL = COUNTRIES.filter((c) => fs.existsSync(path.join(FLAG_DIR, c.code + '.svg')));
-if (POOL.length < COUNTRIES.length) {
-  console.warn(`Attention : ${COUNTRIES.length - POOL.length} drapeau(x) introuvable(s), ignoré(s).`);
+const hasFlag = (code) => fs.existsSync(path.join(FLAG_DIR, code + '.svg'));
+
+const THEMES = {
+  drapeaux: {
+    category: 'Géographie',
+    name: 'Drapeaux',
+    text: 'Le drapeau se dévoile carré par carré',
+    prompt: 'À quel pays appartient ce drapeau ?',
+    pool: COUNTRIES.filter((c) => hasFlag(c.code)),
+    lookalikes: true,
+    image: (code) => ({ file: path.join(FLAG_DIR, code + '.svg') }),
+  },
+  formes: {
+    category: 'Géographie',
+    name: 'Formes de pays',
+    text: 'La silhouette du pays apparaît petit à petit',
+    prompt: 'Quel pays a cette forme ?',
+    pool: COUNTRIES.filter((c) => SHAPE_LEVELS[c.code] && hasShape(ISO_NUM[c.code]) && hasFlag(c.code))
+      .map((c) => ({ ...c, level: SHAPE_LEVELS[c.code] })),
+    lookalikes: false,
+    image: (code) => ({ svg: shapeSvg(ISO_NUM[code]) }),
+  },
+};
+for (const [id, t] of Object.entries(THEMES)) {
+  t.id = id;
+  t.byCode = new Map(t.pool.map((c) => [c.code, c]));
+  t.counts = [1, 2, 3].map((l) => t.pool.filter((c) => c.level === l).length);
+  console.log(`Quiz « ${t.name} » : ${t.pool.length} pays (${t.counts.join(' / ')} par niveau)`);
 }
-const byCode = new Map(POOL.map((c) => [c.code, c]));
+warmUp(THEMES.formes.pool.map((c) => ISO_NUM[c.code]));
+const catalogue = Object.values(THEMES).filter((t) => t.pool.length >= 8)
+  .map(({ id, category, name, text, counts }) => ({ id, category, name, text, counts }));
 
 /* ---------- Outils ---------- */
 function shuffle(list) {
@@ -45,7 +72,8 @@ function shuffle(list) {
 const token = () => crypto.randomBytes(12).toString('hex');
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
 
-function pickChoices(country, level) {
+function pickChoices(theme, country, level) {
+  const { pool, byCode } = theme;
   const banned = new Set([country.code]);
   const ban = (code) => {
     banned.add(code);
@@ -61,22 +89,27 @@ function pickChoices(country, level) {
       ban(code);
     }
   };
-  const codes = (test) => POOL.filter(test).map((c) => c.code);
-  if (level === 3) take(LOOKALIKES.filter((g) => g.includes(country.code)).flat(), 3);
+  const codes = (test) => pool.filter(test).map((c) => c.code);
+  if (level === 3 && theme.lookalikes) take(LOOKALIKES.filter((g) => g.includes(country.code)).flat(), 3);
   if (level === 2) take(codes((c) => c.continent === country.continent && c.level <= 2), 2);
   if (level === 3) take(codes((c) => c.continent === country.continent), 3);
   take(codes((c) => c.level <= level), 3);
   return shuffle([country.code, ...chosen]);
 }
 
-function buildQuestions({ level, count }) {
+function buildQuestions({ theme: id, level, count }) {
+  const theme = THEMES[id];
   const { cols, rows } = LEVELS[level];
-  return shuffle(POOL.filter((c) => c.level === level)).slice(0, count).map((country) => {
-    const choices = pickChoices(country, level);
+  // S'il n'y a pas assez de pays à ce niveau, on complète avec le niveau voisin
+  const own = shuffle(theme.pool.filter((c) => c.level === level));
+  const extra = shuffle(theme.pool.filter((c) => Math.abs(c.level - level) === 1));
+  return [...own, ...extra].slice(0, count).map((country) => {
+    const choices = pickChoices(theme, country, level);
     return {
+      theme,
       country,
       token: token(),
-      choices: choices.map((c) => byCode.get(c).name),
+      choices: choices.map((c) => theme.byCode.get(c).name),
       answer: choices.indexOf(country.code),
       cols,
       rows,
@@ -87,7 +120,19 @@ function buildQuestions({ level, count }) {
 
 /* ---------- Salles ---------- */
 const rooms = new Map();
-const flagTokens = new Map(); // jeton de question -> code pays
+const flagTokens = new Map(); // jeton de question -> question
+
+// Réglages d'une partie (modifiables dans le menu Paramètres de l'animateur)
+const DEFAULTS = {
+  theme: 'drapeaux', level: 1, count: 20, seconds: 20,
+  countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
+};
+const ALLOWED = {
+  theme: Object.keys(THEMES), level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30], seconds: [10, 15, 20, 30, 45, 60],
+  countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
+};
+// Réglages qui ne changent qu'entre deux parties
+const BETWEEN_GAMES = ['theme', 'level', 'count', 'seconds'];
 
 function newCode() {
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -105,7 +150,7 @@ function createRoom(joinBase) {
     joinBase,
     host: null,
     players: new Map(),
-    settings: { level: 1, count: 10, seconds: 20 },
+    settings: { ...DEFAULTS },
     phase: 'lobby',
     index: -1,
     questions: [],
@@ -147,6 +192,13 @@ function schedule(room, ms, then) {
   room.timer = setTimeout(then, ms);
 }
 
+// Rien de programmé (par exemple : la réponse reste affichée jusqu'au clic de l'animateur)
+function unschedule(room) {
+  clearTimeout(room.timer);
+  room.due = 0;
+  room.then = null;
+}
+
 function setPause(room, on) {
   if (on === !!room.pausedAt || !['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) return;
   if (on) {
@@ -156,7 +208,7 @@ function setPause(room, on) {
     const left = Math.max(0, room.due - room.pausedAt);
     room.startedAt += Date.now() - room.pausedAt;
     room.pausedAt = 0;
-    schedule(room, left, room.then);
+    if (room.then) schedule(room, left, room.then);
     checkAllAnswered(room);
   }
   pushAll(room);
@@ -181,20 +233,21 @@ function baseState(room) {
     index: room.index,
     playerCount: room.players.size,
     paused: !!room.pausedAt,
+    theme: THEMES[room.settings.theme].name,
   };
   const now = room.pausedAt || Date.now();
-  if (room.phase === 'reveal') s.next = { left: Math.max(0, room.due - now), total: REVEAL_MS };
+  if (room.phase === 'reveal' && room.then) s.next = { left: Math.max(0, room.due - now), total: room.settings.nextDelay * 1000 };
   const q = room.questions[room.index];
   if (q && room.phase !== 'lobby' && room.phase !== 'end') {
     const duration = room.settings.seconds * 1000;
     s.q = {
       token: q.token,
+      prompt: q.theme.prompt,
       cols: q.cols,
       rows: q.rows,
       order: q.order,
       duration,
       revealMs: duration * LEVELS[room.settings.level].revealAt,
-      // figé à la clôture des réponses ; négatif pendant le compte à rebours
       elapsed: room.phase === 'locked' || room.phase === 'reveal' ? room.lockElapsed : now - room.startedAt, // négatif pendant le compte à rebours
     };
     if (room.phase !== 'countdown') s.q.choices = q.choices;
@@ -203,6 +256,7 @@ function baseState(room) {
       s.q.answer = q.answer;
       s.q.anyRight = [...room.players.values()].some((p) => p.correct);
       s.q.country = { name, capital, continent };
+      if (q.theme.id !== 'drapeaux') s.q.flag = `/flag/${q.token}`;
     }
   }
   return s;
@@ -212,6 +266,7 @@ function pushHost(room) {
   if (!room.host) return;
   const s = baseState(room);
   s.joinUrl = `${room.joinBase}/?c=${room.code}`;
+  if (room.phase === 'lobby') s.catalogue = catalogue;
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move,
@@ -268,14 +323,19 @@ function nextQuestion(room) {
   room.index++;
   if (room.index >= room.questions.length) return endGame(room);
   const q = room.questions[room.index];
-  flagTokens.set(q.token, q.country.code);
-  room.phase = 'countdown';
-  room.startedAt = Date.now() + COUNTDOWN_MS;
-  schedule(room, COUNTDOWN_MS, () => {
+  flagTokens.set(q.token, q);
+  const ask = () => {
     room.phase = 'question';
     schedule(room, room.settings.seconds * 1000 + 300, () => lock(room));
     pushAll(room);
-  });
+  };
+  if (!room.settings.countdown) {
+    room.startedAt = Date.now();
+    return ask();
+  }
+  room.phase = 'countdown';
+  room.startedAt = Date.now() + COUNTDOWN_MS;
+  schedule(room, COUNTDOWN_MS, ask);
   pushAll(room);
 }
 
@@ -283,13 +343,15 @@ function lock(room) {
   if (room.phase !== 'question') return;
   room.phase = 'locked';
   room.lockElapsed = Math.min(Date.now() - room.startedAt, room.settings.seconds * 1000);
-  schedule(room, SUSPENSE_MS, () => reveal(room));
+  if (!room.settings.suspense) return reveal(room);
+  schedule(room, room.settings.suspense * 1000, () => reveal(room));
   pushAll(room);
 }
 
 function reveal(room) {
   if (room.phase !== 'locked') return;
   room.phase = 'reveal';
+  room.questions[room.index].revealed = true;
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
   for (const p of room.players.values()) {
     if (p.correct) {
@@ -302,7 +364,9 @@ function reveal(room) {
   }
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
   ranking(room).forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
-  schedule(room, REVEAL_MS, () => nextQuestion(room));
+  // Question suivante : au clic de l'animateur, ou toute seule si l'enchaînement automatique est activé
+  if (room.settings.autoNext) schedule(room, room.settings.nextDelay * 1000, () => nextQuestion(room));
+  else unschedule(room);
   pushAll(room);
 }
 
@@ -340,14 +404,26 @@ function checkAllAnswered(room) {
 function hostMessage(ws, m) {
   const room = ws.room;
   switch (m.t) {
-    case 'settings':
-      if (room.phase !== 'lobby') return;
-      room.settings = {
-        level: pick(m.level, [1, 2, 3], room.settings.level),
-        count: pick(m.count, [5, 10, 15, 20], room.settings.count),
-        seconds: pick(m.seconds, [15, 20, 30], room.settings.seconds),
-      };
-      return pushHost(room);
+    case 'settings': {
+      const before = room.settings;
+      const next = { ...before };
+      for (const key of Object.keys(DEFAULTS)) {
+        if (!(key in m) || (BETWEEN_GAMES.includes(key) && room.phase !== 'lobby')) continue;
+        next[key] = pick(m[key], ALLOWED[key], before[key]);
+      }
+      room.settings = next;
+      // L'enchaînement automatique activé ou coupé pendant l'affichage d'une réponse
+      if (room.phase === 'reveal' && next.autoNext !== before.autoNext) {
+        if (next.autoNext) {
+          room.then = () => nextQuestion(room);
+          room.due = (room.pausedAt || Date.now()) + next.nextDelay * 1000;
+          if (!room.pausedAt) schedule(room, next.nextDelay * 1000, room.then);
+        } else {
+          unschedule(room);
+        }
+      }
+      return pushAll(room);
+    }
     case 'start':
       if (room.phase === 'lobby' && room.players.size) startGame(room);
       return;
@@ -534,9 +610,27 @@ const server = http.createServer((req, res) => {
     const name = url.slice(8).replace(/\.mp3$/i, '').toLowerCase();
     return soundList().includes(name) ? sendAudio(req, res, name) : missing();
   }
+  // Image de la question (drapeau ou forme) : seul le jeton de la question est connu des joueurs
+  if (url.startsWith('/img/')) {
+    const q = flagTokens.get(url.slice(5));
+    if (!q) return missing();
+    const img = q.theme.image(q.country.code);
+    return img.file ? sendFile(img.file, 'private, max-age=600') : reply(200, TYPES['.svg'], img.svg, 'private, max-age=600');
+  }
+  // Le drapeau du pays : pour le quiz des drapeaux, ou une fois la bonne réponse révélée
   if (url.startsWith('/flag/')) {
-    const code = flagTokens.get(url.slice(6));
-    return code ? sendFile(path.join(FLAG_DIR, code + '.svg'), 'private, max-age=600') : missing();
+    const q = flagTokens.get(url.slice(6));
+    if (!q || (q.theme.id !== 'drapeaux' && !q.revealed)) return missing();
+    return sendFile(path.join(FLAG_DIR, q.country.code + '.svg'), 'private, max-age=600');
+  }
+  // Aperçu de toutes les formes de pays, pour vérifier les dessins
+  if (url === '/formes') {
+    const cells = THEMES.formes.pool.map((c) => `<figure><img src="/forme/${c.code}" alt=""><figcaption>${c.name} · niveau ${c.level}</figcaption></figure>`).join('');
+    return reply(200, TYPES['.html'], `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Formes de pays</title><style>body{font-family:sans-serif;background:#04052e;color:#d9e6ff;margin:20px}div{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}img{width:100%;display:block}figcaption{font-size:14px;margin-top:4px}</style><h1>Formes de pays (${THEMES.formes.pool.length})</h1><div>${cells}</div></html>`);
+  }
+  if (url.startsWith('/forme/')) {
+    const c = THEMES.formes.byCode.get(url.slice(7));
+    return c ? reply(200, TYPES['.svg'], THEMES.formes.image(c.code).svg, 'public, max-age=3600') : missing();
   }
   if (url.startsWith('/qr/')) {
     const room = rooms.get(url.slice(4));
@@ -595,5 +689,5 @@ setInterval(() => {
 }, 30000);
 
 server.listen(PORT, () => {
-  console.log(`Carré Drapeau est ouvert : http://localhost:${PORT}/admin (${POOL.length} pays)`);
+  console.log(`Carré Drapeau est ouvert : http://localhost:${PORT}/admin `);
 });

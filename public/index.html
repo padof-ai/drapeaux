@@ -21,7 +21,7 @@
 <main>
   <section class="join" data-view="join">
     <p class="brand">Carré Drapeau</p>
-    <h1>Devine le drapeau avant les autres !</h1>
+    <h1>Trouve la bonne réponse avant les autres !</h1>
     <form id="join-form" class="panel">
       <label for="code">Code de la partie</label>
       <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
@@ -51,7 +51,8 @@
       <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
       <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44" pathLength="100"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>
     </div>
-    <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
+    <div data-view="reveal" class="country" hidden><h2><img id="reveal-flag" alt="" hidden><span id="country"></span></h2><p id="facts"></p></div>
+    <p id="prompt" class="prompt" data-view="countdown question answered locked"></p>
     <div id="slates" class="answers" data-view="countdown question answered locked"></div>
     <p class="hint" data-view="countdown" hidden>Prépare-toi…</p>
     <p class="hint" data-view="question" hidden>Plus tu réponds vite, plus tu gagnes de points.</p>

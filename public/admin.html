@@ -21,6 +21,7 @@
   <div class="tools">
     <span class="pill" data-view="countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
     <button id="sound" class="pill" type="button" aria-pressed="true">Son activé</button>
+    <button id="open-settings" class="pill" type="button" data-view="lobby countdown question locked reveal end" hidden>Paramètres</button>
     <button id="stop" class="pill" type="button" data-view="countdown question locked reveal" hidden>Terminer</button>
   </div>
 </header>
@@ -47,40 +48,24 @@
     </div>
     <div class="lobby-main">
       <h1 class="title-bar hex"><span>Carré Drapeau</span></h1>
-      <p class="tagline">Le drapeau se dévoile carré par carré : trouve le pays avant les autres !</p>
-      <form id="settings" class="panel">
+      <p class="tagline">L’image se dévoile carré par carré : trouve la réponse avant les autres !</p>
+      <div id="setup" class="panel">
+        <h2 class="panel-title">Choisis ton quiz</h2>
+        <div id="themes" class="themes"></div>
         <fieldset>
           <legend>Niveau</legend>
           <div class="options levels">
-            <label><input type="radio" name="level" value="1"><span class="hex"><b>Facile</b>Les grands classiques</span></label>
-            <label><input type="radio" name="level" value="2"><span class="hex"><b>Moyen</b>Il faut avoir révisé</span></label>
-            <label><input type="radio" name="level" value="3"><span class="hex"><b>Difficile</b>Rares et pleins de pièges</span></label>
+            <label><input type="radio" name="level" value="1" data-setting><span class="hex"><b>Facile</b>Les grands classiques</span></label>
+            <label><input type="radio" name="level" value="2" data-setting><span class="hex"><b>Moyen</b>Il faut avoir révisé</span></label>
+            <label><input type="radio" name="level" value="3" data-setting><span class="hex"><b>Difficile</b>Pour les experts</span></label>
           </div>
         </fieldset>
-        <div class="pair">
-          <fieldset>
-            <legend>Questions</legend>
-            <div class="options">
-              <label><input type="radio" name="count" value="5"><span class="hex">5</span></label>
-              <label><input type="radio" name="count" value="10"><span class="hex">10</span></label>
-              <label><input type="radio" name="count" value="15"><span class="hex">15</span></label>
-              <label><input type="radio" name="count" value="20"><span class="hex">20</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Temps par drapeau</legend>
-            <div class="options">
-              <label><input type="radio" name="seconds" value="15"><span class="hex">15 s</span></label>
-              <label><input type="radio" name="seconds" value="20"><span class="hex">20 s</span></label>
-              <label><input type="radio" name="seconds" value="30"><span class="hex">30 s</span></label>
-            </div>
-          </fieldset>
-        </div>
+        <p class="summary"><span id="summary"></span> <button id="open-settings-2" class="linkbtn" type="button">Modifier</button></p>
         <div class="start-row">
           <button id="start" class="btn gold big" type="button" disabled>Lancer la partie</button>
           <p id="lobby-count" aria-live="polite"></p>
         </div>
-      </form>
+      </div>
       <ul id="pupils" class="pupils" aria-label="Joueurs connectés"></ul>
     </div>
   </section>
@@ -93,9 +78,9 @@
       </div>
       <div class="wire">
         <div class="qbox hex">
-          <p data-view="countdown question">À quel pays appartient ce drapeau ?</p>
+          <p id="prompt" data-view="countdown question"></p>
           <p data-view="locked" hidden>Les réponses sont verrouillées…</p>
-          <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
+          <div data-view="reveal" class="country" hidden><h2><img id="reveal-flag" alt="" hidden><span id="country"></span></h2><p id="facts"></p></div>
         </div>
       </div>
       <ol id="slates" class="answers"></ol>
@@ -121,6 +106,70 @@
     </aside>
   </section>
 </main>
+<div id="settings-ov" class="ov" hidden>
+  <form id="settings" class="panel ovp" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="ov-head"><h2 id="settings-title">Paramètres</h2><button id="close-settings" class="pill" type="button">Fermer</button></div>
+    <section>
+      <h3>La partie</h3>
+      <p id="between-note" class="note" hidden>Partie en cours : le nombre de questions et le temps pour répondre changeront à la prochaine partie.</p>
+      <fieldset>
+        <legend>Nombre de questions</legend>
+        <div class="options">
+          <label><input type="radio" name="count" value="5" data-setting><span class="hex">5</span></label>
+          <label><input type="radio" name="count" value="10" data-setting><span class="hex">10</span></label>
+          <label><input type="radio" name="count" value="15" data-setting><span class="hex">15</span></label>
+          <label><input type="radio" name="count" value="20" data-setting><span class="hex">20</span></label>
+          <label><input type="radio" name="count" value="25" data-setting><span class="hex">25</span></label>
+          <label><input type="radio" name="count" value="30" data-setting><span class="hex">30</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Temps pour répondre</legend>
+        <div class="options">
+          <label><input type="radio" name="seconds" value="10" data-setting><span class="hex">10 s</span></label>
+          <label><input type="radio" name="seconds" value="15" data-setting><span class="hex">15 s</span></label>
+          <label><input type="radio" name="seconds" value="20" data-setting><span class="hex">20 s</span></label>
+          <label><input type="radio" name="seconds" value="30" data-setting><span class="hex">30 s</span></label>
+          <label><input type="radio" name="seconds" value="45" data-setting><span class="hex">45 s</span></label>
+          <label><input type="radio" name="seconds" value="60" data-setting><span class="hex">60 s</span></label>
+        </div>
+      </fieldset>
+    </section>
+    <section>
+      <h3>Le déroulé</h3>
+      <label class="switch"><input type="checkbox" name="countdown" data-setting><span></span>Compte à rebours « 3, 2, 1, Top ! » avant chaque question</label>
+      <label class="switch"><input type="checkbox" name="autoNext" data-setting><span></span>Passer tout seul à la question suivante</label>
+      <fieldset id="delay-field">
+        <legend>Après la réponse, attendre</legend>
+        <div class="options">
+          <label><input type="radio" name="nextDelay" value="5" data-setting><span class="hex">5 s</span></label>
+          <label><input type="radio" name="nextDelay" value="8" data-setting><span class="hex">8 s</span></label>
+          <label><input type="radio" name="nextDelay" value="12" data-setting><span class="hex">12 s</span></label>
+          <label><input type="radio" name="nextDelay" value="20" data-setting><span class="hex">20 s</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Suspense avant la bonne réponse</legend>
+        <div class="options">
+          <label><input type="radio" name="suspense" value="0" data-setting><span class="hex">Aucun</span></label>
+          <label><input type="radio" name="suspense" value="3" data-setting><span class="hex">3 s</span></label>
+          <label><input type="radio" name="suspense" value="6" data-setting><span class="hex">6 s</span></label>
+        </div>
+      </fieldset>
+    </section>
+    <section>
+      <h3>Le son</h3>
+      <label class="switch"><input type="checkbox" id="sound-on" checked><span></span>Musiques et sons sur ce PC</label>
+      <label class="range" for="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="1"></label>
+      <label class="switch"><input type="checkbox" name="phoneSounds" data-setting><span></span>Sons sur les téléphones (bonne ou mauvaise réponse)</label>
+    </section>
+    <section>
+      <h3>Raccourcis</h3>
+      <p class="note">Barre d’espace : pause ou reprise. Entrée : montrer la réponse, puis passer à la question suivante.</p>
+      <p class="note"><a href="/formes" target="_blank" rel="noopener">Voir toutes les formes de pays</a></p>
+    </section>
+  </form>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="/common.js"></script>
 <script src="/admin.js"></script>
