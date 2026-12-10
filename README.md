@@ -34,7 +34,7 @@ Le fichier `render.yaml` permet aussi de tout régler automatiquement avec **New
 
 ## Musiques
 
-Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? ». Elles ne sont pas dans ce dossier : copie le dossier `public/sounds` de ton quiz dans le dossier `public` de Carré Drapeau, puis dépose-le aussi sur GitHub.
+Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? », rangées dans `public/sounds`. Dépose bien ce dossier sur GitHub avec le reste.
 
 Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
 
