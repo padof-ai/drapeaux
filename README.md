@@ -32,6 +32,24 @@ Le fichier `render.yaml` permet aussi de tout régler automatiquement avec **New
 - Le serveur s'endort après 15 minutes sans activité et met environ une minute à se réveiller. Ouvre `/admin` un peu avant de jouer.
 - Les parties sont gardées en mémoire : un redémarrage ou un nouveau déploiement efface la partie en cours.
 
+## Musiques
+
+Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? ». Elles ne sont pas dans ce dossier : copie le dossier `public/sounds` de ton quiz dans le dossier `public` de Carré Drapeau, puis dépose-le aussi sur GitHub.
+
+Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
+
+| Fichier dans `public/sounds` | Quand il joue |
+|---|---|
+| `generique.mp3` | Accueil, dès le premier clic sur l'écran du PC |
+| `transition.mp3` | Avant chaque drapeau |
+| `question.mp3` | Pendant la question (en boucle) |
+| `suspense.mp3` | Réponses verrouillées, juste avant la révélation |
+| `revelation.mp3` | Révélation, quand au moins un joueur a trouvé |
+| `mauvaise-reponse.mp3` | Révélation quand personne n'a trouvé, et sur le téléphone de chaque joueur qui s'est trompé |
+| `applaudissements.mp3` | Podium final |
+
+S'il manque un fichier, le jeu le remplace par un son fabriqué par le navigateur. La pause interrompt la musique, qui reprend là où elle en était.
+
 ## Essayer sur son PC
 
 Avec Node.js 20 ou plus récent :
@@ -53,7 +71,7 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 
 - Bonne réponse : de 500 à 1 000 points selon la rapidité.
 - Série de bonnes réponses : +50, +100, puis +150 points.
-- La question s'arrête dès que tous les joueurs connectés ont répondu.
+- La question s'arrête dès que tous les joueurs connectés ont répondu. Les réponses sont alors verrouillées, avec 3 secondes de suspense avant la révélation.
 - La réponse et le classement restent affichés 8 secondes, puis le drapeau suivant arrive tout seul.
 - L'animateur peut mettre en pause à tout moment, avec le bouton ou la barre d'espace. Le chrono se fige, le drapeau est caché et les réponses sont bloquées.
 - 60 joueurs au maximum par partie.
@@ -63,10 +81,10 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 - **Pays et niveaux** : `countries.js`, une ligne par pays.
 - **Couleurs** : les variables en haut de `public/style.css`.
 - **Vitesse et grille** : `LEVELS` au début de `server.js`.
-- **Durée d'affichage de la réponse** : `REVEAL_MS` au même endroit.
+- **Durée du suspense et de l'affichage de la réponse** : `SUSPENSE_MS` et `REVEAL_MS` au même endroit.
 
 L'Afghanistan et la Syrie ne sont pas inclus, car leurs drapeaux ont changé ou sont contestés selon les sources. Pour les ajouter, il suffit d'une ligne dans `countries.js`.
 
 ## Crédits
 
-Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Police : Comic Relief, licence dans `public/fonts`.
+Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (MIT). Polices : Barlow et Barlow Condensed (Google Fonts).

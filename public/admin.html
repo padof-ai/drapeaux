@@ -3,116 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Carré Drapeau, écran de l’animateur</title>
 <link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="admin" data-screen="loading">
-<div id="offline" class="offline" role="status" hidden>Connexion perdue, on se reconnecte…</div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="beam l" aria-hidden="true"></div><div class="beam r" aria-hidden="true"></div>
+<div id="offline" class="offline" role="status" hidden>Connexion au serveur perdue… reconnexion en cours</div>
 
 <header class="topbar">
   <p class="brand">Carré Drapeau</p>
-  <p class="lesson" data-view="countdown question reveal" hidden><span id="progress"></span><span id="level-tag" class="tag"></span></p>
+  <p class="lesson" data-view="countdown question locked reveal" hidden><span id="progress"></span><span id="level-tag" class="chip"></span></p>
   <div class="tools">
-    <span class="room" data-view="countdown question reveal end" hidden>Code <b class="code-text"></b></span>
-    <button id="sound" class="plain" type="button" aria-pressed="true">Son activé</button>
-    <button id="stop" class="plain" type="button" data-view="countdown question reveal" hidden>Terminer</button>
+    <span class="pill" data-view="countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
+    <button id="sound" class="pill" type="button" aria-pressed="true">Son activé</button>
+    <button id="stop" class="pill" type="button" data-view="countdown question locked reveal" hidden>Terminer</button>
   </div>
 </header>
 
 <main>
   <section class="center" data-view="pin" hidden>
-    <form id="pin-form" class="label-card">
+    <form id="pin-form" class="panel narrow">
       <label for="pin">Code de l’animateur</label>
       <input id="pin" type="password" autocomplete="current-password" required>
       <p id="pin-error" class="error" role="alert"></p>
-      <button class="go" type="submit">Ouvrir la classe</button>
+      <button class="btn gold" type="submit">Ouvrir la partie</button>
     </form>
   </section>
 
   <section class="center" data-view="replaced" hidden>
-    <div class="label-card"><p>Cette partie est maintenant animée depuis un autre onglet.</p></div>
+    <div class="panel narrow"><p>Cette partie est maintenant animée depuis un autre onglet.</p></div>
   </section>
 
   <section class="lobby" data-view="lobby" hidden>
-    <div class="card join-chart">
-      <h1>Scanne pour entrer en classe</h1>
+    <div class="qrcard">
       <img id="qr" alt="QR code pour rejoindre la partie">
-      <p class="or">ou va sur <b id="join-host"></b> avec le code</p>
+      <p class="qrtxt"><b>Scanne pour jouer</b><span>ou va sur <span id="join-host" class="url"></span></span></p>
       <p class="big-code code-text"></p>
     </div>
-    <div class="board blackboard">
-      <form id="settings">
+    <div class="lobby-main">
+      <h1 class="title-bar hex"><span>Carré Drapeau</span></h1>
+      <p class="tagline">Le drapeau se dévoile carré par carré : trouve le pays avant les autres !</p>
+      <form id="settings" class="panel">
         <fieldset>
           <legend>Niveau</legend>
           <div class="options levels">
-            <label><input type="radio" name="level" value="1"><span><b>Facile</b>Les grands classiques</span></label>
-            <label><input type="radio" name="level" value="2"><span><b>Moyen</b>Il faut avoir révisé</span></label>
-            <label><input type="radio" name="level" value="3"><span><b>Difficile</b>Rares et pleins de pièges</span></label>
+            <label><input type="radio" name="level" value="1"><span class="hex"><b>Facile</b>Les grands classiques</span></label>
+            <label><input type="radio" name="level" value="2"><span class="hex"><b>Moyen</b>Il faut avoir révisé</span></label>
+            <label><input type="radio" name="level" value="3"><span class="hex"><b>Difficile</b>Rares et pleins de pièges</span></label>
           </div>
         </fieldset>
         <div class="pair">
           <fieldset>
             <legend>Questions</legend>
             <div class="options">
-              <label><input type="radio" name="count" value="5"><span>5</span></label>
-              <label><input type="radio" name="count" value="10"><span>10</span></label>
-              <label><input type="radio" name="count" value="15"><span>15</span></label>
-              <label><input type="radio" name="count" value="20"><span>20</span></label>
+              <label><input type="radio" name="count" value="5"><span class="hex">5</span></label>
+              <label><input type="radio" name="count" value="10"><span class="hex">10</span></label>
+              <label><input type="radio" name="count" value="15"><span class="hex">15</span></label>
+              <label><input type="radio" name="count" value="20"><span class="hex">20</span></label>
             </div>
           </fieldset>
           <fieldset>
             <legend>Temps par drapeau</legend>
             <div class="options">
-              <label><input type="radio" name="seconds" value="15"><span>15 s</span></label>
-              <label><input type="radio" name="seconds" value="20"><span>20 s</span></label>
-              <label><input type="radio" name="seconds" value="30"><span>30 s</span></label>
+              <label><input type="radio" name="seconds" value="15"><span class="hex">15 s</span></label>
+              <label><input type="radio" name="seconds" value="20"><span class="hex">20 s</span></label>
+              <label><input type="radio" name="seconds" value="30"><span class="hex">30 s</span></label>
             </div>
           </fieldset>
         </div>
+        <div class="start-row">
+          <button id="start" class="btn gold big" type="button" disabled>Lancer la partie</button>
+          <p id="lobby-count" aria-live="polite"></p>
+        </div>
       </form>
-      <div class="start-row">
-        <button id="start" class="go" type="button" disabled>Commencer la partie</button>
-        <p id="lobby-count" aria-live="polite"></p>
-      </div>
+      <ul id="pupils" class="pupils" aria-label="Joueurs connectés"></ul>
     </div>
-    <ul id="pupils" class="pupils" aria-label="Joueurs en classe"></ul>
-    <img class="prop lobby-pot" src="/pot.svg" alt=""><img class="prop lobby-globe" src="/globe.svg" alt="">
   </section>
 
-  <section class="game" data-view="countdown question reveal" hidden>
+  <section class="game" data-view="countdown question locked reveal" hidden>
     <div class="stage">
-      <img class="prop left" src="/globe.svg" alt=""><img class="prop right" src="/pot.svg" alt="">
-      <div class="board flag-chart">
+      <div class="flag-chart">
         <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
-        <div class="caption">
-          <div data-view="countdown question"><div class="ruler"><div class="ruler-body"></div><b class="ruler-left"></b></div></div>
+        <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44" pathLength="100"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>
+      </div>
+      <div class="wire">
+        <div class="qbox hex">
+          <p data-view="countdown question">À quel pays appartient ce drapeau ?</p>
+          <p data-view="locked" hidden>Les réponses sont verrouillées…</p>
           <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
         </div>
       </div>
-      <ol id="slates" class="slates"></ol>
+      <ol id="slates" class="answers"></ol>
     </div>
-    <aside class="card notebook">
+    <aside class="panel side">
       <h2 id="book-title"></h2>
-      <ol id="book"></ol>
+      <ol id="book" class="ranking"></ol>
       <div class="next-bar" data-view="reveal" hidden><i></i></div>
-      <button id="pause" class="go" type="button">Mettre en pause</button>
-      <button id="next" class="go quiet" type="button"></button>
+      <button id="pause" class="btn gold" type="button">Mettre en pause</button>
+      <button id="next" class="btn" type="button"></button>
     </aside>
   </section>
 
   <section class="final" data-view="end" hidden>
     <div class="podium-wrap">
-      <h1>La classe a ses champions</h1>
+      <h1>Bravo à nos champions !</h1>
       <ol id="podium" class="podium"></ol>
     </div>
-    <aside class="card notebook">
+    <aside class="panel side">
       <h2>Classement final</h2>
-      <ol id="final-book"></ol>
-      <button id="again" class="go" type="button">Préparer une nouvelle partie</button>
+      <ol id="final-book" class="ranking"></ol>
+      <button id="again" class="btn gold" type="button">Préparer une nouvelle partie</button>
     </aside>
   </section>
 </main>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <script src="/common.js"></script>
 <script src="/admin.js"></script>
 </body>

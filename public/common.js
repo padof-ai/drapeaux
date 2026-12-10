@@ -45,18 +45,19 @@ function connect({ onOpen, onMessage }) {
   return send;
 }
 
-/* Drapeau caché sous des carrés, règle qui raccourcit, compte à rebours */
+/* Drapeau caché sous des carrés, chrono circulaire, compte à rebours */
 function createBoard(root, { onTick, onNext } = {}) {
   const flag = $('.flag', root);
   const img = $('.flag img', root);
   const tiles = $('.tiles', root);
   const count = $('.count', root);
-  const ruler = $('.ruler', root);
-  const left = $('.ruler-left', root);
+  const ring = $('.ring', root);
+  const left = $('.ring b', root);
   let q = null;
   let zero = 0;
+  let still = false; // chrono arrêté (pause ou réponses verrouillées)
+  let frozen = 0;
   let paused = false;
-  let frozen = 0; // position du chrono pendant la pause
   let next = null;
   let opened = 0;
   let phase = '';
@@ -67,11 +68,7 @@ function createBoard(root, { onTick, onNext } = {}) {
     opened = 0;
     flag.style.setProperty('--cols', q.cols);
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < q.cols * q.rows; i++) {
-      const t = el('i');
-      if ((i + Math.floor(i / q.cols)) % 2) t.className = 'alt';
-      frag.append(t);
-    }
+    for (let i = 0; i < q.cols * q.rows; i++) frag.append(el('i'));
     tiles.replaceChildren(frag);
     img.src = `/flag/${q.token}`;
   }
@@ -79,7 +76,7 @@ function createBoard(root, { onTick, onNext } = {}) {
   function frame() {
     requestAnimationFrame(frame);
     if (!q || phase === 'lobby' || phase === 'end') return;
-    const t = paused ? frozen : performance.now() - zero;
+    const t = still ? frozen : performance.now() - zero;
     const waiting = phase === 'countdown';
     const n = Math.ceil(-t / 1000);
     count.hidden = !waiting;
@@ -90,21 +87,21 @@ function createBoard(root, { onTick, onNext } = {}) {
     while (opened < goal) tiles.children[q.order[opened++]].classList.add('open');
 
     if (phase === 'reveal' && next) {
-      const left = Math.max(0, paused ? next.left : next.end - performance.now());
-      root.style.setProperty('--next', left / next.total);
-      if (onNext) onNext(Math.ceil(left / 1000));
+      const rest = Math.max(0, paused ? next.left : next.end - performance.now());
+      root.style.setProperty('--next', rest / next.total);
+      if (onNext) onNext(Math.ceil(rest / 1000));
     }
 
     if (phase !== 'reveal') {
       const remain = Math.max(0, Math.min(1, 1 - t / q.duration));
       const seconds = Math.ceil(remain * q.duration / 1000);
-      ruler.style.setProperty('--left', remain);
-      ruler.classList.toggle('late', seconds <= 5);
+      ring.style.setProperty('--left', remain);
+      ring.classList.toggle('late', seconds <= 5 && !waiting);
       left.textContent = seconds;
-      const beat = waiting ? `c${n}` : `q${seconds}`;
+      const beat = `${phase}${waiting ? n : seconds}`;
       if (beat !== lastSecond) {
         lastSecond = beat;
-        if (onTick) onTick(waiting ? 'countdown' : 'question', waiting ? n : seconds);
+        if (onTick && !still) onTick(waiting ? 'countdown' : 'question', waiting ? n : seconds);
       }
     }
   }
@@ -116,6 +113,7 @@ function createBoard(root, { onTick, onNext } = {}) {
       if (!state.q) return;
       if (!q || q.token !== state.q.token) setup(state.q);
       paused = state.paused;
+      still = state.paused || phase === 'locked';
       frozen = state.q.elapsed;
       zero = performance.now() - frozen;
       next = state.next && { ...state.next, end: performance.now() + state.next.left };
@@ -124,8 +122,233 @@ function createBoard(root, { onTick, onNext } = {}) {
   };
 }
 
-/* Pastille ronde avec la mascotte */
-const ball = (avatar) => el('span', 'ball avatar', avatar);
+/* ---------- Sons ----------
+   Les musiques MP3 de public/sounds sont utilisées si elles sont présentes,
+   sinon le navigateur fabrique un son de remplacement. */
+const Sound = (() => {
+  let ctx = null;
+  let muted = false;
+  let held = false;
+  const files = new Set();
+  const audios = {};
+  const loops = {}; // boucles synthétisées : nom -> minuterie
+  const playing = new Set();
+  fetch('/api/sounds').then((r) => r.json()).then((list) => list.forEach((n) => files.add(n))).catch(() => {});
+
+  function ac() {
+    if (!ctx) {
+      try { ctx = new AudioContext(); } catch { return null; }
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, at, length, type = 'sine', volume = 0.12, to) {
+    const c = ac();
+    if (!c) return;
+    const t = c.currentTime + at;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (to) osc.frequency.exponentialRampToValueAtTime(to, t + length);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(c.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.05);
+  }
+  function noise(at, length, volume, freq, q = 1) {
+    const c = ac();
+    if (!c) return;
+    const buf = c.createBuffer(1, Math.ceil(c.sampleRate * length), c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource();
+    const filter = c.createBiquadFilter();
+    const gain = c.createGain();
+    src.buffer = buf;
+    filter.type = 'bandpass';
+    filter.frequency.value = freq;
+    filter.Q.value = q;
+    const t = c.currentTime + at;
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    src.connect(filter).connect(gain).connect(c.destination);
+    src.start(t);
+  }
+
+  // Sons de remplacement ; « every » = durée d'une boucle en secondes
+  const SYNTH = {
+    generique: () => { [392, 523, 659, 784].forEach((f, i) => tone(f, i * 0.18, 0.9, 'sawtooth', 0.05)); tone(98, 0, 2.2, 'sine', 0.2); tone(1047, 0.8, 1.4, 'triangle', 0.1); },
+    transition: () => { noise(0, 0.6, 0.12, 1500, 0.5); tone(220, 0.1, 0.6, 'triangle', 0.1, 440); },
+    question: { every: 2, play: () => { tone(110, 0, 0.5, 'sine', 0.14); tone(110, 1, 0.5, 'sine', 0.1); tone(880, 0.5, 0.12, 'triangle', 0.03); tone(988, 1.5, 0.12, 'triangle', 0.03); } },
+    suspense: { every: 2.6, play: () => { for (let i = 0; i < 10; i++) tone(110 + (i % 2) * 6, i * 0.25, 0.26, 'sawtooth', 0.05); tone(55, 0, 2.6, 'sine', 0.18, 110); } },
+    revelation: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.5, 'triangle', 0.18)); tone(1568, 0.45, 0.9, 'sine', 0.1); },
+    'mauvaise-reponse': () => [[392, 370, 0, 0.42], [370, 349, 0.48, 0.42], [349, 330, 0.96, 0.42], [330, 247, 1.44, 1.3]].forEach(([a, b, t, d]) => { tone(a, t, d, 'sawtooth', 0.09, b); tone(a / 2, t, d, 'triangle', 0.1, b / 2); }),
+    applaudissements: () => { for (let i = 0; i < 100; i++) noise(i / 30 + Math.random() * 0.02, 0.06, 0.05 + Math.random() * 0.08, 1800 + Math.random() * 2500, 1.2); },
+    fanfare: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, i === 5 ? 0.9 : 0.2, 'triangle', 0.17)); tone(262, 0, 1.4, 'sine', 0.12); },
+    bonne: () => { tone(784, 0, 0.12, 'triangle', 0.16); tone(1047, 0.12, 0.4, 'triangle', 0.18); },
+    bip: () => tone(1400, 0, 0.04, 'square', 0.05),
+    compte: () => tone(520, 0, 0.18, 'sine', 0.12),
+  };
+
+  function audioFor(name) {
+    if (!audios[name]) {
+      audios[name] = new Audio(`/sounds/${name}.mp3`);
+      audios[name].preload = 'auto';
+    }
+    return audios[name];
+  }
+
+  function stop(name, fade = 400) {
+    playing.delete(name);
+    clearInterval(loops[name]);
+    delete loops[name];
+    const a = audios[name];
+    if (!a || a.paused) return;
+    clearInterval(a.fader);
+    const v0 = a.volume;
+    const steps = Math.max(1, Math.round(fade / 50));
+    let i = 0;
+    a.fader = setInterval(() => {
+      a.volume = Math.max(0, v0 * (1 - ++i / steps));
+      if (i >= steps) {
+        clearInterval(a.fader);
+        a.pause();
+        a.volume = v0;
+      }
+    }, 50);
+  }
+
+  function play(name, { loop = false, volume = 1 } = {}) {
+    if (muted) return;
+    stop(name, 0);
+    playing.add(name);
+    if (held) return; // démarrera à la reprise
+    if (files.has(name)) {
+      const a = audioFor(name);
+      clearInterval(a.fader);
+      a.loop = loop;
+      a.volume = volume;
+      a.currentTime = 0;
+      a.onended = () => playing.delete(name);
+      a.play().catch(() => {});
+      return;
+    }
+    const s = SYNTH[name];
+    if (!s) return;
+    if (typeof s === 'function') {
+      s();
+      playing.delete(name);
+    } else {
+      s.play();
+      if (loop) loops[name] = setInterval(s.play, s.every * 1000);
+    }
+  }
+
+  return {
+    play,
+    stop,
+    stopAll(fade = 300) { [...playing].forEach((n) => stop(n, fade)); },
+    has: (name) => files.has(name),
+    isPlaying: (name) => playing.has(name),
+    // Débloque le son : à appeler pendant un appui (exigence des navigateurs, surtout sur iPhone)
+    unlock(names = []) {
+      ac();
+      names.filter((n) => files.has(n)).forEach((n) => {
+        const a = audioFor(n);
+        if (a.unlocked) return;
+        a.unlocked = true;
+        a.muted = true;
+        a.play().then(() => { a.pause(); a.muted = false; a.currentTime = 0; }).catch(() => { a.muted = false; });
+      });
+    },
+    // Pause du jeu : les musiques s'interrompent et reprennent là où elles en étaient
+    hold(on) {
+      if (on === held) return;
+      held = on;
+      for (const name of playing) {
+        const a = audios[name];
+        if (files.has(name) && a) {
+          if (on) a.pause();
+          else a.play().catch(() => {});
+        } else if (SYNTH[name] && SYNTH[name].every) {
+          clearInterval(loops[name]);
+          if (!on) {
+            SYNTH[name].play();
+            loops[name] = setInterval(SYNTH[name].play, SYNTH[name].every * 1000);
+          }
+        }
+      }
+    },
+    setMuted(on) {
+      muted = on;
+      if (on) this.stopAll(200);
+    },
+  };
+})();
+
+/* ---------- Ciel étoilé et confettis ---------- */
+function starrySky(canvas) {
+  if (!canvas) return;
+  const cx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stars = [];
+  function size() {
+    canvas.width = innerWidth * devicePixelRatio;
+    canvas.height = innerHeight * devicePixelRatio;
+    stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.3, p: Math.random() * 6 }));
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      cx.fillStyle = `rgba(220,230,255,${reduce ? 0.7 : 0.35 + 0.5 * Math.abs(Math.sin(t / 1400 + s.p))})`;
+      cx.beginPath();
+      cx.arc(s.x * canvas.width, s.y * canvas.height, s.r * devicePixelRatio, 0, 7);
+      cx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', size);
+  size();
+  requestAnimationFrame(draw);
+}
+starrySky($('#stars'));
+
+function confetti(ms) {
+  const canvas = $('#confetti');
+  if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cx = canvas.getContext('2d');
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  const colors = ['#f2c14e', '#ffffff', '#4a64ff', '#00b050', '#e97132', '#ff5a8a'];
+  const bits = Array.from({ length: 160 }, () => ({
+    x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height * 0.5,
+    vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6.3, s: 4 + Math.random() * 6,
+    c: colors[Math.floor(Math.random() * colors.length)],
+  }));
+  const end = performance.now() + ms;
+  (function frame(t) {
+    cx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of bits) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.r += 0.1;
+      cx.save();
+      cx.translate(p.x, p.y);
+      cx.rotate(p.r);
+      cx.fillStyle = p.c;
+      cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      cx.restore();
+    }
+    if (t < end) requestAnimationFrame(frame);
+    else cx.clearRect(0, 0, canvas.width, canvas.height);
+  })(performance.now());
+}
+
+/* Vignette de la mascotte */
+const ball = (avatar) => el('span', 'av avatar', avatar);
 
 /* Flèche d'évolution au classement */
 function moveMark(move) {

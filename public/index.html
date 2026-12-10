@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8fd8f2">
+<meta name="theme-color" content="#04052e">
 <title>Carré Drapeau</title>
 <link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="player" data-screen="join">
 <div id="offline" class="offline" role="status" hidden>Connexion perdue, on se reconnecte…</div>
 
-<header class="topbar" data-view="lobby countdown question answered reveal end" hidden>
-  <p class="who"><span id="my-avatar" class="avatar"></span> <span id="my-name"></span></p>
-  <p class="my-score"><b id="my-rank" class="rank-pill"></b><span id="my-score"></span></p>
+<header class="topbar" data-view="lobby countdown question answered locked reveal end" hidden>
+  <p class="who"><span id="my-avatar" class="av avatar"></span> <span id="my-name"></span></p>
+  <p class="my-score"><b id="my-rank" class="chip"></b><span id="my-score"></span></p>
 </header>
 
 <main>
   <section class="join" data-view="join">
-    <h1 class="logo">Carré Drapeau</h1>
-    <form id="join-form" class="label-card">
-      <label for="code">Code de la classe</label>
+    <p class="brand">Carré Drapeau</p>
+    <h1>Devine le drapeau avant les autres !</h1>
+    <form id="join-form" class="panel">
+      <label for="code">Code de la partie</label>
       <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
       <label for="name">Ton prénom</label>
       <input id="name" maxlength="14" autocomplete="given-name" required>
@@ -29,47 +32,47 @@
         <div id="avatars" class="avatars"></div>
       </fieldset>
       <p id="join-error" class="error" role="alert"></p>
-      <button class="go" type="submit">Entrer en classe</button>
+      <button class="btn gold" type="submit">C’est parti !</button>
     </form>
     <a class="host-link" href="/admin">Animer une partie depuis un PC</a>
   </section>
 
   <section class="wait" data-view="lobby" hidden>
-    <div class="label-card">
-      <span id="wait-avatar" class="avatar huge"></span>
-      <h1>Te voilà en classe !</h1>
+    <div class="panel">
+      <span id="wait-avatar" class="av avatar huge"></span>
+      <h1>Tu es sur le plateau !</h1>
       <p>La partie commence dès que l’animateur est prêt. Garde cette page ouverte.</p>
+      <div class="pulse" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="play" data-view="countdown question answered reveal" hidden>
-    <div class="board flag-chart">
+  <section class="play" data-view="countdown question answered locked reveal" hidden>
+    <div class="flag-chart">
       <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
-      <div class="caption">
-        <div data-view="countdown question answered"><div class="ruler"><div class="ruler-body"></div><b class="ruler-left"></b></div></div>
-        <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
-      </div>
+      <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44" pathLength="100"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg><b></b></div>
     </div>
-    <div id="slates" class="slates" data-view="countdown question answered"></div>
+    <div data-view="reveal" class="country" hidden><h2 id="country"></h2><p id="facts"></p></div>
+    <div id="slates" class="answers" data-view="countdown question answered locked"></div>
     <p class="hint" data-view="countdown" hidden>Prépare-toi…</p>
     <p class="hint" data-view="question" hidden>Plus tu réponds vite, plus tu gagnes de points.</p>
-    <p class="hint" data-view="answered" role="status" hidden>Copie rendue ! On attend les autres.</p>
+    <p class="hint" data-view="answered" role="status" hidden>Réponse enregistrée ! On attend les autres.</p>
+    <p class="hint" data-view="locked" role="status" hidden>Réponses verrouillées… suspense !</p>
     <div id="result" class="result" data-view="reveal" role="status" hidden>
       <p id="result-title" class="result-title"></p>
       <p id="result-text"></p>
     </div>
-    <div class="card standings" data-view="reveal" hidden>
-      <ol id="standings" aria-label="Classement"></ol>
+    <div class="panel standings-card" data-view="reveal" hidden>
+      <ol id="standings" class="ranking" aria-label="Classement"></ol>
       <div class="next-bar"><i></i></div>
     </div>
   </section>
 
   <section class="wait" data-view="end" hidden>
-    <div class="label-card">
-      <span id="end-avatar" class="avatar huge"></span>
+    <div class="panel">
+      <span id="end-avatar" class="av avatar huge"></span>
       <h1 id="end-rank"></h1>
       <p id="end-text"></p>
-      <ol id="end-standings" class="standings" aria-label="Classement final"></ol>
+      <ol id="end-standings" class="ranking" aria-label="Classement final"></ol>
     </div>
   </section>
 </main>

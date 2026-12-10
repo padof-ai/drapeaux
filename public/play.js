@@ -2,6 +2,8 @@
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 const AVATAR_NAMES = ['Renard', 'Panda', 'Lion', 'Koala', 'Manchot', 'Perroquet', 'Dromadaire', 'Girafe', 'Tigre', 'Tortue', 'Kangourou', 'Pieuvre'];
 let state = null;
+let lastKey = '';
+const PHONE_SOUNDS = ['mauvaise-reponse'];
 const board = createBoard($('.play'));
 
 const favourite = Math.floor(Math.random() * AVATARS.length);
@@ -43,7 +45,7 @@ const send = connect({
 
 function fillStandings(list, rows) {
   list.replaceChildren(...rows.flatMap((r, k) => {
-    const li = el('li', `${r.me ? 'me' : ''} ${r.score ? `r${r.rank}` : ''}`);
+    const li = el('li', `rk ${r.me ? 'me' : ''}`);
     li.append(el('span', 'rank', r.rank), ball(r.avatar), el('span', 'name', r.me ? `${r.name} (toi)` : r.name),
       moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', r.score.toLocaleString('fr-FR')));
     // Pointillés quand on saute des places entre la tête et le joueur
@@ -57,6 +59,10 @@ function render(s, local) {
   const { me, q } = s;
   const answered = s.phase === 'question' && me.answer !== null;
   show(answered ? 'answered' : s.phase);
+  // Son sur le téléphone à la révélation : petite fanfare si c'est juste, la musique « mauvaise réponse » sinon
+  const key = `${s.phase}${s.index}`;
+  if (key !== lastKey && s.phase === 'reveal' && me.answer !== null) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
+  lastKey = key;
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
   $('#my-avatar').textContent = me.avatar;
@@ -67,14 +73,17 @@ function render(s, local) {
 
   if (s.phase === 'lobby') $('#wait-avatar').textContent = me.avatar;
 
-  if (s.phase === 'countdown' || s.phase === 'question') {
+  if (s.phase === 'countdown' || s.phase === 'question' || s.phase === 'locked') {
     $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
-      const b = el('button', `slate s${i}`);
+      const b = el('button', 'ans');
       b.type = 'button';
-      b.disabled = !q.choices || answered || s.paused;
-      if (answered) b.classList.add(i === me.answer ? 'mine' : 'wrong');
-      b.append(el('b', 'letter', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
-      b.onclick = () => send({ t: 'answer', choice: i, token: q.token });
+      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked';
+      if (me.answer !== null) b.classList.add(i === me.answer ? 'sel' : 'gone');
+      b.append(el('b', 'L', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
+      b.onclick = () => {
+        Sound.unlock(PHONE_SOUNDS);
+        send({ t: 'answer', choice: i, token: q.token });
+      };
       return b;
     }));
   }
@@ -82,8 +91,8 @@ function render(s, local) {
   if (s.phase === 'reveal') {
     const { name, capital, continent } = q.country;
     $('#country').textContent = name;
-    $('#facts').textContent = capital ? `Capitale : ${capital}. ${continent}.` : `${continent}.`;
-    $('#result').classList.toggle('good', me.correct);
+    $('#facts').textContent = capital ? `Capitale : ${capital} · ${continent}` : continent;
+    $('#result').className = `result ${me.correct ? 'good' : me.answer === null ? '' : 'bad'}`;
     $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Temps écoulé' : 'Raté !';
     const streak = me.correct && me.streak > 1 ? `${me.streak} bonnes réponses d’affilée. ` : '';
     const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
@@ -102,6 +111,7 @@ function render(s, local) {
 $('#join-form').onsubmit = (e) => {
   e.preventDefault();
   $('#join-error').textContent = '';
+  Sound.unlock(PHONE_SOUNDS);
   send({
     t: 'join',
     code: $('#code').value,

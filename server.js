@@ -14,6 +14,7 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '';
 const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
 const COUNTDOWN_MS = 3500;
+const SUSPENSE_MS = 3000; // réponses verrouillées, musique de suspense, avant la révélation
 const REVEAL_MS = 8000; // durée d'affichage de la réponse avant le drapeau suivant
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
@@ -147,7 +148,7 @@ function schedule(room, ms, then) {
 }
 
 function setPause(room, on) {
-  if (on === !!room.pausedAt || !['countdown', 'question', 'reveal'].includes(room.phase)) return;
+  if (on === !!room.pausedAt || !['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) return;
   if (on) {
     clearTimeout(room.timer);
     room.pausedAt = Date.now();
@@ -193,12 +194,14 @@ function baseState(room) {
       order: q.order,
       duration,
       revealMs: duration * LEVELS[room.settings.level].revealAt,
-      elapsed: now - room.startedAt, // négatif pendant le compte à rebours
+      // figé à la clôture des réponses ; négatif pendant le compte à rebours
+      elapsed: room.phase === 'locked' || room.phase === 'reveal' ? room.lockElapsed : now - room.startedAt, // négatif pendant le compte à rebours
     };
     if (room.phase !== 'countdown') s.q.choices = q.choices;
     if (room.phase === 'reveal') {
       const { name, capital, continent } = q.country;
       s.q.answer = q.answer;
+      s.q.anyRight = [...room.players.values()].some((p) => p.correct);
       s.q.country = { name, capital, continent };
     }
   }
@@ -270,14 +273,22 @@ function nextQuestion(room) {
   room.startedAt = Date.now() + COUNTDOWN_MS;
   schedule(room, COUNTDOWN_MS, () => {
     room.phase = 'question';
-    schedule(room, room.settings.seconds * 1000 + 300, () => reveal(room));
+    schedule(room, room.settings.seconds * 1000 + 300, () => lock(room));
     pushAll(room);
   });
   pushAll(room);
 }
 
-function reveal(room) {
+function lock(room) {
   if (room.phase !== 'question') return;
+  room.phase = 'locked';
+  room.lockElapsed = Math.min(Date.now() - room.startedAt, room.settings.seconds * 1000);
+  schedule(room, SUSPENSE_MS, () => reveal(room));
+  pushAll(room);
+}
+
+function reveal(room) {
+  if (room.phase !== 'locked') return;
   room.phase = 'reveal';
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
   for (const p of room.players.values()) {
@@ -321,7 +332,7 @@ function checkAllAnswered(room) {
   if (room.phase !== 'question' || room.pausedAt) return;
   const online = [...room.players.values()].filter((p) => p.ws);
   if (online.length && online.every((p) => p.answer !== null)) {
-    schedule(room, 700, () => reveal(room));
+    schedule(room, 500, () => lock(room));
   }
 }
 
@@ -346,10 +357,10 @@ function hostMessage(ws, m) {
       if (room.phase === 'reveal' && !room.pausedAt) nextQuestion(room);
       return;
     case 'skip':
-      if (room.phase === 'question' && !room.pausedAt) reveal(room);
+      if (room.phase === 'question' && !room.pausedAt) lock(room);
       return;
     case 'stop':
-      if (['countdown', 'question', 'reveal'].includes(room.phase)) endGame(room);
+      if (['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) endGame(room);
       return;
     case 'lobby':
       if (room.phase !== 'end') return;
@@ -467,8 +478,41 @@ function qrSvg(text) {
 const PUBLIC = path.join(__dirname, 'public');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.mp3': 'audio/mpeg',
 };
+
+/* Musiques facultatives de public/sounds (nom en minuscules, sans accent, .mp3) */
+const SOUNDS = path.join(__dirname, 'public', 'sounds');
+function soundList() {
+  try {
+    return fs.readdirSync(SOUNDS).filter((f) => /\.mp3$/i.test(f) && fs.statSync(path.join(SOUNDS, f)).size > 0)
+      .map((f) => f.slice(0, -4).toLowerCase());
+  } catch {
+    return [];
+  }
+}
+
+// Envoie un MP3 par morceaux, pour que le navigateur puisse le rembobiner et le jouer en boucle.
+function sendAudio(req, res, name) {
+  const file = fs.readdirSync(SOUNDS).find((f) => f.toLowerCase() === name + '.mp3');
+  const size = fs.statSync(path.join(SOUNDS, file)).size;
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  let start = 0;
+  let end = size - 1;
+  if (m) {
+    start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+    end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (start > end) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+  }
+  res.writeHead(m ? 206 : 200, {
+    'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1,
+    'Cache-Control': 'public, max-age=3600', ...(m ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}),
+  });
+  fs.createReadStream(path.join(SOUNDS, file), { start, end }).pipe(res);
+}
 
 const server = http.createServer((req, res) => {
   const reply = (status, type, body, cache = 'no-cache') => {
@@ -485,6 +529,11 @@ const server = http.createServer((req, res) => {
     return missing();
   }
   if (url === '/health') return reply(200, TYPES['.txt'], 'ok');
+  if (url === '/api/sounds') return reply(200, 'application/json', JSON.stringify(soundList()));
+  if (url.startsWith('/sounds/')) {
+    const name = url.slice(8).replace(/\.mp3$/i, '').toLowerCase();
+    return soundList().includes(name) ? sendAudio(req, res, name) : missing();
+  }
   if (url.startsWith('/flag/')) {
     const code = flagTokens.get(url.slice(6));
     return code ? sendFile(path.join(FLAG_DIR, code + '.svg'), 'private, max-age=600') : missing();
@@ -497,7 +546,7 @@ const server = http.createServer((req, res) => {
   if (url === '/admin' || url === '/admin/') url = '/admin.html';
   const file = path.join(PUBLIC, url);
   if (!file.startsWith(PUBLIC + path.sep) || url.includes('\0')) return missing();
-  sendFile(file, url.endsWith('.woff') ? 'public, max-age=31536000' : undefined);
+  sendFile(file);
 });
 
 const wss = new WebSocketServer({ server, maxPayload: 4096 });
