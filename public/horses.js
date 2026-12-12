@@ -110,7 +110,13 @@ function drawnFace(spec, sad) {
     spec.freckles ? [[24, 86], [30, 90], [20, 92], [76, 86], [70, 90], [80, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#b5653a" opacity=".7"/>`).join('') : '',
     spec.glasses ? '<g fill="none" stroke="#2b1a0e" stroke-width="3"><circle cx="34" cy="72" r="11"/><circle cx="66" cy="72" r="11"/><path d="M45 72 L55 72 M23 70 L10 66 M77 70 L90 66"/></g>' : '',
   ].join('');
-  return `${back}<circle cx="9" cy="72" r="10" fill="${skin}"/><circle cx="91" cy="72" r="10" fill="${skin}"/><ellipse cx="50" cy="70" rx="41" ry="55" fill="${skin}"/>${top}`
+  // Relief : ombre douce sur le bord du visage, reflet sur le front, joues rosées
+  const g = `fr${++svgUid}`;
+  const relief = `<g class="rl"><defs><radialGradient id="${g}" cx=".4" cy=".34" r=".72"><stop offset=".6" stop-color="#3a1a08" stop-opacity="0"/><stop offset="1" stop-color="#3a1a08" stop-opacity=".32"/></radialGradient></defs>`
+    + `<ellipse cx="50" cy="70" rx="41" ry="55" fill="url(#${g})"/><ellipse cx="40" cy="44" rx="16" ry="9" fill="#fff" opacity=".22"/>`
+    + '<ellipse cx="24" cy="90" rx="8" ry="5" fill="#ff7a7a" opacity=".22"/><ellipse cx="76" cy="90" rx="8" ry="5" fill="#ff7a7a" opacity=".22"/>'
+    + '<circle cx="9" cy="72" r="10" fill="#3a1a08" opacity=".12"/><circle cx="91" cy="72" r="10" fill="#3a1a08" opacity=".12"/></g>';
+  return `${back}<circle cx="9" cy="72" r="10" fill="${skin}"/><circle cx="91" cy="72" r="10" fill="${skin}"/><ellipse cx="50" cy="70" rx="41" ry="55" fill="${skin}"/>${relief}${top}`
     + `<path d="${brows}" stroke="${style === 'chauve' ? '#5a3a1e' : hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`
     + '<ellipse cx="34" cy="72" rx="7" ry="6" fill="#fff"/><ellipse cx="66" cy="72" rx="7" ry="6" fill="#fff"/><circle cx="35" cy="73" r="3.6" fill="#2b1a0e"/><circle cx="65" cy="73" r="3.6" fill="#2b1a0e"/>'
     + `<path d="M50 76 Q44 92 52 94" stroke="rgba(0,0,0,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>${spec.beard ? '' : mouth}${extra}${spec.beard ? mouth : ''}`;
@@ -140,76 +146,188 @@ function faceSvg(look, f, { cap = false, mood = 'joie', seed = '' } = {}) {
   return `<svg class="face-svg" viewBox="-16 -18 132 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${cap ? motifDef(id, L, 16) : ''}</defs>${faceInner(L, f, { cap, mood, seed, capFill: paint(id, L), c2: L.c2 })}</svg>`;
 }
 
-/* Cheval et jockey vus de profil, tournés vers la droite.
+/* Cheval et jockey vus de profil, tournés vers la droite : un pur-sang en relief.
    pose 'course' : à cheval, les jambes sont des groupes animés (galop, saut) depuis la feuille de style ;
-   pose 'debout' : le jockey debout sur le dos de son cheval (paddock, podium, téléphone). */
-function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '', mood = 'deux' } = {}) {
+   pose 'debout' : le jockey debout sur le dos de son cheval (paddock, podium, téléphone) ;
+   lite : sans le filtre de lumière (petits chevaux nombreux, pour rester fluide).
+   Silhouette affinée (poitrine profonde, ventre qui remonte vers les flancs, encolure et tête longues),
+   éclairage calculé par le navigateur (filtre de lumière spéculaire : l'arrondi du corps brille comme un poil lustré),
+   muscles modelés par des ombres et reflets flous, et le même repère que horseSvg (mêmes jambes animées, même jockey). */
+function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '', mood = 'deux', lite = false } = {}) {
   const L = look || { coat: COATS[0].id, c1: '#e5232b', c2: '#ffffff', motif: 'unie' };
   const coat = COATS.find((c) => c.id === L.coat) || COATS[0];
-  const dark = shade(coat.id, -0.28);
-  const uid = ++svgUid;
-  const body = `b${uid}`;
-  const capId = `c${uid}`;
-  const silk = paint(body, L);
-  const leg = (cls, x, y, d, color) => `<g class="leg ${cls}" style="transform-origin:${x}px ${y}px"><path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${hoof(d)}" stroke="#1a1410" stroke-width="7" stroke-linecap="round"/></g>`;
-  const front = 'M92 50 L95 70 L93 87';
-  const back = 'M44 50 L38 68 L44 87';
+  const u = `h${++svgUid}`;
+  const C = coat.id;
+  const light = shade(C, 0.3);
+  const dark = shade(C, -0.36);
+  const deep = shade(C, -0.62);
+  const mane = coat.mane;
+  const maneLight = shade(mane, 0.4);
+  const maneDark = shade(mane, -0.5);
+  const silk = paint(`${u}s`, L);
+  const capId = `${u}c`;
   const standing = pose === 'debout';
+  // Pelage clair (gris, blanc) : reflets plus discrets, ombres un peu plus marquées
+  const pale = parseInt(C.slice(1, 3), 16) > 200;
+  const lit = lite ? '' : `filter="url(#${u}lit)"`;
+  const soft = `filter="url(#${u}soft)"`;
+
+  const defs = `
+    ${motifDef(`${u}s`, L, 4)}${motifDef(capId, L, 16)}
+    <linearGradient id="${u}coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".38" stop-color="${C}"/><stop offset=".85" stop-color="${dark}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <linearGradient id="${u}coatH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".45" stop-color="${C}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+    <linearGradient id="${u}legN" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset=".3" stop-color="${light}"/><stop offset=".62" stop-color="${C}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <linearGradient id="${u}legF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${deep}"/><stop offset=".4" stop-color="${dark}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <linearGradient id="${u}hoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3e"/><stop offset=".45" stop-color="#241a14"/><stop offset="1" stop-color="#0b0806"/></linearGradient>
+    <linearGradient id="${u}mane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${maneLight}"/><stop offset=".5" stop-color="${mane}"/><stop offset="1" stop-color="${maneDark}"/></linearGradient>
+    <linearGradient id="${u}fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="${u}foldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="${u}boot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".3" stop-color="#8a8a8a"/><stop offset=".55" stop-color="#1a1a1a"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <linearGradient id="${u}leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6638"/><stop offset="1" stop-color="#3a200f"/></linearGradient>
+    <linearGradient id="${u}breech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c4b8"/></linearGradient>
+    <filter id="${u}soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <!-- Lumière : le relief est déduit de la silhouette floutée, puis éclairé d'en haut à gauche -->
+    <filter id="${u}lit" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="bump"/>
+      <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.05" lighting-color="#fff" result="diff"><feDistantLight azimuth="235" elevation="${pale ? 58 : 62}"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1=".88" k2=".3" k3="0" k4="0" result="shaded"/>
+      <feSpecularLighting in="bump" surfaceScale="5" specularConstant="${pale ? 0.35 : 0.75}" specularExponent="22" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="${pale ? 0.35 : 0.6}" k4="0" result="all"/>
+      <feComposite in="all" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <clipPath id="${u}clip"><path d="${HORSE_BODY}"/><path d="${HORSE_NECK}"/><path d="${HORSE_HEAD}"/></clipPath>`;
+
+  // Jambes : formes pleines (avant-bras musclé, genou, canon fin, boulet, paturon) et sabot verni
+  const leg = (cls, x, y, d, hoofD, fill, near, dx = 0) => `<g class="leg ${cls}" style="transform-origin:${x}px ${y}px"><g transform="translate(${dx} 0)">
+    <g ${near ? lit : ''}><path d="${d}" fill="url(#${u}${fill})" stroke="rgba(20,10,5,.55)" stroke-width="1"/>
+    ${near ? `<path d="${d}" fill="none" stroke="${light}" stroke-width=".8" opacity=".35" transform="translate(-.6 0)"/>` : ''}</g>
+    <path d="${hoofD}" fill="url(#${u}hoof)" stroke="#000" stroke-width=".5"/>
+    ${near ? `<path d="${hoofD.split(' L')[0]} L${hoofD.split(' L')[1]}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".7" transform="translate(0 .9)"/>` : ''}
+  </g></g>`;
+  const FRONT = 'M84.6 44 C84 52 87 60 89.4 66 C90.6 68.4 90.6 70.4 90.4 72.4 C90.2 75.6 90.4 78.4 90.6 80.6 C90.4 82 90.4 83 90.6 84.2 L96.8 84.2 C96.2 82.6 95.6 81.4 95.6 80 C96.2 78.6 96 75.8 95.8 72.6 C95.6 70.4 95.8 68.8 96.6 66.6 C98 59 98.6 51 98 43 Z';
+  const FRONT_HOOF = 'M90 83.4 L97 83.4 L99.2 88.6 L88.8 88.6 Z';
+  const BACK = 'M35 42 C32.4 51 33 58 36 63.6 C37.4 66 38.6 68.6 39.4 71.4 C40.2 74.8 40.4 78 40.4 80.8 C40.2 82 40.2 83.2 40.4 84.2 L46.6 84.2 C45.8 82.8 45.2 81.6 45 80.2 C44.6 76.6 44 72.6 43.6 69.6 C43.2 67.4 43.6 65.6 44.8 63.6 C48.4 58 51.8 52 52.6 44 Z';
+  const BACK_HOOF = 'M40 83.4 L47 83.4 L49 88.6 L38.6 88.6 Z';
+
   const head = (x, chin, w) => {
     const h = w * 1.42;
     return `<svg class="jface" x="${x - w / 2}" y="${chin - h}" width="${w}" height="${h}" viewBox="0 -14 100 142" overflow="visible">${faceInner(L, face, { cap: true, mood: standing ? (mood === 'triste' ? 'triste' : 'joie') : mood, seed, capFill: paint(capId, L), c2: L.c2 })}</svg>`;
   };
+  const sleeve = silk === `url(#${u}s)` ? L.c1 : silk;
+
   let jockey = '';
   if (rider && !standing) {
     jockey = `
   <g class="jockey">
-    <path d="M73 27 L80 37 L86 40" fill="none" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M84 39 L90 41" stroke="#1a1410" stroke-width="6.5" stroke-linecap="round"/>
-    <ellipse cx="78" cy="19" rx="11.5" ry="7.5" transform="rotate(-22 78 19)" fill="${silk}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>
-    <path d="M83 18 L99 23" stroke="${silk}" stroke-width="5.5" stroke-linecap="round"/>
-    <circle cx="100" cy="24" r="2.8" fill="#fff"/>
-    <path d="M100 24 L122 27" stroke="#1a1410" stroke-width="1" opacity=".7"/>
+    <path d="M70.6 25 C74.6 29.4 77.8 34 79.8 37.2 L86 40.6" fill="none" stroke="url(#${u}breech)" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M71.6 27.6 C75 31.4 77.6 35 79.4 38" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M83.4 38.2 L91.6 41.8" stroke="url(#${u}boot)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M84.4 37.4 L90 39.6" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-linecap="round"/>
+    <g ${lit}>
+      <path d="M65.6 23.6 C65.4 15 73.6 9.4 82 10.4 C88.4 11.2 91 15.8 89.2 20 C86.8 25.4 76.8 28.8 70.4 27.8 C67.4 27.4 65.6 25.8 65.6 23.6 Z" fill="${silk}" stroke="rgba(0,0,0,.4)" stroke-width=".7"/>
+      <path d="M83.6 16.8 C89 18.6 94 20.6 98.6 22.6" fill="none" stroke="${sleeve}" stroke-width="5.6" stroke-linecap="round"/>
+    </g>
+    <path d="M65.6 23.6 C65.4 15 73.6 9.4 82 10.4 C88.4 11.2 91 15.8 89.2 20 C86.8 25.4 76.8 28.8 70.4 27.8 C67.4 27.4 65.6 25.8 65.6 23.6 Z" fill="url(#${u}fold)" opacity=".7"/>
+    <path d="M84 18.6 C89 20.2 94 22.2 98.6 24.2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="100" cy="23.6" r="2.9" fill="#fbfbfb" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>
+    <path d="M100.6 24.6 L118.6 22.6" stroke="#2b1a0e" stroke-width=".9"/>
+    <path d="M97.4 24.6 L88 33.6" stroke="#2b1a0e" stroke-width=".8" opacity=".9"/>
     ${head(90, 15.5, 37)}
   </g>`;
   } else if (rider) {
     jockey = `
   <g class="jockey">
-    <rect x="55.5" y="9" width="5" height="18" rx="2" fill="#f4f1ea"/><rect x="63" y="9" width="5" height="18" rx="2" fill="#f4f1ea"/>
-    <rect x="55" y="22" width="6" height="11" rx="2" fill="#1a1410"/><rect x="62.5" y="22" width="6" height="11" rx="2" fill="#1a1410"/>
-    <path d="M56 -6 L45 -22" stroke="${silk}" stroke-width="5" stroke-linecap="round"/><circle cx="44.5" cy="-23" r="3" fill="#fff"/>
-    <path d="M67.5 -6 L75 4 L69 10" stroke="${silk}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="53.5" y="-10" width="16.5" height="24" rx="6" fill="${silk}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>
+    <path d="M55.5 9 h5 v14 h-5 z M63 9 h5 v14 h-5 z" fill="url(#${u}breech)"/><path d="M58.8 9 h1.7 v14 h-1.7 z M66.3 9 h1.7 v14 h-1.7 z" fill="rgba(0,0,0,.14)"/>
+    <rect x="55" y="21" width="6" height="12" rx="2" fill="url(#${u}boot)"/><rect x="62.5" y="21" width="6" height="12" rx="2" fill="url(#${u}boot)"/>
+    <g ${lit}>
+      <path d="M56 -6 L45 -22" stroke="${sleeve}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M67.5 -6 L75 4 L69 10" stroke="${sleeve}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="53.5" y="-10" width="16.5" height="24" rx="6" fill="${silk}" stroke="rgba(0,0,0,.4)" stroke-width=".7"/>
+    </g>
+    <circle cx="44.5" cy="-23" r="3" fill="#fbfbfb" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>
+    <rect x="53.5" y="-10" width="16.5" height="24" rx="6" fill="url(#${u}foldH)" opacity=".7"/>
+    <rect x="53.5" y="10" width="16.5" height="4" rx="2" fill="rgba(0,0,0,.22)"/>
     ${head(61.8, -7, 36)}
   </g>`;
   }
-  // Le cadre englobe la tête et la place du jockey qui tombe : rien n'est coupé, même sans débordement
   const vb = standing ? '0 -60 140 156' : '-15 -44 170 140';
-  return `<svg class="horse-svg ${standing ? 'standing' : ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>${motifDef(body, L, 4)}${motifDef(capId, L, 16)}</defs>
-  ${leg('far front', 92, 50, front, dark)}
-  ${leg('far back', 44, 50, back, dark)}
-  <path d="M38 42 C26 42 18 54 15 70 C23 61 30 55 38 51 Z" fill="${coat.mane}"/>
-  <path d="M34 44 C34 32 50 28 66 29 C80 30 92 30 96 38 C99 46 93 55 80 56 C64 58 46 58 38 54 C34 52 34 48 34 44 Z" fill="${coat.id}"/>
-  <path d="M86 36 C90 25 96 15 104 9 L113 14 C108 22 103 33 99 46 Z" fill="${coat.id}"/>
-  <path d="M103 7 C110 3 117 6 120 12 L128 25 C130 30 126 33 121 31 L112 24 C107 20 103 14 103 7 Z" fill="${coat.id}"/>
-  <path d="M106 8 L108 0 L111.5 7 Z" fill="${coat.id}"/>
-  <path d="M103 8 C96 14 91 23 87 34" fill="none" stroke="${coat.mane}" stroke-width="5.5" stroke-linecap="round"/>
-  <circle cx="114" cy="13" r="1.5" fill="#120c08"/>
-  <path d="M40 40 C52 34 70 33 86 37" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".18"/>
-  <rect x="53" y="32" width="17" height="13" rx="2" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width=".5"/>
-  <rect x="53" y="32" width="17" height="3.4" rx="1.5" fill="${silk}"/>
-  ${leg('near front', 90, 50, front, coat.id)}
-  ${leg('near back', 46, 50, back, coat.id)}
+  const num = (hashOf(seed || L.horse || '') % 99) + 1; // numéro du tapis de selle, tiré du prénom
+  return `<svg class="horse-svg horse3d ${standing ? 'standing' : ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>${defs}</defs>
+  ${standing ? `<ellipse cx="68" cy="89.2" rx="42" ry="3.6" fill="rgba(0,0,0,.35)" ${soft}/>` : ''}
+  ${leg('far front', 92, 50, FRONT, FRONT_HOOF, 'legF', false, -3.5)}
+  ${leg('far back', 44, 50, BACK, BACK_HOOF, 'legF', false, 3.5)}
+  <!-- Queue : mèches qui flottent, plus fines vers le bout -->
+  <path d="M38 36 C29 36.6 22 44 18 55 C15.6 62 14.4 69 15.4 75 C18.4 69.6 21.4 64.8 25 61 C22.6 67 22 72.6 23.4 78 C26.6 70.6 30.6 62.6 35.6 55 C35 49 36 42 38 36 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
+  <path d="M35.4 40 C28 45 23 53 20 63.4 M36 45.6 C31 52.4 27.6 60 26 68.6 M34.4 50 C30.6 56 28.6 62 27.6 70" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".7"/>
+  ${leg('near front', 90, 50, FRONT, FRONT_HOOF, 'legN', true, 1.5)}
+  ${leg('near back', 46, 50, BACK, BACK_HOOF, 'legN', true, 1.5)}
+  <!-- Corps, encolure et tête : contour d'un seul tenant, puis le pelage éclairé -->
+  <g fill="none" stroke="rgba(20,10,5,.6)" stroke-width="1.4" stroke-linejoin="round"><path d="${HORSE_NECK}"/><path d="${HORSE_BODY}"/><path d="${HORSE_HEAD}"/></g>
+  <g ${lit}>
+    <path d="${HORSE_NECK}" fill="url(#${u}coatH)"/>
+    <path d="${HORSE_BODY}" fill="url(#${u}coat)"/>
+    <path d="${HORSE_HEAD}" fill="url(#${u}coatH)"/>
+  </g>
+  <!-- Muscles : ombres et reflets flous -->
+  <g clip-path="url(#${u}clip)">
+    <g ${soft} fill="${deep}" opacity="${pale ? 0.3 : 0.42}">
+      <path d="M86 31 C89 37 91 44 90.4 52 C88.6 50 87.4 44 86 38 Z"/>
+      <path d="M52 31.6 C48 38 47 46 48.6 53.6 C50.6 47 51.4 40 54 33 Z"/>
+      <path d="M58 53 C64 56.4 72 57.6 80 56.6 C74 58.8 64 58.6 58 53 Z"/>
+      <path d="M104.6 12 C106 18 109 21.6 114 23.4 C109 23.6 105.4 20 104.6 12 Z"/>
+      <ellipse cx="66" cy="58.6" rx="22" ry="3"/>
+    </g>
+    <g ${soft} fill="#fff" opacity="${pale ? 0.35 : 0.5}">
+      <ellipse cx="44" cy="35.6" rx="7.6" ry="4.4" transform="rotate(-12 44 35.6)"/>
+      <ellipse cx="91.4" cy="37" rx="4" ry="6.2" transform="rotate(-18 91.4 37)"/>
+      <path d="M86 27.6 C90 19 95.6 11 101.6 6.4 C97 12 92.4 20 88.6 29 Z"/>
+      <ellipse cx="111.6" cy="16" rx="3.2" ry="2.4"/>
+      <ellipse cx="120" cy="14.6" rx="3.4" ry="1.4" transform="rotate(48 120 14.6)"/>
+      <path d="M58 32.6 C64 33.6 70 33.4 76 32.4" stroke="#fff" stroke-width="1.6" fill="none"/>
+    </g>
+  </g>
+  <!-- Oreilles, œil, naseau, bouche -->
+  <path d="M102.4 5.6 L100.6 -3.4 L105.6 3 Z" fill="${dark}" stroke="rgba(20,10,5,.6)" stroke-width=".6"/>
+  <path d="M105.6 4.2 L106.2 -5.4 L110.6 2.6 Z" fill="url(#${u}coatH)" stroke="rgba(20,10,5,.6)" stroke-width=".6"/>
+  <path d="M106.6 -2.6 L107.2 2.4 L108.8 2.4" fill="none" stroke="${deep}" stroke-width=".7" opacity=".6"/>
+  <path d="M110 9.6 C111.4 7.6 114.4 7.4 115.8 9.2 C114.4 11 111.6 11.2 110 9.6 Z" fill="#120a06"/>
+  <path d="M110.6 9.6 C111.8 8.6 113.6 8.4 114.8 9" fill="none" stroke="#5a3a20" stroke-width=".7" opacity=".9"/>
+  <circle cx="113.8" cy="8.8" r=".8" fill="#fff" opacity=".95"/>
+  <path d="M109.6 7.6 C111.4 6.2 114.2 6.2 116 7.6" fill="none" stroke="${deep}" stroke-width=".6" opacity=".6"/>
+  <path d="M125 22.4 C126.6 22.6 127.6 24.6 127 26.4 C125.8 25.8 124.8 24.4 125 22.4 Z" fill="#120a06"/>
+  <path d="M118.6 29 C120.6 29.8 123.2 29.8 125.4 28.8" fill="none" stroke="${deep}" stroke-width=".8"/>
+  <!-- Filet : têtière, frontal, muserolle, mors, rênes -->
+  <g fill="none" stroke="#3a200f" stroke-width="1.3" stroke-linecap="round">
+    <path d="M104 4 C105.2 9.6 106.6 14.8 108.4 19.4"/>
+    <path d="M104.2 5.8 C106.8 4.8 109.4 5.2 111.2 6.6"/>
+    <path d="M115 21 C118 19.6 121.4 19.6 124 20.8"/>
+    <path d="M108.4 19.4 C111 21.6 114.4 23 119 22.8"/>
+  </g>
+  <path d="M104.4 5.4 C106.8 4.6 109 5 110.6 6" fill="none" stroke="${L.c2 === '#ffffff' ? L.c1 : L.c2}" stroke-width=".9"/>
+  <circle cx="119.2" cy="22.9" r="1.4" fill="#d9d9d9" stroke="#555" stroke-width=".4"/>
+  <!-- Crinière : mèches dans le vent, et le toupet -->
+  <path d="M101 4.6 C96.6 8.8 92.6 14.6 88.8 20.6 C86 25 84 28.2 82 31.4 C79 29.4 77 26.2 76.2 22.6 C79.8 22.2 82.8 19.8 85.2 16.2 C82.2 16.8 80.2 15.6 79.4 13.2 C83.4 13.6 86.8 11.6 89.4 8.6 C87.4 8.2 86.2 6.8 86.2 4.8 C90.8 6 96 4.4 101 4.6 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
+  <path d="M98.6 6.4 C92.6 9.8 87.6 15.4 83.6 21.8 M95.6 6 C89.6 8.4 85.6 12.2 82.2 16.8 M92 5.6 C88 7 85 9 83 11.6" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".75"/>
+  <path d="M103.6 3.2 C106.6 2.4 108.8 3.8 109.6 6.6 C107.4 5.8 105.2 5.8 103.4 7 Z" fill="url(#${u}mane)"/>
+  <!-- Tapis de selle numéroté, selle, sangle -->
+  <g ${lit}>
+    <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="#fbfbf8" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>
+    <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L73 35.2 C65 36 58 35.6 51.2 34.4 Z" fill="${silk}"/>
+  </g>
+  <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="url(#${u}fold)" opacity=".8"/>
+  <text x="62.4" y="44.2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.6" fill="#1a1a1a" opacity=".85">${num}</text>
+  <path d="M56.8 30.6 C61 28.6 67 28.6 71.2 30.2 L70.8 33.6 C66 32.6 62 32.6 57.4 33.6 Z" fill="url(#${u}leather)" stroke="#2a170b" stroke-width=".5"/>
+  <path d="M58 30.4 C62 29.2 66.6 29.2 70 30.2" fill="none" stroke="#fff" stroke-width=".5" opacity=".4"/>
+  <path d="M71 33 L73.6 55.4" stroke="#2a170b" stroke-width="2.4" opacity=".85"/>
   ${jockey}
 </svg>`;
 }
-
-// Le bas de la jambe : le sabot
-function hoof(d) {
-  const pts = d.match(/-?\d+(\.\d+)?/g).map(Number);
-  const [x, y] = pts.slice(-2);
-  return `M${x - 1} ${y + 1.5} L${x + 2} ${y + 1.5}`;
-}
+// Pur-sang : poitrine profonde, ventre qui remonte vers les flancs, encolure longue et tête fine
+const HORSE_BODY = 'M44 29 C53 27.5 61 31 70 31.2 C77 31.4 81 28.2 86.5 28.4 C93 29 98.6 33.6 99.6 40.6 C100.4 47 97.6 52.4 91.8 55.4 C86 58 78 58.6 70 57.8 C62 57 56 54.6 51 53.4 C46 55 40 53.6 37 49.6 C33.6 44.6 34.8 31.4 44 29 Z';
+const HORSE_NECK = 'M79 33.5 C83 23 90 11.6 101 3.6 L110.4 7.2 C108.6 16.4 104.4 28 100.6 41 C93.6 41 85.6 38.2 79 33.5 Z';
+const HORSE_HEAD = 'M100.6 4.4 C105 -0.2 112 0.8 116.4 6.6 L127.4 20.2 C130.2 23.4 129.8 28.8 125 30.4 C122.4 31.2 120.2 30 118.6 28.4 C115.6 26.8 112.6 25.4 110.4 23.2 C106 22.8 103.2 18.6 102.6 14.4 C102 11 100.4 8 100.6 4.4 Z';
 
 function shade(hex, k) {
   const n = parseInt(hex.slice(1), 16);

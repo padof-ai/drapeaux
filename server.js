@@ -53,13 +53,13 @@ const randomOf = (list) => list[crypto.randomInt(list.length)];
 const DEFAULTS = {
   mode: 'classique', themes: [FIRST_QUIZ], level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
   voteSeconds: 15, bonus: 'classique', countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
-  rules: true, teams: false, duel: false,
+  rules: true, teams: false, duel: false, voteChoices: 4,
 };
 const ALLOWED = {
   mode: ['classique', 'course'], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
   jokers: [true, false], jokerScope: ['partie', 'question'], voteSeconds: [10, 15, 20, 30], bonus: ['classique', 'explosif', 'doux', 'aucun'],
   countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
-  rules: [true, false], teams: [true, false], duel: [true, false],
+  rules: [true, false], teams: [true, false], duel: [true, false], voteChoices: [2, 3, 4, 5, 6],
 };
 // Réglages qui ne changent qu'entre deux parties
 const BETWEEN_GAMES = ['mode', 'themes', 'level', 'count', 'jokers', 'jokerScope', 'bonus', 'teams', 'duel'];
@@ -629,7 +629,7 @@ function startVote(room, themes) {
   let pool = themes.filter((id) => !recent.includes(id));
   if (pool.length < 2) pool = themes.filter((id) => id !== room.history[room.history.length - 1]);
   if (pool.length < 2) pool = themes;
-  const size = pool.length >= 10 ? 5 : 4;
+  const size = room.settings.voteChoices; // réglable dans les Paramètres (2 à 6 thèmes proposés)
   room.vote = { options: shuffle(pool).slice(0, size), ballots: new Map(), winner: null };
   room.phase = 'vote';
   schedule(room, room.settings.voteSeconds * 1000, () => closeVote(room));

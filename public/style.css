@@ -985,3 +985,4 @@ body.player.course { background-color: #0c3b21; }
 .try-sounds .note { margin: 0; }
 #settings[data-mode="course"] { background: linear-gradient(180deg, #155a33, #0a2c18); }
 #settings[data-mode="course"] h2 { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #f3dc8f; }
+.rl { display: none; }

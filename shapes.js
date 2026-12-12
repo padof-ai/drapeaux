@@ -44,7 +44,10 @@ function decode(topo) {
   for (const g of object.geometries) {
     if (g.id === undefined || !g.arcs) continue;
     const polys = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [];
-    out.set(String(Number(g.id)), polys.map((p) => p.map(ring)));
+    // Plusieurs territoires peuvent porter le même code de pays (l'Australie et ses îlots Ashmore et Cartier, par exemple) :
+    // on les réunit, au lieu de garder seulement le dernier lu (qui remplaçait alors tout le pays par un îlot)
+    const key = String(Number(g.id));
+    out.set(key, (out.get(key) || []).concat(polys.map((p) => p.map(ring))));
   }
   return out;
 }

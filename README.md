@@ -147,7 +147,7 @@ Le PC de l'animateur retient les questions déjà posées. À chaque nouvelle pa
 
 ### Le vote du thème
 
-Coche plusieurs quiz à l'accueil (ou « Tout cocher ») : avant chaque question, les joueurs votent sur leur téléphone entre 4 thèmes (5 quand au moins 10 quiz sont cochés). Le thème qui a le plus de voix donne la question suivante.
+Coche plusieurs quiz à l'accueil (ou « Tout cocher ») : avant chaque question, les joueurs votent sur leur téléphone entre 4 thèmes (de 2 à 6, réglable dans les Paramètres, rubrique « Vote du thème »). Le thème qui a le plus de voix donne la question suivante.
 
 - En cas d'égalité, le thème le moins joué jusque-là gagne ; s'il reste une égalité, il est tiré au sort.
 - Les 2 derniers thèmes joués ne sont pas proposés, donc un même thème ne revient jamais deux fois de suite.
@@ -276,6 +276,14 @@ L'accueil se fait en trois étapes :
 - **Photo finish** : si plusieurs chevaux franchissent la ligne sur la même question, le plus rapide à avoir répondu juste à cette dernière question gagne.
 - Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
 
+### Le relief
+
+Tout le jeu est dessiné en volume (fichier `public/relief.css`) : capsules de réponse et boutons bombés avec un reflet vernis, ombres portées, lignes de classement biseautées, podium en blocs d'or, d'argent et de bronze, haies et pelouse en relief, visages dessinés modelés. Pour revenir au dessin plat, il suffit de retirer la ligne `relief.css` dans `public/admin.html` et `public/index.html`.
+
+### Les chevaux
+
+Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire comme une lampe venue d'en haut à gauche (pelage lustré, muscles, quatre jambes visibles, sabots vernis, filet, tapis de selle numéroté). Quand il y a beaucoup de chevaux à l'écran (plus de 10 dans le peloton, plus de 14 en course) et sur les téléphones pour le peloton, l'éclairage est simplifié pour que tout reste fluide.
+
 ### Les bonus de course
 
 Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.**
@@ -348,6 +356,7 @@ Pendant la partie, **🚩 Signaler cette question** (sous les boutons de l'anima
 | Écran « Comment on joue ? » au départ | Oui |
 | Jeu par équipes | Non |
 | Duel final des deux premiers (mode classique) | Non |
+| Nombre de thèmes proposés au vote | 4 |
 | Durée du vote du thème | 15 s |
 | Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |
 | Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |

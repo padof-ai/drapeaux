@@ -296,7 +296,7 @@ function renderVote(s) {
     const b = el('button', `ans pvote ${i === mine ? 'sel' : ''} ${winner ? (o.id === v.winner ? 'good' : 'gone') : ''}`);
     b.type = 'button';
     b.disabled = s.phase !== 'vote' || s.paused;
-    b.append(el('b', 'L', 'ABCDE'[i]), el('span', 'text', o.name));
+    b.append(el('b', 'L', 'ABCDEF'[i]), el('span', 'text', o.name));
     b.onclick = () => send({ t: 'vote', i });
     return b;
   }));

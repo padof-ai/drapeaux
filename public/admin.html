@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link id="relief-css" rel="stylesheet" href="/relief.css">
 </head>
 <body class="admin" data-screen="loading">
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -303,6 +304,16 @@
     <section>
       <h3>Vote du thème</h3>
       <p class="note">Quand plusieurs quiz sont cochés à l’accueil, les joueurs votent avant chaque question. Le même thème ne revient jamais deux fois de suite.</p>
+      <fieldset>
+        <legend>Nombre de thèmes proposés au vote</legend>
+        <div class="options">
+          <label><input type="radio" name="voteChoices" value="2" data-setting><span class="hex">2</span></label>
+          <label><input type="radio" name="voteChoices" value="3" data-setting><span class="hex">3</span></label>
+          <label><input type="radio" name="voteChoices" value="4" data-setting><span class="hex">4</span></label>
+          <label><input type="radio" name="voteChoices" value="5" data-setting><span class="hex">5</span></label>
+          <label><input type="radio" name="voteChoices" value="6" data-setting><span class="hex">6</span></label>
+        </div>
+      </fieldset>
       <fieldset>
         <legend>Durée du vote</legend>
         <div class="options">

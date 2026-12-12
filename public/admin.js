@@ -218,7 +218,7 @@ function renderLobby(s) {
   document.querySelectorAll('.only-race').forEach((n) => { n.hidden = !race; });
   document.querySelectorAll('.only-classic').forEach((n) => { n.hidden = race; });
   $('#setup-title').textContent = race ? 'Le Grand Prix · réglages' : 'Qui veut gagner des millions · réglages';
-  $('#themes-note').textContent = chosen.length > 1 ? `${chosen.length} thèmes cochés : les joueurs votent entre 4 thèmes avant chaque ${race ? 'haie' : 'question'}.` : 'Un seul thème : pas de vote.';
+  $('#themes-note').textContent = chosen.length > 1 ? `${chosen.length} thèmes cochés : les joueurs votent entre ${Math.min(s.settings.voteChoices, chosen.length)} thèmes avant chaque ${race ? 'haie' : 'question'}.` : 'Un seul thème : pas de vote.';
   $('#count-label').textContent = race ? 'Nombre de haies' : 'Nombre de questions';
   $('#count-value').textContent = count;
   $('#go-paddock').textContent = race ? 'Ouvrir le paddock' : 'Ouvrir le plateau';
@@ -354,7 +354,7 @@ function renderVote(s, fresh) {
     const li = el('li', `vote-card ${o.id === v.winner ? 'won' : v.winner ? 'lost' : ''}`);
     const bar = el('i', 'vbar');
     bar.style.width = `${(v.votes[i] / top) * 100}%`;
-    li.append(el('b', 'L', 'ABCDE'[i]), el('span', 'vname', o.name), el('small', 'vcat', o.category), el('span', 'vnum', v.votes[i]), bar);
+    li.append(el('b', 'L', 'ABCDEF'[i]), el('span', 'vname', o.name), el('small', 'vcat', o.category), el('span', 'vnum', v.votes[i]), bar);
     return li;
   }));
   $('#vote-count').textContent = `${v.count} ${v.count > 1 ? 'votes' : 'vote'} sur ${s.playerCount}`;

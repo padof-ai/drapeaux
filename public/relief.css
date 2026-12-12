@@ -1,0 +1,88 @@
+/* ================= Relief : tous les éléments du jeu en volume =================
+   Lumière venue d'en haut : reflets vernis sur le haut des capsules et des boutons, ombre en bas,
+   ombres portées sous les panneaux, podium en vrais blocs (or, argent, bronze), pelouse et haies en volume. */
+
+/* ---------- Capsules (question, réponses, résultats) et boutons : un reflet vernis ---------- */
+.ans, .qbox, .result, .subject-card { --rim: linear-gradient(180deg, #f2f5ff, #8d9be0 48%, #5d6cc0 52%, #dfe5ff); }
+.ans::after, .qbox::after, .result::after, .subject-card::after, .btn::after {
+  content: ""; position: absolute; z-index: -1; inset: 3px; pointer-events: none;
+  /* bombé : un reflet arrondi en haut, un liseré de lumière, l'ombre qui s'épaissit vers le bas */
+  background:
+    linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) top / 100% 1px no-repeat,
+    radial-gradient(130% 100% at 50% -35%, rgba(255, 255, 255, .5), rgba(255, 255, 255, .16) 58%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .42));
+  clip-path: polygon(calc(var(--p) - 1px) 0, calc(100% - var(--p) + 1px) 0, 100% 50%, calc(100% - var(--p) + 1px) 100%, calc(var(--p) - 1px) 100%, 0 50%);
+}
+.btn::after { inset: 2px; }
+.course .ans::after, .course .qbox::after, .course .result::after, .course .subject-card::after { clip-path: inset(0 round .85rem); }
+.course .btn::after { clip-path: inset(0 round .9rem); }
+.ans, .qbox, .btn:not(.gold), .result { text-shadow: 0 2px 2px rgba(0, 0, 0, .55); }
+.course .ans.sel, .course .ans.good { text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+/* Ombres portées (posées sur les conteneurs : les capsules sont découpées) */
+.answers, .wire, .side .btn, .start-row, .vote-foot, .rules-foot, .subject-card, .result { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)); }
+.btn { transition: transform .12s, filter .2s; }
+.btn:active:not(:disabled) { transform: translateY(2px); }
+button.ans:not(:disabled):active { transform: translateY(2px); }
+
+/* ---------- Panneaux et classements : biseau et ombre ---------- */
+.panel, .rk, .vote-card, .race-map, .team-board .team, .est-list li, .trophy, .rule, .bonus-btn, .target {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -2px 0 rgba(0, 0, 0, .3);
+}
+.panel { background-image: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .12)); }
+.rk { border-radius: .45rem; background-image: radial-gradient(120% 100% at 50% -40%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05) 58%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .3)); box-shadow: 0 3px 8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .3); }
+.rk .rank, .rk .score { text-shadow: 0 2px 2px rgba(0, 0, 0, .5); }
+.rk.me .rank, .rk.me .score { text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.vote-card { background-image: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .25)); }
+.vote-card.won { transform: translateY(-8px) scale(1.03); box-shadow: 0 18px 34px rgba(0, 0, 0, .55), 0 0 2rem rgba(242, 193, 78, .45), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.vote-card .L, .vote-card .vnum { text-shadow: 0 3px 3px rgba(0, 0, 0, .5); }
+.pill { box-shadow: 0 3px 8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18); background-image: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(0, 0, 0, .15)); }
+.chip { box-shadow: 0 2px 4px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6); }
+h1, .podium-wrap h1 { text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 6px 18px rgba(0, 0, 0, .5); }
+
+/* ---------- Avatars : petites tuiles bombées ---------- */
+.av { box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -3px 4px rgba(0, 0, 0, .35); }
+.av.horse-av, .pod .horse-av, .av.face-av.capped, .pod .av.face-av { box-shadow: none; }
+.av.face-av.capped { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .45)); }
+.avatars span { box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -3px 4px rgba(0, 0, 0, .35); }
+
+/* ---------- L'écran de l'image : un cadre biseauté ---------- */
+.flag { box-shadow: 0 0 2.5rem rgba(120, 140, 255, .45), 0 14px 30px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .15); border-image: linear-gradient(180deg, #f2f5ff, #6d7cd0 50%, #c9d3ff) 1; }
+.tiles i::before { box-shadow: inset 0 2px 0 rgba(185, 198, 255, .55), inset 0 -3px 4px rgba(0, 0, 0, .45), 0 2px 3px rgba(0, 0, 0, .4); border-radius: 3px; }
+
+/* ---------- Podium : de vrais blocs, or, argent et bronze, avec leur dessus ---------- */
+.pod .st { position: relative; border: 0; box-shadow: 0 20px 30px rgba(0, 0, 0, .5), inset 0 2px 0 rgba(255, 255, 255, .5), inset -10px 0 18px rgba(0, 0, 0, .25), inset 10px 0 18px rgba(255, 255, 255, .12);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .45), 0 -1px 0 rgba(0, 0, 0, .35); overflow: visible; }
+.pod .st::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1.1rem; transform: perspective(14rem) rotateX(55deg); transform-origin: bottom; background: var(--top); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6); }
+.pod.p1 .st, .course .pod.p1 .st { --top: linear-gradient(180deg, #fff5c8, #f5d36b); background: linear-gradient(90deg, #b98a1c, #f3cf62 30%, #ffe9a3 48%, #e0b440 70%, #9a6f12); color: #5a3d00; }
+.pod.p2 .st, .course .pod.p2 .st { --top: linear-gradient(180deg, #ffffff, #dfe4ea); background: linear-gradient(90deg, #8d96a3, #d7dde4 30%, #f6f8fb 48%, #c3cad3 70%, #79828f); color: #3b434d; }
+.pod.p3 .st, .course .pod.p3 .st { --top: linear-gradient(180deg, #ffe0c2, #e3a56d); background: linear-gradient(90deg, #8a4b1e, #d58a4c 30%, #f2b783 48%, #c47a3c 70%, #6f3914); color: #4a2408; }
+.pod .tn, .pod .tp { text-shadow: 0 2px 0 rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .5); }
+.pod .av { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .45)); }
+
+/* ---------- Trophées : médaillons dorés ---------- */
+.trophy { border-image: none; border-color: #f3cf62; background-image: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(0, 0, 0, .25)); }
+.trophy .tr-icon { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+
+/* ---------- Course : pelouse avec de la profondeur, haies en volume ---------- */
+.lanes { box-shadow: 0 0 2rem rgba(120, 140, 255, .35), 0 16px 32px rgba(0, 0, 0, .5), inset 0 0 40px rgba(0, 0, 0, .35); }
+.world::before { background:
+  linear-gradient(180deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, 0) 35%, rgba(255, 255, 255, .06) 75%, rgba(0, 0, 0, .12)),
+  repeating-linear-gradient(90deg, #2f8a4c 0 calc(var(--S) / 4), #2a7d44 calc(var(--S) / 4) calc(var(--S) / 2)); }
+.lane::after { height: 3px; background: linear-gradient(180deg, #ffffff, #c9cfd6); box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
+.hurdle svg { filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, .35)); }
+.peloton { box-shadow: inset 0 18px 30px rgba(0, 0, 0, .3), inset 0 -10px 20px rgba(0, 0, 0, .25), 0 10px 24px rgba(0, 0, 0, .45); }
+.tag, .pel-tag { box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .2); }
+
+/* ---------- Accueil : cartes de jeu qui sortent de l'écran ---------- */
+.game-card { box-shadow: 0 22px 40px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .25); transition: transform .25s, box-shadow .25s; }
+.game-card:hover { transform: translateY(-6px) rotateX(4deg); box-shadow: 0 30px 50px rgba(0, 0, 0, .6), inset 0 2px 0 rgba(255, 255, 255, .3); }
+.game-cards { perspective: 60rem; }
+
+/* ---------- Téléphone : boutons de réponse et bonus en relief ---------- */
+.bonus-btn { background-image: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(0, 0, 0, .2)); }
+.bonus-btn .bonus-icon { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45)); }
+.new-item, .spectator, .team-line { box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+
+/* Visages dessinés et haies : les détails en relief (dessinés dans le SVG, montrés ici) */
+.rl { display: inline; }
+.nrl { display: none; }

@@ -530,7 +530,25 @@ function standingJockey(p, mood = 'joie') {
   return box;
 }
 
-const hurdleSvg = '<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M4 50V8M36 50V8" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/><path d="M4 50V8M36 50V8" stroke="#c8c2b4" stroke-width="1.4" stroke-linecap="round" transform="translate(1.2 0)"/><g class="bar"><rect x="0" y="8" width="40" height="6" rx="2.5" fill="#fff"/><path d="M6 8h6v6H6zM18 8h6v6h-6zM30 8h6v6h-6z" fill="#e5232b"/></g><rect x="2" y="22" width="36" height="4" rx="2" fill="#fff" opacity=".9"/><path d="M0 50c2-14 8-19 20-19s18 5 20 19z" fill="#2c7a35"/><path d="M5 50c2-10 7-13 15-13s13 3 15 13z" fill="#3fa64b"/><path d="M10 40c3-3 6-4 10-4" stroke="#6cc96f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+// Haie de steeple : poteaux blancs arrondis, barre rayée qui tombe, haie de buis, ombre sur la pelouse
+let hurdleUid = 0;
+function hurdleSvg() {
+  const u = `hd${++hurdleUid}`;
+  return `<svg viewBox="0 0 40 50" aria-hidden="true"><g class="nrl"><path d="M4 50V8M36 50V8" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/><path d="M4 50V8M36 50V8" stroke="#c8c2b4" stroke-width="1.4" stroke-linecap="round" transform="translate(1.2 0)"/><g class="bar"><rect x="0" y="8" width="40" height="6" rx="2.5" fill="#fff"/><path d="M6 8h6v6H6zM18 8h6v6h-6zM30 8h6v6h-6z" fill="#e5232b"/></g><rect x="2" y="22" width="36" height="4" rx="2" fill="#fff" opacity=".9"/><path d="M0 50c2-14 8-19 20-19s18 5 20 19z" fill="#2c7a35"/><path d="M5 50c2-10 7-13 15-13s13 3 15 13z" fill="#3fa64b"/><path d="M10 40c3-3 6-4 10-4" stroke="#6cc96f" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="rl">
+<defs><linearGradient id="${u}p" x1="0" x2="1"><stop offset="0" stop-color="#b9b3a6"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#9c9688"/></linearGradient>
+<linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e9e5dc"/><stop offset="1" stop-color="#a8a294"/></linearGradient>
+<linearGradient id="${u}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6f"/><stop offset=".55" stop-color="#e5232b"/><stop offset="1" stop-color="#8f1015"/></linearGradient>
+<radialGradient id="${u}h" cx=".45" cy=".3" r=".75"><stop offset="0" stop-color="#7fd77f"/><stop offset=".55" stop-color="#2f9a45"/><stop offset="1" stop-color="#16602a"/></radialGradient></defs>
+<ellipse cx="22" cy="49.4" rx="21" ry="2.2" fill="rgba(0,0,0,.35)"/>
+<rect x="2.2" y="7" width="4" height="43" rx="2" fill="url(#${u}p)"/><rect x="34" y="7" width="4" height="43" rx="2" fill="url(#${u}p)"/>
+<circle cx="4.2" cy="7.4" r="2.3" fill="#fff"/><circle cx="36" cy="7.4" r="2.3" fill="#fff"/>
+<rect x="2" y="21.6" width="36" height="4.2" rx="2" fill="url(#${u}b)"/>
+<g class="bar"><rect x="0" y="8" width="40" height="6.2" rx="3" fill="url(#${u}b)" stroke="rgba(0,0,0,.25)" stroke-width=".4"/><path d="M6 8h6v6.2H6zM18 8h6v6.2h-6zM30 8h6v6.2h-6z" fill="url(#${u}r)"/><path d="M2 9.4h36" stroke="#fff" stroke-width=".8" opacity=".8" stroke-linecap="round"/></g>
+<path d="M0 50c1.6-13 8-19.4 20-19.4S38.4 37 40 50z" fill="url(#${u}h)"/>
+<g fill="#9be39b" opacity=".55"><circle cx="12" cy="38" r="1.3"/><circle cx="18" cy="34.4" r="1.2"/><circle cx="25" cy="35.6" r="1.3"/><circle cx="9" cy="44" r="1.1"/><circle cx="30" cy="40.6" r="1.2"/></g>
+<g fill="#0f4a1e" opacity=".45"><circle cx="16" cy="44.6" r="1.4"/><circle cx="27" cy="46" r="1.3"/><circle cx="33" cy="47" r="1.2"/><circle cx="21" cy="40.6" r="1.1"/></g>
+</g></svg>`;
+}
 
 const RUN_MS = 2400; // durée d'un saut à l'écran
 const FALL_MS = 2800; // durée d'une chute
@@ -553,7 +571,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     for (let j = 1; j <= total; j++) {
       const hd = el('i', `hurdle ${j <= l.pos ? 'passed' : ''}`);
       hd.style.setProperty('--j', j - 0.5);
-      hd.innerHTML = hurdleSvg;
+      hd.innerHTML = hurdleSvg();
       const num = el('b', 'num', j);
       hd.append(num);
       hurdles.push(hd);
@@ -563,7 +581,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     finish.style.setProperty('--j', total + 0.42);
     world.append(finish);
     const runner = el('div', 'runner');
-    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name });
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14 }); // très nombreux : sans le filtre de lumière
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
     tag.append(el('b', '', l.name), el('span', '', ` ${l.look ? l.look.horse : ''} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
@@ -713,6 +731,7 @@ const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'
 
 /* Le peloton pendant la question : tous les chevaux galopent, chacun à sa place dans la course,
    sans aucune haie (la suivante n'apparaît qu'à la correction). */
+const PELOTON_LITE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
   const key = JSON.stringify([total, lanes.map((l) => [l.name, l.look, l.pos, l.reversed]), [...FACES.keys()]]);
   if (box.dataset.key === key) return;
@@ -738,7 +757,8 @@ function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
     wrap.style.setProperty('--row', k % 3);
     wrap.style.zIndex = 10 + (k % 3);
     const runner = el('div', `runner run ${l.reversed ? 'reverse' : ''}`);
-    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, mood: 'joie' });
+    // Peloton : sans le filtre de lumière quand il y a beaucoup de chevaux ou sur téléphone, pour rester fluide
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, mood: 'joie', lite: PELOTON_LITE || lanes.length > 10 });
     runner.style.animationDelay = `${-(i * 0.07)}s`;
     const tag = el('span', 'pel-tag');
     tag.append(el('b', '', l.name), el('small', '', `${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
