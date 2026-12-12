@@ -19,40 +19,140 @@ const HORSES = [
   { id: 'fripon', name: 'Fripon', coat: '#86522f', mane: '#86522f', silk: '#a3e635', cap: '#7c3aed' },
 ];
 
+/* Tenue du jockey choisie sur le téléphone */
+const SILKS = ['#e5232b', '#f97316', '#facc15', '#22c55e', '#0ea5a4', '#60a5fa', '#2f6fff', '#0a0c62', '#8e44ad', '#ff7ab6', '#ffffff', '#1a1a1a'];
+const COATS = [
+  { id: '#a0522d', mane: '#3b1d0c' }, { id: '#6b3b1f', mane: '#1a0f08' }, { id: '#2b2421', mane: '#120e0c' },
+  { id: '#d9a85a', mane: '#fbf1d6' }, { id: '#b9bec6', mane: '#6d727a' }, { id: '#eeeae2', mane: '#b9b2a6' },
+];
+const MOTIFS = ['unie', 'rayures', 'pois', 'multicolore'];
+const MOTIF_NAMES = { unie: 'Unie', rayures: 'Rayures', pois: 'Pois', multicolore: 'Multi' };
+const SKINS = ['#f1c7a3', '#e0ac85', '#c68c62', '#8d5a3b', '#f6d5b8'];
+const HAIRS = ['#2b1a0e', '#5a3a1e', '#c2462b', '#e0b44c', '#111111', '#8a8a8a'];
+const GENERIC_FIT = [50, 6, 42, 45];
+
+let svgUid = 0;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hashOf = (t) => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+// Motif de la casaque (et du casque) : uni, rayures, pois ou multicolore
+function motifDef(id, look, size) {
+  const { c1, c2, motif } = look;
+  const s = size;
+  const h = s / 2;
+  if (motif === 'rayures') return `<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${c1}"/><rect width="${h}" height="${s}" fill="${c2}"/></pattern>`;
+  if (motif === 'pois') return `<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${c1}"/><circle cx="${h}" cy="${h}" r="${s * 0.27}" fill="${c2}"/></pattern>`;
+  if (motif === 'multicolore') {
+    const extra = [c1, c2].includes('#facc15') ? '#ff7ab6' : '#facc15';
+    const extra2 = [c1, c2].includes('#22c55e') ? '#60a5fa' : '#22c55e';
+    return `<pattern id="${id}" width="${2 * s}" height="${2 * s}" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">${[c1, c2, extra, extra2].map((c, k) => `<rect x="${k * h}" width="${h}" height="${2 * s}" fill="${c}"/>`).join('')}</pattern>`;
+  }
+  return '';
+}
+const paint = (id, look) => (look.motif === 'unie' || !MOTIFS.includes(look.motif) ? look.c1 : `url(#${id})`);
+
+// Casque de jockey posé sur la tête : fit = [centre, haut du crâne, bas du casque, demi-largeur], en unités du visage
+function capSvg(fit, fill, c2) {
+  const [cx, top, by, hw] = fit || GENERIC_FIT;
+  const ty = top - 6;
+  const side = ty + (by - ty) * 0.4;
+  return `<path d="M${cx - hw} ${by} C${cx - hw} ${side} ${cx - hw * 0.62} ${ty} ${cx} ${ty} C${cx + hw * 0.62} ${ty} ${cx + hw} ${side} ${cx + hw} ${by}Z" fill="${fill}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/>`
+    + `<ellipse cx="${cx}" cy="${by}" rx="${hw * 1.03}" ry="6" fill="${c2}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="${cx}" cy="${ty + 3}" r="4.5" fill="${c2}"/>`;
+}
+
+// Visage dessiné, pour un joueur qui n'a pas (encore) de caricature
+function genericFace(seed, sad) {
+  const n = hashOf(seed);
+  const skin = SKINS[n % SKINS.length];
+  const hair = HAIRS[(n >> 3) % HAIRS.length];
+  const mouth = sad ? '<path d="M34 110 Q50 98 66 110" stroke="#7a2b2b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70 80 q-3 8 0 12 q3 -4 0 -12" fill="#8fd3ff"/>'
+    : '<path d="M32 102 Q50 118 68 102" stroke="#7a2b2b" stroke-width="4" fill="#fff" stroke-linecap="round"/>';
+  const brows = sad ? 'M24 58 Q34 62 44 56 M56 56 Q66 62 76 58' : 'M24 60 Q34 54 44 60 M56 60 Q66 54 76 60';
+  return `<circle cx="9" cy="72" r="10" fill="${skin}"/><circle cx="91" cy="72" r="10" fill="${skin}"/><ellipse cx="50" cy="70" rx="41" ry="55" fill="${skin}"/>`
+    + `<path d="M8 66 Q4 8 50 6 Q96 8 92 66 Q86 32 50 30 Q16 32 8 66Z" fill="${hair}"/><path d="${brows}" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    + '<ellipse cx="34" cy="72" rx="7" ry="6" fill="#fff"/><ellipse cx="66" cy="72" rx="7" ry="6" fill="#fff"/><circle cx="35" cy="73" r="3.6" fill="#2b1a0e"/><circle cx="65" cy="73" r="3.6" fill="#2b1a0e"/>'
+    + `<path d="M50 76 Q44 92 52 94" stroke="rgba(0,0,0,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>${mouth}`;
+}
+
+/* Le visage, dans un repère de 100 × 128 (le menton en bas). f = { url, sad, fit, fitT } ou null.
+   mood : 'joie', 'triste', ou 'deux' (les deux, la feuille de style montre le bon selon la chute). */
+function faceInner(look, f, { cap = true, mood = 'joie', seed = '', capFill = '#999', c2 = '#fff' } = {}) {
+  const one = (sad) => {
+    const url = f && (sad && f.sad ? f.sad : f.url);
+    const fit = f ? (sad && f.sad ? f.fitT || f.fit : f.fit) : GENERIC_FIT;
+    const pic = url ? `<image href="${esc(url)}" x="-14" y="0" width="128" height="128" preserveAspectRatio="xMidYMax meet"/>` : genericFace(seed, sad);
+    return pic + (cap ? capSvg(fit, capFill, c2) : '');
+  };
+  if (mood === 'deux') return `<g class="fj">${one(false)}</g><g class="ft">${one(true)}</g>`;
+  return one(mood === 'triste');
+}
+
+// Petite tête ronde : classement, votes, podium…
+function faceSvg(look, f, { cap = false, mood = 'joie', seed = '' } = {}) {
+  const id = `fm${++svgUid}`;
+  const L = look || { c1: '#999', c2: '#fff', motif: 'unie' };
+  return `<svg class="face-svg" viewBox="-16 -18 132 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${cap ? motifDef(id, L, 16) : ''}</defs>${faceInner(L, f, { cap, mood, seed, capFill: paint(id, L), c2: L.c2 })}</svg>`;
+}
+
 /* Cheval et jockey vus de profil, tournés vers la droite.
-   Les jambes sont des groupes animés (galop, saut) depuis la feuille de style. */
-function horseSvg(h, { rider = true } = {}) {
-  const dark = shade(h.coat, -0.28);
+   pose 'course' : à cheval, les jambes sont des groupes animés (galop, saut) depuis la feuille de style ;
+   pose 'debout' : le jockey debout sur le dos de son cheval (paddock, podium, téléphone). */
+function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '', mood = 'deux' } = {}) {
+  const L = look || { coat: COATS[0].id, c1: '#e5232b', c2: '#ffffff', motif: 'unie' };
+  const coat = COATS.find((c) => c.id === L.coat) || COATS[0];
+  const dark = shade(coat.id, -0.28);
+  const uid = ++svgUid;
+  const body = `b${uid}`;
+  const capId = `c${uid}`;
+  const silk = paint(body, L);
   const leg = (cls, x, y, d, color) => `<g class="leg ${cls}" style="transform-origin:${x}px ${y}px"><path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${hoof(d)}" stroke="#1a1410" stroke-width="7" stroke-linecap="round"/></g>`;
   const front = 'M92 50 L95 70 L93 87';
   const back = 'M44 50 L38 68 L44 87';
-  const jockey = rider ? `
+  const standing = pose === 'debout';
+  const head = (x, chin, w) => {
+    const h = w * 1.42;
+    return `<svg class="jface" x="${x - w / 2}" y="${chin - h}" width="${w}" height="${h}" viewBox="0 -14 100 142" overflow="visible">${faceInner(L, face, { cap: true, mood: standing ? (mood === 'triste' ? 'triste' : 'joie') : mood, seed, capFill: paint(capId, L), c2: L.c2 })}</svg>`;
+  };
+  let jockey = '';
+  if (rider && !standing) {
+    jockey = `
   <g class="jockey">
-    <path d="M70 31 C70 26 80 25 82 30 L80 34 Z" fill="#1a1410"/>
     <path d="M73 27 L80 37 L86 40" fill="none" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M84 39 L90 41" stroke="#1a1410" stroke-width="6.5" stroke-linecap="round"/>
-    <ellipse cx="78" cy="19" rx="11" ry="7" transform="rotate(-22 78 19)" fill="${h.silk}"/>
-    <path d="M70 21 C74 15 80 12 86 12" fill="none" stroke="${shade(h.silk, -0.25)}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-    <path d="M83 18 L99 23" stroke="${h.silk}" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="100" cy="24" r="2.6" fill="#f1c7a0"/>
+    <ellipse cx="78" cy="19" rx="11.5" ry="7.5" transform="rotate(-22 78 19)" fill="${silk}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>
+    <path d="M83 18 L99 23" stroke="${silk}" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="100" cy="24" r="2.8" fill="#fff"/>
     <path d="M100 24 L122 27" stroke="#1a1410" stroke-width="1" opacity=".7"/>
-    <circle cx="90" cy="9" r="5.4" fill="#f1c7a0"/>
-    <path d="M84.4 8.5 A5.8 5.8 0 0 1 95.8 7.6 L99 8.6 L95.4 9.6 Z" fill="${h.cap}"/>
-  </g>` : '';
-  return `<svg class="horse-svg" viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${head(90, 15.5, 37)}
+  </g>`;
+  } else if (rider) {
+    jockey = `
+  <g class="jockey">
+    <rect x="55.5" y="9" width="5" height="18" rx="2" fill="#f4f1ea"/><rect x="63" y="9" width="5" height="18" rx="2" fill="#f4f1ea"/>
+    <rect x="55" y="22" width="6" height="11" rx="2" fill="#1a1410"/><rect x="62.5" y="22" width="6" height="11" rx="2" fill="#1a1410"/>
+    <path d="M56 -6 L45 -22" stroke="${silk}" stroke-width="5" stroke-linecap="round"/><circle cx="44.5" cy="-23" r="3" fill="#fff"/>
+    <path d="M67.5 -6 L75 4 L69 10" stroke="${silk}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="53.5" y="-10" width="16.5" height="24" rx="6" fill="${silk}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>
+    ${head(61.8, -7, 36)}
+  </g>`;
+  }
+  const vb = standing ? '0 -60 140 156' : '0 0 140 96';
+  return `<svg class="horse-svg ${standing ? 'standing' : ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>${motifDef(body, L, 4)}${motifDef(capId, L, 16)}</defs>
   ${leg('far front', 92, 50, front, dark)}
   ${leg('far back', 44, 50, back, dark)}
-  <path d="M38 42 C26 42 18 54 15 70 C23 61 30 55 38 51 Z" fill="${h.mane}"/>
-  <path d="M34 44 C34 32 50 28 66 29 C80 30 92 30 96 38 C99 46 93 55 80 56 C64 58 46 58 38 54 C34 52 34 48 34 44 Z" fill="${h.coat}"/>
-  <path d="M86 36 C90 25 96 15 104 9 L113 14 C108 22 103 33 99 46 Z" fill="${h.coat}"/>
-  <path d="M103 7 C110 3 117 6 120 12 L128 25 C130 30 126 33 121 31 L112 24 C107 20 103 14 103 7 Z" fill="${h.coat}"/>
-  <path d="M106 8 L108 0 L111.5 7 Z" fill="${h.coat}"/>
-  <path d="M103 8 C96 14 91 23 87 34" fill="none" stroke="${h.mane}" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 42 C26 42 18 54 15 70 C23 61 30 55 38 51 Z" fill="${coat.mane}"/>
+  <path d="M34 44 C34 32 50 28 66 29 C80 30 92 30 96 38 C99 46 93 55 80 56 C64 58 46 58 38 54 C34 52 34 48 34 44 Z" fill="${coat.id}"/>
+  <path d="M86 36 C90 25 96 15 104 9 L113 14 C108 22 103 33 99 46 Z" fill="${coat.id}"/>
+  <path d="M103 7 C110 3 117 6 120 12 L128 25 C130 30 126 33 121 31 L112 24 C107 20 103 14 103 7 Z" fill="${coat.id}"/>
+  <path d="M106 8 L108 0 L111.5 7 Z" fill="${coat.id}"/>
+  <path d="M103 8 C96 14 91 23 87 34" fill="none" stroke="${coat.mane}" stroke-width="5.5" stroke-linecap="round"/>
   <circle cx="114" cy="13" r="1.5" fill="#120c08"/>
   <path d="M40 40 C52 34 70 33 86 37" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".18"/>
-  <rect x="54" y="33" width="15" height="12" rx="2" fill="${h.silk}" opacity=".95"/>
-  ${leg('near front', 90, 50, front, h.coat)}
-  ${leg('near back', 46, 50, back, h.coat)}
+  <rect x="53" y="32" width="17" height="13" rx="2" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width=".5"/>
+  <rect x="53" y="32" width="17" height="3.4" rx="1.5" fill="${silk}"/>
+  ${leg('near front', 90, 50, front, coat.id)}
+  ${leg('near back', 46, 50, back, coat.id)}
   ${jockey}
 </svg>`;
 }
@@ -70,4 +170,4 @@ function shade(hex, k) {
   return `#${[n >> 16, (n >> 8) & 255, n & 255].map(f).map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
-if (typeof module !== 'undefined') module.exports = { HORSES };
+if (typeof module !== 'undefined') module.exports = { HORSES, SILKS, COATS, MOTIFS };

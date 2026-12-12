@@ -94,6 +94,8 @@ const send = connect({
 function render(s) {
   const fresh = s.phase !== lastPhase || s.index !== lastIndex;
   state = s;
+  setFaces(s);
+  syncFaces(s);
   if (fresh) show(s.phase);
   document.querySelectorAll('.code-text').forEach((n) => { n.textContent = s.code; });
   document.body.classList.toggle('paused', s.paused);
@@ -111,44 +113,108 @@ function render(s) {
   lastIndex = s.index;
 }
 
+/* ---------- Accueil en trois étapes : le jeu, les réglages, le paddock ---------- */
+const STEPS = ['jeu', 'reglages', 'paddock'];
+let step = sessionStorage.getItem('carre-etape') || 'jeu';
+function goStep(name) {
+  step = STEPS.includes(name) ? name : 'jeu';
+  sessionStorage.setItem('carre-etape', step);
+  if (state && state.phase === 'lobby') renderLobby(state);
+  const first = document.querySelector(`[data-step="${step}"] button, [data-step="${step}"] input`);
+  if (first) first.focus({ preventScroll: true });
+}
+document.querySelectorAll('[data-goto]').forEach((b) => { b.onclick = () => goStep(b.dataset.goto); });
+document.querySelectorAll('.game-card').forEach((b) => {
+  b.onclick = () => {
+    const mode = b.dataset.mode;
+    local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), mode });
+    send({ t: 'settings', mode });
+    goStep('reglages');
+  };
+});
+$('#gc-horse').innerHTML = horseSvg({ coat: '#a0522d', c1: '#e5232b', c2: '#ffffff', motif: 'rayures' }, { seed: 'Grand Prix', mood: 'joie' });
+
+const COUNTS = [5, 10, 15, 20, 25, 30, 40, 50];
+function stepCount(dir) {
+  const i = COUNTS.indexOf(state.settings.count);
+  const count = COUNTS[Math.max(0, Math.min(COUNTS.length - 1, i + dir))];
+  local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), count });
+  send({ t: 'settings', count });
+}
+$('#count-less').onclick = () => stepCount(-1);
+$('#count-more').onclick = () => stepCount(1);
+
 function renderLobby(s) {
+  const race = isRace(s);
+  // Un joueur est déjà là : on n'est plus à l'étape du choix du jeu… sauf si l'animateur y retourne lui-même
+  document.querySelectorAll('[data-step]').forEach((n) => { n.hidden = n.dataset.step !== step; });
+  document.querySelectorAll('[data-step-chip]').forEach((n) => n.classList.toggle('on', n.dataset.stepChip === step));
+  document.body.classList.toggle('choosing', step === 'jeu');
+  document.body.classList.toggle('course', race && step !== 'jeu');
   const qr = `/qr/${s.code}`;
   if ($('#qr').getAttribute('src') !== qr) $('#qr').src = qr;
   $('#join-host').textContent = new URL(s.joinUrl).host;
   if (s.catalogue) renderThemes(s.catalogue, s.settings);
-  $(`[name="level"][value="${s.settings.level}"]`).checked = true;
-  const { count, imageMode, jokers, jokerScope, autoNext, themes, mode, bonus } = s.settings;
+  const setup = $('.step-reglages');
+  setup.querySelectorAll('[data-setting]').forEach((i) => {
+    const v = s.settings[i.name];
+    if (i.type === 'checkbox') i.checked = !!v;
+    else i.checked = String(i.value) === String(v);
+  });
+  const { count, imageMode, jokers, jokerScope, autoNext, themes, bonus } = s.settings;
   const chosen = (s.catalogue || []).filter((t) => themes.includes(t.id));
   const counts = [0, 1, 2].map((k) => chosen.reduce((a, t) => a + t.counts[k], 0));
   const available = counts.reduce((a, b) => a + b, 0) || count;
-  const race = mode === 'course';
-  $(`[name="mode"][value="${mode}"]`).checked = true;
   // Le choix du niveau n'a pas de sens pour un quiz unique à questions dans l'ordre, ou sans niveaux
   $('#level-field').hidden = !chosen.length || (chosen.length === 1 && chosen[0].ordered) || counts.filter(Boolean).length < 2;
   document.querySelectorAll('[name="level"]').forEach((i) => {
     i.nextElementSibling.dataset.count = `${counts[i.value - 1]} questions`;
   });
-  $('.title-bar span').textContent = race ? 'Le Grand Prix' : 'Carré Drapeau';
+  document.querySelectorAll('.only-race').forEach((n) => { n.hidden = !race; });
+  document.querySelectorAll('.only-classic').forEach((n) => { n.hidden = race; });
+  $('#setup-title').textContent = race ? 'Le Grand Prix · réglages' : 'Qui veut gagner des millions · réglages';
+  $('#themes-note').textContent = chosen.length > 1 ? `${chosen.length} thèmes cochés : les joueurs votent entre 4 thèmes avant chaque ${race ? 'haie' : 'question'}.` : 'Un seul thème : pas de vote.';
+  $('#count-label').textContent = race ? 'Nombre de haies' : 'Nombre de questions';
+  $('#count-value').textContent = count;
+  $('#go-paddock').textContent = race ? 'Ouvrir le paddock' : 'Ouvrir le plateau';
+  $('#paddock-title').textContent = race ? 'Le paddock' : 'Le plateau';
+  $('#runners-title').textContent = race ? 'Les partants' : 'Les candidats';
+  $('#scan-text').textContent = race ? 'Scanne pour courir' : 'Scanne pour jouer';
+  $('#start').textContent = race ? 'Ouvrir les stalles de départ' : 'Lancer la partie';
   $('#problems').hidden = !(s.problems && s.problems.length);
+  const BONUS = { classique: 'bonus classiques', explosif: 'bonus explosifs', aucun: 'sans bonus' };
   $('#summary').textContent = [
-    race ? `course de ${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
+    LEVEL_NAMES[s.settings.level],
+    race ? `${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
     chosen.length > 1 ? `${chosen.length} thèmes au vote` : chosen[0]?.name || '',
-    imageMode === 'progressif' ? 'images dévoilées petit à petit' : 'images affichées d’un coup',
-    race ? (bonus ? 'bonus de course' : 'sans bonus') : jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
-    autoNext ? 'enchaînement automatique' : 'question suivante au clic',
+    imageMode === 'progressif' ? 'images petit à petit' : 'images d’un coup',
+    race ? BONUS[bonus] : jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
+    autoNext ? 'enchaînement automatique' : 'suite au clic',
   ].join(' · ');
   const n = s.players.length;
   $('#start').disabled = !n;
-  $('#lobby-count').textContent = n ? `${n} ${n > 1 ? 'joueurs connectés' : 'joueur connecté'}` : 'En attente du premier joueur…';
-  $('#pupils').replaceChildren(...s.players.map((p) => {
-    const li = el('li', p.online ? '' : 'away');
-    const kick = el('button', 'kick', '×');
-    kick.type = 'button';
-    kick.setAttribute('aria-label', `Retirer ${p.name}`);
-    kick.onclick = () => send({ t: 'kick', id: p.id });
-    li.append(face(p, isRace(s)), el('span', 'name', p.name), kick);
-    return li;
-  }));
+  $('#lobby-count').textContent = n ? `${n} ${race ? (n > 1 ? 'jockeys inscrits' : 'jockey inscrit') : n > 1 ? 'joueurs connectés' : 'joueur connecté'}` : 'En attente du premier joueur…';
+  $('#pupils').classList.toggle('jockeys', race);
+  const key = JSON.stringify([race, s.players.map((p) => [p.id, p.name, p.online, p.look]), [...FACES.keys()]]);
+  if ($('#pupils').dataset.key !== key) {
+    $('#pupils').dataset.key = key;
+    $('#pupils').replaceChildren(...s.players.map((p) => {
+      const li = el('li', p.online ? '' : 'away');
+      const kick = el('button', 'kick', '×');
+      kick.type = 'button';
+      kick.setAttribute('aria-label', `Retirer ${p.name}`);
+      kick.onclick = () => send({ t: 'kick', id: p.id });
+      if (race) {
+        const plate = el('span', 'plate');
+        plate.append(el('b', '', p.name), el('small', '', `sur ${p.look.horse}`));
+        li.append(standingJockey(p), plate, kick);
+      } else {
+        li.append(face(p, false), el('span', 'name', p.name), kick);
+      }
+      return li;
+    }));
+  }
+  renderFacePanel(s);
 }
 
 let themesKey = '';
@@ -245,10 +311,12 @@ function renderVote(s, fresh) {
 $('#close-vote').onclick = () => send({ t: 'skip' });
 
 function rankLine(p, mark) {
-  const li = el('li', `rk ${p.online ? '' : 'away'}`);
+  const waiting = ['question', 'countdown', 'locked'].includes(state.phase);
+  const li = el('li', `rk ${p.online ? '' : 'away'} ${waiting ? (p.answered ? 'done' : 'todo') : ''}`);
   li.dataset.key = p.id;
   const ranked = p.score || state.phase === 'reveal' || state.phase === 'end';
-  li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state)), el('span', 'name', p.name));
+  const fell = isRace(state) && state.phase === 'reveal' && (p.jump === 'faute' || p.jump === 'geante');
+  li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
   // Course : le bonus en poche et le bouclier, visibles de tous comme dans un jeu de course
   if (isRace(state) && (p.item || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${p.item ? ITEM_ICONS[p.item] || '' : ''}`));
   li.append(mark);
@@ -266,7 +334,7 @@ function renderGame(s) {
   if (showRace) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, horse: p.horse, pos: p.pos, jump: p.jump, adv: p.adv }));
+    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, jump: p.jump, adv: p.adv }));
     $('.race-events').replaceChildren(...(s.events || []).slice(-4).map((t) => el('li', '', t)));
     renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
   }
@@ -320,12 +388,13 @@ function renderGame(s) {
 
 function renderEnd(s, fresh) {
   const race = isRace(s);
-  $('.podium-wrap h1').textContent = race ? 'L’arrivée de la course !' : 'Bravo à nos champions !';
+  $('.podium-wrap h1').textContent = race ? 'Photo d’arrivée' : 'Bravo à nos champions !';
+  $('#photo-date').textContent = `${race ? 'Le Grand Prix' : 'Qui veut gagner des millions'} · ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
   $('#podium').replaceChildren(...s.players.slice(0, 3).map((p, i) => {
     const li = el('li', `pod p${i + 1}`);
     const st = el('div', 'st', p.rank);
     const detail = race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'} · ${points(p.score)}` : points(p.score);
-    li.append(face(p, race), el('span', 'tn', p.name), el('span', 'tp', detail), st);
+    li.append(race ? standingJockey(p) : face(p, false), el('span', 'tn', race ? `${p.name} · ${p.look.horse}` : p.name), el('span', 'tp', detail), st);
     if (race) li.classList.add('horse-pod');
     return li;
   }));
@@ -406,7 +475,8 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Enter' && !$('#next').disabled) $('#next').click();
 });
-$('#again').onclick = () => send({ t: 'lobby' });
+$('#again').onclick = () => { goStep('paddock'); send({ t: 'lobby' }); };
+$('#photo').onclick = () => downloadPhoto(state);
 
 // « Terminer » demande un second clic, pour éviter d'arrêter la partie par accident.
 let stopTimer = null;
@@ -420,3 +490,277 @@ $('#stop').onclick = () => {
   b.textContent = 'Cliquer encore pour terminer';
   stopTimer = setTimeout(() => { stopTimer = null; b.textContent = 'Terminer'; }, 3000);
 };
+
+/* ---------- Les visages des joueurs ----------
+   Ajoutés depuis ce PC, détourés et mesurés ici, gardés dans le navigateur (IndexedDB)
+   et renvoyés au serveur à chaque nouvelle salle. */
+const faceDB = (() => {
+  let db = null;
+  const open = () => db || (db = new Promise((ok, ko) => {
+    const req = indexedDB.open('carre-visages', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('faces', { keyPath: 'id' });
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => ko(req.error);
+  }));
+  const run = (mode, fn) => open().then((d) => new Promise((ok, ko) => {
+    const tx = d.transaction('faces', mode);
+    const out = fn(tx.objectStore('faces'));
+    tx.oncomplete = () => ok(out && out.result);
+    tx.onerror = () => ko(tx.error);
+  }));
+  return {
+    all: () => run('readonly', (st) => st.getAll()),
+    put: (f) => run('readwrite', (st) => st.put(f)),
+    del: (id) => run('readwrite', (st) => st.delete(id)),
+  };
+})();
+let localFaces = [];
+const sentFaces = new Set();
+faceDB.all().then((list) => {
+  localFaces = (list || []).sort((a, b) => a.added - b.added);
+  if (state) { syncFaces(state); renderFacePanel(state); }
+}).catch(() => { $('#face-msg').textContent = 'Ce navigateur ne peut pas garder les visages : ils seront à rajouter la prochaine fois.'; });
+
+const facePayload = (f) => ({ t: 'face', id: f.id, name: f.name, joie: f.joie, triste: f.triste || null, fit: f.fit, fitT: f.fitT || null });
+// Le serveur n'a pas encore ce visage (nouvelle salle, redémarrage) : on le lui renvoie
+function syncFaces(s) {
+  const there = new Set((s.faces || []).map((f) => f.id));
+  for (const f of localFaces) {
+    if (there.has(f.id) || sentFaces.has(f.id)) continue;
+    sentFaces.add(f.id);
+    send(facePayload(f));
+  }
+}
+
+// Charge une image, la réduit, retire un fond blanc uni et la recadre au plus près
+function loadImage(file) {
+  return new Promise((ok, ko) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ko(new Error('image illisible'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function prepareFace(file) {
+  const img = await loadImage(file);
+  const k = Math.min(1, 520 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * k));
+  const h = Math.max(1, Math.round(img.naturalHeight * k));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0, w, h);
+  URL.revokeObjectURL(img.src);
+  const data = g.getImageData(0, 0, w, h);
+  const px = data.data;
+  const at = (x, y) => (y * w + x) * 4;
+  // Déjà détourée (bords transparents) ? Sinon on retire le fond clair qui touche les bords.
+  let clear = 0;
+  for (let x = 0; x < w; x++) clear += px[at(x, 0) + 3] < 40 ? 1 : 0;
+  if (clear < w * 0.5) {
+    const light = (i) => px[i + 3] > 0 && px[i] > 225 && px[i + 1] > 225 && px[i + 2] > 225;
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+    for (let x = 0; x < w; x++) stack.push(x, 0, x, h - 1);
+    for (let y = 0; y < h; y++) stack.push(0, y, w - 1, y);
+    while (stack.length) {
+      const y = stack.pop();
+      const x = stack.pop();
+      if (x < 0 || y < 0 || x >= w || y >= h || seen[y * w + x]) continue;
+      seen[y * w + x] = 1;
+      const i = at(x, y);
+      if (!light(i)) continue;
+      px[i + 3] = 0;
+      stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+    }
+    g.putImageData(data, 0, 0);
+  }
+  // Recadrage sur ce qui reste visible
+  let x0 = w; let y0 = h; let x1 = -1; let y1 = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (px[at(x, y) + 3] > 40) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < 0) throw new Error('image vide');
+  const cw = x1 - x0 + 1;
+  const ch = y1 - y0 + 1;
+  const out = document.createElement('canvas');
+  out.width = cw;
+  out.height = ch;
+  out.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
+  // Mesure de la tête pour ajuster le casque : la tête est dessinée dans un repère de 128 × 128 (menton en bas)
+  const s = Math.min(128 / cw, 128 / ch);
+  const ox = -14 + (128 - cw * s) / 2;
+  const oy = 128 - ch * s;
+  const row = Math.round(ch * 0.22);
+  let l = cw; let rr = 0;
+  for (let x = 0; x < cw; x++) {
+    if (px[at(x + x0, row + y0) + 3] > 128) {
+      if (x < l) l = x;
+      rr = x;
+    }
+  }
+  if (rr <= l) { l = 0; rr = cw - 1; }
+  const fit = [ox + ((l + rr) / 2) * s, oy, oy + row * s + 4, ((rr - l) / 2) * s + 4];
+  let url = out.toDataURL('image/webp', 0.9);
+  if (!url.startsWith('data:image/webp')) url = out.toDataURL('image/png');
+  return { url, fit };
+}
+
+// « Coline triste.png » va avec « Coline.png »
+function faceName(file) {
+  const base = file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim();
+  const sad = /\s*(triste|pleure|sad)$/i.test(base);
+  const name = base.replace(/\s*(triste|pleure|sad|joie|sourire|content|heureux|happy)$/i, '').trim() || 'Visage';
+  return { name: name.charAt(0).toUpperCase() + name.slice(1), sad };
+}
+const faceKey = (n) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+async function addFaceFiles(files) {
+  const list = [...files].filter((f) => /^image\//.test(f.type));
+  if (!list.length) return;
+  const msg = $('#face-msg');
+  msg.textContent = `Préparation de ${list.length} ${list.length > 1 ? 'images' : 'image'}…`;
+  // Les visages joyeux d'abord, pour que les tristes trouvent leur paire
+  list.sort((a, b) => faceName(a).sad - faceName(b).sad);
+  let done = 0;
+  for (const file of list) {
+    try {
+      const { name, sad } = faceName(file);
+      const { url, fit } = await prepareFace(file);
+      let f = localFaces.find((x) => faceKey(x.name) === faceKey(name));
+      if (!f) {
+        f = { id: Math.random().toString(36).slice(2, 12) + Date.now().toString(36), name, added: Date.now() };
+        localFaces.push(f);
+      }
+      if (sad && f.joie) Object.assign(f, { triste: url, fitT: fit });
+      else if (sad) Object.assign(f, { joie: url, fit });
+      else Object.assign(f, { joie: url, fit });
+      await faceDB.put(f).catch(() => {});
+      send(facePayload(f));
+      done++;
+    } catch {
+      msg.textContent = `« ${file.name} » n’a pas pu être lue.`;
+    }
+  }
+  if (done) msg.textContent = `${done} ${done > 1 ? 'images ajoutées' : 'image ajoutée'}.`;
+  if (state) renderFacePanel(state);
+}
+$('#face-file').onchange = (e) => { addFaceFiles(e.target.files); e.target.value = ''; };
+const panel = $('#faces-panel');
+panel.addEventListener('dragover', (e) => { e.preventDefault(); panel.classList.add('drop'); });
+panel.addEventListener('dragleave', () => panel.classList.remove('drop'));
+panel.addEventListener('drop', (e) => {
+  e.preventDefault();
+  panel.classList.remove('drop');
+  addFaceFiles(e.dataTransfer.files);
+});
+
+async function removeLocalFace(id) {
+  localFaces = localFaces.filter((f) => f.id !== id);
+  sentFaces.delete(id);
+  await faceDB.del(id).catch(() => {});
+  send({ t: 'faceDel', id });
+  renderFacePanel(state);
+}
+
+function renderFacePanel(s) {
+  const owners = new Map((s.faces || []).map((f) => [f.id, f.owner]));
+  const names = new Map(s.players.map((p) => [p.id, p.name]));
+  const key = JSON.stringify([localFaces.map((f) => [f.id, f.name, !!f.triste]), [...owners], [...names]]);
+  const grid = $('#face-grid');
+  if (grid.dataset.key === key) return;
+  grid.dataset.key = key;
+  grid.replaceChildren(...localFaces.map((f) => {
+    const li = el('li', `face-item ${owners.get(f.id) ? 'taken' : ''}`);
+    const pics = el('span', 'face-pics');
+    const a = el('img');
+    a.src = f.joie;
+    a.alt = '';
+    pics.append(a);
+    if (f.triste) {
+      const b = el('img', 'sad');
+      b.src = f.triste;
+      b.alt = '';
+      pics.append(b);
+    }
+    const who = owners.get(f.id);
+    const del = el('button', 'kick', '×');
+    del.type = 'button';
+    del.setAttribute('aria-label', `Retirer le visage ${f.name}`);
+    del.onclick = () => removeLocalFace(f.id);
+    li.append(pics, el('b', '', f.name), el('small', '', who ? `pris par ${names.get(who) || '…'}` : f.triste ? 'libre · joie et triste' : 'libre'), del);
+    return li;
+  }));
+  if (!localFaces.length) grid.append(el('li', 'face-empty', 'Aucun visage pour l’instant.'));
+}
+
+/* ---------- La photo du podium, à télécharger ---------- */
+async function asDataUrl(url) {
+  const blob = await (await fetch(url)).blob();
+  return new Promise((ok) => {
+    const rd = new FileReader();
+    rd.onload = () => ok(rd.result);
+    rd.readAsDataURL(blob);
+  });
+}
+const sized = (svg, x, y, w, h) => svg.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+
+async function downloadPhoto(s) {
+  const btn = $('#photo');
+  btn.disabled = true;
+  try {
+    const race = isRace(s);
+    const W = 1600;
+    const H = 1000;
+    const top = s.players.slice(0, 3);
+    const slots = [[1, 470, 195], [0, 800, 245], [2, 1130, 160]]; // [place, centre, hauteur de la marche]
+    const colors = ['linear', '#f6e3a3', '#e9eef2', '#efc29a'];
+    let art = '';
+    for (const [k, cx, hh] of slots) {
+      const p = top[k];
+      if (!p) continue;
+      const base = H - 80;
+      art += `<rect x="${cx - 150}" y="${base - hh}" width="300" height="${hh}" rx="10" fill="${colors[k + 1]}"/>`;
+      art += `<text x="${cx}" y="${base - hh + 70}" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#0d3b22">${k + 1}</text>`;
+      const label = race ? `${p.look.horse} · ${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : points(p.score);
+      art += `<text x="${cx}" y="${base - hh + 112}" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#0d3b22">${esc(p.name)}</text>`;
+            art += `<text x="${cx}" y="${base - hh + 146}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#2f4f3c">${esc(label)}</text>`;
+      const f = faceOf(p.look);
+      if (race) art += sized(horseSvg(p.look, { pose: 'debout', face: f, seed: p.name, mood: 'joie' }), cx - 215, base - hh - 474, 430, 480);
+      else if (f) art += sized(faceSvg(p.look, f, { seed: p.name }), cx - 160, base - hh - 360, 320, 360);
+      else art += `<text x="${cx}" y="${base - hh - 40}" text-anchor="middle" font-size="200">${esc(p.avatar)}</text>`;
+    }
+    const bg = race
+      ? '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f0"/><stop offset="1" stop-color="#e4f3fa"/></linearGradient></defs><rect width="1600" height="330" fill="url(#sky)"/><rect y="260" width="1600" height="70" fill="#cfcfcf"/><rect y="330" width="1600" height="670" fill="#2f8a4a"/><rect y="372" width="1600" height="12" fill="#fff"/><rect y="404" width="1600" height="6" fill="#fff"/>'
+      : '<defs><radialGradient id="tv" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#3448c8"/><stop offset="1" stop-color="#0a1250"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#tv)"/>';
+    const title = race ? 'Photo d’arrivée' : 'Les grands gagnants';
+    const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}`
+      + `<text x="800" y="105" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="84" fill="${race ? '#0d3b22' : '#ffd86b'}">${title}</text>${art}`
+      + `<rect y="${H - 80}" width="${W}" height="80" fill="#fbf7ec"/><text x="40" y="${H - 30}" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#333">${race ? 'Le Grand Prix' : 'Qui veut gagner des millions'} · Carré Drapeau</text><text x="${W - 40}" y="${H - 30}" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#333">${date}</text></svg>`;
+    // Les visages doivent être intégrés à l'image
+    const urls = [...new Set([...svg.matchAll(/href="(\/visage\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
+    for (const u of urls) svg = svg.split(esc(u)).join(await asDataUrl(u));
+    const img = await loadImage(new Blob([svg], { type: 'image/svg+xml' }));
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    c.getContext('2d').drawImage(img, 0, 0);
+    const a = el('a');
+    a.download = race ? 'photo-arrivee-grand-prix.png' : 'photo-podium.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+  } catch {
+    btn.textContent = 'Photo impossible, réessaie';
+  } finally {
+    btn.disabled = false;
+  }
+}

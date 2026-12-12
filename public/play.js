@@ -45,27 +45,74 @@ const send = connect({
   },
 });
 
-/* Écurie : choix du cheval avant le départ */
-let stableKey = '';
-function renderStable(s) {
-  const race = isRace(s);
-  $('#stable').hidden = !race || !s.stable;
-  if (!race || !s.stable) return;
-  const key = JSON.stringify([s.stable, s.me.horse, s.stableFull]);
-  if (key === stableKey) return;
-  stableKey = key;
-  $('#stable-grid').replaceChildren(...s.stable.map(({ id, rider }) => {
-    const h = HORSE_BY_ID.get(id);
-    const b = el('button', `stall ${id === s.me.horse ? 'mine' : ''}`);
+/* Avant le départ : son visage, et en course son cheval et sa tenue */
+let lookKey = '';
+const COLOR_NAMES = { '#e5232b': 'rouge', '#f97316': 'orange', '#facc15': 'jaune', '#22c55e': 'vert', '#0ea5a4': 'turquoise', '#60a5fa': 'bleu ciel', '#2f6fff': 'bleu', '#0a0c62': 'bleu marine', '#8e44ad': 'violet', '#ff7ab6': 'rose', '#ffffff': 'blanc', '#1a1a1a': 'noir' };
+const COAT_NAMES = { '#a0522d': 'alezan', '#6b3b1f': 'bai brun', '#2b2421': 'noir', '#d9a85a': 'palomino', '#b9bec6': 'gris', '#eeeae2': 'blanc' };
+const sendLook = (change) => send({ t: 'look', ...change });
+let nameTimer = null;
+$('#horse-name').addEventListener('input', (e) => {
+  clearTimeout(nameTimer);
+  nameTimer = setTimeout(() => sendLook({ horse: e.target.value }), 500);
+});
+$('#horse-name').addEventListener('change', (e) => { clearTimeout(nameTimer); sendLook({ horse: e.target.value }); });
+
+function swatches(box, list, current, field, names) {
+  box.replaceChildren(...list.map((c) => {
+    const b = el('button', `sw ${c === current ? 'on' : ''}`);
     b.type = 'button';
-    b.disabled = !!rider && !s.stableFull;
-    b.setAttribute('aria-pressed', id === s.me.horse);
-    const pic = el('span', 'pic');
-    pic.innerHTML = horseSvg(h);
-    b.append(pic, el('b', '', h.name), el('small', '', rider ? `pris par ${rider}` : id === s.me.horse ? 'ton cheval' : 'libre'));
-    b.onclick = () => send({ t: 'horse', id });
+    b.style.background = c;
+    b.setAttribute('aria-label', names[c] || c);
+    b.setAttribute('aria-pressed', c === current);
+    b.onclick = () => sendLook({ [field]: c });
     return b;
   }));
+}
+
+function renderLook(s) {
+  const race = isRace(s);
+  const me = s.me;
+  const L = me.look;
+  const faces = s.faces || [];
+  $('#look').hidden = !race && !faces.length;
+  document.querySelectorAll('#look .only-race').forEach((n) => { n.hidden = !race; });
+  const key = JSON.stringify([race, L, faces.map((f) => [f.id, f.owner, f.v])]);
+  if (key === lookKey) return;
+  lookKey = key;
+  const pic = standingJockey(me);
+  pic.id = 'look-jockey';
+  pic.classList.add('look-jockey');
+  $('#look-jockey').replaceWith(pic);
+  $('#look-name').textContent = me.name;
+  $('#look-horse').textContent = `sur ${L.horse}`;
+  if (document.activeElement !== $('#horse-name')) $('#horse-name').value = L.horse;
+  $('#face-lbl').hidden = !faces.length;
+  $('#face-pick').hidden = !faces.length;
+  $('#face-pick').replaceChildren(...faces.map((f) => {
+    const info = FACES.get(f.id);
+    const mine = L.face === f.id;
+    const other = f.owner && f.owner !== me.id;
+    const b = el('button', `fp ${mine ? 'on' : ''}`);
+    b.type = 'button';
+    b.disabled = !!other;
+    b.setAttribute('aria-pressed', mine);
+    const img = el('img');
+    img.src = info.url;
+    img.alt = '';
+    b.append(img, el('small', '', other ? 'pris' : f.name));
+    b.onclick = () => sendLook({ face: mine ? null : f.id });
+    return b;
+  }));
+  $('#motif-pick').replaceChildren(...MOTIFS.map((m) => {
+    const b = el('button', `seg-b ${L.motif === m ? 'on' : ''}`, MOTIF_NAMES[m]);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', L.motif === m);
+    b.onclick = () => sendLook({ motif: m });
+    return b;
+  }));
+  swatches($('#c1-pick'), SILKS, L.c1, 'c1', COLOR_NAMES);
+  swatches($('#c2-pick'), SILKS, L.c2, 'c2', COLOR_NAMES);
+  swatches($('#coat-pick'), COATS.map((c) => c.id), L.coat, 'coat', COAT_NAMES);
 }
 
 function fillStandings(list, rows) {
@@ -202,6 +249,7 @@ function renderBonus(s) {
 
 function render(s, local) {
   state = s;
+  setFaces(s);
   const { me, q } = s;
   const answered = s.phase === 'question' && me.answer !== null;
   show(answered ? 'answered' : s.phase);
@@ -229,8 +277,10 @@ function render(s, local) {
     const w = face(me, race);
     w.id = 'wait-avatar';
     w.classList.add('huge');
+    w.hidden = race;
     $('#wait-avatar').replaceWith(w);
-    renderStable(s);
+    renderLook(s);
+    $('[data-view="lobby"] h1').textContent = race ? 'Tu es au paddock !' : 'Tu es sur le plateau !';
   }
   if (q) $('#prompt').textContent = q.prompt;
 
@@ -286,7 +336,7 @@ function render(s, local) {
     if (race) {
       const box = $('#my-race .lanes');
       const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, horse: me.horse, pos: me.pos, jump: me.jump, me: true }], s.total, {
+      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, jump: me.jump, adv: me.adv, me: true }], s.total, {
         animate: box.dataset.key !== key, key, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
       });
     }
@@ -294,12 +344,12 @@ function render(s, local) {
   }
 
   if (s.phase === 'end') {
-    $('#end-avatar').replaceWith(Object.assign(face(me, race), { id: 'end-avatar' }));
+    $('#end-avatar').replaceWith(Object.assign(race ? standingJockey(me) : face(me, race), { id: 'end-avatar' }));
     $('#end-avatar').classList.add('huge');
     const won = race ? 'Ton cheval gagne la course !' : 'Tu gagnes la partie !';
     $('#end-rank').textContent = me.rank === 1 ? won : `${ordinal(me.rank)} place sur ${s.playerCount}`;
     $('#end-text').textContent = race
-      ? `${HORSE_BY_ID.get(me.horse)?.name || 'Ton cheval'} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}, avec ${points(me.score)}. Reste là pour la prochaine course.`
+      ? `${me.look.horse} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}, avec ${points(me.score)}. Reste là pour la prochaine course.`
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
   }

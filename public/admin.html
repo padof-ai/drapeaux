@@ -41,40 +41,105 @@
   </section>
 
   <section class="lobby" data-view="lobby" hidden>
-    <div class="qrcard">
-      <img id="qr" alt="QR code pour rejoindre la partie">
-      <p class="qrtxt"><b>Scanne pour jouer</b><span>ou va sur <span id="join-host" class="url"></span></span></p>
-      <p class="big-code code-text"></p>
-    </div>
-    <div class="lobby-main">
-      <h1 class="title-bar hex"><span>Carré Drapeau</span></h1>
-      <div id="setup" class="panel">
-        <fieldset class="modes">
-          <legend>Mode de jeu</legend>
-          <div class="options mode-list">
-            <label><input type="radio" name="mode" value="classique" data-setting><span class="hex"><b>Classique</b>Le meilleur score gagne</span></label>
-            <label><input type="radio" name="mode" value="course" data-setting><span class="hex"><b>Course de chevaux</b>Une bonne réponse = une haie sautée</span></label>
-          </div>
-        </fieldset>
-        <h2 class="panel-title">Choisis un ou plusieurs quiz</h2>
-        <p class="note center-note">Avec plusieurs quiz, les joueurs votent pour le thème de chaque question. <button id="all-themes" class="linkbtn" type="button">Tout cocher</button> · <button id="one-theme" class="linkbtn" type="button">Un seul</button></p>
-        <div id="themes" class="themes"></div>
-        <fieldset id="level-field">
-          <legend>Niveau</legend>
-          <div class="options levels">
-            <label><input type="radio" name="level" value="1" data-setting><span class="hex"><b>Facile</b>Les grands classiques</span></label>
-            <label><input type="radio" name="level" value="2" data-setting><span class="hex"><b>Moyen</b>Il faut avoir révisé</span></label>
-            <label><input type="radio" name="level" value="3" data-setting><span class="hex"><b>Difficile</b>Pour les experts</span></label>
-          </div>
-        </fieldset>
-        <p id="problems" class="error" hidden>Certains fichiers de quiz ont un problème : <a href="/apercu" target="_blank" rel="noopener">voir le détail</a></p>
-        <p class="summary"><span id="summary"></span> <button id="open-settings-2" class="linkbtn" type="button">Modifier</button></p>
-        <div class="start-row">
-          <button id="start" class="btn gold big" type="button" disabled>Lancer la partie</button>
-          <p id="lobby-count" aria-live="polite"></p>
-        </div>
+    <ol class="steps" aria-label="Étapes">
+      <li data-step-chip="jeu">1 · Jeu</li><li data-step-chip="reglages">2 · Thèmes et difficulté</li><li data-step-chip="paddock">3 · Joueurs</li>
+    </ol>
+
+    <!-- Étape 1 : le choix du jeu -->
+    <div class="step step-jeu" data-step="jeu">
+      <h1 class="hello">À quoi on joue ce soir ?</h1>
+      <p class="sub">Choisis le jeu. Les thèmes et la difficulté viennent juste après.</p>
+      <div class="game-cards">
+        <button class="game-card millions" type="button" data-mode="classique">
+          <span class="gc-art" aria-hidden="true">
+            <span class="coin">€</span>
+            <span class="mini-answers"><i><b>A :</b> Rome</i><i class="on">B : Paris</i><i><b>C :</b> Madrid</i><i><b>D :</b> Berlin</i></span>
+          </span>
+          <span class="gc-foot"><span><b class="gc-title">Qui veut gagner des millions</b><small>Jokers 50:50 et vote du public · le meilleur score gagne</small></span><span class="gc-go">Jouer</span></span>
+        </button>
+        <button class="game-card grandprix" type="button" data-mode="course">
+          <span class="gc-art" aria-hidden="true"><span class="gc-rail"></span><span id="gc-horse" class="gc-horse"></span><span class="gc-hurdle"></span></span>
+          <span class="gc-foot"><span><b class="gc-title">Le Grand Prix</b><small>Course de chevaux · une bonne réponse = une haie sautée · bonus</small></span><span class="gc-go">Jouer</span></span>
+        </button>
       </div>
-      <ul id="pupils" class="pupils" aria-label="Joueurs connectés"></ul>
+    </div>
+
+    <!-- Étape 2 : thèmes, difficulté, bonus -->
+    <div class="step step-reglages" data-step="reglages" hidden>
+      <div class="step-head">
+        <button class="linkbtn back" type="button" data-goto="jeu">← Changer de jeu</button>
+        <h1 id="setup-title" class="step-title">Réglages</h1>
+        <span></span>
+      </div>
+      <div class="setup-cols">
+        <section class="panel setup-themes">
+          <div class="row-head">
+            <h2>Les thèmes</h2>
+            <p class="note"><span id="themes-note"></span> <button id="all-themes" class="linkbtn" type="button">Tout cocher</button> · <button id="one-theme" class="linkbtn" type="button">Un seul</button></p>
+          </div>
+          <div id="themes" class="themes"></div>
+          <p id="problems" class="error" hidden>Certains fichiers de quiz ont un problème : <a href="/apercu" target="_blank" rel="noopener">voir le détail</a></p>
+        </section>
+        <aside class="setup-side">
+          <fieldset id="level-field" class="panel">
+            <legend>Difficulté</legend>
+            <div class="options levels">
+              <label><input type="radio" name="level" value="1" data-setting><span class="hex"><b>Facile</b>Les classiques</span></label>
+              <label><input type="radio" name="level" value="2" data-setting><span class="hex"><b>Moyen</b>Il faut réviser</span></label>
+              <label><input type="radio" name="level" value="3" data-setting><span class="hex"><b>Difficile</b>Pour les experts</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="panel bonus-field only-race">
+            <legend>Bonus de course</legend>
+            <div class="options bonus-list">
+              <label><input type="radio" name="bonus" value="classique" data-setting><span class="hex"><b>Classique</b>Des bonus de temps en temps, surtout pour les derniers</span></label>
+              <label><input type="radio" name="bonus" value="explosif" data-setting><span class="hex"><b>Explosif</b>Deux fois plus de bonus, attaques plus fréquentes, haies géantes</span></label>
+              <label><input type="radio" name="bonus" value="aucun" data-setting><span class="hex"><b>Sans bonus</b>Course pure : seules les bonnes réponses comptent</span></label>
+            </div>
+          </fieldset>
+          <div class="panel only-classic">
+            <label class="switch"><input type="checkbox" name="jokers" data-setting><span></span>Jokers 50:50 et vote du public</label>
+          </div>
+          <div class="panel count-row">
+            <h2 id="count-label">Nombre de questions</h2>
+            <div class="stepper">
+              <button id="count-less" type="button" aria-label="Moins">−</button><b id="count-value">20</b><button id="count-more" type="button" aria-label="Plus">+</button>
+            </div>
+          </div>
+          <button class="btn gold big go" type="button" data-goto="paddock"><span id="go-paddock">Ouvrir le paddock</span> →</button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Étape 3 : le paddock (QR code, joueurs, visages) -->
+    <div class="step step-paddock" data-step="paddock" hidden>
+      <div class="step-head">
+        <button class="linkbtn back" type="button" data-goto="reglages">← Modifier les réglages</button>
+        <h1 id="paddock-title" class="step-title">Le paddock</h1>
+        <p class="summary"><span id="summary"></span> <button id="open-settings-2" class="linkbtn" type="button">Paramètres</button></p>
+      </div>
+      <div class="paddock-cols">
+        <div class="qrcard">
+          <img id="qr" alt="QR code pour rejoindre la partie">
+          <p class="qrtxt"><b id="scan-text">Scanne pour jouer</b><span>ou va sur <span id="join-host" class="url"></span></span></p>
+          <p class="big-code code-text"></p>
+        </div>
+        <div class="paddock-main">
+          <div class="row-head"><h2 id="runners-title">Les partants</h2><p id="lobby-count" aria-live="polite"></p></div>
+          <ul id="pupils" class="pupils" aria-label="Joueurs connectés"></ul>
+        </div>
+        <aside id="faces-panel" class="panel faces-panel">
+          <h2>Les visages</h2>
+          <p class="note">Ajoute les caricatures : chaque joueur choisit la sienne sur son téléphone.</p>
+          <ul id="face-grid" class="face-grid"></ul>
+          <label class="btn face-add"><input id="face-file" type="file" accept="image/png,image/jpeg,image/webp" multiple>+ Ajouter des visages</label>
+          <p class="note small">Glisse les images ici. Un visage qui sourit, et si tu veux le même en triste (il s’affiche quand le cheval tombe) : nomme-les « Coline.png » et « Coline triste.png ». Le fond blanc est retiré tout seul. Les visages restent enregistrés sur ce PC.</p>
+          <p id="face-msg" class="note small" role="status"></p>
+        </aside>
+      </div>
+      <div class="start-row">
+        <button id="start" class="btn gold big" type="button" disabled>Lancer la partie</button>
+      </div>
     </div>
   </section>
 
@@ -119,12 +184,14 @@
   <section class="final" data-view="end" hidden>
     <div class="podium-wrap">
       <h1>Bravo à nos champions !</h1>
+      <p class="photo-date" id="photo-date"></p>
       <ol id="podium" class="podium"></ol>
     </div>
     <aside class="panel side">
       <h2>Classement final</h2>
       <ol id="final-book" class="ranking"></ol>
-      <button id="again" class="btn gold" type="button">Préparer une nouvelle partie</button>
+      <button id="photo" class="btn gold" type="button">Télécharger la photo</button>
+      <button id="again" class="btn" type="button">Préparer une nouvelle partie</button>
     </aside>
   </section>
 </main>
@@ -169,7 +236,14 @@
     </section>
     <section>
       <h3>Course de chevaux</h3>
-      <label class="switch"><input type="checkbox" name="bonus" data-setting><span></span>Bonus distribués pendant la course (les derniers en reçoivent le plus)</label>
+      <fieldset>
+        <legend>Bonus distribués pendant la course (les derniers en reçoivent le plus)</legend>
+        <div class="options">
+          <label><input type="radio" name="bonus" value="classique" data-setting><span class="hex">Classiques</span></label>
+          <label><input type="radio" name="bonus" value="explosif" data-setting><span class="hex">Explosifs</span></label>
+          <label><input type="radio" name="bonus" value="aucun" data-setting><span class="hex">Sans bonus</span></label>
+        </div>
+      </fieldset>
     </section>
     <section>
       <h3>Vote du thème</h3>

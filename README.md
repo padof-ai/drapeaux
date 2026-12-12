@@ -172,11 +172,47 @@ Les fichiers dont le nom commence par `_` (comme `_modele.json`) sont ignorés.
 
 Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à la place, dépose-la dans `quiz/images` (par exemple `napoleon.jpg`) et écris son nom dans la question correspondante de `quiz/personnages-celebres.json` : `"image": "napoleon.jpg"`. L'indice disparaît alors au profit de la photo, qui se dévoile petit à petit ou d'un coup selon le réglage. Wikimedia Commons propose beaucoup de portraits historiques libres de droits ; vérifie la licence de chaque image.
 
+## Préparer une partie (écran du PC)
+
+L'accueil se fait en trois étapes :
+
+1. **Le jeu** : « Qui veut gagner des millions » (le meilleur score gagne) ou « Le Grand Prix » (course de chevaux).
+2. **Les réglages** :
+   - les thèmes à cocher ;
+   - la difficulté ;
+   - le nombre de questions (ou de haies) ;
+   - en course, le niveau des bonus : **Classique**, **Explosif** ou **Sans bonus** ;
+   - en mode Millions, les jokers.
+3. **Le paddock** (ou le plateau) : le QR code, les joueurs inscrits et le panneau **Les visages**.
+
+### Les visages des joueurs
+
+- Dans le panneau « Les visages », clique sur « Ajouter des visages » ou glisse les images dedans.
+- Utilise une caricature de la tête seule.
+- Le fond blanc est retiré tout seul et l'image est recadrée.
+- Le casque de jockey est ajusté à la taille et à la position de chaque tête.
+- Pour chaque personne, tu peux donner un visage qui sourit et un visage triste. Le triste s'affiche quand son cheval tombe. Nomme les fichiers ainsi :
+  - `Coline.png` pour le sourire ;
+  - `Coline triste.png` pour le visage triste.
+- Les visages restent enregistrés dans le navigateur de ce PC et sont renvoyés tout seuls au serveur à chaque nouvelle partie. Tu n'as donc pas besoin de les remettre, même si Render a redémarré. Ils ne sont pas stockés sur GitHub.
+- Chaque joueur choisit son visage sur son téléphone. Un visage déjà pris par un joueur n'est plus proposé aux autres.
+- Le visage apparaît dans le classement, sur les réponses en direct, sur la piste et au podium.
+
+### La photo du podium
+
+À la fin de la partie, le bouton **Télécharger la photo** enregistre une image (PNG) du podium avec les visages, le nom des chevaux et la date.
+
 ## Le mode « Course de chevaux »
 
 À l'accueil, l'animateur choisit le **mode de jeu** : Classique (le meilleur score gagne) ou Course de chevaux. La course fonctionne avec tous les quiz.
 
-- Chaque joueur est un jockey. En attendant le départ, il choisit son cheval sur son téléphone parmi 16 (Éclair, Tornade, Caramel…). Un cheval déjà pris n'est plus proposé ; au-delà de 16 joueurs, les chevaux peuvent se partager.
+- Chaque joueur est un jockey. En attendant le départ, il personnalise sur son téléphone :
+  - le **nom de son cheval** ;
+  - son **visage** ;
+  - sa **casaque** : unie, à rayures, à pois ou multicolore, en deux couleurs ;
+  - la **robe** (la couleur) de son cheval.
+- Au paddock, tous les jockeys sont affichés **debout sur leur cheval**.
+- Pendant la course, on les voit à cheval, le visage tourné vers nous.
 - La course compte autant de haies que de questions.
 - **Bonne réponse : le cheval saute la haie.** Mauvaise réponse ou pas de réponse : il renverse la haie et reste derrière.
 - À chaque correction, la piste s'affiche sur le grand écran : une ligne par jockey, et la caméra suit chaque cheval, si bien que le parcours défile au fil des haies, même avec beaucoup de questions. En haut, une petite carte montre tout le parcours et la place de chacun.
@@ -205,7 +241,9 @@ Au fil de la course, des chevaux reçoivent un bonus sur leur téléphone, un pe
 - Les attaques ne visent que des chevaux **devant ou à égalité**. Les premiers ne reçoivent jamais de bonus qui handicape les derniers.
 - Le bouclier bloque une attaque.
 - Aucun bonus n'est distribué juste avant la dernière haie.
-- Les bonus peuvent être désactivés dans les Paramètres.
+- **Explosif** : deux fois plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
+- **Sans bonus** : une course pure, où seules les bonnes réponses comptent.
+- Le niveau des bonus se choisit à l'étape des réglages, ou dans les Paramètres.
 
 ## Les règles
 
@@ -228,7 +266,7 @@ Au fil de la course, des chevaux reçoivent un bonus sur leur téléphone, un pe
 | Nombre de questions (ou de haies) | 20 |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
 | Jokers 50:50 et vote du public (mode classique) | Oui |
-| Bonus de course (mode course) | Oui |
+| Bonus de course (mode course) : classiques, explosifs ou sans bonus | Classiques |
 | Durée du vote du thème | 15 s |
 | Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |
 | Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |

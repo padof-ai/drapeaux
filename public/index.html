@@ -42,9 +42,21 @@
       <span id="wait-avatar" class="av avatar huge"></span>
       <h1>Tu es sur le plateau !</h1>
       <p>La partie commence dès que l’animateur est prêt. Garde cette page ouverte.</p>
-      <div id="stable" class="stable" hidden>
-        <h2>Choisis ton cheval</h2>
-        <div id="stable-grid" class="stable-grid"></div>
+      <div id="look" class="look" hidden>
+        <div class="look-preview only-race"><span id="look-jockey" class="look-jockey"></span><p><span id="look-name"></span><b id="look-horse"></b></p></div>
+        <div class="look-form">
+          <label for="horse-name" class="lbl only-race">Nom du cheval</label>
+          <input id="horse-name" class="only-race" maxlength="16" autocomplete="off">
+          <p class="lbl" id="face-lbl">Mon visage</p>
+          <div id="face-pick" class="face-pick"></div>
+          <div class="only-race">
+            <p class="lbl">Ma casaque</p>
+            <div id="motif-pick" class="seg"></div>
+            <div class="swatch-row"><span>Couleur 1</span><div id="c1-pick" class="swatches"></div></div>
+            <div class="swatch-row"><span>Couleur 2</span><div id="c2-pick" class="swatches"></div></div>
+            <div class="swatch-row"><span>Robe du cheval</span><div id="coat-pick" class="swatches"></div></div>
+          </div>
+        </div>
       </div>
       <div class="pulse" aria-hidden="true"></div>
     </div>

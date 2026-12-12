@@ -477,14 +477,32 @@ function confetti(ms) {
 
 
 /* ---------- Course de chevaux ---------- */
-const HORSE_BY_ID = new Map(HORSES.map((h) => [h.id, h]));
 const isRace = (s) => s && s.settings && s.settings.mode === 'course';
 
-// Vignette du joueur : sa mascotte, ou son cheval en mode course
-function face(p, race) {
-  if (!race || !HORSE_BY_ID.has(p.horse)) return ball(p.avatar);
-  const box = el('span', 'av horse-av');
-  box.innerHTML = horseSvg(HORSE_BY_ID.get(p.horse));
+/* Visages ajoutés par l'animateur : chaque état de la partie en donne la liste */
+let FACES = new Map();
+function setFaces(s) {
+  FACES = new Map((s.faces || []).map((f) => [f.id, {
+    ...f,
+    url: `/visage/${s.code}/${f.id}/joie?v=${f.v}`,
+    sad: f.sad ? `/visage/${s.code}/${f.id}/triste?v=${f.v}` : null,
+  }]));
+}
+const faceOf = (look) => (look && look.face && FACES.get(look.face)) || null;
+
+// Vignette du joueur : son visage (avec la toque en course), sinon sa mascotte
+function face(p, race, mood = 'joie') {
+  const f = faceOf(p.look);
+  if (!f && !race) return ball(p.avatar);
+  const box = el('span', `av face-av ${race ? 'capped' : ''}`);
+  box.innerHTML = faceSvg(p.look, f, { cap: race, mood, seed: p.name });
+  return box;
+}
+
+// Le jockey debout sur son cheval (paddock, podium, téléphone)
+function standingJockey(p, mood = 'joie') {
+  const box = el('span', 'stand-jockey');
+  box.innerHTML = horseSvg(p.look, { pose: 'debout', face: faceOf(p.look), seed: p.name, mood });
   return box;
 }
 
@@ -502,7 +520,6 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
   let falls = 0;
   let jumps = 0;
   box.replaceChildren(...lanes.map((l, n) => {
-    const h = HORSE_BY_ID.get(l.horse) || HORSES[0];
     const lane = el('div', `lane ${l.me ? 'me' : ''}`);
     const world = el('div', 'world');
     const start = el('i', 'start');
@@ -522,10 +539,10 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     finish.style.setProperty('--j', total + 0.42);
     world.append(finish);
     const runner = el('div', 'runner');
-    runner.innerHTML = horseSvg(h);
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name });
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
-    tag.append(el('b', '', l.name), el('span', '', ` ${h.name} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
+    tag.append(el('b', '', l.name), el('span', '', ` ${l.look ? l.look.horse : ''} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
     lane.append(world, dust, runner, tag);
 
     const fall = l.jump === 'faute' || l.jump === 'geante';
@@ -582,8 +599,8 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
           { transform: 'none', offset: hit / FALL_MS },
           { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / FALL_MS },
           { transform: 'translate(52px, -6px) rotate(190deg)', offset: (hit + 650) / FALL_MS },
-          { transform: 'translate(60px, 50px) rotate(260deg)', offset: (hit + 950) / FALL_MS },
-          { transform: 'translate(60px, 50px) rotate(260deg)' },
+          { transform: 'translate(60px, 40px) rotate(345deg)', offset: (hit + 950) / FALL_MS },
+          { transform: 'translate(60px, 40px) rotate(345deg)' },
         ], { duration: FALL_MS, delay, fill: 'backwards' });
       }
       later(hit, () => {
@@ -620,14 +637,13 @@ function renderRaceMap(map, lanes, total) {
   // Les chevaux au même endroit sont un peu décalés pour rester visibles
   const seen = new Map();
   for (const l of [...lanes].reverse()) {
-    const h = HORSE_BY_ID.get(l.horse) || HORSES[0];
     const k = seen.get(l.pos) || 0;
     seen.set(l.pos, k + 1);
     const dot = el('i', `map-dot ${l.me ? 'me' : ''}`);
     dot.style.left = `${(l.pos / total) * 100}%`;
     dot.style.setProperty('--k', k % 4);
-    dot.style.background = h.silk;
-    dot.style.borderColor = h.cap;
+    dot.style.background = l.look ? l.look.c1 : '#fff';
+    dot.style.borderColor = l.look ? l.look.c2 : '#fff';
     dot.title = l.name;
     line.append(dot);
   }
