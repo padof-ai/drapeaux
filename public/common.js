@@ -176,6 +176,69 @@ const Sound = (() => {
     src.start(t);
   }
 
+  // Cuivre : dent de scie adoucie, avec une petite attaque
+  function brass(freq, at, length) {
+    const c = ac();
+    if (!c) return;
+    const t = c.currentTime + at;
+    const osc = c.createOscillator();
+    const filter = c.createBiquadFilter();
+    const gain = c.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq * 0.97, t);
+    osc.frequency.linearRampToValueAtTime(freq, t + 0.04);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(900, t);
+    filter.frequency.linearRampToValueAtTime(2600, t + 0.06);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, 0.16 * master), t + 0.04);
+    gain.gain.setValueAtTime(Math.max(0.0001, 0.13 * master), t + length);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length + 0.12);
+    osc.connect(filter).connect(gain).connect(c.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.15);
+  }
+  // Hennissement synthétisé : hauteur qui grimpe puis redescend, vibrato rapide et tremblement du souffle
+  function whinny(at, volume) {
+    const c = ac();
+    if (!c) return;
+    const t = c.currentTime + at;
+    const osc = c.createOscillator();
+    const vib = c.createOscillator();
+    const vibGain = c.createGain();
+    const trem = c.createOscillator();
+    const tremGain = c.createGain();
+    const band = c.createBiquadFilter();
+    const gain = c.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(480, t);
+    osc.frequency.linearRampToValueAtTime(1150, t + 0.16);
+    osc.frequency.linearRampToValueAtTime(980, t + 0.5);
+    osc.frequency.linearRampToValueAtTime(700, t + 0.95);
+    osc.frequency.linearRampToValueAtTime(380, t + 1.35);
+    vib.frequency.value = 11;
+    vibGain.gain.setValueAtTime(40, t);
+    vibGain.gain.linearRampToValueAtTime(140, t + 0.9);
+    trem.frequency.value = 14;
+    tremGain.gain.value = 0.35;
+    band.type = 'bandpass';
+    band.frequency.value = 1500;
+    band.Q.value = 2.2;
+    const v = Math.max(0.0001, 0.42 * volume * master);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(v, t + 0.08);
+    gain.gain.setValueAtTime(v, t + 0.9);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.45);
+    vib.connect(vibGain).connect(osc.frequency);
+    const amp = c.createGain();
+    amp.gain.value = 0.65;
+    trem.connect(tremGain).connect(amp.gain);
+    osc.connect(band).connect(amp).connect(gain).connect(c.destination);
+    [osc, vib, trem].forEach((o) => { o.start(t); o.stop(t + 1.5); });
+    noise(at, 0.3, 0.06 * volume, 3000, 0.8);
+    noise(at + 1.2, 0.35, 0.05 * volume, 900, 0.7); // l'ébrouement à la fin
+  }
+
   // Sons de remplacement ; « every » = durée d'une boucle en secondes
   const SYNTH = {
     generique: () => { [392, 523, 659, 784].forEach((f, i) => tone(f, i * 0.18, 0.9, 'sawtooth', 0.05)); tone(98, 0, 2.2, 'sine', 0.2); tone(1047, 0.8, 1.4, 'triangle', 0.1); },
@@ -186,8 +249,36 @@ const Sound = (() => {
     'mauvaise-reponse': () => [[392, 370, 0, 0.42], [370, 349, 0.48, 0.42], [349, 330, 0.96, 0.42], [330, 247, 1.44, 1.3]].forEach(([a, b, t, d]) => { tone(a, t, d, 'sawtooth', 0.09, b); tone(a / 2, t, d, 'triangle', 0.1, b / 2); }),
     applaudissements: () => { for (let i = 0; i < 100; i++) noise(i / 30 + Math.random() * 0.02, 0.06, 0.05 + Math.random() * 0.08, 1800 + Math.random() * 2500, 1.2); },
     fanfare: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, i === 5 ? 0.9 : 0.2, 'triangle', 0.17)); tone(262, 0, 1.4, 'sine', 0.12); },
-    galop: () => { for (let k = 0; k < 6; k++) [0, 0.09, 0.17].forEach((d, i) => noise(k * 0.34 + d, 0.07, 0.22 - i * 0.04, 260 + i * 40, 2)); },
-    chute: () => { noise(0, 0.12, 0.35, 900, 1.5); tone(140, 0.02, 0.35, 'sine', 0.25, 60); noise(0.12, 0.25, 0.15, 300, 1); },
+    // Sonnerie de départ : appel de trompette, puis la cloche du starter
+    depart: () => {
+      [[392, 0, 0.16], [523, 0.18, 0.16], [659, 0.36, 0.16], [784, 0.54, 0.34], [659, 0.92, 0.14], [784, 1.08, 0.6]]
+        .forEach(([f, t, d]) => { brass(f, t, d); });
+      for (let i = 0; i < 12; i++) [1, 2.76, 5.4].forEach((m, k) => tone(1180 * m, 1.9 + i * 0.07, 0.5, 'sine', [0.09, 0.05, 0.025][k]));
+    },
+    // Sabots au galop : quatre battements par foulée, sourds sur la pelouse
+    galop: () => {
+      for (let k = 0; k < 8; k++) {
+        [0, 0.075, 0.15, 0.25].forEach((d, i) => {
+          const t = k * 0.36 + d + Math.random() * 0.012;
+          tone(95 - i * 6, t, 0.09, 'sine', 0.32 - k * 0.012, 48);
+          noise(t, 0.05, 0.09, 700 + i * 120, 1.3);
+        });
+      }
+    },
+    // Hennissement : voix nasale qui monte puis descend en tremblant
+    hennissement: () => whinny(0, 1),
+    // Chute : la barre qui claque, le choc sourd, la terre qui vole
+    chute: () => {
+      [0, 0.06, 0.15].forEach((t, i) => noise(t, 0.08, 0.3 - i * 0.07, 1300 + i * 300, 3));
+      tone(130, 0.2, 0.5, 'sine', 0.4, 38);
+      noise(0.2, 0.6, 0.22, 260, 0.8);
+      tone(85, 0.55, 0.4, 'sine', 0.25, 40);
+    },
+    // La foule des tribunes
+    foule: () => {
+      for (let i = 0; i < 6; i++) noise(i * 0.05, 1.6 - i * 0.12, 0.05, 700 + i * 260, 0.9);
+      for (let i = 0; i < 30; i++) noise(0.1 + Math.random() * 1.2, 0.05, 0.03 + Math.random() * 0.03, 1800 + Math.random() * 2000, 1.4);
+    },
     bonne: () => { tone(784, 0, 0.12, 'triangle', 0.16); tone(1047, 0.12, 0.4, 'triangle', 0.18); },
     bip: () => tone(1400, 0, 0.04, 'square', 0.05),
     'joker-5050': () => { tone(880, 0, 0.15, 'sine', 0.18, 440); tone(440, 0.18, 0.3, 'sine', 0.15, 220); noise(0.05, 0.35, 0.08, 2500); },
@@ -367,69 +458,148 @@ function face(p, race) {
   return box;
 }
 
-const hurdleSvg = '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M3 40V12M27 40V12" stroke="#f4f1ea" stroke-width="3.4" stroke-linecap="round"/><g class="bar"><rect x="0" y="12" width="30" height="5" rx="2" fill="#fff"/><path d="M5 12h5v5H5zM15 12h5v5h-5zM25 12h5v5h-5z" fill="#e5232b"/></g><path d="M1 40c2-12 6-15 14-15s12 3 14 15z" fill="#2f8a3a"/><path d="M5 40c2-8 5-10 10-10s8 2 10 10z" fill="#3fa64b"/></svg>';
+const hurdleSvg = '<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M4 50V8M36 50V8" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/><path d="M4 50V8M36 50V8" stroke="#c8c2b4" stroke-width="1.4" stroke-linecap="round" transform="translate(1.2 0)"/><g class="bar"><rect x="0" y="8" width="40" height="6" rx="2.5" fill="#fff"/><path d="M6 8h6v6H6zM18 8h6v6h-6zM30 8h6v6h-6z" fill="#e5232b"/></g><rect x="2" y="22" width="36" height="4" rx="2" fill="#fff" opacity=".9"/><path d="M0 50c2-14 8-19 20-19s18 5 20 19z" fill="#2c7a35"/><path d="M5 50c2-10 7-13 15-13s13 3 15 13z" fill="#3fa64b"/><path d="M10 40c3-3 6-4 10-4" stroke="#6cc96f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
-/* Une piste par joueur. Chaque piste : le nom du jockey, la pelouse, les haies et le cheval.
-   x(s) : position du cheval après s haies, en % de la pelouse. */
-function renderRace(box, lanes, total, { animate = false, key = '', onSound } = {}) {
-  // Position sur la pelouse, de 0 (départ) à 1 (dernière haie) : la feuille de style la convertit en place à l'écran
-  const f = (s) => s / Math.max(1, total);
-  const at = (node, s) => node.style.setProperty('--f', f(s));
+const RUN_MS = 2400; // durée d'un saut à l'écran
+const FALL_MS = 2800; // durée d'une chute
+
+/* Course : une piste par jockey. La caméra suit chaque cheval : la pelouse et les haies défilent,
+   le cheval reste au même endroit de l'écran. --p = position du cheval sur le parcours (1 = une haie). */
+function renderRace(box, lanes, total, { animate = false, key = '', onSound, map } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.style.setProperty('--lanes', lanes.length);
+  if (map) renderRaceMap(map, lanes, total);
+  let falls = 0;
+  let jumps = 0;
   box.replaceChildren(...lanes.map((l, n) => {
     const h = HORSE_BY_ID.get(l.horse) || HORSES[0];
     const lane = el('div', `lane ${l.me ? 'me' : ''}`);
-    const gate = el('div', 'gate');
-    gate.append(el('b', '', l.name), el('span', '', `${h.name} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
-    const turf = el('div', 'turf');
+    const world = el('div', 'world');
+    const start = el('i', 'start');
+    start.style.setProperty('--j', -0.55);
+    world.append(start);
     const hurdles = [];
     for (let j = 1; j <= total; j++) {
       const hd = el('i', `hurdle ${j <= l.pos ? 'passed' : ''}`);
-      at(hd, j - 0.5);
+      hd.style.setProperty('--j', j - 0.5);
       hd.innerHTML = hurdleSvg;
+      const num = el('b', 'num', j);
+      hd.append(num);
       hurdles.push(hd);
-      turf.append(hd);
+      world.append(hd);
     }
     const finish = el('i', 'finish');
-    at(finish, total + 0.15);
-    turf.append(finish);
+    finish.style.setProperty('--j', total + 0.42);
+    world.append(finish);
     const runner = el('div', 'runner');
     runner.innerHTML = horseSvg(h);
-    at(runner, l.pos);
-    turf.append(runner);
-    lane.append(gate, turf);
+    const dust = el('i', 'dust');
+    const tag = el('div', 'tag');
+    tag.append(el('b', '', l.name), el('span', '', ` ${h.name} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
+    lane.append(world, dust, runner, tag);
 
-    // Animation de la question qui vient d'être corrigée
-    const target = hurdles[l.jump === 'saut' ? l.pos - 1 : l.pos];
-    if (animate && l.jump && !reduce) {
-      const delay = 150 + ((n * 137) % 450);
-      const opts = { duration: 1500, delay, easing: 'ease-in-out', fill: 'backwards' };
-      runner.classList.add('run');
-      if (l.jump === 'saut') {
-        runner.animate([{ '--f': f(l.pos - 1) }, { '--f': f(l.pos) }], opts);
-        runner.animate([
-          { translate: '0 0' }, { translate: '0 0', offset: 0.3 },
-          { translate: '0 -45%', rotate: '-8deg', offset: 0.5 }, { translate: '0 0', rotate: '0deg', offset: 0.72 }, { translate: '0 0' },
-        ], { duration: 1500, delay, fill: 'backwards' });
-        setTimeout(() => runner.classList.add('air'), delay + 420);
-        setTimeout(() => runner.classList.remove('air'), delay + 1080);
-      } else if (target) {
-        const near = f(l.pos + 0.3);
-        runner.animate([{ '--f': f(l.pos) }, { '--f': near, offset: 0.45 }, { '--f': near, offset: 0.55 }, { '--f': f(l.pos) }], opts);
-        runner.animate([{ rotate: '0deg' }, { rotate: '0deg', offset: 0.45 }, { rotate: '10deg', translate: '0 -6%', offset: 0.52 }, { rotate: '0deg', translate: '0 0', offset: 0.7 }, { rotate: '0deg' }], { duration: 1500, delay });
-        target.classList.remove('passed');
-        setTimeout(() => target.classList.add('down'), delay + 650);
-        if (onSound) setTimeout(() => onSound('chute'), delay + 650);
+    const fall = l.jump === 'faute';
+    const target = hurdles[fall ? l.pos : l.pos - 1];
+    lane.style.setProperty('--p', fall ? l.pos + 0.17 : l.pos);
+    if (fall) falls++;
+    if (l.jump === 'saut') jumps++;
+    if (!animate || reduce || !l.jump) {
+      if (fall) {
+        if (target) target.classList.add('down');
+        runner.classList.add('fallen');
       }
-      setTimeout(() => runner.classList.remove('run'), delay + 1500);
-    } else if (l.jump === 'faute' && target) {
-      target.classList.add('down');
+      return lane;
+    }
+
+    const delay = (n * 173) % 520;
+    const later = (ms, fn) => setTimeout(fn, delay + ms);
+    runner.classList.add('run');
+    if (l.jump === 'saut') {
+      // Élan, appel, les jambes se replient au-dessus de la barre, réception
+      lane.animate([{ '--p': l.pos - 1 }, { '--p': l.pos }], { duration: RUN_MS, delay, easing: 'linear', fill: 'backwards' });
+      runner.animate([
+        { translate: '-50% 0', rotate: '0deg' },
+        { translate: '-50% 0', rotate: '0deg', offset: 0.27 },
+        { translate: '-50% -10%', rotate: '-16deg', offset: 0.34 },
+        { translate: '-50% -55%', rotate: '-3deg', offset: 0.49 },
+        { translate: '-50% -34%', rotate: '11deg', offset: 0.62 },
+        { translate: '-50% 2%', rotate: '5deg', offset: 0.71 },
+        { translate: '-50% 0', rotate: '0deg', offset: 0.8 },
+        { translate: '-50% 0', rotate: '0deg' },
+      ], { duration: RUN_MS, delay, fill: 'backwards' });
+      later(RUN_MS * 0.3, () => runner.classList.add('air'));
+      later(RUN_MS * 0.7, () => runner.classList.remove('air'));
+      later(RUN_MS * 0.71, () => dust.classList.add('puff', 'small'));
+      later(RUN_MS, () => runner.classList.remove('run'));
+    } else {
+      // Le cheval arrive sur la haie, bute dans la barre, s'effondre ; le jockey passe par-dessus
+      const hit = 1150;
+      lane.animate([{ '--p': l.pos - 0.55 }, { '--p': l.pos + 0.17 }], { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' });
+      runner.animate([
+        { translate: '-50% 0', rotate: '0deg' },
+        { translate: '-50% 0', rotate: '0deg', offset: hit / FALL_MS },
+        { translate: '-48% 6%', rotate: '30deg', offset: (hit + 280) / FALL_MS },
+        { translate: '-40% 26%', rotate: '14deg', offset: (hit + 620) / FALL_MS },
+        { translate: '-38% 31%', rotate: '6deg', offset: (hit + 900) / FALL_MS },
+        { translate: '-38% 30%', rotate: '6deg' },
+      ], { duration: FALL_MS, delay, fill: 'backwards' });
+      const jockey = runner.querySelector('.jockey');
+      if (jockey) {
+        jockey.animate([
+          { transform: 'none' },
+          { transform: 'none', offset: hit / FALL_MS },
+          { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / FALL_MS },
+          { transform: 'translate(52px, -6px) rotate(190deg)', offset: (hit + 650) / FALL_MS },
+          { transform: 'translate(60px, 50px) rotate(260deg)', offset: (hit + 950) / FALL_MS },
+          { transform: 'translate(60px, 50px) rotate(260deg)' },
+        ], { duration: FALL_MS, delay, fill: 'backwards' });
+      }
+      later(hit, () => {
+        if (target) target.classList.add('down');
+        runner.classList.add('trip');
+        if (onSound && falls <= 3) onSound('chute');
+      });
+      later(hit + 500, () => {
+        runner.classList.remove('run', 'trip');
+        runner.classList.add('fallen');
+        dust.classList.add('puff');
+      });
     }
     return lane;
   }));
-  if (animate && onSound && lanes.some((l) => l.jump)) onSound('galop');
+  if (animate && onSound && !reduce && (jumps || falls)) {
+    onSound('galop');
+    if (falls) setTimeout(() => onSound('hennissement'), 1500);
+    if (jumps) setTimeout(() => onSound('foule'), 1700);
+  }
   box.dataset.key = key;
+}
+
+// Petite carte de tout le parcours, au-dessus des pistes : où en est chaque cheval
+function renderRaceMap(map, lanes, total) {
+  const line = el('div', 'map-line');
+  for (let j = 1; j <= total; j++) {
+    const t = el('i', 'tick');
+    t.style.left = `${((j - 0.5) / total) * 100}%`;
+    line.append(t);
+  }
+  const flagEl = el('i', 'map-finish');
+  line.append(flagEl);
+  // Les chevaux au même endroit sont un peu décalés pour rester visibles
+  const seen = new Map();
+  for (const l of [...lanes].reverse()) {
+    const h = HORSE_BY_ID.get(l.horse) || HORSES[0];
+    const k = seen.get(l.pos) || 0;
+    seen.set(l.pos, k + 1);
+    const dot = el('i', `map-dot ${l.me ? 'me' : ''}`);
+    dot.style.left = `${(l.pos / total) * 100}%`;
+    dot.style.setProperty('--k', k % 4);
+    dot.style.background = h.silk;
+    dot.style.borderColor = h.cap;
+    dot.title = l.name;
+    line.append(dot);
+  }
+  map.replaceChildren(el('span', 'map-start', 'Départ'), line, el('span', 'map-end', 'Arrivée'));
 }
 
 /* Vignette de la mascotte */

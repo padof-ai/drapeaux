@@ -18,7 +18,13 @@ function soundtrack(s, changed) {
   if (!changed) return;
   Sound.stopAll(changed === 'reveal' ? 150 : 400);
   if (s.phase === 'countdown') Sound.play('transition');
-  if (s.phase === 'question') {
+  if (s.phase === 'question' && isRace(s) && s.index === 0) {
+    // Course : sonnerie de départ avant la première haie
+    Sound.play('depart');
+    setTimeout(() => {
+      if (state.phase === 'question' && state.index === 0) Sound.play('question', { loop: true, volume: 0.55 });
+    }, 3200);
+  } else if (s.phase === 'question') {
     if (lastPhase === 'countdown') Sound.play('question', { loop: true, volume: 0.55 });
     else {
       // Sans compte à rebours : petite transition, puis la musique de la question
@@ -30,8 +36,13 @@ function soundtrack(s, changed) {
     }
   }
   if (s.phase === 'locked') Sound.play('suspense', { loop: true, volume: 0.9 });
-  if (s.phase === 'reveal') Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
+  // En course, ce sont les sabots, la foule et les chevaux qu'on entend à la correction
+  if (s.phase === 'reveal' && !isRace(s)) Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
   if (s.phase === 'end') {
+    if (isRace(s)) {
+      Sound.play('foule');
+      setTimeout(() => Sound.play('hennissement'), 900);
+    }
     Sound.play('fanfare');
     Sound.play('applaudissements');
   }
@@ -83,7 +94,7 @@ function render(s) {
   else renderGame(s);
   soundtrack(s, fresh && s.phase);
   Sound.hold(s.paused);
-  if (fresh && s.phase === 'reveal' && s.q.anyRight) confetti(1800);
+  if (fresh && s.phase === 'reveal' && s.q.anyRight && !isRace(s)) confetti(1800);
   lastPhase = s.phase;
   lastIndex = s.index;
 }
@@ -193,7 +204,7 @@ function renderGame(s) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
     const lanes = players.map((p) => ({ name: p.name, horse: p.horse, pos: p.pos, jump: p.jump }));
-    renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, onSound: (n) => Sound.play(n) });
+    renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
   }
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 

@@ -128,7 +128,7 @@ function render(s, local) {
   show(answered ? 'answered' : s.phase);
   // Son sur le téléphone à la révélation : petite fanfare si c'est juste, la musique « mauvaise réponse » sinon
   const key = `${s.phase}${s.index}`;
-  if (key !== lastKey && s.phase === 'reveal' && me.answer !== null && s.settings.phoneSounds) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
+  if (key !== lastKey && s.phase === 'reveal' && me.answer !== null && s.settings.phoneSounds && !isRace(s)) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
   lastKey = key;
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
@@ -188,7 +188,9 @@ function render(s, local) {
     if (race) {
       const box = $('#my-race .lanes');
       const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, horse: me.horse, pos: me.pos, jump: me.jump, me: true }], s.total, { animate: box.dataset.key !== key, key });
+      renderRace(box, [{ name: me.name, horse: me.horse, pos: me.pos, jump: me.jump, me: true }], s.total, {
+        animate: box.dataset.key !== key, key, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
+      });
     }
     $('.standings-card .next-bar').classList.toggle('off', !s.next);
   }

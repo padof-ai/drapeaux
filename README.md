@@ -49,6 +49,16 @@ Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
 | `applaudissements.mp3` | Podium final |
 | `joker-5050.mp3`, `joker-public.mp3` | Sur le téléphone du joueur qui utilise le joker |
 
+Pour la course de chevaux, le jeu fabrique ses propres sons. Tu peux les remplacer par de vrais enregistrements en déposant dans `public/sounds` des fichiers portant ces noms (vérifie que leur licence te permet de les utiliser) :
+
+| Fichier | Quand il joue |
+|---|---|
+| `depart.mp3` | Sonnerie de départ, avant la première haie |
+| `galop.mp3` | Sabots au galop, à chaque correction |
+| `chute.mp3` | Quand un cheval renverse une haie |
+| `hennissement.mp3` | Après une chute, et au podium |
+| `foule.mp3` | La foule, après un saut réussi et au podium |
+
 S'il manque un fichier, le jeu le remplace par un son fabriqué par le navigateur. La pause interrompt la musique, qui reprend là où elle en était.
 
 ## Essayer sur son PC
@@ -135,7 +145,10 @@ Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à 
 - Chaque joueur est un jockey. En attendant le départ, il choisit son cheval sur son téléphone parmi 16 (Éclair, Tornade, Caramel…). Un cheval déjà pris n'est plus proposé ; au-delà de 16 joueurs, les chevaux peuvent se partager.
 - La course compte autant de haies que de questions.
 - **Bonne réponse : le cheval saute la haie.** Mauvaise réponse ou pas de réponse : il renverse la haie et reste derrière.
-- À chaque correction, la piste s'affiche sur le grand écran avec tous les chevaux, au son du galop. Chaque joueur voit aussi son propre cheval sur son téléphone.
+- À chaque correction, la piste s'affiche sur le grand écran : une ligne par jockey, et la caméra suit chaque cheval, si bien que le parcours défile au fil des haies, même avec beaucoup de questions. En haut, une petite carte montre tout le parcours et la place de chacun.
+- Bonne réponse : le cheval prend son élan, replie ses jambes au-dessus de la barre et se reçoit. Mauvaise réponse : il bute dans la barre, s'effondre, et le jockey passe par-dessus.
+- Chaque joueur voit aussi son propre cheval sauter ou tomber sur son téléphone.
+- Les sons de la course : sonnerie de départ (trompette puis cloche), sabots au galop, chute, hennissement et foule des tribunes.
 - Le classement se fait au nombre de haies franchies ; à égalité, le plus rapide (le plus de points) passe devant.
 - Les jokers fonctionnent aussi : ils réduisent les points, mais le cheval saute quand même si la réponse est juste.
 
