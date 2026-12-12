@@ -227,7 +227,7 @@ function renderBonus(s) {
   $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
   const items = me.items || [];
   const active = me.active || [];
-  if (!race || (!items.length && !active.length && !me.shield && !me.reversed)) {
+  if (!race || (!items.length && !active.length && !me.reversed)) {
     box.hidden = true;
     aiming = -1;
     return;
@@ -269,7 +269,6 @@ function renderBonus(s) {
   }
   if (active.length) parts.push(el('p', 'bonus-used', `Activés pour cette question : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')}`));
   if (me.reversed) parts.unshift(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
-  if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier te protège de la prochaine attaque.'));
   box.replaceChildren(...parts);
 }
 const bonusOnFor = (s) => isRace(s) && s.settings.bonus !== 'aucun';

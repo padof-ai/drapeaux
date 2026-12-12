@@ -427,7 +427,7 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 .runner.fallen .front { transform: rotate(-84deg); }
 .runner.fallen .back { transform: rotate(80deg); }
 .runner.fallen { translate: -38% 30%; rotate: 6deg; }
-.runner.fallen .jockey { transform: translate(60px, 40px) rotate(345deg); }
+.runner.fallen .jockey { transform: translate(45px, 40px) rotate(345deg); }
 @media (prefers-reduced-motion: no-preference) {
   .runner.run:not(.air):not(.trip) .near.front, .runner.run:not(.air):not(.trip) .far.back { animation: stride .3s ease-in-out infinite alternate; }
   .runner.run:not(.air):not(.trip) .far.front, .runner.run:not(.air):not(.trip) .near.back { animation: stride .3s ease-in-out infinite alternate-reverse; }
@@ -766,3 +766,28 @@ body.choosing #stars, body.choosing .beam { display: none; }
 .chip-b:disabled { opacity: .35; }
 .fp-pic { display: block; width: 3.2rem; height: 3.5rem; }
 .fp-pic svg { width: 100%; height: 100%; }
+
+/* Téléphone : l'écran du jockey tient dans la largeur (plus de défilement de côté) */
+.wait { grid-template-columns: minmax(0, 1fr); }
+.wait .panel { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.look, .look-form, .look-preview { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.face-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.7rem, 1fr)); gap: .4rem; overflow: visible; }
+.fp { width: auto; min-width: 0; }
+.fp img, .fp-pic { width: 100%; max-width: 3.2rem; margin: 0 auto; }
+.chips { max-height: 7.6rem; }
+.look-jockey { width: min(11rem, 45vw); }
+.look-preview p { min-width: 0; }
+.look-preview b { overflow-wrap: anywhere; }
+.swatches { gap: .35rem; }
+.sw { width: 2rem; height: 2rem; }
+.seg-b { font-size: .8rem; }
+@media (max-width: 380px) {
+  .wait .panel { padding: 1.2rem .7rem; }
+  .look-form { padding: .6rem; }
+  .sw { width: 1.8rem; height: 1.8rem; }
+}
+
+/* Cadre du cheval agrandi (tête du jockey et chute compris) : même taille de cheval qu'avant */
+.runner { height: calc(140cqh * 140 / 96); aspect-ratio: 170 / 140; transform-origin: 63.2% 94.5%; }
+.runner.fallen { translate: -40.1% 20.6%; }
+.gc-horse { aspect-ratio: 170 / 140; width: 51%; left: 12%; }

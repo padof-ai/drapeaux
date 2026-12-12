@@ -97,21 +97,20 @@ const ITEMS = {
   carotte: { name: 'Carotte', icon: '🥕', text: 'Ton cheval avance d’une haie en plus, que tu aies juste ou non.', kind: 'self' },
   sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute une haie de plus.', kind: 'self' },
   trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie.', kind: 'self' },
-  bouclier: { name: 'Bouclier', icon: '🛡️', text: 'Arrête la prochaine attaque lancée contre toi.', kind: 'self' },
   geante: { name: 'Haie géante', icon: '🧱', text: 'Un cheval devant toi ne pourra pas sauter sa haie, même s’il a juste.', kind: 'attack' },
   boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi ne pourra sauter qu’une haie au plus.', kind: 'attack' },
   demitour: { name: 'Demi-tour', icon: '🔄', text: 'Un cheval devant toi se retourne : il recule à chaque bonne réponse, jusqu’à ce qu’il trouve une boussole.', kind: 'attack' },
   boussole: { name: 'Boussole', icon: '🧭', text: 'Remet ton cheval dans le bon sens.', kind: 'self' },
 };
 const ITEM_TABLE = {
-  tete: { bouclier: 4, sprint: 2, trefle: 1 },
-  milieu: { sprint: 3, trefle: 3, bouclier: 2, geante: 2, boue: 2, carotte: 1 },
+  tete: { sprint: 3, trefle: 2 },
+  milieu: { sprint: 3, trefle: 3, geante: 2, boue: 2, carotte: 1 },
   queue: { geante: 4, carotte: 3, sprint: 3, trefle: 3, boue: 2, demitour: 2 },
 };
 // Bonus « explosifs » : plus d'attaques et de coups de pouce, et la tête de course en reçoit aussi
 const ITEM_TABLE_X = {
-  tete: { bouclier: 4, sprint: 3, trefle: 2, boue: 1 },
-  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, bouclier: 1, demitour: 1 },
+  tete: { sprint: 3, trefle: 2, boue: 1 },
+  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, demitour: 1 },
   queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3, demitour: 3 },
 };
 function drawItem(group, explosive) {
@@ -367,7 +366,7 @@ function pushHost(room) {
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
-    look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, items: p.items, fx: Object.keys(p.fx), shield: p.shield, fastest: p.fastest, reversed: p.reversed,
+    look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, reversed: p.reversed,
   }));
   if (room.phase === 'reveal') {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
@@ -414,7 +413,6 @@ function pushPlayer(room, p, list) {
     s.me.items = p.items.map((id, k) => ({ ...itemInfo(id), k }));
     s.me.active = Object.keys(p.fx).filter((id) => ITEMS[id] && ITEMS[id].kind === 'self').map(itemInfo);
     s.me.newItems = room.phase === 'reveal' ? p.newItems.map(itemInfo) : [];
-    s.me.shield = p.shield;
     s.me.reversed = p.reversed;
     s.me.hits = p.hits;
     if (p.items.some((id) => ITEMS[id].kind === 'attack')) {
@@ -438,7 +436,7 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 const freshAnswer = () => ({
   answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], newItems: [], fastest: false,
 });
-const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, reversed: false });
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], reversed: false });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
 const remaining = (room, id) => QUIZZES.get(id).size - (room.asked.get(id)?.size || 0);
@@ -660,11 +658,7 @@ function useItem(room, p, k, targetId) {
     const target = room.players.get(targetId);
     const ahead = target && list.findIndex((r) => r.p === target) < at && target.pos >= p.pos;
     if (!ahead || target.fx[id] || (id === 'demitour' && target.reversed)) return;
-    if (target.shield) {
-      target.shield = false;
-      note(`🛡️ Le bouclier de ${target.name} arrête ${item.name.toLowerCase()} de ${p.name}`);
-      target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: true });
-    } else {
+    {
       target.fx[id] = p.name;
       if (id === 'demitour') target.reversed = true;
       const what = { geante: 'une haie géante', boue: 'un terrain boueux', demitour: 'un demi-tour' }[id];
@@ -674,7 +668,6 @@ function useItem(room, p, k, targetId) {
   } else {
     if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
     if (id === 'boussole' && !p.reversed) return; // garde-la pour plus tard
-    if (id === 'bouclier') p.shield = true;
     if (id === 'boussole') p.reversed = false;
     p.fx[id] = true;
     note(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);

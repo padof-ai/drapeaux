@@ -317,8 +317,8 @@ function rankLine(p, mark) {
   const ranked = p.score || state.phase === 'reveal' || state.phase === 'end';
   const fell = isRace(state) && state.phase === 'reveal' && (p.jump === 'faute' || p.jump === 'geante');
   li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
-  // Course : le bonus en poche et le bouclier, visibles de tous comme dans un jeu de course
-  if (isRace(state) && ((p.items && p.items.length) || p.shield || p.reversed)) li.append(el('span', 'items', `${p.reversed ? '🔄' : ''}${p.shield ? '🛡️' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
+  // Course : les bonus en poche et le demi-tour, visibles de tous comme dans un jeu de course
+  if (isRace(state) && ((p.items && p.items.length) || p.reversed)) li.append(el('span', 'items', `${p.reversed ? '🔄' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
   li.append(mark);
   return li;
 }

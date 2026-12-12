@@ -580,7 +580,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     if (l.jump === 'saut') {
       // Élan, appel, les jambes se replient au-dessus de la barre, réception (deux fois avec le coup de cravache)
       const total = RUN_MS * (adv > 1 ? 1.7 : 1);
-      const arc = [[0.27, '0', '0deg'], [0.34, '-10%', '-16deg'], [0.49, '-55%', '-3deg'], [0.62, '-34%', '11deg'], [0.71, '2%', '5deg'], [0.8, '0', '0deg']];
+      const arc = [[0.27, '0', '0deg'], [0.34, '-6.9%', '-16deg'], [0.49, '-37.7%', '-3deg'], [0.62, '-23.3%', '11deg'], [0.71, '1.4%', '5deg'], [0.8, '0', '0deg']];
       const frames = [{ translate: '-50% 0', rotate: '0deg', offset: 0 }];
       for (let k = 0; k < adv; k++) {
         for (const [o, y, a] of arc) frames.push({ translate: `-50% ${y}`, rotate: a, offset: (k + o) / adv });
@@ -600,10 +600,10 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
       runner.animate([
         { translate: '-50% 0', rotate: '0deg' },
         { translate: '-50% 0', rotate: '0deg', offset: hit / FALL_MS },
-        { translate: '-48% 6%', rotate: '30deg', offset: (hit + 280) / FALL_MS },
-        { translate: '-40% 26%', rotate: '14deg', offset: (hit + 620) / FALL_MS },
-        { translate: '-38% 31%', rotate: '6deg', offset: (hit + 900) / FALL_MS },
-        { translate: '-38% 30%', rotate: '6deg' },
+        { translate: '-48.4% 4.1%', rotate: '30deg', offset: (hit + 280) / FALL_MS },
+        { translate: '-41.8% 17.8%', rotate: '14deg', offset: (hit + 620) / FALL_MS },
+        { translate: '-40.1% 21.3%', rotate: '6deg', offset: (hit + 900) / FALL_MS },
+        { translate: '-40.1% 20.6%', rotate: '6deg' },
       ], { duration: FALL_MS, delay, fill: 'backwards' });
       const jockey = runner.querySelector('.jockey');
       if (jockey) {
@@ -611,9 +611,9 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
           { transform: 'none' },
           { transform: 'none', offset: hit / FALL_MS },
           { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / FALL_MS },
-          { transform: 'translate(52px, -6px) rotate(190deg)', offset: (hit + 650) / FALL_MS },
-          { transform: 'translate(60px, 40px) rotate(345deg)', offset: (hit + 950) / FALL_MS },
-          { transform: 'translate(60px, 40px) rotate(345deg)' },
+          { transform: 'translate(40px, -10px) rotate(190deg)', offset: (hit + 650) / FALL_MS },
+          { transform: 'translate(45px, 40px) rotate(345deg)', offset: (hit + 950) / FALL_MS },
+          { transform: 'translate(45px, 40px) rotate(345deg)' },
         ], { duration: FALL_MS, delay, fill: 'backwards' });
       }
       later(hit, () => {
@@ -685,7 +685,7 @@ function slideList(list, rows) {
   }
 }
 
-const ITEM_ICONS = { carotte: '🥕', bouclier: '🛡️', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
+const ITEM_ICONS = { carotte: '🥕', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;

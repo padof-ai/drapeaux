@@ -235,13 +235,11 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 | 🥕 Carotte | Le cheval avance d'une haie en plus, juste ou non |
 | ⚡ Coup de cravache | Si la réponse est juste, une haie de plus |
 | 🍀 Trèfle | Même avec une mauvaise réponse, le cheval saute la haie |
-| 🛡️ Bouclier | Arrête la prochaine attaque |
 | 🧱 Haie géante | Attaque : le cheval visé ne peut pas sauter sa haie, même s'il a juste |
 | 🌧️ Terrain boueux | Attaque : le cheval visé ne peut sauter qu'une haie au plus |
 | 🔄 Demi-tour | Attaque : le cheval visé se retourne et part à l'envers. Tant qu'il est à l'envers, chaque bonne réponse le fait **reculer** d'une haie |
 | 🧭 Boussole | Remet le cheval dans le bon sens. Seul un cheval à l'envers peut la recevoir : à chaque question, il a une chance sur deux de l'obtenir |
 
-- Le bouclier arrête aussi le demi-tour.
 - Les attaques ne visent que des chevaux **devant ou à égalité**. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
 - **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
 - **Sans bonus** : une course pure, où seules les bonnes réponses comptent.

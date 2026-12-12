@@ -182,7 +182,8 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
     ${head(61.8, -7, 36)}
   </g>`;
   }
-  const vb = standing ? '0 -60 140 156' : '0 0 140 96';
+  // Le cadre englobe la tête et la place du jockey qui tombe : rien n'est coupé, même sans débordement
+  const vb = standing ? '0 -60 140 156' : '-15 -44 170 140';
   return `<svg class="horse-svg ${standing ? 'standing' : ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>${motifDef(body, L, 4)}${motifDef(capId, L, 16)}</defs>
   ${leg('far front', 92, 50, front, dark)}
