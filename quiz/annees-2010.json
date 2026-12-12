@@ -1,0 +1,558 @@
+{
+  "categorie": "Société d’aujourd’hui",
+  "titre": "Les années 2010",
+  "description": "Une décennie en questions",
+  "ordre_affichage": 92,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel monument de Paris a brûlé en avril 2019 ?",
+      "reponses": [
+        "Le Sacré-Cœur",
+        "Le Louvre",
+        "La tour Eiffel",
+        "La cathédrale Notre-Dame"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays a voté en 2016 pour quitter l’Union européenne ?",
+      "reponses": [
+        "Le Royaume-Uni",
+        "La Grèce",
+        "La Pologne",
+        "La Suisse"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on la sortie du Royaume-Uni de l’Union européenne ?",
+      "reponses": [
+        "Le Brexit",
+        "L’Euroxit",
+        "Le Frexit",
+        "Le Grexit"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel président américain a été élu en 2016 ?",
+      "reponses": [
+        "Joe Biden",
+        "Donald Trump",
+        "Hillary Clinton",
+        "Barack Obama"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel président américain a été réélu en 2012 ?",
+      "reponses": [
+        "Donald Trump",
+        "George W. Bush",
+        "Barack Obama",
+        "Joe Biden"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel président de la République française a été élu en 2017 ?",
+      "reponses": [
+        "Emmanuel Macron",
+        "François Hollande",
+        "Nicolas Sarkozy",
+        "Jacques Chirac"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel président de la République française a été élu en 2012 ?",
+      "reponses": [
+        "Emmanuel Macron",
+        "Jacques Chirac",
+        "François Hollande",
+        "Nicolas Sarkozy"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle maladie a provoqué une pandémie mondiale à partir de la fin de 2019 ?",
+      "reponses": [
+        "La grippe aviaire",
+        "La rougeole",
+        "Le Covid-19",
+        "Ebola"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se sont déroulés les Jeux olympiques d’été de 2012 ?",
+      "reponses": [
+        "Pékin",
+        "Rio de Janeiro",
+        "Londres",
+        "Tokyo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se sont déroulés les Jeux olympiques d’été de 2016 ?",
+      "reponses": [
+        "Tokyo",
+        "Rio de Janeiro",
+        "Athènes",
+        "Londres"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle équipe a remporté la Coupe du monde de football 2014 ?",
+      "reponses": [
+        "Le Brésil",
+        "L’Allemagne",
+        "L’Argentine",
+        "L’Espagne"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel sprinteur jamaïcain a été champion olympique du 100 m en 2008, 2012 et 2016 ?",
+      "reponses": [
+        "Justin Gatlin",
+        "Yohan Blake",
+        "Asafa Powell",
+        "Usain Bolt"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel film de Disney de 2013 a fait chanter la planète entière ?",
+      "reponses": [
+        "Vaiana",
+        "Raiponce",
+        "Zootopie",
+        "La Reine des neiges"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel prince britannique a épousé Kate Middleton en 2011 ?",
+      "reponses": [
+        "Le prince Charles",
+        "Le prince William",
+        "Le prince Edward",
+        "Le prince Harry"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel prince a épousé l’actrice Meghan Markle en 2018 ?",
+      "reponses": [
+        "Le prince Andrew",
+        "Le prince Harry",
+        "Le prince William",
+        "Le prince Edward"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pape argentin a été élu en 2013 ?",
+      "reponses": [
+        "Jean-Paul II",
+        "Léon XIV",
+        "François",
+        "Benoît XVI"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel mouvement de manifestants est né en France à la fin de 2018 ?",
+      "reponses": [
+        "Les Indignés",
+        "Les Bonnets rouges",
+        "Nuit debout",
+        "Les Gilets jaunes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays a organisé la Coupe du monde de football 2018 ?",
+      "reponses": [
+        "Le Qatar",
+        "La Russie",
+        "Le Brésil",
+        "L’Allemagne"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle catastrophe a frappé le Japon en mars 2011, provoquant l’accident nucléaire de Fukushima ?",
+      "reponses": [
+        "Un séisme suivi d’un tsunami",
+        "Une éruption volcanique",
+        "Un incendie géant",
+        "Un typhon"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel robot de la NASA s’est posé sur Mars en 2012 ?",
+      "reponses": [
+        "Spirit",
+        "Sojourner",
+        "Curiosity",
+        "Opportunity"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays a organisé la Coupe du monde de football 2014 ?",
+      "reponses": [
+        "Le Brésil",
+        "La Russie",
+        "L’Allemagne",
+        "L’Afrique du Sud"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays a organisé l’Euro de football 2016 ?",
+      "reponses": [
+        "La France",
+        "Le Portugal",
+        "La Pologne",
+        "L’Angleterre"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville a accueilli les Jeux olympiques d’hiver de 2014 ?",
+      "reponses": [
+        "Pékin",
+        "Sotchi",
+        "Vancouver",
+        "Pyeongchang"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel milliardaire a fondé SpaceX, dont la fusée Falcon Heavy a décollé en 2018 ?",
+      "reponses": [
+        "Bill Gates",
+        "Richard Branson",
+        "Jeff Bezos",
+        "Elon Musk"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel acteur a enfin reçu l’Oscar du meilleur acteur en 2016 pour The Revenant ?",
+      "reponses": [
+        "Brad Pitt",
+        "Eddie Redmayne",
+        "Matthew McConaughey",
+        "Leonardo DiCaprio"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série aux dragons s’est terminée en 2019 après huit saisons ?",
+      "reponses": [
+        "Vikings",
+        "Game of Thrones",
+        "The Witcher",
+        "Outlander"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle tablette d’Apple est sortie en 2010 ?",
+      "reponses": [
+        "L’iPod",
+        "L’iPad",
+        "L’Apple Watch",
+        "L’iMac"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu de 2013, où un oiseau passe entre des tuyaux, a été retiré par son créateur en 2014 ?",
+      "reponses": [
+        "Doodle Jump",
+        "Angry Birds",
+        "Flappy Bird",
+        "Crossy Road"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année la France a-t-elle autorisé le mariage pour tous ?",
+      "reponses": [
+        "2008",
+        "2013",
+        "2016",
+        "2019"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel célèbre physicien britannique, en fauteuil roulant, est mort en 2018 ?",
+      "reponses": [
+        "Peter Higgs",
+        "Roger Penrose",
+        "Brian Cox",
+        "Stephen Hawking"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel ancien président sud-africain, prix Nobel de la paix, est mort en 2013 ?",
+      "reponses": [
+        "Jacob Zuma",
+        "Frederik de Klerk",
+        "Nelson Mandela",
+        "Desmond Tutu"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment a-t-on appelé la vague de révoltes en Tunisie, en Égypte et en Libye en 2011 ?",
+      "reponses": [
+        "La révolution orange",
+        "Le Printemps arabe",
+        "La révolution des œillets",
+        "Le Printemps de Prague"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle monnaie numérique, née en 2009, s’est envolée dans les années 2010 ?",
+      "reponses": [
+        "L’euro numérique",
+        "Le bitcoin",
+        "Le libra",
+        "Le dogecoin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel grand événement sportif a été repoussé de 2020 à 2021 à cause de la pandémie ?",
+      "reponses": [
+        "Les Jeux olympiques de Paris",
+        "La Coupe du monde de football",
+        "Les Jeux olympiques de Tokyo",
+        "Le Tour de France"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel boys band britannique a fait une pause en 2016 ?",
+      "reponses": [
+        "Take That",
+        "Westlife",
+        "One Direction",
+        "The Wanted"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle l’atterrisseur européen qui s’est posé sur une comète en 2014 ?",
+      "reponses": [
+        "Huygens",
+        "Philae",
+        "Beagle",
+        "Rosetta"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville a accueilli les Jeux olympiques d’hiver de 2018 ?",
+      "reponses": [
+        "Sotchi",
+        "Pyeongchang",
+        "Vancouver",
+        "Pékin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle voiture SpaceX a-t-il envoyée dans l’espace en 2018 ?",
+      "reponses": [
+        "Une Ford Mustang",
+        "Une Fiat 500",
+        "Une Tesla Roadster",
+        "Une Renault Zoé"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film coréen a remporté l’Oscar du meilleur film en 2020 ?",
+      "reponses": [
+        "Old Boy",
+        "Parasite",
+        "Dernier train pour Busan",
+        "Burning"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel tennisman suisse a remporté son 20e titre du Grand Chelem en 2018 ?",
+      "reponses": [
+        "Stan Wawrinka",
+        "Roger Federer",
+        "Novak Djokovic",
+        "Rafael Nadal"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a remporté la Coupe du monde de rugby 2015 ?",
+      "reponses": [
+        "L’Australie",
+        "L’Afrique du Sud",
+        "L’Angleterre",
+        "La Nouvelle-Zélande"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a remporté chez lui le Mondial de handball 2017 ?",
+      "reponses": [
+        "La Norvège",
+        "L’Espagne",
+        "Le Danemark",
+        "La France"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a-t-on publié la première image d’un trou noir ?",
+      "reponses": [
+        "2019",
+        "2015",
+        "2012",
+        "2022"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays est devenu le 28e membre de l’Union européenne en 2013 ?",
+      "reponses": [
+        "La Slovénie",
+        "La Serbie",
+        "La Croatie",
+        "La Bulgarie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a été désigné personnalité de l’année 2019 par le magazine Time ?",
+      "reponses": [
+        "Elon Musk",
+        "Emmanuel Macron",
+        "Greta Thunberg",
+        "Donald Trump"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année le Royaume-Uni a-t-il officiellement quitté l’Union européenne ?",
+      "reponses": [
+        "2016",
+        "2020",
+        "2022",
+        "2018"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle sonde de la NASA a survolé Pluton en 2015 ?",
+      "reponses": [
+        "New Horizons",
+        "Voyager 2",
+        "Juno",
+        "Cassini"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle particule a été découverte en 2012 au CERN ?",
+      "reponses": [
+        "Le quark top",
+        "Le graviton",
+        "Le neutrino",
+        "Le boson de Higgs"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle prédiction d’Einstein a été confirmée en 2016 ?",
+      "reponses": [
+        "L’existence des atomes",
+        "La vitesse du son",
+        "La forme de la Terre",
+        "Les ondes gravitationnelles"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville a accueilli l’Exposition universelle de 2015 ?",
+      "reponses": [
+        "Shanghai",
+        "Dubaï",
+        "Séville",
+        "Milan"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

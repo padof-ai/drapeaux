@@ -104,6 +104,21 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 | Vie quotidienne | Cuisine et spécialités régionales | `quiz/cuisine-et-specialites.json` |
 | Vie quotidienne | Sports | `quiz/sports.json` |
 | Vie quotidienne | Logos et marques | `quiz/logos-et-marques.json` |
+| Écrans et numérique | Jeux vidéo | `quiz/jeux-video.json` |
+| Écrans et numérique | Réseaux sociaux et applis | `quiz/reseaux-sociaux.json` |
+| Écrans et numérique | Culture internet et mèmes | `quiz/culture-internet.json` |
+| Écrans et numérique | Smartphones et technologie | `quiz/smartphones-et-technologie.json` |
+| Séries, films et musique | Séries des années 2010-2020 | `quiz/series.json` |
+| Séries, films et musique | Mangas et animés | `quiz/mangas-et-animes.json` |
+| Séries, films et musique | Super-héros | `quiz/super-heros.json` |
+| Séries, films et musique | Rap et pop des années 2010-2020 | `quiz/rap-et-pop.json` |
+| Séries, films et musique | Films d’animation récents | `quiz/films-animation.json` |
+| Sport et mode | Football d’aujourd’hui | `quiz/football.json` |
+| Sport et mode | E-sport et streaming | `quiz/esport-et-streaming.json` |
+| Sport et mode | Sneakers et marques de mode | `quiz/sneakers-et-mode.json` |
+| Société d’aujourd’hui | Écologie et planète | `quiz/ecologie-et-planete.json` |
+| Société d’aujourd’hui | Les années 2010 | `quiz/annees-2010.json` |
+| Société d’aujourd’hui | Le parler des jeunes | `quiz/parler-des-jeunes.json` |
 
 Chaque nouveau quiz compte 50 questions réparties sur les 3 niveaux. Pour relire toutes les questions et réponses d'un quiz, ouvre `/apercu` sur ton site.
 

@@ -1,0 +1,569 @@
+{
+  "categorie": "Société d’aujourd’hui",
+  "titre": "Le parler des jeunes",
+  "description": "Argot, verlan et expressions d’aujourd’hui",
+  "ordre_affichage": 93,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Que veut dire « wesh » ?",
+      "reponses": [
+        "Au revoir",
+        "Salut, hé",
+        "Merci",
+        "Pardon"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « la mif » ?",
+      "reponses": [
+        "La maison",
+        "La famille",
+        "La mairie",
+        "La meilleure amie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « avoir le seum » ?",
+      "reponses": [
+        "Avoir sommeil",
+        "Être très content",
+        "Avoir faim",
+        "Être dégoûté, frustré"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « chelou » ?",
+      "reponses": [
+        "Rapide",
+        "Bizarre",
+        "Gentil",
+        "Joli"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « relou » ?",
+      "reponses": [
+        "Riche",
+        "Drôle",
+        "Léger",
+        "Lourd, pénible"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « c’est ouf » ?",
+      "reponses": [
+        "C’est fou",
+        "C’est fini",
+        "C’est nul",
+        "C’est facile"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « kiffer » ?",
+      "reponses": [
+        "Se moquer",
+        "Oublier",
+        "Détester",
+        "Aimer beaucoup"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « BG » ?",
+      "reponses": [
+        "Bonne journée",
+        "Bisous gros",
+        "Beau gosse",
+        "Bien grave"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « cringe » ?",
+      "reponses": [
+        "Effrayant",
+        "Ennuyeux",
+        "Gênant",
+        "Génial"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire avoir un « crush » ?",
+      "reponses": [
+        "Avoir un fou rire",
+        "Être amoureux en secret de quelqu’un",
+        "Avoir un accident",
+        "Être fâché"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « être en PLS » ?",
+      "reponses": [
+        "Être en retard",
+        "Être au plus mal",
+        "Être en vacances",
+        "Être en pleine forme"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « vénère » ?",
+      "reponses": [
+        "Fatigué",
+        "Énervé",
+        "Vénéré",
+        "Content"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « ça passe crème » ?",
+      "reponses": [
+        "Ça coule",
+        "Ça passe sans problème",
+        "C’est trop sucré",
+        "Ça a bon goût"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « avoir la flemme » ?",
+      "reponses": [
+        "Avoir très chaud",
+        "Être pressé",
+        "Avoir de la fièvre",
+        "Ne pas avoir envie de faire un effort"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « stylé » ?",
+      "reponses": [
+        "Classe, réussi",
+        "Abîmé",
+        "Démodé",
+        "Bizarre"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « mytho » ?",
+      "reponses": [
+        "Un menteur",
+        "Un héros grec",
+        "Un ami fidèle",
+        "Un timide"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « c’est dar » ?",
+      "reponses": [
+        "C’est dur",
+        "C’est cher",
+        "C’est sombre",
+        "C’est génial"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « askip » ?",
+      "reponses": [
+        "À quoi bon",
+        "À ce qu’il paraît",
+        "À tout à l’heure",
+        "Au secours"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « wallah » ?",
+      "reponses": [
+        "Vas-y",
+        "Pas du tout",
+        "Je te jure",
+        "Bonne nuit"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « la gênance » ?",
+      "reponses": [
+        "La gentillesse",
+        "La paresse",
+        "La jalousie",
+        "Une situation gênante"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « un bolosse » ?",
+      "reponses": [
+        "Un nul, un naïf",
+        "Un patron",
+        "Un ami d’enfance",
+        "Un champion"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « ghoster » quelqu’un ?",
+      "reponses": [
+        "Lui offrir un cadeau",
+        "Ne plus lui répondre du jour au lendemain",
+        "Le copier",
+        "Lui faire peur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire avoir un « date » ?",
+      "reponses": [
+        "Manger un fruit",
+        "Avoir un examen",
+        "Avoir un rendez-vous amoureux",
+        "Avoir un anniversaire"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « flex » ?",
+      "reponses": [
+        "Frimer, se vanter",
+        "Se cacher",
+        "Avoir peur",
+        "S’étirer"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « sah » ?",
+      "reponses": [
+        "C’est vrai, sérieux",
+        "Au revoir",
+        "Salut",
+        "Tant pis"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « cheh » ?",
+      "reponses": [
+        "Merci beaucoup",
+        "Bon appétit",
+        "À tes souhaits",
+        "Bien fait pour toi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « chill » ?",
+      "reponses": [
+        "Froid",
+        "Pressé",
+        "Tranquille, détendu",
+        "Fâché"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « être en bad » ?",
+      "reponses": [
+        "Être malade",
+        "Être de mauvaise humeur, déprimé",
+        "Jouer au badminton",
+        "Être en retard"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « ma go » ?",
+      "reponses": [
+        "Ma voiture",
+        "Ma copine",
+        "Mon chien",
+        "Ma prof"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « la hess » ?",
+      "reponses": [
+        "La chance",
+        "La fête",
+        "La colère",
+        "La galère, le manque d’argent"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle l’argot qui inverse les syllabes, comme « louche » qui devient « chelou » ?",
+      "reponses": [
+        "Le louchébem",
+        "Le patois",
+        "Le verlan",
+        "Le javanais"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que donne « femme » en verlan ?",
+      "reponses": [
+        "Mafé",
+        "Meuf",
+        "Mefe",
+        "Fem"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « un keuf » ?",
+      "reponses": [
+        "Un voleur",
+        "Un policier",
+        "Un professeur",
+        "Un cuisinier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire avoir un « red flag » ?",
+      "reponses": [
+        "Être en danger de mort",
+        "Être supporter d’un club",
+        "Avoir un défaut inquiétant",
+        "Avoir de la fièvre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « c’est carré » ?",
+      "reponses": [
+        "C’est trop dur",
+        "C’est parfait, c’est réglé",
+        "C’est ringard",
+        "C’est ennuyeux"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « RPZ » ?",
+      "reponses": [
+        "Répéter",
+        "Représenter",
+        "Rapporter",
+        "Reposer"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « un charo » ?",
+      "reponses": [
+        "Un dragueur lourd",
+        "Un vendeur",
+        "Un chat errant",
+        "Un voleur de voitures"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle langue vient « wesh » ?",
+      "reponses": [
+        "De l’arabe algérien",
+        "De l’espagnol",
+        "Du breton",
+        "De l’anglais"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Que donne « mère » en verlan ?",
+      "reponses": [
+        "Rèmé",
+        "Reum",
+        "Meur",
+        "Remé"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que donne « fête » en verlan ?",
+      "reponses": [
+        "Teuf",
+        "Feut",
+        "Teuffe",
+        "Têfe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Que donne « bizarre » en verlan ?",
+      "reponses": [
+        "Zarba",
+        "Rabi",
+        "Zarbi",
+        "Barzi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire avoir du « rizz » ?",
+      "reponses": [
+        "Avoir faim",
+        "Savoir séduire",
+        "Avoir de la chance",
+        "Être malin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « slay » ?",
+      "reponses": [
+        "Glisser",
+        "Assurer, être au top",
+        "Se tromper",
+        "Dormir"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire qu’un film est « mid » ?",
+      "reponses": [
+        "Qu’il est génial",
+        "Qu’il dure longtemps",
+        "Qu’il est moyen",
+        "Qu’il fait peur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire être « délulu » ?",
+      "reponses": [
+        "Être amoureux",
+        "Se faire des illusions",
+        "Être très drôle",
+        "Être en retard"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut-on dire quand on dit de quelqu’un qu’il est « sigma » ?",
+      "reponses": [
+        "Qu’il est timide",
+        "Qu’il est indépendant et sûr de lui",
+        "Qu’il est malade",
+        "Qu’il est très fort en maths"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « perdre de l’aura » ?",
+      "reponses": [
+        "Perdre la vue",
+        "Perdre de sa classe, de son charisme",
+        "Perdre son téléphone",
+        "Perdre au jeu"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « être en sueur » ?",
+      "reponses": [
+        "Être dans la galère",
+        "Être en pleine forme",
+        "Faire du sport",
+        "Avoir trop chaud"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « c’est quoi ce bail ? »",
+      "reponses": [
+        "C’est combien le loyer ?",
+        "C’est quoi cette histoire ?",
+        "Quelle heure est-il ?",
+        "Où est mon sac ?"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « un gadjo » ?",
+      "reponses": [
+        "Un gadget",
+        "Un gâteau",
+        "Un chien",
+        "Un gars, un type"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « ça me saoule » ?",
+      "reponses": [
+        "Ça me fait rire",
+        "Ça me rend malade",
+        "Ça m’énerve, ça m’ennuie",
+        "Ça me plaît"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

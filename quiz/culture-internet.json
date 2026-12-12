@@ -1,0 +1,558 @@
+{
+  "categorie": "Écrans et numérique",
+  "titre": "Culture internet et mèmes",
+  "description": "LOL, mèmes et défis viraux",
+  "ordre_affichage": 63,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Que veut dire « LOL » ?",
+      "reponses": [
+        "À plus tard",
+        "Je t’aime",
+        "Pas de problème",
+        "Mort de rire"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on une image drôle reprise et détournée par des milliers d’internautes ?",
+      "reponses": [
+        "Un émoji",
+        "Un mème",
+        "Un sticker",
+        "Un pixel"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal est la grande star des vidéos drôles d’internet ?",
+      "reponses": [
+        "Le chien",
+        "Le panda",
+        "Le hamster",
+        "Le chat"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « MDR » ?",
+      "reponses": [
+        "Merci de répondre",
+        "Mort de rire",
+        "Mise à jour du réseau",
+        "Mon dieu, rien"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on une vidéo qui se répand très vite sur internet ?",
+      "reponses": [
+        "Une vidéo virale",
+        "Une vidéo privée",
+        "Une vidéo en direct",
+        "Une vidéo sponsorisée"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel émoji a longtemps été le plus utilisé au monde ?",
+      "reponses": [
+        "❤️ Le cœur rouge",
+        "😍 Les yeux en cœur",
+        "👍 Le pouce levé",
+        "😂 Le visage qui pleure de rire"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « GG » dans les jeux en ligne ?",
+      "reponses": [
+        "Grand gagnant",
+        "Gros gamer",
+        "Bien joué",
+        "Va vite"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « BRB » ?",
+      "reponses": [
+        "Bon retour",
+        "Très bien",
+        "Bisous",
+        "Je reviens tout de suite"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « AFK » ?",
+      "reponses": [
+        "En ligne",
+        "Très fort",
+        "Ami pour toujours",
+        "Loin du clavier"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on une petite image animée qui tourne en boucle ?",
+      "reponses": [
+        "Un PNG",
+        "Un PDF",
+        "Un JPEG",
+        "Un GIF"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « TKT » ?",
+      "reponses": [
+        "Tout de suite",
+        "Tu te tais",
+        "Tu kiffes trop",
+        "T’inquiète"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « JPP » ?",
+      "reponses": [
+        "J’en peux plus",
+        "Je passe partout",
+        "Je préfère pas",
+        "Je pars plus"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « OKLM » ?",
+      "reponses": [
+        "On kiffe la musique",
+        "D’accord",
+        "La famille",
+        "Au calme"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « GOAT », souvent remplacé par l’émoji 🐐 ?",
+      "reponses": [
+        "Un tricheur",
+        "Un mauvais joueur",
+        "Un ami fidèle",
+        "Le plus grand de tous les temps"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « IRL » ?",
+      "reponses": [
+        "Dans la vraie vie",
+        "Pour rire",
+        "Sur internet",
+        "En direct"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le petit dessin qui représente un visage ou un objet dans un message ?",
+      "reponses": [
+        "Un GIF",
+        "Un émoji",
+        "Un pixel",
+        "Un mème"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « PTDR » ?",
+      "reponses": [
+        "Pas trop de réseau",
+        "Pas tout de suite",
+        "Pété de rire",
+        "Pour toi de retour"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays viennent les émojis ?",
+      "reponses": [
+        "La Corée du Sud",
+        "Le Japon",
+        "La Chine",
+        "Les États-Unis"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « rickroller » quelqu’un ?",
+      "reponses": [
+        "Lui envoyer un faux lien vers une chanson de Rick Astley",
+        "Le bloquer partout",
+        "Le suivre sur tous les réseaux",
+        "Lui envoyer un virus"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanson de Rick Astley est au cœur du « rickroll » ?",
+      "reponses": [
+        "Together Forever",
+        "Take On Me",
+        "Never Gonna Give You Up",
+        "Don’t You Want Me"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chien shiba inu est devenu un mème, puis le symbole d’une cryptomonnaie ?",
+      "reponses": [
+        "Rex",
+        "Snoop",
+        "Doge",
+        "Bingo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelait la chatte à l’air toujours grognon, star d’internet ?",
+      "reponses": [
+        "Keyboard Cat",
+        "Grumpy Cat",
+        "Nyan Cat",
+        "Garfield"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chat pixélisé traverse l’écran en laissant un arc-en-ciel derrière lui ?",
+      "reponses": [
+        "Hello Kitty",
+        "Nyan Cat",
+        "Grumpy Cat",
+        "Pusheen"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanson coréenne a été la première vidéo à dépasser le milliard de vues sur YouTube ?",
+      "reponses": [
+        "Despacito",
+        "Baby",
+        "Gentleman",
+        "Gangnam Style"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle danse consiste à cacher son visage dans le creux du coude, l’autre bras tendu ?",
+      "reponses": [
+        "Le twerk",
+        "Le floss",
+        "Le dab",
+        "Le moonwalk"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel défi de 2014 consistait à se verser un seau d’eau glacée sur la tête ?",
+      "reponses": [
+        "Le Mannequin Challenge",
+        "Le Ice Bucket Challenge",
+        "Le Bottle Flip",
+        "Le Harlem Shake"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Pour quelle maladie le Ice Bucket Challenge récoltait-il des dons ?",
+      "reponses": [
+        "Alzheimer",
+        "Parkinson",
+        "La mucoviscidose",
+        "La maladie de Charcot"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel défi de 2016 consistait à rester totalement immobile pendant une vidéo ?",
+      "reponses": [
+        "Le Mannequin Challenge",
+        "Le Ice Bucket Challenge",
+        "Le Bottle Flip",
+        "Le Planking"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel défi consiste à lancer une bouteille d’eau pour qu’elle retombe debout ?",
+      "reponses": [
+        "Le Bottle Cap Challenge",
+        "Le Bottle Flip",
+        "Le Planking",
+        "Le Dab"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « FOMO » ?",
+      "reponses": [
+        "La peur de rater quelque chose",
+        "L’envie de dormir",
+        "La joie de gagner",
+        "La peur du noir"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment dit-on « faire défiler sans fin des contenus sur son écran » ?",
+      "reponses": [
+        "Zapper",
+        "Spammer",
+        "Scroller",
+        "Streamer"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle danse de Fortnite, où l’on balance les bras de chaque côté des hanches, est devenue un phénomène ?",
+      "reponses": [
+        "La macarena",
+        "Le floss",
+        "Le moonwalk",
+        "Le dab"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « spoiler » une série ?",
+      "reponses": [
+        "La regarder d’un coup",
+        "En révéler la fin",
+        "La télécharger",
+        "La noter"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on les messages envoyés en masse dont personne ne veut ?",
+      "reponses": [
+        "Le buzz",
+        "Le spam",
+        "Le like",
+        "Le clash"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « POV » au début d’une vidéo ?",
+      "reponses": [
+        "Point de vue",
+        "Pour une vidéo",
+        "Pas ouvert aux visiteurs",
+        "Partage obligatoire"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle vidéo de 2007 montre un bébé qui mord le doigt de son grand frère ?",
+      "reponses": [
+        "« Charlie bit my finger »",
+        "« Numa Numa »",
+        "« Leave Britney alone »",
+        "« Chocolate Rain »"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel mème montre un homme qui se retourne sur une passante, sous le regard choqué de sa copine ?",
+      "reponses": [
+        "Le petit ami distrait",
+        "Le refus de Drake",
+        "« This is fine »",
+        "Le bébé victorieux"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans le mème « This is fine », que fait le chien ?",
+      "reponses": [
+        "Il boit un café dans une pièce en feu",
+        "Il dort sur un canapé",
+        "Il conduit une voiture",
+        "Il danse sous la pluie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel rappeur canadien refuse une chose puis en approuve une autre dans un mème célèbre ?",
+      "reponses": [
+        "The Weeknd",
+        "Kanye West",
+        "Justin Bieber",
+        "Drake"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel mème montre une petite fille qui sourit devant une maison en feu ?",
+      "reponses": [
+        "Grumpy Cat",
+        "Disaster Girl",
+        "Success Kid",
+        "Bad Luck Brian"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « TL;DR » ?",
+      "reponses": [
+        "Texte du jour",
+        "Trop long, pas lu",
+        "À lire plus tard",
+        "Très drôle"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut-on dire quand on traite quelqu’un de « PNJ » (NPC) ?",
+      "reponses": [
+        "Qu’il est très fort aux jeux vidéo",
+        "Qu’il agit sans réfléchir, comme un personnage non joueur",
+        "Qu’il est le chef du groupe",
+        "Qu’il ne joue jamais"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Sur les réseaux, que veut dire se faire « ratio » ?",
+      "reponses": [
+        "Être cité par une star",
+        "Être bloqué",
+        "Recevoir une réponse qui a plus de likes que son message",
+        "Perdre tous ses abonnés"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "D’où vient le mot « stan », qui désigne un fan obsessionnel ?",
+      "reponses": [
+        "D’un jeu vidéo",
+        "D’un manga",
+        "D’une chanson d’Eminem",
+        "D’un film Marvel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année le premier smiley :-) a-t-il été proposé sur un forum informatique ?",
+      "reponses": [
+        "1999",
+        "1972",
+        "1982",
+        "1992"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a dessiné les premiers émojis, au Japon, en 1999 ?",
+      "reponses": [
+        "Shigetaka Kurita",
+        "Shigeru Miyamoto",
+        "Hayao Miyazaki",
+        "Satoshi Tajiri"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « IYKYK » ?",
+      "reponses": [
+        "Tu es mon meilleur ami",
+        "Je ne sais pas",
+        "Si tu sais, tu sais",
+        "Je t’aime, tu le sais"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que se passe-t-il dans les vidéos « Harlem Shake » de 2013 ?",
+      "reponses": [
+        "On renverse un seau d’eau",
+        "On lance une bouteille",
+        "Tout le monde reste immobile",
+        "Une personne danse seule, puis tout le monde se déchaîne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel défi de 2019 consistait à dévisser un bouchon de bouteille d’un coup de pied ?",
+      "reponses": [
+        "Le Bottle Flip",
+        "Le Kiki Challenge",
+        "Le Bottle Cap Challenge",
+        "Le Ice Bucket Challenge"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Sur quelle chanson du groupe O-Zone la vidéo « Numa Numa » est-elle tournée ?",
+      "reponses": [
+        "Despre tine",
+        "Dragostea din tei",
+        "Gangnam Style",
+        "Macarena"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Mangas et animés",
+  "description": "One Piece, Naruto, Dragon Ball…",
+  "ordre_affichage": 72,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel pirate au chapeau de paille veut devenir le roi des pirates ?",
+      "reponses": [
+        "Shanks",
+        "Luffy",
+        "Zoro",
+        "Ace"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel manga un jeune ninja blond rêve-t-il de devenir Hokage ?",
+      "reponses": [
+        "Bleach",
+        "Dragon Ball",
+        "Hunter x Hunter",
+        "Naruto"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le héros de Dragon Ball ?",
+      "reponses": [
+        "Vegeta",
+        "Gohan",
+        "Krilin",
+        "Son Goku"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays viennent les mangas ?",
+      "reponses": [
+        "La Thaïlande",
+        "La Corée du Sud",
+        "Le Japon",
+        "La Chine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel sens se lit un manga japonais traditionnel ?",
+      "reponses": [
+        "De gauche à droite",
+        "De bas en haut",
+        "De droite à gauche",
+        "Dans n’importe quel sens"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans L’Attaque des Titans, que sont les Titans ?",
+      "reponses": [
+        "Des dieux grecs",
+        "Des robots géants",
+        "Des dinosaures",
+        "Des géants qui dévorent les humains"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on les dessins animés japonais ?",
+      "reponses": [
+        "Les BD",
+        "Les cartoons",
+        "Les comics",
+        "Les animés"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel studio japonais a créé Le Voyage de Chihiro ?",
+      "reponses": [
+        "Pixar",
+        "DreamWorks",
+        "Toei Animation",
+        "Le studio Ghibli"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le gros esprit gris et doux du studio Ghibli qui attend le bus sous la pluie ?",
+      "reponses": [
+        "Sans-Visage",
+        "Kodama",
+        "Totoro",
+        "Calcifer"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans l’animé Pokémon, comment s’appelle le dresseur à la casquette ?",
+      "reponses": [
+        "Ondine",
+        "Sacha",
+        "Régis",
+        "Pierre"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Dragon Ball, combien de boules de cristal faut-il réunir ?",
+      "reponses": [
+        "7",
+        "12",
+        "5",
+        "9"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Demon Slayer, que chasse Tanjirô ?",
+      "reponses": [
+        "Des titans",
+        "Des démons",
+        "Des fantômes",
+        "Des dragons"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le trésor légendaire que cherchent les pirates de One Piece ?",
+      "reponses": [
+        "La Perle noire",
+        "Le Grand Line",
+        "Le fruit d’or",
+        "Le One Piece"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Naruto, comment s’appelle le grand rival de Naruto ?",
+      "reponses": [
+        "Itachi",
+        "Kakashi",
+        "Sasuke",
+        "Sakura"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans One Piece, quel pirate se bat avec trois sabres ?",
+      "reponses": [
+        "Sanji",
+        "Luffy",
+        "Usopp",
+        "Zoro"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Pokémon, comment s’appelle le groupe de méchants de Jessie et James ?",
+      "reponses": [
+        "La Team Galaxie",
+        "La Team Magma",
+        "La Team Plasma",
+        "La Team Rocket"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle en France l’animé de football Captain Tsubasa ?",
+      "reponses": [
+        "Foot 2 Rue",
+        "Les Rois du stade",
+        "Captain Ballon",
+        "Olive et Tom"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Naruto, quel démon est enfermé dans le corps de Naruto ?",
+      "reponses": [
+        "Le loup blanc",
+        "Le renard à neuf queues",
+        "Le dragon à trois têtes",
+        "Le serpent géant"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Demon Slayer, en quoi la sœur de Tanjirô a-t-elle été transformée ?",
+      "reponses": [
+        "En démon",
+        "En titan",
+        "En statue",
+        "En chat"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la petite sœur de Tanjirô dans Demon Slayer ?",
+      "reponses": [
+        "Mikasa",
+        "Sakura",
+        "Hinata",
+        "Nezuko"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans One Piece, quel pouvoir a donné à Luffy le fruit du démon qu’il a mangé ?",
+      "reponses": [
+        "Un corps élastique",
+        "L’invisibilité",
+        "La glace",
+        "Le feu"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a créé Dragon Ball ?",
+      "reponses": [
+        "Eiichirō Oda",
+        "Akira Toriyama",
+        "Masashi Kishimoto",
+        "Hayao Miyazaki"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "À quel peuple extraterrestre appartient Goku ?",
+      "reponses": [
+        "Les Kaioshin",
+        "Les Namek",
+        "Les Saiyans",
+        "Les Androïdes"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la transformation de Goku aux cheveux blonds dressés ?",
+      "reponses": [
+        "Super Saiyan",
+        "Fusion",
+        "Kaioken",
+        "Ultra Instinct"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Death Note, que se passe-t-il quand on écrit un nom dans le cahier ?",
+      "reponses": [
+        "Elle disparaît une journée",
+        "Elle devient riche",
+        "La personne meurt",
+        "Elle oublie tout"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel manga suit le club de volley du lycée Karasuno ?",
+      "reponses": [
+        "Blue Lock",
+        "Kuroko’s Basket",
+        "Haikyû!!",
+        "Slam Dunk"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Spy x Family, quel est le pouvoir secret de la petite Anya ?",
+      "reponses": [
+        "Elle devient invisible",
+        "Elle vole",
+        "Elle lit dans les pensées",
+        "Elle parle aux animaux"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel film Ghibli une jeune sorcière livre-t-elle des colis sur son balai ?",
+      "reponses": [
+        "Arrietty",
+        "Le Château ambulant",
+        "Kiki la petite sorcière",
+        "Ponyo sur la falaise"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel réalisateur a fondé le studio Ghibli et réalisé Le Voyage de Chihiro ?",
+      "reponses": [
+        "Mamoru Hosoda",
+        "Isao Takahata",
+        "Makoto Shinkai",
+        "Hayao Miyazaki"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans L’Attaque des Titans, comment s’appelle le héros ?",
+      "reponses": [
+        "Reiner Braun",
+        "Eren Jäger",
+        "Levi Ackerman",
+        "Armin Arlert"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel animé des chevaliers en armure protègent-ils la déesse Athéna ?",
+      "reponses": [
+        "Les Chevaliers du Zodiaque",
+        "Dragon Ball",
+        "Sailor Moon",
+        "Bleach"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle l’héroïne aux couettes qui se transforme en guerrière de la Lune ?",
+      "reponses": [
+        "Lady Oscar",
+        "Sakura",
+        "Nausicaä",
+        "Sailor Moon"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Dragon Ball, comment s’appelle le dragon qui exauce les vœux ?",
+      "reponses": [
+        "Shenron",
+        "Haku",
+        "Smaug",
+        "Toothless"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel manga est le plus vendu de l’histoire ?",
+      "reponses": [
+        "Détective Conan",
+        "Naruto",
+        "Dragon Ball",
+        "One Piece"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans One Punch Man, combien de coups faut-il à Saitama pour vaincre un ennemi ?",
+      "reponses": [
+        "Trois",
+        "Un seul",
+        "Deux",
+        "Cent"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quoi évolue Pikachu ?",
+      "reponses": [
+        "Raichu",
+        "Voltali",
+        "Électhor",
+        "Pichu"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans One Piece, comment s’appelle le premier bateau de l’équipage de Luffy ?",
+      "reponses": [
+        "Le Thousand Sunny",
+        "Le Red Force",
+        "Le Vogue Merry",
+        "Le Moby Dick"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a créé One Piece ?",
+      "reponses": [
+        "Tite Kubo",
+        "Eiichirō Oda",
+        "Masashi Kishimoto",
+        "Akira Toriyama"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a créé Naruto ?",
+      "reponses": [
+        "Masashi Kishimoto",
+        "Hajime Isayama",
+        "Eiichirō Oda",
+        "Akira Toriyama"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans My Hero Academia, comment s’appellent les super-pouvoirs ?",
+      "reponses": [
+        "Les alters",
+        "Les nen",
+        "Les chakras",
+        "Les fruits"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans My Hero Academia, qui est le plus grand héros au début de l’histoire ?",
+      "reponses": [
+        "Bakugo",
+        "Endeavor",
+        "All Might",
+        "Deku"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Death Note, comment s’appelle le lycéen qui trouve le cahier ?",
+      "reponses": [
+        "L Lawliet",
+        "Near",
+        "Ryuk",
+        "Light Yagami"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Jujutsu Kaisen, à quel fléau appartient le doigt maudit qu’avale Yuji Itadori ?",
+      "reponses": [
+        "Jogo",
+        "Sukuna",
+        "Gojo",
+        "Mahito"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Jujutsu Kaisen, quel professeur aux yeux bandés est le plus puissant des exorcistes ?",
+      "reponses": [
+        "Suguru Geto",
+        "Satoru Gojo",
+        "Kento Nanami",
+        "Megumi Fushiguro"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel manga de basket a pour héros Hanamichi Sakuragi ?",
+      "reponses": [
+        "Ahiru no Sora",
+        "Kuroko’s Basket",
+        "Haikyû!!",
+        "Slam Dunk"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Spy x Family, quel est le métier secret de Yor ?",
+      "reponses": [
+        "Policière",
+        "Espionne",
+        "Tueuse à gages",
+        "Voleuse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film Ghibli a gagné l’Oscar du meilleur film d’animation en 2003 ?",
+      "reponses": [
+        "Le Voyage de Chihiro",
+        "Princesse Mononoké",
+        "Le Château ambulant",
+        "Mon voisin Totoro"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film de Hayao Miyazaki a gagné l’Oscar du meilleur film d’animation en 2024 ?",
+      "reponses": [
+        "Le vent se lève",
+        "Le Garçon et le Héron",
+        "Suzume",
+        "Ponyo sur la falaise"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Hunter x Hunter, comment s’appelle le jeune héros qui cherche son père ?",
+      "reponses": [
+        "Gon",
+        "Kirua",
+        "Leolio",
+        "Kurapika"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on un manga destiné surtout aux jeunes garçons, comme One Piece ?",
+      "reponses": [
+        "Un shôjo",
+        "Un seinen",
+        "Un shônen",
+        "Un kodomo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Demon Slayer, quel élément naturel détruit les démons ?",
+      "reponses": [
+        "L’eau",
+        "La lumière du soleil",
+        "La neige",
+        "Le vent"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

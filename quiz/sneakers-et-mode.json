@@ -1,0 +1,558 @@
+{
+  "categorie": "Sport et mode",
+  "titre": "Sneakers et marques de mode",
+  "description": "Baskets cultes et grandes marques",
+  "ordre_affichage": 83,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le logo en forme de virgule de Nike ?",
+      "reponses": [
+        "Le check",
+        "Le swoosh",
+        "Le flash",
+        "La vague"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les baskets Stan Smith ?",
+      "reponses": [
+        "Reebok",
+        "Puma",
+        "Adidas",
+        "Nike"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les Air Jordan ?",
+      "reponses": [
+        "Adidas",
+        "Nike",
+        "Under Armour",
+        "Reebok"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel basketteur a donné son nom aux Air Jordan ?",
+      "reponses": [
+        "Magic Johnson",
+        "Michael Jordan",
+        "LeBron James",
+        "Kobe Bryant"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les All Star en toile ?",
+      "reponses": [
+        "Kickers",
+        "Puma",
+        "Converse",
+        "Vans"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les Old Skool, avec une bande sur le côté ?",
+      "reponses": [
+        "Reebok",
+        "Converse",
+        "Vans",
+        "Nike"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les Air Force 1 ?",
+      "reponses": [
+        "Nike",
+        "Adidas",
+        "New Balance",
+        "Puma"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appellent les sabots en plastique troués devenus à la mode ?",
+      "reponses": [
+        "Les Claquettes",
+        "Les Tongs",
+        "Les Birkenstock",
+        "Les Crocs"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on un grand passionné de baskets ?",
+      "reponses": [
+        "Un fashionista",
+        "Un hypebeast",
+        "Un sneakerhead",
+        "Un collector"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de luxe française a pour monogramme LV ?",
+      "reponses": [
+        "Lacoste",
+        "Longchamp",
+        "Louis Vuitton",
+        "Lanvin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de streetwear a un logo rouge avec son nom écrit en blanc ?",
+      "reponses": [
+        "Off-White",
+        "Stüssy",
+        "Supreme",
+        "Palace"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de baskets a un grand N sur le côté ?",
+      "reponses": [
+        "Nocta",
+        "New Balance",
+        "Napapijri",
+        "Nike"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque italienne de luxe a pour logo un double G ?",
+      "reponses": [
+        "Givenchy",
+        "Gucci",
+        "Prada",
+        "Guess"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de luxe a pour logo deux C entrelacés ?",
+      "reponses": [
+        "Cartier",
+        "Chloé",
+        "Céline",
+        "Chanel"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on l’association de deux marques pour un produit ?",
+      "reponses": [
+        "Un restock",
+        "Un drop",
+        "Un resell",
+        "Une collab"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique les Air Max ?",
+      "reponses": [
+        "Adidas",
+        "Reebok",
+        "Nike",
+        "Asics"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque suédoise de vêtements a un logo de deux lettres rouges ?",
+      "reponses": [
+        "Zara",
+        "H&M",
+        "Uniqlo",
+        "C&A"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelles chaussures montantes jaune moutarde sont célèbres chez les rappeurs ?",
+      "reponses": [
+        "Les Timberland",
+        "Les Dr. Martens",
+        "Les Caterpillar",
+        "Les Clarks"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque fabrique les Superstar, avec leur bout en coquille ?",
+      "reponses": [
+        "Adidas",
+        "Nike",
+        "Converse",
+        "Puma"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque française fabrique des baskets écoresponsables avec un V sur le côté ?",
+      "reponses": [
+        "Le Coq sportif",
+        "Veja",
+        "Faguo",
+        "Kickers"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Avec quelle marque Kanye West fabriquait-il les Yeezy jusqu’en 2022 ?",
+      "reponses": [
+        "Reebok",
+        "Puma",
+        "Nike",
+        "Adidas"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel rappeur a créé les baskets Yeezy ?",
+      "reponses": [
+        "Drake",
+        "Travis Scott",
+        "Kanye West",
+        "Pharrell Williams"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de vêtements de montagne a un logo en forme de demi-dôme ?",
+      "reponses": [
+        "Quechua",
+        "The North Face",
+        "Patagonia",
+        "Columbia"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque fabrique les Gazelle ?",
+      "reponses": [
+        "Nike",
+        "Puma",
+        "Adidas",
+        "Asics"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque fabrique les Dunk ?",
+      "reponses": [
+        "Nike",
+        "Vans",
+        "Adidas",
+        "Reebok"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on la mise en vente d’une nouvelle paire très attendue ?",
+      "reponses": [
+        "Un resell",
+        "Un drop",
+        "Un hype",
+        "Un restock"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on la revente plus chère de baskets rares ?",
+      "reponses": [
+        "Le flex",
+        "Le drop",
+        "Le resell",
+        "Le cop"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque japonaise de baskets a des bandes croisées sur le côté ?",
+      "reponses": [
+        "Mizuno",
+        "Yonex",
+        "Onitsuka",
+        "Asics"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle déesse grecque Nike tient-il son nom ?",
+      "reponses": [
+        "La déesse de la sagesse",
+        "La déesse de la victoire",
+        "La déesse de l’amour",
+        "La déesse de la chasse"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de luxe française est connue pour ses semelles rouges ?",
+      "reponses": [
+        "Hermès",
+        "Christian Louboutin",
+        "Dior",
+        "Saint Laurent"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque fabrique les Samba ?",
+      "reponses": [
+        "Adidas",
+        "Kappa",
+        "Le Coq sportif",
+        "Puma"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle couleur est traditionnellement l’arrière de la Stan Smith ?",
+      "reponses": [
+        "Noir",
+        "Vert",
+        "Rouge",
+        "Bleu"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui était Stan Smith ?",
+      "reponses": [
+        "Un rappeur",
+        "Un designer",
+        "Un basketteur",
+        "Un joueur de tennis"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de luxe française fabrique le sac Birkin ?",
+      "reponses": [
+        "Dior",
+        "Louis Vuitton",
+        "Hermès",
+        "Chanel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de sport italienne a pour logo deux personnes assises dos à dos ?",
+      "reponses": [
+        "Diadora",
+        "Kappa",
+        "Fila",
+        "Sergio Tacchini"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque britannique est célèbre pour son motif à carreaux beige ?",
+      "reponses": [
+        "Ralph Lauren",
+        "Barbour",
+        "Fred Perry",
+        "Burberry"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque fabrique la Classic Leather ?",
+      "reponses": [
+        "Puma",
+        "Le Coq sportif",
+        "Reebok",
+        "Fila"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque fabrique la Suede ?",
+      "reponses": [
+        "Puma",
+        "Reebok",
+        "Adidas",
+        "Vans"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque de luxe a lancé les baskets-chaussettes Speed Trainer ?",
+      "reponses": [
+        "Prada",
+        "Gucci",
+        "Louis Vuitton",
+        "Balenciaga"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire le nom de la marque Asics ?",
+      "reponses": [
+        "« Toujours plus vite », en japonais",
+        "« Course », en grec",
+        "« Un esprit sain dans un corps sain », en latin",
+        "Le nom de son fondateur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a fondé Adidas ?",
+      "reponses": [
+        "Adolf Dassler",
+        "Rudolf Dassler",
+        "Adi Adidas",
+        "Phil Knight"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque a été fondée par Rudolf Dassler, le frère du fondateur d’Adidas ?",
+      "reponses": [
+        "Puma",
+        "Reebok",
+        "Kappa",
+        "Fila"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle petite ville allemande sont nés Adidas et Puma ?",
+      "reponses": [
+        "Hambourg",
+        "Stuttgart",
+        "Herzogenaurach",
+        "Munich"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque de doudounes de luxe, née près de Grenoble, est aujourd’hui italienne ?",
+      "reponses": [
+        "Pyrenex",
+        "Napapijri",
+        "Canada Goose",
+        "Moncler"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel rappeur français a créé la marque de vêtements Ünkut ?",
+      "reponses": [
+        "Jul",
+        "Ninho",
+        "Orelsan",
+        "Booba"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le bout renforcé et arrondi de la Superstar ?",
+      "reponses": [
+        "La semelle",
+        "La coquille",
+        "La bulle",
+        "Le casque"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la bande sur le côté des Vans ?",
+      "reponses": [
+        "La jazz stripe",
+        "La virgule",
+        "Le swoosh",
+        "La rock line"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel créateur, fondateur d’Off-White, a dirigé la mode homme de Louis Vuitton de 2018 à 2021 ?",
+      "reponses": [
+        "Kim Jones",
+        "Pharrell Williams",
+        "Virgil Abloh",
+        "Kanye West"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque fabrique les Chuck Taylor ?",
+      "reponses": [
+        "Keds",
+        "Superga",
+        "Vans",
+        "Converse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque fabrique la 574 ?",
+      "reponses": [
+        "Asics",
+        "Mizuno",
+        "New Balance",
+        "Saucony"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

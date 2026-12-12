@@ -1,0 +1,558 @@
+{
+  "categorie": "Sport et mode",
+  "titre": "E-sport et streaming",
+  "description": "Compétitions de jeux vidéo et directs",
+  "ordre_affichage": 82,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on les compétitions de jeux vidéo ?",
+      "reponses": [
+        "Le cybertennis",
+        "L’e-sport",
+        "Le pixel-sport",
+        "Le gaming tour"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on une personne qui joue en direct devant des spectateurs sur internet ?",
+      "reponses": [
+        "Un caster",
+        "Un streamer",
+        "Un tester",
+        "Un modérateur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « live » ?",
+      "reponses": [
+        "En direct",
+        "En replay",
+        "En retard",
+        "En pause"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que fait un « caster » en e-sport ?",
+      "reponses": [
+        "Il arbitre",
+        "Il entraîne l’équipe",
+        "Il répare les ordinateurs",
+        "Il commente les matchs"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que porte-t-on sur la tête pour entendre et parler à ses coéquipiers ?",
+      "reponses": [
+        "Un bandeau",
+        "Une casquette",
+        "Des lunettes 3D",
+        "Un casque-micro"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on un joueur professionnel de jeux vidéo ?",
+      "reponses": [
+        "Un pro-gamer",
+        "Un noob",
+        "Un geek",
+        "Un PNJ"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jeu de tir oppose terroristes et antiterroristes ?",
+      "reponses": [
+        "Fortnite",
+        "Overwatch",
+        "Counter-Strike",
+        "Valorant"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jeu de combat de Nintendo réunit Mario, Link et Pikachu ?",
+      "reponses": [
+        "Mario Kart",
+        "Street Fighter",
+        "Super Smash Bros.",
+        "Tekken"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on les personnes qui regardent un stream ?",
+      "reponses": [
+        "Les casters",
+        "Les players",
+        "Les coachs",
+        "Les viewers"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la discussion écrite à côté d’un stream ?",
+      "reponses": [
+        "Le chat",
+        "Le mail",
+        "Le forum",
+        "Le blog"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « lag » ?",
+      "reponses": [
+        "Un bonus caché",
+        "Une victoire facile",
+        "Une manette cassée",
+        "Un retard dû à la connexion"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « noob » ?",
+      "reponses": [
+        "Un tricheur",
+        "Un arbitre",
+        "Un champion",
+        "Un débutant"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « rush » dans un jeu ?",
+      "reponses": [
+        "Se cacher",
+        "Abandonner",
+        "Foncer et attaquer vite",
+        "Faire une pause"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « GG WP » à la fin d’une partie ?",
+      "reponses": [
+        "Tu as triché",
+        "On rejoue",
+        "Bonne nuit",
+        "Bien joué"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jeu de combat de Capcom met en scène Ryu et Ken ?",
+      "reponses": [
+        "Street Fighter",
+        "Mortal Kombat",
+        "Soulcalibur",
+        "Tekken"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « camper » dans un jeu de tir ?",
+      "reponses": [
+        "Courir partout",
+        "Construire une base",
+        "Rester caché au même endroit",
+        "Changer d’arme"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Fortnite, d’où sautent les joueurs au début de la partie ?",
+      "reponses": [
+        "D’une fusée",
+        "D’une montgolfière",
+        "D’un bus volant",
+        "D’un avion de chasse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire faire « top 1 » dans un battle royale ?",
+      "reponses": [
+        "Atterrir le premier",
+        "Avoir le meilleur skin",
+        "Être éliminé le premier",
+        "Être le dernier survivant"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu de Riot Games oppose deux équipes de cinq champions sur trois voies ?",
+      "reponses": [
+        "League of Legends",
+        "Overwatch",
+        "Fortnite",
+        "Rocket League"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment soutient-on un streamer chaque mois sur Twitch ?",
+      "reponses": [
+        "En le bloquant",
+        "En s’abonnant",
+        "En changeant de chaîne",
+        "En regardant en replay"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « nerfer » une arme dans un jeu ?",
+      "reponses": [
+        "La rendre moins puissante",
+        "La rendre plus puissante",
+        "La rendre gratuite",
+        "La supprimer"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « buffer » un personnage ?",
+      "reponses": [
+        "Le rendre plus faible",
+        "Le rendre plus puissant",
+        "Le cacher",
+        "Le supprimer"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « respawn » ?",
+      "reponses": [
+        "Changer d’équipe",
+        "Réapparaître après avoir été éliminé",
+        "Abandonner la partie",
+        "Mettre en pause"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu de tir tactique de Riot Games, sorti en 2020, a des « agents » ?",
+      "reponses": [
+        "Overwatch",
+        "Rainbow Six Siege",
+        "Apex Legends",
+        "Valorant"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel streamer français a fondé le Z Event, un marathon caritatif ?",
+      "reponses": [
+        "Gotaga",
+        "Squeezie",
+        "ZeratoR",
+        "Kameto"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le marathon caritatif de streamers français qui a récolté plus de 10 millions d’euros en 2022 ?",
+      "reponses": [
+        "La Velada",
+        "Le GP Explorer",
+        "Le Z Event",
+        "Le Speedons"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel vidéaste français organise le GP Explorer, une course automobile entre youtubeurs ?",
+      "reponses": [
+        "Inoxtag",
+        "Michou",
+        "Squeezie",
+        "ZeratoR"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club d’e-sport français a été cofondé par le streamer Kameto ?",
+      "reponses": [
+        "Gentle Mates",
+        "Solary",
+        "Karmine Corp",
+        "Team Vitality"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel joueur coréen est considéré comme le meilleur joueur de League of Legends de l’histoire ?",
+      "reponses": [
+        "Caps",
+        "Uzi",
+        "Rekkles",
+        "Faker"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de joueurs compte une équipe de League of Legends en match ?",
+      "reponses": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de joueurs compte une équipe de Counter-Strike en compétition ?",
+      "reponses": [
+        "6",
+        "5",
+        "8",
+        "4"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise possède Twitch ?",
+      "reponses": [
+        "Microsoft",
+        "Google",
+        "Amazon",
+        "Meta"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le championnat du monde de League of Legends ?",
+      "reponses": [
+        "L’Evo",
+        "Les Majors",
+        "Les Worlds",
+        "The International"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on le fait de finir un jeu le plus vite possible ?",
+      "reponses": [
+        "Un replay",
+        "Un rush",
+        "Un farm",
+        "Un speedrun"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire réussir un « clutch » ?",
+      "reponses": [
+        "Quitter la partie",
+        "Tricher",
+        "Gagner seul une situation désespérée",
+        "Perdre au dernier moment"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de joueurs commencent une partie classique de Fortnite ?",
+      "reponses": [
+        "64",
+        "100",
+        "50",
+        "200"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle boutique en ligne de Valve rassemble les jeux des joueurs sur PC ?",
+      "reponses": [
+        "Steam",
+        "Discord",
+        "Origin",
+        "Twitch"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel streamer espagnol organise La Velada del Año, des combats de boxe entre vidéastes ?",
+      "reponses": [
+        "TheGrefg",
+        "Rubius",
+        "Ibai",
+        "Auronplay"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel club d’e-sport français a une abeille pour logo ?",
+      "reponses": [
+        "Team Vitality",
+        "Karmine Corp",
+        "Team BDS",
+        "Solary"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel club Faker a-t-il joué toute sa carrière ?",
+      "reponses": [
+        "G2 Esports",
+        "T1",
+        "Gen.G",
+        "Fnatic"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on les plus grands tournois de Counter-Strike ?",
+      "reponses": [
+        "Les Worlds",
+        "Les Majors",
+        "Les Opens",
+        "Les Masters"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle plateforme de streaming au logo vert concurrence Twitch ?",
+      "reponses": [
+        "DLive",
+        "Kick",
+        "Trovo",
+        "Mixer"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel adolescent américain a gagné 3 millions de dollars à la Coupe du monde de Fortnite en 2019 ?",
+      "reponses": [
+        "Ninja",
+        "Tfue",
+        "Mongraal",
+        "Bugha"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu de cartes de Blizzard, sorti en 2014, est joué en compétition ?",
+      "reponses": [
+        "Legends of Runeterra",
+        "Magic Arena",
+        "Hearthstone",
+        "Gwent"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville se sont jouées les finales des Worlds de League of Legends en 2019 ?",
+      "reponses": [
+        "Séoul",
+        "Paris",
+        "Los Angeles",
+        "Berlin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le marathon caritatif français de speedrun ?",
+      "reponses": [
+        "Speedrun Party",
+        "Speedons",
+        "Games Done Quick",
+        "Z Event"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus grand tournoi mondial de jeux de combat, à Las Vegas ?",
+      "reponses": [
+        "The International",
+        "L’Evo",
+        "La DreamHack",
+        "Les Worlds"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu de Valve a pour grand tournoi annuel « The International » ?",
+      "reponses": [
+        "Half-Life",
+        "Team Fortress 2",
+        "Dota 2",
+        "Counter-Strike"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Sur Twitch, comment s’appelle le fait d’envoyer ses spectateurs chez un autre streamer à la fin d’un direct ?",
+      "reponses": [
+        "Un raid",
+        "Un host",
+        "Un clip",
+        "Un drop"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Sous quel pseudo est connu Mathieu Herbaut, star française de Counter-Strike ?",
+      "reponses": [
+        "ZywOo",
+        "Shox",
+        "Rekkles",
+        "Kameto"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

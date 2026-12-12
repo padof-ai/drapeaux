@@ -1,0 +1,558 @@
+{
+  "categorie": "Écrans et numérique",
+  "titre": "Jeux vidéo",
+  "description": "De Mario à Minecraft",
+  "ordre_affichage": 61,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel est le nom du plombier moustachu de Nintendo ?",
+      "reponses": [
+        "Mario",
+        "Luigi",
+        "Wario",
+        "Toad"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le frère de Mario ?",
+      "reponses": [
+        "Wario",
+        "Luigi",
+        "Yoshi",
+        "Bowser"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel Pokémon jaune est l’emblème de la série ?",
+      "reponses": [
+        "Rondoudou",
+        "Psykokwak",
+        "Pikachu",
+        "Évoli"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Minecraft, quel monstre vert explose quand il s’approche ?",
+      "reponses": [
+        "L’enderman",
+        "Le creeper",
+        "Le zombie",
+        "Le squelette"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel hérisson bleu est la mascotte de Sega ?",
+      "reponses": [
+        "Shadow",
+        "Knuckles",
+        "Tails",
+        "Sonic"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel jeu construit-on tout avec des blocs, dans un monde en cubes ?",
+      "reponses": [
+        "Minecraft",
+        "Among Us",
+        "Fortnite",
+        "Tetris"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la princesse que Mario doit souvent sauver ?",
+      "reponses": [
+        "Peach",
+        "Rosalina",
+        "Zelda",
+        "Daisy"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Mario Kart, quelle carapace fonce sur le joueur en tête ?",
+      "reponses": [
+        "La carapace dorée",
+        "La carapace rouge",
+        "La carapace verte",
+        "La carapace bleue"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jeu de « battle royale » a été lancé par Epic Games en 2017 ?",
+      "reponses": [
+        "Apex Legends",
+        "Warzone",
+        "PUBG",
+        "Fortnite"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le héros de la série The Legend of Zelda ?",
+      "reponses": [
+        "Navi",
+        "Zelda",
+        "Ganon",
+        "Link"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle console de Nintendo se joue en portable et peut aussi se brancher sur la télé ?",
+      "reponses": [
+        "La Wii",
+        "La Game Boy",
+        "La Switch",
+        "La DS"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Among Us, comment s’appellent les joueurs qui sabotent le vaisseau ?",
+      "reponses": [
+        "Les pirates",
+        "Les imposteurs",
+        "Les traîtres",
+        "Les espions"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Tetris, que faut-il compléter pour faire disparaître les blocs ?",
+      "reponses": [
+        "Une ligne",
+        "Un carré",
+        "Une colonne",
+        "Une diagonale"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel dinosaure vert Mario chevauche-t-il ?",
+      "reponses": [
+        "Yoshi",
+        "Birdo",
+        "Dino",
+        "Rex"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel jeu lance-t-on des oiseaux sur des cochons avec un lance-pierre ?",
+      "reponses": [
+        "Flappy Bird",
+        "Cut the Rope",
+        "Angry Birds",
+        "Candy Crush"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel jeu sur téléphone faut-il aligner des bonbons de la même couleur ?",
+      "reponses": [
+        "Subway Surfers",
+        "Temple Run",
+        "Candy Crush",
+        "Clash of Clans"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage de Nintendo est un gorille qui porte une cravate ?",
+      "reponses": [
+        "Bowser",
+        "Wario",
+        "Diddy Kong",
+        "Donkey Kong"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise fabrique la PlayStation ?",
+      "reponses": [
+        "Nintendo",
+        "Sony",
+        "Microsoft",
+        "Sega"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise fabrique la Xbox ?",
+      "reponses": [
+        "Nintendo",
+        "Sony",
+        "Apple",
+        "Microsoft"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année est sortie la première Nintendo Switch ?",
+      "reponses": [
+        "2019",
+        "2013",
+        "2017",
+        "2015"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la grande tortue méchante, ennemie de Mario ?",
+      "reponses": [
+        "Ganondorf",
+        "Bowser",
+        "Donkey Kong",
+        "Wario"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Minecraft, quelle grande créature noire se téléporte ?",
+      "reponses": [
+        "Le blaze",
+        "Le creeper",
+        "Le wither",
+        "L’enderman"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel type de Pokémon est faible contre le type Eau ?",
+      "reponses": [
+        "Plante",
+        "Électrik",
+        "Dragon",
+        "Feu"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de Pokémon comptait la toute première génération ?",
+      "reponses": [
+        "151",
+        "100",
+        "251",
+        "150"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays a été créé Minecraft ?",
+      "reponses": [
+        "Le Danemark",
+        "Le Canada",
+        "La Suède",
+        "Les États-Unis"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelait la série de jeux de football d’EA Sports avant de devenir « EA Sports FC » ?",
+      "reponses": [
+        "Rocket League",
+        "PES",
+        "FIFA",
+        "Football Manager"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Fortnite, comment s’appelle une danse ou un geste pour célébrer ?",
+      "reponses": [
+        "Un planeur",
+        "Une pioche",
+        "Un skin",
+        "Une emote"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Rocket League, avec quoi joue-t-on au football ?",
+      "reponses": [
+        "Des robots",
+        "Des voitures",
+        "Des chevaux",
+        "Des motos"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu sur téléphone, sorti en 2016, fait chercher des Pokémon dans la vraie rue ?",
+      "reponses": [
+        "Pokémon GO",
+        "Pokémon Unite",
+        "Pokémon Snap",
+        "Pokémon Sleep"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Super Mario, que fait grandir Mario ?",
+      "reponses": [
+        "Une étoile",
+        "Une fleur",
+        "Une pièce",
+        "Un champignon"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu de Nintendo met en scène des villageois animaux sur une île ?",
+      "reponses": [
+        "Stardew Valley",
+        "Animal Crossing",
+        "Les Sims",
+        "Splatoon"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel jeu dirige-t-on des petits personnages dans leur vie et leur maison ?",
+      "reponses": [
+        "Les Sims",
+        "Habbo",
+        "SimCity",
+        "Animal Crossing"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série de jeux de voitures a des épisodes « Horizon » ?",
+      "reponses": [
+        "Need for Speed",
+        "Gran Turismo",
+        "Forza",
+        "Mario Kart"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Zelda, de quelle couleur est la tunique habituelle de Link ?",
+      "reponses": [
+        "Blanche",
+        "Verte",
+        "Bleue",
+        "Rouge"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Mario Kart, quel objet rend invincible quelques secondes ?",
+      "reponses": [
+        "L’étoile",
+        "La banane",
+        "Le champignon",
+        "L’éclair"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle console de Nintendo est sortie en juin 2025 ?",
+      "reponses": [
+        "La Switch 2",
+        "La Game Boy Next",
+        "La Wii 3",
+        "La Switch Pro"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a créé Minecraft ?",
+      "reponses": [
+        "Shigeru Miyamoto",
+        "Gabe Newell",
+        "Hideo Kojima",
+        "Markus « Notch » Persson"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel créateur japonais a inventé Mario et Zelda ?",
+      "reponses": [
+        "Satoshi Tajiri",
+        "Satoru Iwata",
+        "Hideo Kojima",
+        "Shigeru Miyamoto"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année est sorti le premier Super Mario Bros. ?",
+      "reponses": [
+        "1981",
+        "1978",
+        "1985",
+        "1990"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle console de Nintendo, sortie en 2006, se jouait en bougeant la manette ?",
+      "reponses": [
+        "La Wii",
+        "La DS",
+        "La GameCube",
+        "La Wii U"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel studio français a créé Rayman et Assassin’s Creed ?",
+      "reponses": [
+        "Quantic Dream",
+        "Ubisoft",
+        "Dontnod",
+        "Arkane"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le jeu vidéo le plus vendu de tous les temps ?",
+      "reponses": [
+        "Mario Kart 8 Deluxe",
+        "Wii Sports",
+        "GTA V",
+        "Minecraft"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel Pokémon porte le numéro 1 du Pokédex ?",
+      "reponses": [
+        "Pikachu",
+        "Bulbizarre",
+        "Salamèche",
+        "Mew"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le royaume de la série Zelda ?",
+      "reponses": [
+        "Azeroth",
+        "Tamriel",
+        "Hyrule",
+        "Termina"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle petite boule rose de Nintendo aspire ses ennemis ?",
+      "reponses": [
+        "Kirby",
+        "Rondoudou",
+        "Toad",
+        "Yoshi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu d’horreur se passe la nuit dans une pizzeria pleine d’animaux robots ?",
+      "reponses": [
+        "Five Nights at Freddy’s",
+        "Poppy Playtime",
+        "Resident Evil",
+        "Outlast"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Sur quelle plateforme de jeux la monnaie virtuelle s’appelle-t-elle les Robux ?",
+      "reponses": [
+        "Roblox",
+        "Minecraft",
+        "Steam",
+        "Fortnite"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la monnaie virtuelle de Fortnite ?",
+      "reponses": [
+        "Les Robux",
+        "Les gemmes",
+        "Les V-bucks",
+        "Les Minecoins"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu de Nintendo de 2018 réunit des personnages de toutes ses séries pour se battre ?",
+      "reponses": [
+        "Splatoon 2",
+        "Mario Kart 8",
+        "Super Smash Bros. Ultimate",
+        "Mario Party"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu de Supercell, sorti en 2016, oppose des cartes et des tours ?",
+      "reponses": [
+        "Hearthstone",
+        "Clash Royale",
+        "Clash of Clans",
+        "Brawl Stars"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

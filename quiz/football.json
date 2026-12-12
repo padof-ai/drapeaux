@@ -1,0 +1,558 @@
+{
+  "categorie": "Sport et mode",
+  "titre": "Football d’aujourd’hui",
+  "description": "Clubs, stars et grandes compétitions",
+  "ordre_affichage": 81,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Contre quelle équipe la France a-t-elle gagné la finale de la Coupe du monde 2018 ?",
+      "reponses": [
+        "La Belgique",
+        "La Croatie",
+        "Le Portugal",
+        "L’Argentine"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays a gagné la Coupe du monde 2022 ?",
+      "reponses": [
+        "La France",
+        "Le Maroc",
+        "Le Brésil",
+        "L’Argentine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays s’est jouée la Coupe du monde 2022 ?",
+      "reponses": [
+        "Le Qatar",
+        "La Russie",
+        "Les Émirats arabes unis",
+        "L’Arabie saoudite"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel joueur portugais célèbre ses buts en criant « Siuuu » ?",
+      "reponses": [
+        "Luís Figo",
+        "Cristiano Ronaldo",
+        "Pepe",
+        "Bruno Fernandes"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le surnom de l’équipe de France de football ?",
+      "reponses": [
+        "Les Tricolores du Nord",
+        "Les Coqs",
+        "Les Gaulois",
+        "Les Bleus"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel club joue au Parc des Princes ?",
+      "reponses": [
+        "Le Paris FC",
+        "L’OM",
+        "Le PSG",
+        "Lyon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de temps dure un match de football, sans les prolongations ?",
+      "reponses": [
+        "80 minutes",
+        "60 minutes",
+        "100 minutes",
+        "90 minutes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel carton entraîne l’exclusion d’un joueur ?",
+      "reponses": [
+        "Le vert",
+        "Le jaune",
+        "Le blanc",
+        "Le rouge"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle compétition européenne des clubs a un trophée « aux grandes oreilles » ?",
+      "reponses": [
+        "L’Euro",
+        "La Ligue Europa",
+        "La Coupe de France",
+        "La Ligue des champions"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’arbitrage vidéo ?",
+      "reponses": [
+        "La TV-ref",
+        "Le DRS",
+        "Le Hawk-Eye",
+        "La VAR"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la première division du championnat de France ?",
+      "reponses": [
+        "La Pro A",
+        "La Premier League",
+        "La Ligue 1",
+        "La Liga"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel club espagnol joue en blanc au stade Santiago-Bernabéu ?",
+      "reponses": [
+        "L’Atlético de Madrid",
+        "Le Real Madrid",
+        "Le FC Barcelone",
+        "Séville"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel attaquant français a rejoint le Real Madrid en 2024 ?",
+      "reponses": [
+        "Antoine Griezmann",
+        "Kylian Mbappé",
+        "Ousmane Dembélé",
+        "Olivier Giroud"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel sélectionneur a mené la France au titre mondial en 2018 ?",
+      "reponses": [
+        "Laurent Blanc",
+        "Raymond Domenech",
+        "Didier Deschamps",
+        "Zinédine Zidane"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se joue la Premier League ?",
+      "reponses": [
+        "L’Espagne",
+        "Les États-Unis",
+        "L’Angleterre",
+        "L’Écosse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se joue la Liga ?",
+      "reponses": [
+        "Le Mexique",
+        "L’Espagne",
+        "Le Portugal",
+        "L’Italie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle star brésilienne a joué au PSG de 2017 à 2023 ?",
+      "reponses": [
+        "Neymar",
+        "Vinícius Júnior",
+        "Marquinhos",
+        "Ronaldinho"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on trois buts marqués par le même joueur dans un match ?",
+      "reponses": [
+        "Un brelan",
+        "Un carré",
+        "Un doublé",
+        "Un triplé"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel joueur argentin a remporté le Ballon d’or huit fois ?",
+      "reponses": [
+        "Diego Maradona",
+        "Ángel Di María",
+        "Sergio Agüero",
+        "Lionel Messi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club anglais joue au stade d’Anfield ?",
+      "reponses": [
+        "Manchester United",
+        "Chelsea",
+        "Arsenal",
+        "Liverpool"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club a pour devise « Més que un club » (plus qu’un club) ?",
+      "reponses": [
+        "L’Espanyol",
+        "Le FC Barcelone",
+        "Le Real Madrid",
+        "Valence"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle équipe a battu la France en finale de l’Euro 2016 ?",
+      "reponses": [
+        "L’Italie",
+        "L’Espagne",
+        "L’Allemagne",
+        "Le Portugal"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club a remporté le plus de Ligues des champions ?",
+      "reponses": [
+        "Le Bayern Munich",
+        "Le Real Madrid",
+        "Le Milan AC",
+        "Liverpool"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club français a remporté la Ligue des champions en 2025 ?",
+      "reponses": [
+        "Le PSG",
+        "Monaco",
+        "Lyon",
+        "L’OM"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club français avait gagné la Ligue des champions avant le PSG, en 1993 ?",
+      "reponses": [
+        "Saint-Étienne",
+        "L’Olympique de Marseille",
+        "Lyon",
+        "Monaco"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel attaquant norvégien de Manchester City bat des records de buts en Premier League ?",
+      "reponses": [
+        "Kevin De Bruyne",
+        "Martin Ødegaard",
+        "Erling Haaland",
+        "Phil Foden"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se joue la Serie A ?",
+      "reponses": [
+        "L’Italie",
+        "Le Brésil",
+        "L’Allemagne",
+        "L’Espagne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se joue la Bundesliga ?",
+      "reponses": [
+        "La Suisse",
+        "L’Allemagne",
+        "L’Autriche",
+        "Les Pays-Bas"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club allemand joue en rouge à l’Allianz Arena ?",
+      "reponses": [
+        "Le Bayern Munich",
+        "Schalke 04",
+        "Le Borussia Dortmund",
+        "Leverkusen"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quels pays ont organisé ensemble la Coupe du monde 2026 ?",
+      "reponses": [
+        "Angleterre, Écosse et Irlande",
+        "États-Unis, Canada et Mexique",
+        "Brésil, Argentine et Chili",
+        "Espagne, Portugal et Maroc"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel Français a remporté le Ballon d’or 2022 ?",
+      "reponses": [
+        "Antoine Griezmann",
+        "Kylian Mbappé",
+        "Karim Benzema",
+        "N’Golo Kanté"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel Français a remporté le Ballon d’or 2025 ?",
+      "reponses": [
+        "William Saliba",
+        "Kylian Mbappé",
+        "Ousmane Dembélé",
+        "Michael Olise"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le stade de l’Olympique de Marseille ?",
+      "reponses": [
+        "Geoffroy-Guichard",
+        "Le Parc des Princes",
+        "Le Groupama Stadium",
+        "Le Vélodrome"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel joueur égyptien est la star de Liverpool ?",
+      "reponses": [
+        "Mohamed Salah",
+        "Sadio Mané",
+        "Riyad Mahrez",
+        "Achraf Hakimi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle sélection a remporté l’Euro 2024 ?",
+      "reponses": [
+        "L’Italie",
+        "La France",
+        "L’Espagne",
+        "L’Angleterre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel gardien était le capitaine des Bleus champions du monde en 2018 ?",
+      "reponses": [
+        "Steve Mandanda",
+        "Mike Maignan",
+        "Hugo Lloris",
+        "Fabien Barthez"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel club anglais est surnommé « les Gunners » ?",
+      "reponses": [
+        "West Ham",
+        "Chelsea",
+        "Arsenal",
+        "Tottenham"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Contre quel club le PSG a-t-il gagné la finale de la Ligue des champions 2025 ?",
+      "reponses": [
+        "L’Inter Milan",
+        "Le Real Madrid",
+        "Le Bayern Munich",
+        "Arsenal"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien d’équipes ont participé à la Coupe du monde 2026 ?",
+      "reponses": [
+        "64",
+        "48",
+        "40",
+        "32"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel Croate a remporté le Ballon d’or 2018 ?",
+      "reponses": [
+        "Ivan Perišić",
+        "Luka Modrić",
+        "Mario Mandžukić",
+        "Ivan Rakić"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Zinédine Zidane a-t-il donné un coup de tête en finale de Coupe du monde ?",
+      "reponses": [
+        "1998",
+        "2002",
+        "2006",
+        "2010"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le surnom de l’équipe d’Argentine ?",
+      "reponses": [
+        "La Celeste",
+        "La Roja",
+        "La Seleção",
+        "L’Albiceleste"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a été élu meilleur joueur de la Coupe du monde 2022 ?",
+      "reponses": [
+        "Emiliano Martínez",
+        "Lionel Messi",
+        "Luka Modrić",
+        "Kylian Mbappé"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a été le meilleur buteur de la Coupe du monde 2022 ?",
+      "reponses": [
+        "Kylian Mbappé",
+        "Julián Álvarez",
+        "Olivier Giroud",
+        "Lionel Messi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays organisera la Coupe du monde 2030 avec l’Espagne et le Portugal ?",
+      "reponses": [
+        "Le Maroc",
+        "L’Algérie",
+        "La France",
+        "L’Italie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de remplacements chaque équipe peut-elle faire pendant un match officiel ?",
+      "reponses": [
+        "3",
+        "7",
+        "4",
+        "5"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a remporté l’Euro 2020, joué en 2021 ?",
+      "reponses": [
+        "Le Portugal",
+        "L’Angleterre",
+        "La Belgique",
+        "L’Italie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien le PSG a-t-il payé pour recruter Neymar en 2017 ?",
+      "reponses": [
+        "300 millions d’euros",
+        "180 millions d’euros",
+        "222 millions d’euros",
+        "100 millions d’euros"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a remporté la Coupe du monde féminine 2023 ?",
+      "reponses": [
+        "La Suède",
+        "Les États-Unis",
+        "L’Angleterre",
+        "L’Espagne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeune attaquant du FC Barcelone, né en 2007, a été champion d’Europe en 2024 ?",
+      "reponses": [
+        "Gavi",
+        "Pedri",
+        "Lamine Yamal",
+        "Nico Williams"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

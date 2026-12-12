@@ -1,0 +1,558 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Séries des années 2010-2020",
+  "description": "Stranger Things, Lupin, Squid Game…",
+  "ordre_affichage": 71,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans quelle série des enfants affrontent des monstres venus du « monde à l’envers » ?",
+      "reponses": [
+        "Stranger Things",
+        "The OA",
+        "Dark",
+        "Locke & Key"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle série française suit Assane Diop, gentleman cambrioleur ?",
+      "reponses": [
+        "Le Bureau des légendes",
+        "Dix pour cent",
+        "Engrenages",
+        "Lupin"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle série coréenne des joueurs endettés participent à des jeux d’enfants mortels ?",
+      "reponses": [
+        "Alice in Borderland",
+        "Sweet Home",
+        "Squid Game",
+        "Kingdom"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage de la famille Addams a sa propre série sur Netflix depuis 2022 ?",
+      "reponses": [
+        "Gomez",
+        "Fétide",
+        "Morticia",
+        "Mercredi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle série des braqueurs portent des masques de Dalí et des combinaisons rouges ?",
+      "reponses": [
+        "Élite",
+        "Narcos",
+        "La Casa de Papel",
+        "Lupin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quelle plateforme est diffusée Stranger Things ?",
+      "reponses": [
+        "Disney+",
+        "Netflix",
+        "Prime Video",
+        "Apple TV+"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Game of Thrones, quel trône tous les personnages veulent-ils ?",
+      "reponses": [
+        "Le Trône d’or",
+        "Le Trône de fer",
+        "Le Trône de pierre",
+        "Le Trône de glace"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Stranger Things, comment s’appelle la fille aux pouvoirs qui adore les gaufres ?",
+      "reponses": [
+        "Nancy",
+        "Max",
+        "Robin",
+        "Onze"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle série raconte le règne de la reine Élisabeth II ?",
+      "reponses": [
+        "Downton Abbey",
+        "Victoria",
+        "La Chronique des Bridgerton",
+        "The Crown"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle série Star Wars suit un chasseur de primes et « Bébé Yoda » ?",
+      "reponses": [
+        "The Mandalorian",
+        "Loki",
+        "Andor",
+        "Obi-Wan Kenobi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans La Casa de Papel, comment surnomme-t-on le cerveau du braquage ?",
+      "reponses": [
+        "Rio",
+        "Berlin",
+        "Tokyo",
+        "Le Professeur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Game of Thrones, quels animaux Daenerys élève-t-elle ?",
+      "reponses": [
+        "Des corbeaux",
+        "Des dragons",
+        "Des loups",
+        "Des lions"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville vivent Archie, Betty et Veronica dans une série de 2017 ?",
+      "reponses": [
+        "Sunnydale",
+        "Riverdale",
+        "Springfield",
+        "Hawkins"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle série des gangsters de Birmingham cachent des lames dans leur casquette ?",
+      "reponses": [
+        "Boardwalk Empire",
+        "Peaky Blinders",
+        "Narcos",
+        "Gangs of London"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Squid Game, que faut-il faire quand la poupée se retourne à « Un, deux, trois, soleil » ?",
+      "reponses": [
+        "S’arrêter de bouger",
+        "Se cacher",
+        "Courir plus vite",
+        "Crier son nom"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel acteur joue Assane Diop dans Lupin ?",
+      "reponses": [
+        "Vincent Cassel",
+        "Omar Sy",
+        "Pierre Niney",
+        "Jamel Debbouze"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle décennie se passe Stranger Things ?",
+      "reponses": [
+        "Les années 1960",
+        "Les années 2000",
+        "Les années 1980",
+        "Les années 1990"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel dessin animé français suit Marinette, une super-héroïne de Paris ?",
+      "reponses": [
+        "Winx",
+        "Ladybug Express",
+        "Miraculous",
+        "Totally Spies"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le vrai nom de « Bébé Yoda » ?",
+      "reponses": [
+        "Mando",
+        "Baby Joda",
+        "Grogu",
+        "Yaddle"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle série espagnole des élèves d’un lycée de luxe sont mêlés à un meurtre ?",
+      "reponses": [
+        "Élite",
+        "Les Demoiselles du téléphone",
+        "Física o Química",
+        "La Casa de Papel"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle petite ville se passe Stranger Things ?",
+      "reponses": [
+        "Hawkins",
+        "Riverdale",
+        "Twin Peaks",
+        "Derry"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série en costumes de 2020 suit une grande famille de la haute société de Londres ?",
+      "reponses": [
+        "Outlander",
+        "The Crown",
+        "Downton Abbey",
+        "La Chronique des Bridgerton"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série met en scène un professeur de chimie qui fabrique de la drogue ?",
+      "reponses": [
+        "Breaking Bad",
+        "Narcos",
+        "Ozark",
+        "Weeds"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série française suit une agence d’agents d’acteurs à Paris ?",
+      "reponses": [
+        "Plan cœur",
+        "Dix pour cent",
+        "Le Bureau des légendes",
+        "Lupin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série britannique imagine les dérives des nouvelles technologies, un épisode à la fois ?",
+      "reponses": [
+        "Westworld",
+        "Dark",
+        "Black Mirror",
+        "Years and Years"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans The Witcher, quel est le métier de Geralt de Riv ?",
+      "reponses": [
+        "Médecin",
+        "Chasseur de monstres",
+        "Forgeron",
+        "Roi"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle actrice joue Mercredi Addams dans la série de 2022 ?",
+      "reponses": [
+        "Jenna Ortega",
+        "Zendaya",
+        "Millie Bobby Brown",
+        "Emma Myers"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Game of Thrones, quelle est la devise de la famille Stark ?",
+      "reponses": [
+        "Nous ne semons pas",
+        "Le feu et le sang",
+        "L’hiver vient",
+        "Entendez-moi rugir"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel écrivain a créé l’univers de Game of Thrones ?",
+      "reponses": [
+        "J. K. Rowling",
+        "Stephen King",
+        "George R. R. Martin",
+        "J. R. R. Tolkien"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se passe le premier braquage de La Casa de Papel ?",
+      "reponses": [
+        "Madrid",
+        "Barcelone",
+        "Séville",
+        "Lisbonne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que braquent les héros dans la première partie de La Casa de Papel ?",
+      "reponses": [
+        "Une bijouterie",
+        "Un musée",
+        "La fabrique de la monnaie",
+        "Un casino"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série animée suit un scientifique fou et son petit-fils dans l’espace ?",
+      "reponses": [
+        "Rick et Morty",
+        "BoJack Horseman",
+        "Futurama",
+        "Gravity Falls"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle série Netflix une orpheline devient-elle une prodige des échecs ?",
+      "reponses": [
+        "Mercredi",
+        "Unorthodox",
+        "The Crown",
+        "Le Jeu de la dame"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Breaking Bad, comment s’appelle le professeur de chimie ?",
+      "reponses": [
+        "Jesse Pinkman",
+        "Hank Schrader",
+        "Saul Goodman",
+        "Walter White"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série de 2023 adapte en prises de vues réelles le manga de Luffy ?",
+      "reponses": [
+        "Death Note",
+        "One Piece",
+        "Naruto",
+        "Cowboy Bebop"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel écrivain a créé le personnage d’Arsène Lupin, qui inspire la série Lupin ?",
+      "reponses": [
+        "Maurice Leblanc",
+        "Gaston Leroux",
+        "Alexandre Dumas",
+        "Jules Verne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur joue Geralt dans les premières saisons de The Witcher ?",
+      "reponses": [
+        "Henry Cavill",
+        "Liam Hemsworth",
+        "Tom Hardy",
+        "Chris Hemsworth"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel réalisateur a mis en scène plusieurs épisodes de Mercredi ?",
+      "reponses": [
+        "Tim Burton",
+        "Guillermo del Toro",
+        "Christopher Nolan",
+        "Steven Spielberg"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de saisons compte Game of Thrones ?",
+      "reponses": [
+        "8",
+        "10",
+        "7",
+        "6"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient la série Dark, avec ses voyages dans le temps ?",
+      "reponses": [
+        "La Norvège",
+        "L’Allemagne",
+        "La Suède",
+        "Le Danemark"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle actrice joue la reine dans les deux premières saisons de The Crown ?",
+      "reponses": [
+        "Olivia Colman",
+        "Helen Mirren",
+        "Claire Foy",
+        "Imelda Staunton"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle l’héroïne du Jeu de la dame ?",
+      "reponses": [
+        "Jo Harmon",
+        "Beth March",
+        "Anya Taylor",
+        "Beth Harmon"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle série Marvel installe Wanda et Vision dans une banlieue façon sitcom ?",
+      "reponses": [
+        "WandaVision",
+        "Moon Knight",
+        "Hawkeye",
+        "Loki"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Squid Game, quel biscuit sucré faut-il découper sans le casser ?",
+      "reponses": [
+        "Le dalgona",
+        "La gaufrette",
+        "La madeleine",
+        "Le macaron"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle série française suit des agents de la DGSE ?",
+      "reponses": [
+        "Baron noir",
+        "Engrenages",
+        "Lupin",
+        "Le Bureau des légendes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur joue le Professeur dans La Casa de Papel ?",
+      "reponses": [
+        "Álvaro Morte",
+        "Pedro Alonso",
+        "Miguel Herrán",
+        "Jaime Lorente"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel surnom se donne Walter White dans Breaking Bad ?",
+      "reponses": [
+        "Le Chimiste",
+        "Heisenberg",
+        "Einstein",
+        "Le Docteur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Peaky Blinders, comment s’appelle le chef de la famille Shelby ?",
+      "reponses": [
+        "John Shelby",
+        "Alfie Solomons",
+        "Thomas Shelby",
+        "Arthur Shelby"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle série de 2023 adapte le jeu vidéo où Joel protège la jeune Ellie ?",
+      "reponses": [
+        "Fallout",
+        "The Walking Dead",
+        "Resident Evil",
+        "The Last of Us"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle mini-série de 2019 raconte une catastrophe nucléaire de 1986 ?",
+      "reponses": [
+        "Fukushima",
+        "Dark",
+        "Chernobyl",
+        "Station Eleven"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

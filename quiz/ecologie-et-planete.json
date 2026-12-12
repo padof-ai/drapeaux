@@ -1,0 +1,569 @@
+{
+  "categorie": "Société d’aujourd’hui",
+  "titre": "Écologie et planète",
+  "description": "Climat, énergies et biodiversité",
+  "ordre_affichage": 91,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel gaz, rejeté notamment par les voitures, est le principal responsable du réchauffement climatique ?",
+      "reponses": [
+        "L’hélium",
+        "L’azote",
+        "Le dioxyde de carbone (CO2)",
+        "L’oxygène"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que met-on dans un composteur ?",
+      "reponses": [
+        "Le verre",
+        "Les piles",
+        "Les épluchures de légumes",
+        "Les canettes"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle énergie utilise la lumière du soleil ?",
+      "reponses": [
+        "L’énergie nucléaire",
+        "L’énergie éolienne",
+        "L’énergie solaire",
+        "L’énergie fossile"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle énergie utilise la force du vent ?",
+      "reponses": [
+        "L’énergie hydraulique",
+        "L’énergie éolienne",
+        "L’énergie solaire",
+        "La géothermie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle énergie vient de l’eau des barrages ?",
+      "reponses": [
+        "L’énergie solaire",
+        "L’énergie éolienne",
+        "L’énergie hydraulique",
+        "Le charbon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel rôle essentiel les abeilles jouent-elles pour les plantes ?",
+      "reponses": [
+        "La pollinisation",
+        "L’arrosage",
+        "La photosynthèse",
+        "La protection contre le froid"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle jeune militante suédoise a lancé la grève de l’école pour le climat en 2018 ?",
+      "reponses": [
+        "Camille Étienne",
+        "Vanessa Nakate",
+        "Malala Yousafzai",
+        "Greta Thunberg"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de temps une bouteille en plastique met-elle environ à se dégrader dans la nature ?",
+      "reponses": [
+        "Dix ans",
+        "Quelques semaines",
+        "Deux ans",
+        "Plusieurs centaines d’années"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal est devenu le symbole de la fonte de la banquise ?",
+      "reponses": [
+        "Le phoque",
+        "Le pingouin",
+        "Le renne",
+        "L’ours polaire"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le fait de transformer des déchets pour fabriquer de nouveaux objets ?",
+      "reponses": [
+        "Le recyclage",
+        "L’enfouissement",
+        "L’incinération",
+        "Le compostage"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle grande forêt d’Amérique du Sud est surnommée le « poumon de la planète » ?",
+      "reponses": [
+        "La forêt de Bornéo",
+        "La taïga",
+        "La forêt du Congo",
+        "L’Amazonie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel gaz les arbres absorbent-ils pour grandir ?",
+      "reponses": [
+        "L’oxygène",
+        "Le dioxyde de carbone",
+        "Le méthane",
+        "L’hydrogène"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qu’est-ce qui fond en Arctique à cause du réchauffement ?",
+      "reponses": [
+        "Les volcans",
+        "Les coraux",
+        "La banquise",
+        "Le désert"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle voiture ne rejette pas de gaz d’échappement quand elle roule ?",
+      "reponses": [
+        "La voiture au GPL",
+        "La voiture électrique",
+        "La voiture diesel",
+        "La voiture à essence"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « zéro déchet » ?",
+      "reponses": [
+        "Brûler tous ses déchets",
+        "Jeter ses déchets à la mer",
+        "Ne jamais faire le ménage",
+        "Réduire au maximum ses déchets"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la couche de l’atmosphère qui nous protège des rayons UV ?",
+      "reponses": [
+        "La couche d’ozone",
+        "La couche d’hélium",
+        "La stratosphère d’argent",
+        "La couche de carbone"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel geste simple permet d’économiser de l’eau en se lavant ?",
+      "reponses": [
+        "Se laver à l’eau chaude",
+        "Laisser couler l’eau",
+        "Prendre une douche plutôt qu’un bain",
+        "Prendre deux bains"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est l’objectif principal de l’accord de Paris sur le climat ?",
+      "reponses": [
+        "Limiter le réchauffement bien en dessous de 2 °C",
+        "Planter un milliard d’arbres",
+        "Interdire les voitures",
+        "Arrêter le nucléaire"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appellent les grandes conférences de l’ONU sur le climat ?",
+      "reponses": [
+        "Les COP",
+        "Les Sommets bleus",
+        "Les JO verts",
+        "Les G20"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « biodiversité » ?",
+      "reponses": [
+        "Les énergies renouvelables",
+        "Le recyclage des déchets",
+        "La culture bio",
+        "La diversité des êtres vivants"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle source d’énergie n’est pas renouvelable ?",
+      "reponses": [
+        "Le vent",
+        "La géothermie",
+        "Le pétrole",
+        "Le soleil"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qu’est-ce que l’« empreinte carbone » ?",
+      "reponses": [
+        "La trace d’un pneu",
+        "Le poids d’un objet",
+        "La quantité de charbon dans le sol",
+        "La quantité de gaz à effet de serre émise par une activité"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le phénomène qui retient la chaleur dans l’atmosphère ?",
+      "reponses": [
+        "L’effet papillon",
+        "L’effet boomerang",
+        "L’effet miroir",
+        "L’effet de serre"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Pour un même trajet, quel moyen de transport émet le plus de CO2 par passager ?",
+      "reponses": [
+        "Le train",
+        "Le tramway",
+        "Le bus",
+        "L’avion"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on les aliments cultivés sans pesticides chimiques de synthèse ?",
+      "reponses": [
+        "Allégés",
+        "Vegan",
+        "Light",
+        "Bio"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle étiquette indique la consommation d’énergie d’un appareil, de A à G ?",
+      "reponses": [
+        "Le code-barres",
+        "Le Nutri-Score",
+        "Le label rouge",
+        "L’étiquette énergie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal marin avale des sacs plastiques en les prenant pour des méduses ?",
+      "reponses": [
+        "Le dauphin",
+        "La baleine bleue",
+        "La tortue de mer",
+        "Le requin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel gaz produit par les vaches contribue fortement à l’effet de serre ?",
+      "reponses": [
+        "Le méthane",
+        "L’oxygène",
+        "L’ozone",
+        "L’hélium"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la date à laquelle l’humanité a consommé ce que la Terre peut produire en un an ?",
+      "reponses": [
+        "Le jour de la Terre",
+        "Le jour du dépassement",
+        "Le jour du climat",
+        "La journée sans voiture"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays émet aujourd’hui le plus de CO2 ?",
+      "reponses": [
+        "L’Inde",
+        "Les États-Unis",
+        "La Chine",
+        "La Russie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ONG, fondée en 1971, est célèbre pour ses actions spectaculaires pour l’environnement ?",
+      "reponses": [
+        "Amnesty International",
+        "Médecins sans frontières",
+        "La Croix-Rouge",
+        "Greenpeace"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel métal est indispensable aux batteries des voitures électriques ?",
+      "reponses": [
+        "Le cuivre",
+        "Le plomb",
+        "L’or",
+        "Le lithium"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qu’est-ce que la « fast fashion » ?",
+      "reponses": [
+        "Des vêtements de sport",
+        "Des défilés de mode rapides",
+        "Des vêtements à la mode produits très vite et pas cher",
+        "La mode des années 2000"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment appelle-t-on les tout petits morceaux de plastique qui polluent les océans ?",
+      "reponses": [
+        "Les plastons",
+        "Les mini-déchets",
+        "Les nanobulles",
+        "Les microplastiques"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle énergie utilise la chaleur du sous-sol ?",
+      "reponses": [
+        "La géothermie",
+        "L’énergie marémotrice",
+        "L’énergie éolienne",
+        "La biomasse"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a été signé l’accord de Paris sur le climat ?",
+      "reponses": [
+        "2015",
+        "2019",
+        "2009",
+        "2021"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le groupe d’experts de l’ONU sur le climat ?",
+      "reponses": [
+        "Le GIEC",
+        "L’UNESCO",
+        "Le FMI",
+        "L’OMS"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle grande barrière de corail, en Australie, souffre du blanchiment ?",
+      "reponses": [
+        "Les Maldives",
+        "Le récif de Belize",
+        "La Grande Barrière de corail",
+        "La mer Rouge"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays produit la plus grande part de son électricité avec le nucléaire ?",
+      "reponses": [
+        "La France",
+        "La Chine",
+        "Les États-Unis",
+        "Le Japon"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qu’est-ce que le blanchiment des coraux ?",
+      "reponses": [
+        "Les coraux sont peints par des plongeurs",
+        "Les coraux deviennent du sable",
+        "Les coraux sont couverts de neige",
+        "Les coraux perdent leurs algues et leur couleur à cause d’une eau trop chaude"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel logo en forme de cercle de trois flèches signale un produit recyclable ?",
+      "reponses": [
+        "Le ruban de Möbius",
+        "L’écolabel",
+        "Le point vert",
+        "Le Triman"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle hausse de la température mondiale l’accord de Paris cherche-t-il, si possible, à ne pas dépasser ?",
+      "reponses": [
+        "1,5 °C",
+        "0,5 °C",
+        "5 °C",
+        "3 °C"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle COP s’est tenue à Paris en 2015 ?",
+      "reponses": [
+        "La COP21",
+        "La COP15",
+        "La COP26",
+        "La COP30"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville du Brésil s’est tenue la COP30, en 2025 ?",
+      "reponses": [
+        "Rio de Janeiro",
+        "Brasília",
+        "São Paulo",
+        "Belém"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle part environ de l’eau sur Terre est de l’eau douce ?",
+      "reponses": [
+        "Environ 30 %",
+        "Environ 3 %",
+        "Environ 70 %",
+        "Environ 50 %"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel oiseau de l’île Maurice est le symbole des espèces disparues à cause de l’homme ?",
+      "reponses": [
+        "Le dodo",
+        "Le moa",
+        "Le pingouin",
+        "Le kiwi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le grand plan européen pour atteindre la neutralité carbone en 2050 ?",
+      "reponses": [
+        "Le Plan bleu",
+        "Le Pacte vert",
+        "L’Accord de Kyoto",
+        "Le Traité de Rome"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « neutralité carbone » ?",
+      "reponses": [
+        "Recycler tout son plastique",
+        "Ne manger que du bio",
+        "Ne plus utiliser de charbon",
+        "Ne pas émettre plus de CO2 qu’on n’en absorbe"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel scientifique suédois a calculé dès 1896 que le CO2 réchauffe la Terre ?",
+      "reponses": [
+        "Carl von Linné",
+        "Anders Celsius",
+        "Svante Arrhenius",
+        "Alfred Nobel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a interdit dès 2016 les sacs plastiques à usage unique aux caisses des magasins ?",
+      "reponses": [
+        "Les États-Unis",
+        "Le Brésil",
+        "La Chine",
+        "La France"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qu’est-ce que le pergélisol (ou permafrost) ?",
+      "reponses": [
+        "Un glacier de montagne",
+        "Un sol gelé en permanence",
+        "Une forêt du Grand Nord",
+        "Une neige éternelle"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

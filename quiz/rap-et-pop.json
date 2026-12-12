@@ -1,0 +1,569 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Rap et pop des années 2010-2020",
+  "description": "Les tubes d’hier et d’aujourd’hui",
+  "ordre_affichage": 74,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel chanteur canadien a chanté « Baby » et « Sorry » ?",
+      "reponses": [
+        "Drake",
+        "Shawn Mendes",
+        "The Weeknd",
+        "Justin Bieber"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse américaine a sorti l’album « 1989 » ?",
+      "reponses": [
+        "Ariana Grande",
+        "Katy Perry",
+        "Taylor Swift",
+        "Lady Gaga"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chanteur belge a sorti « Papaoutai » ?",
+      "reponses": [
+        "Damso",
+        "Roméo Elvis",
+        "Angèle",
+        "Stromae"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse française a chanté « Djadja » ?",
+      "reponses": [
+        "Louane",
+        "Aya Nakamura",
+        "Indila",
+        "Angèle"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chanteur anglais a sorti « Shape of You » ?",
+      "reponses": [
+        "Ed Sheeran",
+        "Lewis Capaldi",
+        "Harry Styles",
+        "Sam Smith"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel tube de Luis Fonsi et Daddy Yankee a battu tous les records en 2017 ?",
+      "reponses": [
+        "Bailando",
+        "Despacito",
+        "Mi Gente",
+        "Gasolina"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel groupe coréen de sept garçons a chanté « Dynamite » ?",
+      "reponses": [
+        "Stray Kids",
+        "BTS",
+        "BIGBANG",
+        "EXO"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel groupe coréen de quatre chanteuses a chanté « How You Like That » ?",
+      "reponses": [
+        "Twice",
+        "Itzy",
+        "Red Velvet",
+        "Blackpink"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Blinding Lights » ?",
+      "reponses": [
+        "Drake",
+        "Post Malone",
+        "Bruno Mars",
+        "The Weeknd"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse américaine a chanté « Bad Guy » ?",
+      "reponses": [
+        "Dua Lipa",
+        "Ariana Grande",
+        "Olivia Rodrigo",
+        "Billie Eilish"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse a chanté « Dernière danse » en 2013 ?",
+      "reponses": [
+        "Indila",
+        "Aya Nakamura",
+        "Louane",
+        "Zaz"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel duo électro français portait des casques de robots ?",
+      "reponses": [
+        "Air",
+        "Daft Punk",
+        "Cassius",
+        "Justice"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse britannique a chanté « Hello » en 2015 ?",
+      "reponses": [
+        "Amy Winehouse",
+        "Rita Ora",
+        "Adele",
+        "Dua Lipa"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanson de Pharrell Williams de 2013 parle d’être heureux ?",
+      "reponses": [
+        "Shake It Off",
+        "Uptown Funk",
+        "Get Lucky",
+        "Happy"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chanteur interprète « Uptown Funk » avec Mark Ronson ?",
+      "reponses": [
+        "Justin Timberlake",
+        "Bruno Mars",
+        "Pharrell Williams",
+        "Ed Sheeran"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse belge a chanté « Balance ton quoi » ?",
+      "reponses": [
+        "Aya Nakamura",
+        "Clara Luciani",
+        "Louane",
+        "Angèle"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chanteur français a chanté « Bella » en 2013 ?",
+      "reponses": [
+        "Kendji Girac",
+        "Gims",
+        "Black M",
+        "Soprano"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel rappeur marseillais a lancé le titre collectif « Bande organisée » ?",
+      "reponses": [
+        "Nekfeu",
+        "Orelsan",
+        "Booba",
+        "Jul"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel rappeur de Caen a chanté « Basique » ?",
+      "reponses": [
+        "Vald",
+        "Nekfeu",
+        "Orelsan",
+        "Lomepal"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel rappeur de Boulogne-Billancourt est surnommé « le Duc » ?",
+      "reponses": [
+        "Booba",
+        "Kaaris",
+        "La Fouine",
+        "Rohff"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel duo de frères rappeurs a sorti l’album « Deux frères » en 2019 ?",
+      "reponses": [
+        "13 Block",
+        "Bigflo et Oli",
+        "Columbine",
+        "PNL"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse américaine a sorti l’album « Lemonade » ?",
+      "reponses": [
+        "Nicki Minaj",
+        "Beyoncé",
+        "Lady Gaga",
+        "Rihanna"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a sorti « Flowers » en 2023 ?",
+      "reponses": [
+        "Dua Lipa",
+        "Miley Cyrus",
+        "Taylor Swift",
+        "Selena Gomez"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chanteur britannique chante « As It Was » ?",
+      "reponses": [
+        "Harry Styles",
+        "Ed Sheeran",
+        "Zayn",
+        "Sam Smith"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel groupe venait Harry Styles ?",
+      "reponses": [
+        "Little Mix",
+        "5 Seconds of Summer",
+        "The Wanted",
+        "One Direction"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel rappeur canadien a sorti « God’s Plan » ?",
+      "reponses": [
+        "Drake",
+        "Kanye West",
+        "Travis Scott",
+        "The Weeknd"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel artiste a chanté « Somebody That I Used to Know » en 2011 ?",
+      "reponses": [
+        "Passenger",
+        "Gotye",
+        "Imagine Dragons",
+        "Lorde"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a représenté la France à l’Eurovision 2021 avec « Voilà » ?",
+      "reponses": [
+        "Barbara Pravi",
+        "Alma",
+        "Louane",
+        "Amir"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Dance Monkey » ?",
+      "reponses": [
+        "Tones and I",
+        "Sia",
+        "Lorde",
+        "Billie Eilish"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel DJ français a produit « Titanium » avec Sia ?",
+      "reponses": [
+        "David Guetta",
+        "DJ Snake",
+        "Bob Sinclar",
+        "Martin Solveig"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chanteur portoricain chante « Despacito » avec Daddy Yankee ?",
+      "reponses": [
+        "Bad Bunny",
+        "Ozuna",
+        "J Balvin",
+        "Luis Fonsi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Rolling in the Deep » ?",
+      "reponses": [
+        "Adele",
+        "Duffy",
+        "Lana Del Rey",
+        "Amy Winehouse"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a chanté « Je veux » en 2010 ?",
+      "reponses": [
+        "Zaz",
+        "Christine and the Queens",
+        "Louane",
+        "Indila"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a joué dans le film La Famille Bélier ?",
+      "reponses": [
+        "Angèle",
+        "Louane",
+        "Zaz",
+        "Vitaa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel duo de frères rappeurs vient de Toulouse ?",
+      "reponses": [
+        "PNL",
+        "Bigflo et Oli",
+        "Casseurs Flowters",
+        "Les Twins"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel rappeur parisien a fait partie du groupe 1995 ?",
+      "reponses": [
+        "Orelsan",
+        "Lomepal",
+        "Damso",
+        "Nekfeu"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel rappeur américain a sorti l’album « To Pimp a Butterfly » ?",
+      "reponses": [
+        "Kanye West",
+        "Kendrick Lamar",
+        "Drake",
+        "J. Cole"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel chanteur a sorti l’album « 24K Magic » ?",
+      "reponses": [
+        "Bruno Mars",
+        "Usher",
+        "The Weeknd",
+        "Pharrell Williams"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel rappeur belge a sorti l’album « Ipséité » ?",
+      "reponses": [
+        "Damso",
+        "Hamza",
+        "Roméo Elvis",
+        "Shay"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Daft Punk a-t-il annoncé sa séparation ?",
+      "reponses": [
+        "2021",
+        "2019",
+        "2016",
+        "2023"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel album de Daft Punk, sorti en 2013, contient « Get Lucky » ?",
+      "reponses": [
+        "Homework",
+        "Random Access Memories",
+        "Human After All",
+        "Discovery"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel artiste a sorti l’album « Racine carrée » en 2013 ?",
+      "reponses": [
+        "Stromae",
+        "Orelsan",
+        "Christine and the Queens",
+        "Gims"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le premier album d’Angèle, sorti en 2018 ?",
+      "reponses": [
+        "Racine carrée",
+        "Nonante-Cinq",
+        "Brol",
+        "Chaleur humaine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel slameur a sorti l’album « Mesdames » en 2019 ?",
+      "reponses": [
+        "Abd al Malik",
+        "Gaël Faye",
+        "Oxmo Puccino",
+        "Grand Corps Malade"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année est sortie la chanson « Gangnam Style » ?",
+      "reponses": [
+        "2016",
+        "2010",
+        "2012",
+        "2014"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient le chanteur The Weeknd ?",
+      "reponses": [
+        "Le Canada",
+        "Les États-Unis",
+        "L’Australie",
+        "Le Royaume-Uni"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle chanteuse a sorti l’album « Midnights » en 2022 ?",
+      "reponses": [
+        "Olivia Rodrigo",
+        "Billie Eilish",
+        "Lana Del Rey",
+        "Taylor Swift"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel chanteur colombien a chanté « Mi Gente » avec Willy William ?",
+      "reponses": [
+        "Ozuna",
+        "Bad Bunny",
+        "Maluma",
+        "J Balvin"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel artiste portoricain a été le plus écouté au monde sur Spotify en 2020, 2021 et 2022 ?",
+      "reponses": [
+        "Drake",
+        "Ed Sheeran",
+        "Bad Bunny",
+        "The Weeknd"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Sous quel nom de scène chante Héloïse Letissier ?",
+      "reponses": [
+        "Christine and the Queens",
+        "Jain",
+        "Fishbach",
+        "Pomme"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le vrai prénom du chanteur Gims ?",
+      "reponses": [
+        "Gandhi",
+        "Gilles",
+        "Gabriel",
+        "Gaël"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

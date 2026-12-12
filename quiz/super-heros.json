@@ -1,0 +1,569 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Super-héros",
+  "description": "Marvel, DC et compagnie",
+  "ordre_affichage": 73,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel super-héros a été mordu par une araignée radioactive ?",
+      "reponses": [
+        "Batman",
+        "Spider-Man",
+        "Ant-Man",
+        "Flash"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le vrai nom de Spider-Man ?",
+      "reponses": [
+        "Clark Kent",
+        "Tony Stark",
+        "Bruce Wayne",
+        "Peter Parker"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le vrai nom de Batman ?",
+      "reponses": [
+        "Peter Parker",
+        "Bruce Wayne",
+        "Steve Rogers",
+        "Clark Kent"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le vrai nom de Superman ?",
+      "reponses": [
+        "Barry Allen",
+        "Peter Parker",
+        "Bruce Wayne",
+        "Clark Kent"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel super-héros porte une armure rouge et or ?",
+      "reponses": [
+        "Thor",
+        "Flash",
+        "Captain America",
+        "Iron Man"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel dieu nordique se bat avec un marteau ?",
+      "reponses": [
+        "Hercule",
+        "Thor",
+        "Loki",
+        "Odin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel héros devient un géant vert quand il se met en colère ?",
+      "reponses": [
+        "Hulk",
+        "Groot",
+        "Shrek",
+        "La Chose"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville vit Batman ?",
+      "reponses": [
+        "Central City",
+        "New York",
+        "Gotham City",
+        "Metropolis"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel héros porte un bouclier rond avec une étoile ?",
+      "reponses": [
+        "Wonder Woman",
+        "Thor",
+        "Captain America",
+        "Iron Man"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle planète vient Superman ?",
+      "reponses": [
+        "Mars",
+        "Krypton",
+        "Asgard",
+        "Titan"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle pierre verte affaiblit Superman ?",
+      "reponses": [
+        "L’adamantium",
+        "L’émeraude",
+        "La kryptonite",
+        "Le vibranium"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel méchant violet veut réunir les pierres d’infinité ?",
+      "reponses": [
+        "Le Joker",
+        "Ultron",
+        "Thanos",
+        "Loki"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel clown est le pire ennemi de Batman ?",
+      "reponses": [
+        "Le Sphinx",
+        "Le Joker",
+        "Le Pingouin",
+        "Bane"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle super-héroïne amazone utilise un lasso de vérité ?",
+      "reponses": [
+        "Black Widow",
+        "Catwoman",
+        "Wonder Woman",
+        "Supergirl"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’équipe de super-héros de Marvel avec Iron Man, Thor et Hulk ?",
+      "reponses": [
+        "Les Avengers",
+        "Les X-Men",
+        "La Justice League",
+        "Les Gardiens de la Galaxie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage des Gardiens de la Galaxie est un arbre qui répète toujours son nom ?",
+      "reponses": [
+        "Rocket",
+        "Drax",
+        "Yondu",
+        "Groot"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel héros Marvel est le roi du Wakanda ?",
+      "reponses": [
+        "Falcon",
+        "Black Panther",
+        "Black Widow",
+        "Doctor Strange"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le vrai nom d’Iron Man ?",
+      "reponses": [
+        "Bruce Banner",
+        "Peter Parker",
+        "Tony Stark",
+        "Steve Rogers"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le majordome de Batman ?",
+      "reponses": [
+        "Alfred",
+        "Robin",
+        "Lucius",
+        "Jarvis"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel héros de DC, vêtu de rouge avec un éclair, est le plus rapide du monde ?",
+      "reponses": [
+        "Aquaman",
+        "Cyborg",
+        "Superman",
+        "Flash"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville vit Superman ?",
+      "reponses": [
+        "Smallville",
+        "Gotham City",
+        "Metropolis",
+        "Star City"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien y a-t-il de pierres d’infinité ?",
+      "reponses": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel film Thanos claque-t-il des doigts pour faire disparaître la moitié de l’univers ?",
+      "reponses": [
+        "Captain America : Civil War",
+        "Avengers : Infinity War",
+        "Avengers : Endgame",
+        "Avengers : L’Ère d’Ultron"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le frère adoptif de Thor, dieu de la malice ?",
+      "reponses": [
+        "Loki",
+        "Balder",
+        "Odin",
+        "Heimdall"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel professeur en fauteuil roulant dirige les X-Men ?",
+      "reponses": [
+        "Bruce Banner",
+        "Charles Xavier",
+        "Nick Fury",
+        "Magnéto"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel X-Men a des griffes en métal qui sortent de ses mains ?",
+      "reponses": [
+        "Wolverine",
+        "Cyclope",
+        "Colossus",
+        "Diablo"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le vrai nom de Captain America ?",
+      "reponses": [
+        "Sam Wilson",
+        "Steve Rogers",
+        "Tony Stark",
+        "Bucky Barnes"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel antihéros de Marvel, en costume rouge, parle sans arrêt au spectateur ?",
+      "reponses": [
+        "Venom",
+        "Daredevil",
+        "Deadpool",
+        "Spider-Man"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel acteur a joué Iron Man au cinéma de 2008 à 2019 ?",
+      "reponses": [
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Mark Ruffalo",
+        "Chris Hemsworth"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel acteur joue Spider-Man dans les films Marvel depuis 2016 ?",
+      "reponses": [
+        "Tobey Maguire",
+        "Andrew Garfield",
+        "Tom Holland",
+        "Timothée Chalamet"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel scientifique se transforme en Hulk ?",
+      "reponses": [
+        "Reed Richards",
+        "Tony Stark",
+        "Stephen Strange",
+        "Bruce Banner"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel héros Marvel peut rétrécir à la taille d’une fourmi ?",
+      "reponses": [
+        "Spider-Man",
+        "Vision",
+        "Ant-Man",
+        "Hawkeye"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle espionne des Avengers s’appelle Natasha Romanoff ?",
+      "reponses": [
+        "Captain Marvel",
+        "Gamora",
+        "Scarlet Witch",
+        "Black Widow"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville vit Spider-Man ?",
+      "reponses": [
+        "New York",
+        "Los Angeles",
+        "Gotham City",
+        "Chicago"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la tante qui élève Peter Parker ?",
+      "reponses": [
+        "Tante Jane",
+        "Tante May",
+        "Tante Polly",
+        "Tante Martha"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel héros de DC est le roi de l’Atlantide ?",
+      "reponses": [
+        "Aquaman",
+        "Cyborg",
+        "Flash",
+        "Green Lantern"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a cocréé Spider-Man, Iron Man et les X-Men chez Marvel ?",
+      "reponses": [
+        "Alan Moore",
+        "Frank Miller",
+        "Stan Lee",
+        "Bob Kane"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a créé Batman avec Bill Finger, en 1939 ?",
+      "reponses": [
+        "Jack Kirby",
+        "Bob Kane",
+        "Stan Lee",
+        "Jerry Siegel"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année est sorti le premier film Iron Man, début de l’univers Marvel au cinéma ?",
+      "reponses": [
+        "2008",
+        "2005",
+        "2012",
+        "2010"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film Marvel de 2019 est devenu à sa sortie le plus gros succès du cinéma mondial ?",
+      "reponses": [
+        "Spider-Man : No Way Home",
+        "Avengers : Infinity War",
+        "Black Panther",
+        "Avengers : Endgame"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays imaginaire d’Afrique règne Black Panther ?",
+      "reponses": [
+        "Le Zamunda",
+        "La Genosha",
+        "L’Asgard",
+        "Le Wakanda"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quel métal est fait le bouclier de Captain America ?",
+      "reponses": [
+        "L’adamantium",
+        "Le vibranium",
+        "La kryptonite",
+        "Le titane"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur jouait Black Panther dans les films Marvel de 2016 à 2019 ?",
+      "reponses": [
+        "Chadwick Boseman",
+        "Idris Elba",
+        "Michael B. Jordan",
+        "Anthony Mackie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le vrai nom de Wonder Woman ?",
+      "reponses": [
+        "Selina Kyle",
+        "Diana Ross",
+        "Diana Prince",
+        "Barbara Gordon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur a reçu un Oscar pour le rôle du Joker dans le film Joker de 2019 ?",
+      "reponses": [
+        "Jared Leto",
+        "Joaquin Phoenix",
+        "Jack Nicholson",
+        "Heath Ledger"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur a reçu un Oscar après sa mort pour le Joker de The Dark Knight ?",
+      "reponses": [
+        "Heath Ledger",
+        "Jared Leto",
+        "Jack Nicholson",
+        "Joaquin Phoenix"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel réalisateur a signé la trilogie The Dark Knight ?",
+      "reponses": [
+        "Matt Reeves",
+        "Zack Snyder",
+        "Christopher Nolan",
+        "Tim Burton"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans les films d’animation Spider-Verse, qui est le jeune héros principal ?",
+      "reponses": [
+        "Miguel O’Hara",
+        "Miles Morales",
+        "Gwen Stacy",
+        "Peter Parker"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le marteau de Thor ?",
+      "reponses": [
+        "Excalibur",
+        "Gungnir",
+        "Mjöllnir",
+        "Stormbreaker"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle couleur est la peau de Gamora, des Gardiens de la Galaxie ?",
+      "reponses": [
+        "Violette",
+        "Bleue",
+        "Verte",
+        "Rouge"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel magicien Marvel garde la pierre du Temps ?",
+      "reponses": [
+        "Doctor Strange",
+        "Wong",
+        "Vision",
+        "Loki"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

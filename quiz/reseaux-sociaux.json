@@ -1,0 +1,558 @@
+{
+  "categorie": "Écrans et numérique",
+  "titre": "Réseaux sociaux et applis",
+  "description": "TikTok, Snapchat, YouTube et compagnie",
+  "ordre_affichage": 62,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle appli est connue pour ses courtes vidéos verticales et ses danses ?",
+      "reponses": [
+        "TikTok",
+        "Pinterest",
+        "LinkedIn",
+        "Snapchat"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quelle appli les photos envoyées disparaissent-elles après avoir été vues ?",
+      "reponses": [
+        "Telegram",
+        "WhatsApp",
+        "Snapchat",
+        "Instagram"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le logo de Snapchat ?",
+      "reponses": [
+        "Un fantôme",
+        "Un oiseau",
+        "Un appareil photo",
+        "Une bulle"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal était le logo de Twitter ?",
+      "reponses": [
+        "Un chat",
+        "Un oiseau",
+        "Un papillon",
+        "Un poisson"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle Twitter depuis 2023 ?",
+      "reponses": [
+        "Threads",
+        "Meta",
+        "Bluesky",
+        "X"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle appli de messagerie au logo vert appartient à Meta ?",
+      "reponses": [
+        "WhatsApp",
+        "Telegram",
+        "Signal",
+        "Messenger"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel réseau social de photos et de stories a été racheté par Facebook en 2012 ?",
+      "reponses": [
+        "Snapchat",
+        "Instagram",
+        "Pinterest",
+        "Flickr"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quel site publie-t-on des vidéos et s’abonne-t-on à des chaînes de vidéastes ?",
+      "reponses": [
+        "Spotify",
+        "Twitch",
+        "Netflix",
+        "YouTube"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « liker » une publication ?",
+      "reponses": [
+        "La signaler",
+        "La partager",
+        "La commenter",
+        "Mettre un « j’aime »"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a créé Facebook ?",
+      "reponses": [
+        "Jeff Bezos",
+        "Mark Zuckerberg",
+        "Bill Gates",
+        "Elon Musk"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle plateforme au logo violet diffuse surtout des jeux vidéo en direct ?",
+      "reponses": [
+        "Twitch",
+        "Netflix",
+        "YouTube",
+        "Discord"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment appelle-t-on une photo de soi prise avec son téléphone ?",
+      "reponses": [
+        "Un portrait",
+        "Un selfie",
+        "Un snap",
+        "Un story"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle couleur est le logo de Facebook ?",
+      "reponses": [
+        "Rouge",
+        "Vert",
+        "Bleu",
+        "Violet"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qu’est-ce qu’un « hashtag » ?",
+      "reponses": [
+        "Un mot précédé du symbole #",
+        "Une photo de profil",
+        "Un émoji",
+        "Un message privé"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quel réseau social professionnel met-on son CV ?",
+      "reponses": [
+        "Reddit",
+        "LinkedIn",
+        "Pinterest",
+        "Tumblr"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel réseau social permet d’épingler des idées en images sur des tableaux ?",
+      "reponses": [
+        "Pinterest",
+        "Flickr",
+        "Tumblr",
+        "Instagram"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle appli sert à discuter en groupe sur des « serveurs », très utilisée par les joueurs ?",
+      "reponses": [
+        "Discord",
+        "Skype",
+        "Teams",
+        "Slack"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Facebook a-t-il été créé ?",
+      "reponses": [
+        "2008",
+        "2001",
+        "2010",
+        "2004"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Instagram a-t-il été lancé ?",
+      "reponses": [
+        "2016",
+        "2010",
+        "2006",
+        "2013"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient TikTok ?",
+      "reponses": [
+        "Le Japon",
+        "Les États-Unis",
+        "La Corée du Sud",
+        "La Chine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Avec quelle appli TikTok a-t-il fusionné en 2018 ?",
+      "reponses": [
+        "Periscope",
+        "Dubsmash",
+        "Vine",
+        "Musical.ly"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de caractères pouvait compter un tweet à l’origine ?",
+      "reponses": [
+        "140",
+        "280",
+        "100",
+        "160"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle appli française demande de prendre une photo par jour, au même moment que ses amis ?",
+      "reponses": [
+        "BeReal",
+        "Snapchat",
+        "Yubo",
+        "Lomotif"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise possède Facebook, Instagram et WhatsApp ?",
+      "reponses": [
+        "Microsoft",
+        "Meta",
+        "Amazon",
+        "Alphabet"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a racheté Twitter en 2022 ?",
+      "reponses": [
+        "Jeff Bezos",
+        "Elon Musk",
+        "Bill Gates",
+        "Mark Zuckerberg"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise possède YouTube ?",
+      "reponses": [
+        "Amazon",
+        "Google",
+        "Microsoft",
+        "Meta"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle une publication qui disparaît au bout de 24 heures ?",
+      "reponses": [
+        "Un reel",
+        "Une story",
+        "Un post",
+        "Un live"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appellent les courtes vidéos d’Instagram ?",
+      "reponses": [
+        "Les snaps",
+        "Les reels",
+        "Les vines",
+        "Les shorts"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appellent les courtes vidéos de YouTube ?",
+      "reponses": [
+        "Les stories",
+        "Les reels",
+        "Les clips",
+        "Les shorts"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur Snapchat, quel symbole montre que deux amis s’envoient des snaps tous les jours ?",
+      "reponses": [
+        "Un cœur",
+        "Une flamme",
+        "Une couronne",
+        "Une étoile"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel réseau social Meta a-t-il lancé en 2023 pour concurrencer Twitter ?",
+      "reponses": [
+        "Vine",
+        "Mastodon",
+        "Bluesky",
+        "Threads"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle appli de musique en ligne a été créée en Suède ?",
+      "reponses": [
+        "Deezer",
+        "Apple Music",
+        "Spotify",
+        "SoundCloud"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient l’appli de musique Deezer ?",
+      "reponses": [
+        "La Suède",
+        "L’Allemagne",
+        "Les États-Unis",
+        "La France"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle appli de vidéos de six secondes en boucle a fermé en 2017 ?",
+      "reponses": [
+        "Periscope",
+        "Dubsmash",
+        "Vine",
+        "Musical.ly"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « DM » sur les réseaux sociaux ?",
+      "reponses": [
+        "Un compte supprimé",
+        "Un message privé",
+        "Une mention",
+        "Un abonné"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année YouTube a-t-il été créé ?",
+      "reponses": [
+        "2007",
+        "2003",
+        "2009",
+        "2005"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Que montre la toute première vidéo publiée sur YouTube ?",
+      "reponses": [
+        "Un concert",
+        "Un chat au piano",
+        "Un jeune homme au zoo",
+        "Un bébé qui rit"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de caractères compte un message sur X (Twitter) depuis 2017, pour un compte gratuit ?",
+      "reponses": [
+        "1 000",
+        "500",
+        "280",
+        "140"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle entreprise chinoise possède TikTok ?",
+      "reponses": [
+        "Alibaba",
+        "ByteDance",
+        "Huawei",
+        "Tencent"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a cofondé Snapchat ?",
+      "reponses": [
+        "Evan Spiegel",
+        "Jan Koum",
+        "Jack Dorsey",
+        "Kevin Systrom"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a cofondé Instagram ?",
+      "reponses": [
+        "Evan Spiegel",
+        "Kevin Systrom",
+        "Reid Hoffman",
+        "Jack Dorsey"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a cofondé Twitter ?",
+      "reponses": [
+        "Kevin Systrom",
+        "Jack Dorsey",
+        "Evan Spiegel",
+        "Brian Acton"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Pour combien Facebook a-t-il racheté WhatsApp en 2014 ?",
+      "reponses": [
+        "Environ 1 milliard de dollars",
+        "Environ 5 milliards de dollars",
+        "Environ 19 milliards de dollars",
+        "Environ 44 milliards de dollars"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Pour combien Facebook a-t-il racheté Instagram en 2012 ?",
+      "reponses": [
+        "Environ 19 milliards de dollars",
+        "Environ 100 millions de dollars",
+        "Environ 44 milliards de dollars",
+        "Environ 1 milliard de dollars"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Pour combien Elon Musk a-t-il racheté Twitter ?",
+      "reponses": [
+        "Environ 100 milliards de dollars",
+        "Environ 44 milliards de dollars",
+        "Environ 1 milliard de dollars",
+        "Environ 19 milliards de dollars"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel réseau social a pour logo un papillon bleu ?",
+      "reponses": [
+        "Mastodon",
+        "Bluesky",
+        "Tumblr",
+        "Threads"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal est le logo du réseau social Mastodon ?",
+      "reponses": [
+        "Un éléphant",
+        "Un mammouth",
+        "Un oiseau",
+        "Un papillon"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Sur TikTok, qu’est-ce que la « FYP » ?",
+      "reponses": [
+        "La liste de tes abonnés",
+        "Tes vidéos préférées",
+        "La page « Pour toi »",
+        "La messagerie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on quelqu’un qui poste des messages pour provoquer et énerver ?",
+      "reponses": [
+        "Un modérateur",
+        "Un influenceur",
+        "Un troll",
+        "Un bot"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on un faux compte qui publie automatiquement ?",
+      "reponses": [
+        "Un bot",
+        "Un troll",
+        "Un follower",
+        "Un modérateur"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

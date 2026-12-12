@@ -1,0 +1,580 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Films d’animation récents",
+  "description": "Pixar, Disney, DreamWorks…",
+  "ordre_affichage": 75,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans La Reine des neiges, comment s’appelle la reine aux pouvoirs de glace ?",
+      "reponses": [
+        "Raiponce",
+        "Vaiana",
+        "Elsa",
+        "Anna"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le bonhomme de neige de La Reine des neiges ?",
+      "reponses": [
+        "Sven",
+        "Hans",
+        "Kristoff",
+        "Olaf"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Toy Story, comment s’appelle le cow-boy ?",
+      "reponses": [
+        "Rex",
+        "Woody",
+        "Buzz",
+        "Zig"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel poisson est Nemo ?",
+      "reponses": [
+        "Un poisson-clown",
+        "Un requin",
+        "Un poisson-chirurgien",
+        "Un poisson rouge"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Vice-Versa, qui sont les personnages qui vivent dans la tête de Riley ?",
+      "reponses": [
+        "Ses amis imaginaires",
+        "Ses rêves",
+        "Ses émotions",
+        "Ses souvenirs"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se passe le film Coco ?",
+      "reponses": [
+        "Le Mexique",
+        "Cuba",
+        "Le Brésil",
+        "L’Espagne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appellent les petits personnages jaunes de Moi, moche et méchant ?",
+      "reponses": [
+        "Les Lapins crétins",
+        "Les Minions",
+        "Les Trolls",
+        "Les Schtroumpfs"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Zootopie, quel animal est Judy Hopps ?",
+      "reponses": [
+        "Un écureuil",
+        "Un renard",
+        "Un lapin",
+        "Une souris"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Zootopie, quel animal est Nick Wilde ?",
+      "reponses": [
+        "Un loup",
+        "Un raton laveur",
+        "Un lapin",
+        "Un renard"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Vaiana, quel demi-dieu accompagne l’héroïne ?",
+      "reponses": [
+        "Tamatoa",
+        "Hercule",
+        "Maui",
+        "Pua"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qu’a de particulier Raiponce ?",
+      "reponses": [
+        "Des ailes",
+        "Une queue de sirène",
+        "De très longs cheveux magiques",
+        "Une voix magique"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Shrek, quel animal est l’ami bavard de Shrek ?",
+      "reponses": [
+        "Un dragon",
+        "Un chat",
+        "Un cheval",
+        "Un âne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Dragons, comment s’appelle le dragon noir d’Harold ?",
+      "reponses": [
+        "Tempête",
+        "Kranedur",
+        "Brise-Glace",
+        "Krokmou"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Kung Fu Panda, comment s’appelle le panda ?",
+      "reponses": [
+        "Oogway",
+        "Po",
+        "Shifu",
+        "Tigresse"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Les Indestructibles, quel est le pouvoir d’Elastigirl ?",
+      "reponses": [
+        "Voler",
+        "S’étirer",
+        "Courir très vite",
+        "Devenir invisible"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Vice-Versa, de quelle couleur est Colère ?",
+      "reponses": [
+        "Vert",
+        "Rouge",
+        "Bleu",
+        "Violet"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Ratatouille, quel animal rêve de devenir chef cuisinier ?",
+      "reponses": [
+        "Un hamster",
+        "Un rat",
+        "Un chat",
+        "Une souris"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Encanto, comment s’appelle la famille magique ?",
+      "reponses": [
+        "Les Parr",
+        "Les Castillo",
+        "Les Madrigal",
+        "Les Rivera"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Là-haut, avec quoi Carl fait-il s’envoler sa maison ?",
+      "reponses": [
+        "Des oiseaux",
+        "Des ballons",
+        "Un dirigeable",
+        "Une fusée"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le lionceau du Roi lion ?",
+      "reponses": [
+        "Simba",
+        "Nala",
+        "Kiara",
+        "Mufasa"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio a créé Toy Story, Coco et Vice-Versa ?",
+      "reponses": [
+        "Pixar",
+        "Blue Sky",
+        "DreamWorks",
+        "Illumination"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio a créé Shrek et Kung Fu Panda ?",
+      "reponses": [
+        "Disney",
+        "DreamWorks",
+        "Pixar",
+        "Illumination"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio a créé Moi, moche et méchant et les Minions ?",
+      "reponses": [
+        "Illumination",
+        "Blue Sky",
+        "Pixar",
+        "DreamWorks"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans La Reine des neiges, comment s’appelle la sœur d’Elsa ?",
+      "reponses": [
+        "Ariel",
+        "Mérida",
+        "Aurore",
+        "Anna"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Coco, de quel instrument Miguel rêve-t-il de jouer ?",
+      "reponses": [
+        "Le violon",
+        "La trompette",
+        "Le piano",
+        "La guitare"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle fête mexicaine est au cœur du film Coco ?",
+      "reponses": [
+        "Noël",
+        "Le carnaval",
+        "La fête nationale",
+        "Le Jour des morts"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quoi Vaiana part-elle en mer ?",
+      "reponses": [
+        "Un radeau",
+        "Une baleine",
+        "Un voilier",
+        "Une pirogue"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Encanto, de quel oncle la famille ne veut-elle pas parler ?",
+      "reponses": [
+        "Julieta",
+        "Félix",
+        "Bruno",
+        "Camilo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle nouvelle émotion orange arrive dans Vice-Versa 2 ?",
+      "reponses": [
+        "Ennui",
+        "Gêne",
+        "Anxiété",
+        "Jalousie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Les Mondes de Ralph, quel est le rôle de Ralph dans son jeu vidéo ?",
+      "reponses": [
+        "Le héros qui répare",
+        "Le méchant qui casse un immeuble",
+        "Un pilote de course",
+        "Un gardien de but"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Soul, de quel instrument joue Joe Gardner ?",
+      "reponses": [
+        "La guitare",
+        "Le saxophone",
+        "Le piano",
+        "La trompette"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Luca, que sont vraiment Luca et Alberto ?",
+      "reponses": [
+        "Des monstres marins",
+        "Des sirènes",
+        "Des extraterrestres",
+        "Des fantômes"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Alerte rouge, en quel animal se transforme Mei ?",
+      "reponses": [
+        "Un tigre",
+        "Un renard",
+        "Un ours brun",
+        "Un panda roux"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Wall-E, quel est le travail du petit robot ?",
+      "reponses": [
+        "Compacter les déchets",
+        "Cultiver des plantes",
+        "Livrer des colis",
+        "Piloter un vaisseau"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la phrase célèbre de Buzz l’Éclair ?",
+      "reponses": [
+        "Je s’appelle Groot",
+        "Hakuna Matata",
+        "Libérée, délivrée",
+        "Vers l’infini et au-delà !"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Zootopie, quel est le métier de Judy Hopps ?",
+      "reponses": [
+        "Avocate",
+        "Journaliste",
+        "Pompière",
+        "Policière"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Zootopie, quel animal très lent travaille au bureau des permis ?",
+      "reponses": [
+        "Un paresseux",
+        "Une tortue",
+        "Un koala",
+        "Un escargot"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Dragons, comment s’appelle le jeune Viking ?",
+      "reponses": [
+        "Kristoff",
+        "Rustik",
+        "Harold",
+        "Stoïck"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans La Reine des neiges, comment s’appelle le renne de Kristoff ?",
+      "reponses": [
+        "Olaf",
+        "Sven",
+        "Bjorn",
+        "Rudolf"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel film apparaît Fourchette, un jouet fabriqué avec une fourchette en plastique ?",
+      "reponses": [
+        "Vice-Versa",
+        "Les Mondes de Ralph",
+        "Toy Story 4",
+        "Toy Story 3"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année est sorti La Reine des neiges ?",
+      "reponses": [
+        "2019",
+        "2010",
+        "2013",
+        "2016"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle chanson de La Reine des neiges a gagné l’Oscar ?",
+      "reponses": [
+        "Libérée, délivrée",
+        "En été",
+        "Je voudrais un bonhomme de neige",
+        "Dans un autre monde"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Encanto, quel don a Luisa ?",
+      "reponses": [
+        "Une force surhumaine",
+        "Elle fait pousser des fleurs",
+        "Elle voit l’avenir",
+        "Elle parle aux animaux"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Encanto, quel don magique a Mirabel ?",
+      "reponses": [
+        "Elle change d’apparence",
+        "Aucun",
+        "Elle contrôle la météo",
+        "Elle guérit"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Coco, comment s’appelle le chien de Miguel ?",
+      "reponses": [
+        "Chico",
+        "Dante",
+        "Pepita",
+        "Diego"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Là-haut, comment s’appelle le jeune scout ?",
+      "reponses": [
+        "Doug",
+        "Kevin",
+        "Russell",
+        "Charles"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Vaiana, quel crabe géant adore tout ce qui brille ?",
+      "reponses": [
+        "Tamatoa",
+        "Heihei",
+        "Pua",
+        "Te Kā"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film d’animation de 2018 réunit plusieurs Spider-Man venus d’univers différents ?",
+      "reponses": [
+        "Spider-Man : New Generation",
+        "Les Indestructibles 2",
+        "Lego Batman",
+        "Megamind"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Ratatouille, comment s’appelle le rat cuisinier ?",
+      "reponses": [
+        "Émile",
+        "Linguini",
+        "Rémy",
+        "Gusteau"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Kung Fu Panda, comment s’appelle le maître de Po ?",
+      "reponses": [
+        "Tai Lung",
+        "Shifu",
+        "Mante",
+        "Oogway"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film d’animation franco-canadien de 2016 suit Félicie, qui rêve d’être danseuse à Paris ?",
+      "reponses": [
+        "Zarafa",
+        "Le Petit Prince",
+        "Ballerina",
+        "Ernest et Célestine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Les Indestructibles, comment s’appelle la créatrice de costumes ?",
+      "reponses": [
+        "Violette",
+        "Mirage",
+        "Edna Mode",
+        "Frozone"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

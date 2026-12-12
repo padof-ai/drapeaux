@@ -1,0 +1,558 @@
+{
+  "categorie": "Écrans et numérique",
+  "titre": "Smartphones et technologie",
+  "description": "iPhone, Wi-Fi, IA et compagnie",
+  "ordre_affichage": 64,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle marque fabrique l’iPhone ?",
+      "reponses": [
+        "Huawei",
+        "Samsung",
+        "Google",
+        "Apple"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque coréenne fabrique les smartphones Galaxy ?",
+      "reponses": [
+        "Samsung",
+        "Xiaomi",
+        "LG",
+        "Sony"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel système de Google équipe la plupart des smartphones ?",
+      "reponses": [
+        "Windows",
+        "Android",
+        "macOS",
+        "iOS"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le système des iPhone ?",
+      "reponses": [
+        "Windows",
+        "HarmonyOS",
+        "Android",
+        "iOS"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle technologie sans fil relie des écouteurs à un téléphone ?",
+      "reponses": [
+        "La 4G",
+        "Le Bluetooth",
+        "La fibre",
+        "Le GPS"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "À quoi sert le GPS du téléphone ?",
+      "reponses": [
+        "À compter ses pas",
+        "À prendre des photos",
+        "À recharger la batterie",
+        "À trouver sa position"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel carré noir et blanc se scanne avec l’appareil photo du téléphone ?",
+      "reponses": [
+        "Un pixel",
+        "Un captcha",
+        "Un QR code",
+        "Un NFT"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’assistant vocal d’Apple ?",
+      "reponses": [
+        "Alexa",
+        "Siri",
+        "Cortana",
+        "Bixby"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’assistant vocal d’Amazon ?",
+      "reponses": [
+        "Bixby",
+        "Cortana",
+        "Alexa",
+        "Siri"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel réseau mobile a succédé à la 4G ?",
+      "reponses": [
+        "La 4G+",
+        "La 5G",
+        "La 6G",
+        "La 3G"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le magasin d’applications de l’iPhone ?",
+      "reponses": [
+        "Le Galaxy Store",
+        "L’App Store",
+        "Le Microsoft Store",
+        "Le Play Store"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le magasin d’applications d’Android ?",
+      "reponses": [
+        "Le Play Store",
+        "L’App Store",
+        "Le Windows Store",
+        "L’Apple Store"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "À quoi sert le Wi-Fi ?",
+      "reponses": [
+        "À se connecter à internet sans fil",
+        "À mesurer ses pas",
+        "À recharger le téléphone",
+        "À prendre des photos"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle petite carte relie le téléphone au réseau de l’opérateur ?",
+      "reponses": [
+        "La carte SIM",
+        "La carte bleue",
+        "La carte SD",
+        "La carte mère"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le déverrouillage de l’iPhone par le visage ?",
+      "reponses": [
+        "Face ID",
+        "Touch ID",
+        "Smile ID",
+        "FaceTime"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’appli d’appel vidéo d’Apple ?",
+      "reponses": [
+        "FaceTime",
+        "Face ID",
+        "Skype",
+        "Zoom"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel câble réversible recharge aujourd’hui la plupart des téléphones ?",
+      "reponses": [
+        "Le HDMI",
+        "Le micro-USB",
+        "La prise jack",
+        "L’USB-C"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année est sorti le premier iPhone ?",
+      "reponses": [
+        "2001",
+        "2010",
+        "2004",
+        "2007"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a présenté le premier iPhone sur scène ?",
+      "reponses": [
+        "Steve Jobs",
+        "Mark Zuckerberg",
+        "Bill Gates",
+        "Tim Cook"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a fondé Apple avec Steve Jobs ?",
+      "reponses": [
+        "Steve Wozniak",
+        "Tim Cook",
+        "Paul Allen",
+        "Bill Gates"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle intelligence artificielle d’OpenAI discute avec le public depuis fin 2022 ?",
+      "reponses": [
+        "ChatGPT",
+        "Alexa",
+        "Gemini",
+        "Siri"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle entreprise a créé ChatGPT ?",
+      "reponses": [
+        "Apple",
+        "Google",
+        "Meta",
+        "OpenAI"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle prise de recharge l’Union européenne a-t-elle imposée sur tous les téléphones neufs ?",
+      "reponses": [
+        "Le Lightning",
+        "L’USB-C",
+        "Le micro-USB",
+        "La prise jack"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « IA » ?",
+      "reponses": [
+        "Image animée",
+        "Information automatique",
+        "Intelligence artificielle",
+        "Internet avancé"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelait la prise de recharge des iPhone de 2012 à 2023 ?",
+      "reponses": [
+        "USB-C",
+        "Lightning",
+        "Micro-USB",
+        "Thunderbolt"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qu’est-ce que le « cloud » en informatique ?",
+      "reponses": [
+        "Une batterie externe",
+        "Un virus",
+        "Un espace de stockage sur internet",
+        "Un écran tactile"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que permet la puce NFC du téléphone ?",
+      "reponses": [
+        "De capter la radio",
+        "De mesurer la température",
+        "De recharger sans fil",
+        "De payer sans contact"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien d’octets environ y a-t-il dans un kilo-octet ?",
+      "reponses": [
+        "Mille",
+        "Cent",
+        "Dix",
+        "Un million"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « Go » sur un forfait mobile ?",
+      "reponses": [
+        "Gigaohm",
+        "Gigaoctet",
+        "Gros octet",
+        "Grand ordinateur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le plus petit point d’une image numérique ?",
+      "reponses": [
+        "Le bit",
+        "L’octet",
+        "Le pixel",
+        "Le mégapixel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Avec la lettre C, quelle touche permet de copier sur un PC Windows ?",
+      "reponses": [
+        "Maj",
+        "Tab",
+        "Ctrl",
+        "Alt"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel moteur de recherche est le plus utilisé au monde ?",
+      "reponses": [
+        "Bing",
+        "Qwant",
+        "Google",
+        "Yahoo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le navigateur internet de Google ?",
+      "reponses": [
+        "Firefox",
+        "Safari",
+        "Edge",
+        "Chrome"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le navigateur internet d’Apple ?",
+      "reponses": [
+        "Opera",
+        "Edge",
+        "Chrome",
+        "Safari"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jeu de serpent qui grandit était installé sur les téléphones Nokia ?",
+      "reponses": [
+        "Pong",
+        "Snake",
+        "Pac-Man",
+        "Tetris"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque chinoise de smartphones porte un nom qui veut dire « millet » ?",
+      "reponses": [
+        "Xiaomi",
+        "Huawei",
+        "Oppo",
+        "OnePlus"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire la lettre « G » dans 4G et 5G ?",
+      "reponses": [
+        "Global",
+        "Génération",
+        "Gigaoctet",
+        "GPS"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque finlandaise dominait les téléphones portables avant les smartphones ?",
+      "reponses": [
+        "Motorola",
+        "Nokia",
+        "Alcatel",
+        "Ericsson"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel a été le tout premier smartphone Android vendu, en 2008 ?",
+      "reponses": [
+        "Le HTC Dream",
+        "Le Samsung Galaxy S",
+        "Le Motorola Droid",
+        "Le Nexus One"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la puce qui sert de « cerveau » à un ordinateur ?",
+      "reponses": [
+        "La carte SIM",
+        "La mémoire vive",
+        "Le processeur",
+        "Le disque dur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la mémoire qui s’efface quand on éteint l’ordinateur ?",
+      "reponses": [
+        "Le disque dur",
+        "La clé USB",
+        "La mémoire vive (RAM)",
+        "Le cloud"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Par quoi commence l’adresse d’un site internet sécurisé ?",
+      "reponses": [
+        "ftp",
+        "mailto",
+        "https",
+        "http"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le World Wide Web ?",
+      "reponses": [
+        "Vint Cerf",
+        "Bill Gates",
+        "Steve Jobs",
+        "Tim Berners-Lee"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel laboratoire le web a-t-il été inventé ?",
+      "reponses": [
+        "Le CERN",
+        "Le MIT",
+        "La NASA",
+        "Google"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle l’intelligence artificielle de Google ?",
+      "reponses": [
+        "Alexa",
+        "Copilot",
+        "Gemini",
+        "Watson"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle entreprise fabrique les cartes graphiques GeForce, très utilisées pour l’IA ?",
+      "reponses": [
+        "AMD",
+        "Qualcomm",
+        "Nvidia",
+        "Intel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire le mot anglais « bug » ?",
+      "reponses": [
+        "Insecte",
+        "Bouton",
+        "Câble",
+        "Écran"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la protection qui fait que seuls l’expéditeur et le destinataire peuvent lire un message ?",
+      "reponses": [
+        "Le chiffrement de bout en bout",
+        "Le téléchargement",
+        "Le partage",
+        "La compression"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle unité mesure-t-on la définition de l’appareil photo d’un téléphone ?",
+      "reponses": [
+        "Les watts",
+        "Les mégahertz",
+        "Les mégapixels",
+        "Les gigaoctets"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel ordinateur d’IBM a battu le champion du monde d’échecs en 1997 ?",
+      "reponses": [
+        "Watson",
+        "HAL",
+        "AlphaGo",
+        "Deep Blue"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

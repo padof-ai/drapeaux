@@ -791,3 +791,10 @@ body.choosing #stars, body.choosing .beam { display: none; }
 .runner { height: calc(140cqh * 140 / 96); aspect-ratio: 170 / 140; transform-origin: 63.2% 94.5%; }
 .runner.fallen { translate: -40.1% 20.6%; }
 .gc-horse { aspect-ratio: 170 / 140; width: 51%; left: 12%; }
+
+/* 38 quiz : les catégories sur 4 colonnes, étiquettes plus serrées */
+.setup-themes .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem .7rem; }
+.setup-themes .theme-list { gap: .2rem; }
+.setup-themes .theme-list .hex { padding: .12rem .7rem !important; }
+.setup-themes .theme-list b { font-size: .88rem !important; line-height: 1.15; }
+.setup-themes .category legend { font-size: .8rem !important; }
