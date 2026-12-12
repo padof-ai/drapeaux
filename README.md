@@ -29,8 +29,24 @@ Le fichier `render.yaml` permet aussi de tout régler automatiquement avec **New
 
 ### Bon à savoir avec l'offre gratuite
 
-- Le serveur s'endort après 15 minutes sans activité et met environ une minute à se réveiller. Ouvre `/admin` un peu avant de jouer.
-- Les parties sont gardées en mémoire : un redémarrage ou un nouveau déploiement efface la partie en cours.
+- Le serveur s'endort après 15 minutes sans visite et met environ une minute à se réveiller. **Ouvre `/admin` une heure avant la soirée** : tant que la page reste ouverte, elle tient le serveur éveillé (un petit signal toutes les 4 minutes).
+- Pour le réveiller sans y penser, un service gratuit de surveillance (UptimeRobot, par exemple) peut visiter `https://ton-site.onrender.com/health` toutes les 5 minutes pendant la soirée. Garder le serveur éveillé en permanence consomme le quota gratuit d'heures de Render : ne l'active que pour les soirées.
+- L'offre payante la moins chère de Render supprime la mise en veille et les redémarrages surprises. Pour quelques soirées par an, l'offre gratuite suffit.
+- **Si le serveur redémarre en pleine partie** (mise en veille, nouveau déploiement), rien n'est perdu : le PC de l'animateur garde une sauvegarde de la partie après chaque question. Recharge la page `/admin` si besoin : l'écran « La partie est récupérée » apparaît, les téléphones se reconnectent tout seuls (ils attendent jusqu'à 3 minutes), et « Reprendre la partie » repart à la question suivante. Les quiz des invités et les visages sont renvoyés automatiquement par le PC.
+
+### La répétition générale (à faire une fois, avant la soirée)
+
+Dix minutes avec deux ou trois vrais téléphones, dont **au moins un iPhone** et un Android, sur le réseau où tu joueras (4G ou Wi-Fi de la salle) :
+
+1. Ouvre `/admin` sur le PC branché au vidéoprojecteur, avec le son. Vérifie le volume.
+2. Scanne le QR code avec chaque téléphone. Choisis un visage, une équipe si besoin.
+3. Joue trois questions dans chaque jeu : une question à image, une question « juste nombre », un vote de thème. En course, utilise un bonus et une attaque.
+4. Sur un téléphone, verrouille l'écran 30 secondes en pleine question, puis rouvre-le : il doit se reconnecter tout seul.
+5. Coupe le Wi-Fi d'un téléphone (passe en 4G) : même chose.
+6. Termine la partie, télécharge la photo du podium, regarde les trophées.
+7. Vérifie dans les Paramètres que la liste des questions signalées est vide (ou corrige les questions concernées).
+
+Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coupe la connexion plus vite), un Wi-Fi d'hôtel qui bloque les connexions en continu (passer en 4G), et le son du PC coupé par Windows.
 
 ## Musiques
 
@@ -112,14 +128,20 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 | Séries, films et musique | Super-héros | `quiz/super-heros.json` |
 | Séries, films et musique | Rap et pop des années 2010-2020 | `quiz/rap-et-pop.json` |
 | Séries, films et musique | Films d’animation récents | `quiz/films-animation.json` |
+| Séries, films et musique | Soaps et séries cultes (Dallas, Les Feux de l’amour, Friends, Plus belle la vie…) | `quiz/soaps-et-series-cultes.json` |
 | Sport et mode | Football d’aujourd’hui | `quiz/football.json` |
 | Sport et mode | E-sport et streaming | `quiz/esport-et-streaming.json` |
 | Sport et mode | Sneakers et marques de mode | `quiz/sneakers-et-mode.json` |
 | Société d’aujourd’hui | Écologie et planète | `quiz/ecologie-et-planete.json` |
 | Société d’aujourd’hui | Les années 2010 | `quiz/annees-2010.json` |
 | Société d’aujourd’hui | Le parler des jeunes | `quiz/parler-des-jeunes.json` |
+| Estimations | Le juste nombre : on écrit un nombre, le plus proche gagne (39 questions) | `quiz/le-juste-nombre.json` |
 
 Chaque nouveau quiz compte 50 questions réparties sur les 3 niveaux. Pour relire toutes les questions et réponses d'un quiz, ouvre `/apercu` sur ton site.
+
+### D'une partie à l'autre
+
+Le PC de l'animateur retient les questions déjà posées. À chaque nouvelle partie, le jeu tire au hasard parmi les questions du niveau choisi qui n'ont encore jamais été posées. Quand elles ont toutes été vues, il reprend les plus anciennes. Il faut donc plusieurs parties avant de revoir une question. Cette mémoire reste dans le navigateur du PC : l'effacer, ou changer de PC, repart de zéro.
 
 ### Le vote du thème
 
@@ -179,6 +201,22 @@ Tu n'as besoin de redéposer tout le projet que lorsque je modifie les fonctionn
 Les fichiers de ton quiz « Qui veut gagner… » (`quiz-configuration-….json`) fonctionnent aussi tels quels : dépose-les dans `quiz`, ils apparaissent dans la catégorie « Autres quiz » (ajoute `"categorie"` pour en choisir une autre), avec leurs questions dans l'ordre et leurs images.
 
 Les fichiers dont le nom commence par `_` (comme `_modele.json`) sont ignorés.
+
+### Les questions « juste nombre » (estimation)
+
+Au lieu de 4 réponses, une question peut demander un **nombre** : chacun l'écrit sur son téléphone, et **le tiers des joueurs le plus proche a juste** (au moins un joueur, ex aequo compris). En course, le plus proche saute une haie de plus ; en duel final, le plus proche des deux gagne la manche. Le quiz « Le juste nombre » (39 questions) en est fait entièrement, mais on peut en glisser dans n'importe quel quiz :
+
+```json
+{ "niveau": 1, "question": "En quelle année la tour Eiffel a-t-elle été inaugurée ?", "valeur": 1889, "unite": "", "explication": "Pour l'Exposition universelle." }
+```
+
+`valeur` remplace `reponses` et `bonne` ; `unite` est facultative (« km », « ans »…).
+
+### Les quiz « Spécial invités », créés depuis le PC
+
+À l'étape des thèmes, **+ Quiz des invités** ouvre un éditeur : titre, puis des questions à 4 réponses (on coche la bonne) ou « juste nombre », avec une **photo** facultative prise sur le PC. Deux modèles sont prêts : **« Qui est ce bébé ? »** (des photos d'enfance des invités, dévoilées petit à petit) et **« Qui a dit ça ? »**. Une question incomplète est encadrée en orange et n'est pas posée.
+
+Ces quiz restent enregistrés **dans le navigateur du PC** (pas sur GitHub : les photos de famille restent privées). Ils apparaissent dans la catégorie « Spécial invités » et se cochent comme les autres. **Exporter (.json)** en fait un fichier, à garder en sauvegarde, à réimporter sur un autre PC, ou à déposer dans le dossier `quiz` pour qu'il soit toujours là.
 
 **Pour vérifier un quiz**, ouvre `/apercu` sur ton site (lien aussi dans le menu Paramètres) : chaque quiz chargé y est listé avec ses questions, ses images et ses bonnes réponses, et les erreurs éventuelles sont expliquées (réponse manquante, image introuvable…). Un fichier en erreur est simplement ignoré, il ne bloque pas le jeu.
 
@@ -243,7 +281,7 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 - Les bonus ne jouent que sur l'**avancée** des chevaux.
 - Un joueur peut en garder jusqu'à **4**, et il les voit tous sur son téléphone, au-dessus des réponses.
 - Il les choisit **après avoir répondu**, dans une fenêtre qui s'ouvre sur son téléphone. Pour une attaque, il touche ensuite le cheval visé.
-- Les réponses ne sont verrouillées que quand chacun a fermé sa fenêtre de bonus, ou au bout de 20 secondes au plus. Sur le PC, « 🎁 choisit ses bonus… » s'affiche à côté des joueurs concernés.
+- Les réponses ne sont verrouillées que quand chacun a fermé sa fenêtre de bonus, ou au bout de 8 secondes au plus. Sur le PC, « 🎁 choisit ses bonus… » s'affiche à côté des joueurs concernés.
 - Des bonus différents **se cumulent** sur la même question.
 
 | Bonus | Effet |
@@ -259,11 +297,14 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 
 - Les attaques ne visent que des chevaux **devant ou à égalité**. Après le lancer, le téléphone confirme « lancé sur … », et le joueur visé voit à la correction qui l'a attaqué. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
 - **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
+- **Doux** : seulement des coups de pouce (carotte, cravache, trèfle), **jamais d'attaque ni de vol de chrono**. Idéal avec des enfants ou pour une première course.
+- À chaque nouveau bonus, le téléphone explique ce qu'il fait.
 - **Sans bonus** : une course pure, où seules les bonnes réponses comptent.
 - Le niveau des bonus se choisit à l'étape des réglages, ou dans les Paramètres.
 
 ## Les règles
 
+- **« Comment on joue ? »** : avant la première question, un écran de 30 secondes présente les 3 à 6 règles utiles, selon le jeu et les réglages (sur le PC et sur les téléphones). « C'est parti ! » ou Entrée pour passer plus tôt. Se coupe dans les réglages.
 - **Pas de chrono** : la bonne réponse s'affiche dès que tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
 - Bonne réponse : de 1 000 points (réponse immédiate) à 500 points (après 20 secondes ou plus), plus un bonus pour les séries (+50, +100, puis +150).
 - **Jokers**, sur le téléphone de chaque joueur, avant de répondre :
@@ -275,6 +316,22 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 - Pause à tout moment avec le bouton ou la barre d'espace : la musique s'arrête, l'image est cachée et les réponses sont bloquées.
 - 60 joueurs au maximum par partie.
 
+### Le jeu par équipes
+
+Avec **Jeu par équipes** coché, chaque joueur écrit son équipe en arrivant (sa table, sa famille…) ou touche celle d'un joueur déjà inscrit. Les équipes sont classées **à la moyenne** de leurs joueurs (points, ou haies en course) : une équipe de deux peut battre une équipe de six. Le classement des équipes s'affiche à chaque correction et à la fin, et chaque téléphone indique la place de son équipe.
+
+### Le duel final (« Qui veut gagner des millions »)
+
+Avec **Duel final** coché (3 joueurs ou plus), les deux premiers s'affrontent après la dernière question. À chaque question, le plus rapide des deux à répondre juste gagne la manche ; le premier à deux manches gagne la partie, même s'il avait moins de points. Les autres joueurs voient la question sur leur téléphone mais ne répondent pas. Si personne ne trouve, on rejoue (sept manches au plus, puis les points départagent).
+
+### Les trophées de fin de soirée
+
+À la fin, sous le podium et sur les téléphones : ⚡ **L'éclair** (le plus souvent le plus rapide à répondre juste), 🎯 **Sans faute** (la plus longue série), 💣 **Roi des attaques** (course), 🍀 **Pas de chance** (le plus de chutes ou de mauvaises réponses) et 🚀 **Plus belle remontée**. Un trophée n'est décerné que s'il est mérité (par exemple, une série d'au moins 3).
+
+### Signaler une question
+
+Pendant la partie, **🚩 Signaler cette question** (sous les boutons de l'animateur) note la question sur le PC. La liste se retrouve dans le menu Paramètres, à télécharger pour corriger les fichiers ensuite.
+
 ## Le menu Paramètres
 
 | Réglage | Par défaut |
@@ -283,7 +340,10 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 | Nombre de questions (ou de haies : la course continue jusqu'à ce qu'un cheval les ait toutes franchies) | 20 |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
 | Jokers 50:50 et vote du public (mode classique) | Oui |
-| Bonus de course (mode course) : classiques, explosifs ou sans bonus | Classiques |
+| Bonus de course (mode course) : classiques, explosifs, doux (sans attaque) ou sans bonus | Classiques |
+| Écran « Comment on joue ? » au départ | Oui |
+| Jeu par équipes | Non |
+| Duel final des deux premiers (mode classique) | Non |
 | Durée du vote du thème | 15 s |
 | Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |
 | Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |

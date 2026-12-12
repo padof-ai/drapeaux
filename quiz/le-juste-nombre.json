@@ -1,0 +1,281 @@
+{
+ "categorie": "Estimations",
+ "titre": "Le juste nombre",
+ "description": "On écrit un nombre sur son téléphone : le plus proche gagne.",
+ "ordre_affichage": 95,
+ "questions": [
+  {
+   "niveau": 1,
+   "question": "En quelle année la tour Eiffel a-t-elle été inaugurée ?",
+   "valeur": 1889,
+   "unite": "",
+   "explication": "Pour l’Exposition universelle de 1889, à Paris."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien y a-t-il de départements français (outre-mer compris) ?",
+   "valeur": 101,
+   "unite": "départements",
+   "explication": "96 en métropole et 5 en outre-mer."
+  },
+  {
+   "niveau": 1,
+   "question": "En quelle année a eu lieu la prise de la Bastille ?",
+   "valeur": 1789,
+   "unite": "",
+   "explication": "Le 14 juillet 1789, devenu fête nationale."
+  },
+  {
+   "niveau": 1,
+   "question": "En quelle année l’homme a-t-il marché sur la Lune pour la première fois ?",
+   "valeur": 1969,
+   "unite": "",
+   "explication": "Neil Armstrong, le 21 juillet 1969 (heure française)."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien de cases compte un échiquier ?",
+   "valeur": 64,
+   "unite": "cases",
+   "explication": "8 lignes de 8 cases."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien de touches compte un piano classique ?",
+   "valeur": 88,
+   "unite": "touches",
+   "explication": "52 blanches et 36 noires."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien d’étoiles y a-t-il sur le drapeau des États-Unis ?",
+   "valeur": 50,
+   "unite": "étoiles",
+   "explication": "Une par État."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien d’étoiles y a-t-il sur le drapeau européen ?",
+   "valeur": 12,
+   "unite": "étoiles",
+   "explication": "Le chiffre 12 symbolise la perfection, pas le nombre de pays."
+  },
+  {
+   "niveau": 1,
+   "question": "En quelle année est tombé le mur de Berlin ?",
+   "valeur": 1989,
+   "unite": "",
+   "explication": "Le 9 novembre 1989."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien de pays font partie de l’Union européenne ?",
+   "valeur": 27,
+   "unite": "pays",
+   "explication": "Depuis le départ du Royaume-Uni en 2020."
+  },
+  {
+   "niveau": 1,
+   "question": "En quelle année est sorti le premier iPhone ?",
+   "valeur": 2007,
+   "unite": "",
+   "explication": "Présenté par Steve Jobs en janvier 2007."
+  },
+  {
+   "niveau": 1,
+   "question": "Combien de dents a un adulte, dents de sagesse comprises ?",
+   "valeur": 32,
+   "unite": "dents",
+   "explication": ""
+  },
+  {
+   "niveau": 1,
+   "question": "Combien de cœurs a une pieuvre ?",
+   "valeur": 3,
+   "unite": "cœurs",
+   "explication": "Deux pour les branchies, un pour le reste du corps."
+  },
+  {
+   "niveau": 1,
+   "question": "En quelle année a eu lieu la première Coupe du monde de football ?",
+   "valeur": 1930,
+   "unite": "",
+   "explication": "En Uruguay, qui l’a gagnée."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien d’os compte le squelette d’un adulte ?",
+   "valeur": 206,
+   "unite": "os",
+   "explication": "Un bébé en a environ 300 : certains se soudent en grandissant."
+  },
+  {
+   "niveau": 2,
+   "question": "Quelle est la hauteur de l’Everest ?",
+   "valeur": 8849,
+   "unite": "m",
+   "explication": "Mesure officielle de 2020 : 8 848,86 m."
+  },
+  {
+   "niveau": 2,
+   "question": "Quelle est la hauteur du mont Blanc ?",
+   "valeur": 4806,
+   "unite": "m",
+   "explication": "Environ 4 806 m : elle varie de quelques mètres selon la neige."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien de pays sont membres de l’ONU ?",
+   "valeur": 193,
+   "unite": "pays",
+   "explication": "Le dernier entré est le Soudan du Sud, en 2011."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien d’habitants compte la France, en millions ?",
+   "valeur": 68,
+   "unite": "millions",
+   "explication": "Un peu plus de 68 millions, outre-mer compris."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien de secondes y a-t-il dans une journée ?",
+   "valeur": 86400,
+   "unite": "secondes",
+   "explication": "24 × 60 × 60."
+  },
+  {
+   "niveau": 2,
+   "question": "Quelle est la distance d’un marathon, en kilomètres ?",
+   "valeur": 42.195,
+   "unite": "km",
+   "explication": "42,195 km, depuis les Jeux de Londres en 1908."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien de litres de sang circulent dans le corps d’un adulte ?",
+   "valeur": 5,
+   "unite": "litres",
+   "explication": "Environ 5 litres."
+  },
+  {
+   "niveau": 2,
+   "question": "En quelle année Google a-t-il été créé ?",
+   "valeur": 1998,
+   "unite": "",
+   "explication": "Par Larry Page et Sergey Brin, dans un garage californien."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien de cartes compte un jeu de tarot ?",
+   "valeur": 78,
+   "unite": "cartes",
+   "explication": "56 cartes, 21 atouts et l’Excuse."
+  },
+  {
+   "niveau": 2,
+   "question": "Combien de pays compte l’Afrique ?",
+   "valeur": 54,
+   "unite": "pays",
+   "explication": ""
+  },
+  {
+   "niveau": 2,
+   "question": "Combien d’habitants compte la planète, en milliards ?",
+   "valeur": 8,
+   "unite": "milliards",
+   "explication": "Le cap des 8 milliards a été franchi fin 2022."
+  },
+  {
+   "niveau": 2,
+   "question": "Quelle est la hauteur de la Burj Khalifa, à Dubaï ?",
+   "valeur": 828,
+   "unite": "m",
+   "explication": "La plus haute tour du monde depuis 2010."
+  },
+  {
+   "niveau": 2,
+   "question": "En quelle année est né Napoléon Bonaparte ?",
+   "valeur": 1769,
+   "unite": "",
+   "explication": "À Ajaccio, en Corse."
+  },
+  {
+   "niveau": 2,
+   "question": "À quel âge la reine Élisabeth II est-elle morte ?",
+   "valeur": 96,
+   "unite": "ans",
+   "explication": "En septembre 2022, après 70 ans de règne."
+  },
+  {
+   "niveau": 2,
+   "question": "Quelle est la hauteur de la statue de la Liberté, du sol à la torche ?",
+   "valeur": 93,
+   "unite": "m",
+   "explication": "La statue seule mesure 46 m, le reste est le socle."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la distance moyenne entre la Terre et la Lune ?",
+   "valeur": 384400,
+   "unite": "km",
+   "explication": "Environ 384 400 km."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la vitesse de la lumière, en kilomètres par seconde ?",
+   "valeur": 300000,
+   "unite": "km/s",
+   "explication": "Exactement 299 792,458 km/s."
+  },
+  {
+   "niveau": 3,
+   "question": "À combien de degrés Fahrenheit l’eau bout-elle ?",
+   "valeur": 212,
+   "unite": "°F",
+   "explication": "100 °C = 212 °F."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la longueur de l’équateur terrestre ?",
+   "valeur": 40075,
+   "unite": "km",
+   "explication": "Environ 40 075 km."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la profondeur de la fosse des Mariannes, la plus profonde des océans ?",
+   "valeur": 10994,
+   "unite": "m",
+   "explication": "Près de 11 000 m sous la surface."
+  },
+  {
+   "niveau": 3,
+   "question": "Combien de minutes met la lumière du Soleil pour arriver jusqu’à nous ?",
+   "valeur": 8,
+   "unite": "minutes",
+   "explication": "Environ 8 minutes et 20 secondes."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la superficie de la France métropolitaine ?",
+   "valeur": 552000,
+   "unite": "km²",
+   "explication": "Environ 552 000 km²."
+  },
+  {
+   "niveau": 3,
+   "question": "Combien peut peser un éléphant d’Afrique mâle adulte ?",
+   "valeur": 6000,
+   "unite": "kg",
+   "explication": "Jusqu’à environ 6 tonnes."
+  },
+  {
+   "niveau": 3,
+   "question": "Quelle est la longueur de la Loire, le plus long fleuve de France ?",
+   "valeur": 1006,
+   "unite": "km",
+   "explication": "Environ 1 000 km (1 006 km selon les mesures)."
+  }
+ ]
+}

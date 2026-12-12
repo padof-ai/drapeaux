@@ -17,12 +17,12 @@
 
 <header class="topbar">
   <p class="brand">Carré Drapeau</p>
-  <p class="lesson" data-view="vote voted countdown question locked reveal" hidden><span id="progress"></span><span id="level-tag" class="chip"></span></p>
+  <p class="lesson" data-view="vote voted countdown question locked reveal duel" hidden><span id="progress"></span><span id="level-tag" class="chip"></span></p>
   <div class="tools">
-    <span class="pill" data-view="vote voted countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
+    <span class="pill" data-view="rules duel restored vote voted countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
     <button id="sound" class="pill" type="button" aria-pressed="true">Son activé</button>
-    <button id="open-settings" class="pill" type="button" data-view="lobby vote voted countdown question locked reveal end" hidden>Paramètres</button>
-    <button id="stop" class="pill" type="button" data-view="vote voted countdown question locked reveal" hidden>Terminer</button>
+    <button id="open-settings" class="pill" type="button" data-view="lobby rules duel restored vote voted countdown question locked reveal end" hidden>Paramètres</button>
+    <button id="stop" class="pill" type="button" data-view="rules duel restored vote voted countdown question locked reveal" hidden>Terminer</button>
   </div>
 </header>
 
@@ -75,7 +75,7 @@
         <section class="panel setup-themes">
           <div class="row-head">
             <h2>Les thèmes</h2>
-            <p class="note"><span id="themes-note"></span> <button id="all-themes" class="linkbtn" type="button">Tout cocher</button> · <button id="one-theme" class="linkbtn" type="button">Un seul</button></p>
+            <p class="note"><span id="themes-note"></span> <button id="all-themes" class="linkbtn" type="button">Tout cocher</button> · <button id="one-theme" class="linkbtn" type="button">Un seul</button> · <button id="open-custom" class="linkbtn strong" type="button">+ Quiz des invités</button></p>
           </div>
           <div id="themes" class="themes"></div>
           <p id="problems" class="error" hidden>Certains fichiers de quiz ont un problème : <a href="/apercu" target="_blank" rel="noopener">voir le détail</a></p>
@@ -94,11 +94,17 @@
             <div class="options bonus-list">
               <label><input type="radio" name="bonus" value="classique" data-setting><span class="hex"><b>Classique</b>Des bonus de temps en temps, surtout pour les derniers</span></label>
               <label><input type="radio" name="bonus" value="explosif" data-setting><span class="hex"><b>Explosif</b>Deux fois plus de bonus, attaques plus fréquentes, haies géantes</span></label>
+              <label><input type="radio" name="bonus" value="doux" data-setting><span class="hex"><b>Doux</b>Seulement des coups de pouce, jamais d’attaque : idéal avec des enfants</span></label>
               <label><input type="radio" name="bonus" value="aucun" data-setting><span class="hex"><b>Sans bonus</b>Course pure : seules les bonnes réponses comptent</span></label>
             </div>
           </fieldset>
           <div class="panel only-classic">
             <label class="switch"><input type="checkbox" name="jokers" data-setting><span></span>Jokers 50:50 et vote du public</label>
+            <label class="switch"><input type="checkbox" name="duel" data-setting><span></span>Duel final des deux premiers (3 manches)</label>
+          </div>
+          <div class="panel">
+            <label class="switch"><input type="checkbox" name="teams" data-setting><span></span>Jeu par équipes (tables, familles…)</label>
+            <label class="switch"><input type="checkbox" name="rules" data-setting><span></span>Écran « Comment on joue ? » au départ</label>
           </div>
           <div class="panel count-row">
             <h2 id="count-label">Nombre de questions</h2>
@@ -143,6 +149,32 @@
     </div>
   </section>
 
+  <section class="rules-screen" data-view="rules" hidden>
+    <h1 id="rules-title">Comment on joue ?</h1>
+    <ol id="rules-list" class="rules-list"></ol>
+    <div class="rules-foot">
+      <div class="vote-time"><i></i></div>
+      <button id="rules-go" class="btn gold big" type="button">C’est parti !</button>
+    </div>
+  </section>
+
+  <section class="duel-screen" data-view="duel" hidden>
+    <p class="vote-step">Duel final</p>
+    <h1>Les deux premiers s’affrontent !</h1>
+    <div id="duel-faces" class="duel-faces"></div>
+    <p class="duel-rule">Trois manches. À chaque question, le plus rapide des deux à répondre juste gagne la manche. Les autres regardent… et ont le droit de crier.</p>
+    <button id="duel-go" class="btn gold big" type="button">Première manche</button>
+  </section>
+
+  <section class="center" data-view="restored" hidden>
+    <div class="panel restored">
+      <h1>La partie est récupérée ✓</h1>
+      <p id="restored-text"></p>
+      <ul id="restored-list" class="restored-list"></ul>
+      <button id="restored-go" class="btn gold big" type="button">Reprendre la partie</button>
+    </div>
+  </section>
+
   <section class="game" data-view="countdown question locked reveal" hidden>
     <div class="stage">
       <div class="subject-card hex" hidden><p class="subject"></p></div>
@@ -161,13 +193,17 @@
         </div>
       </div>
       <ol id="slates" class="answers"></ol>
+      <div id="estimate" class="estimate-box" hidden></div>
+      <div id="duel-bar" class="duel-bar" hidden></div>
     </div>
     <aside class="panel side">
       <h2 id="book-title"></h2>
       <ol id="book" class="ranking"></ol>
+      <div id="team-board" class="team-board" hidden><h3>Les équipes</h3><ol></ol></div>
       <div class="next-bar" data-view="reveal" hidden><i></i></div>
       <button id="pause" class="btn gold" type="button">Mettre en pause</button>
       <button id="next" class="btn" type="button"></button>
+      <button id="report" class="linkbtn report" type="button" title="La question est fausse ou mal posée : on la note pour la corriger plus tard">🚩 Signaler cette question</button>
     </aside>
   </section>
 
@@ -188,10 +224,12 @@
       <p class="photo-date" id="photo-date"></p>
       <p class="photo-finish" id="photo-finish" hidden></p>
       <ol id="podium" class="podium"></ol>
+      <div id="trophies" class="trophies"></div>
     </div>
     <aside class="panel side">
       <h2>Classement final</h2>
       <ol id="final-book" class="ranking"></ol>
+      <div id="final-teams" class="team-board" hidden><h3>Les équipes</h3><ol></ol></div>
       <button id="photo" class="btn gold" type="button">Télécharger la photo</button>
       <button id="again" class="btn" type="button">Préparer une nouvelle partie</button>
     </aside>
@@ -243,9 +281,17 @@
         <div class="options">
           <label><input type="radio" name="bonus" value="classique" data-setting><span class="hex">Classiques</span></label>
           <label><input type="radio" name="bonus" value="explosif" data-setting><span class="hex">Explosifs</span></label>
+          <label><input type="radio" name="bonus" value="doux" data-setting><span class="hex">Doux (sans attaque)</span></label>
           <label><input type="radio" name="bonus" value="aucun" data-setting><span class="hex">Sans bonus</span></label>
         </div>
       </fieldset>
+    </section>
+    <section>
+      <h3>La soirée</h3>
+      <label class="switch"><input type="checkbox" name="rules" data-setting><span></span>Écran « Comment on joue ? » avant la première question (30 s)</label>
+      <label class="switch"><input type="checkbox" name="teams" data-setting><span></span>Jeu par équipes : chacun écrit son équipe en arrivant (classement à la moyenne)</label>
+      <label class="switch"><input type="checkbox" name="duel" data-setting><span></span>« Qui veut gagner des millions » : duel final des deux premiers</label>
+      <p class="note">Équipes et duel se règlent entre deux parties.</p>
     </section>
     <section>
       <h3>Vote du thème</h3>
@@ -289,15 +335,39 @@
       <label class="switch"><input type="checkbox" name="phoneSounds" data-setting><span></span>Sons sur les téléphones (bonne ou mauvaise réponse)</label>
     </section>
     <section>
+      <h3>Questions signalées</h3>
+      <p class="note">Le bouton 🚩 pendant la partie note la question ici, sur ce PC, pour la corriger plus tard dans son fichier.</p>
+      <ul id="reports" class="reports"></ul>
+      <p><button id="reports-dl" class="btn small" type="button">Télécharger la liste</button> <button id="reports-clear" class="btn small" type="button">Vider la liste</button></p>
+    </section>
+    <section>
       <h3>Raccourcis</h3>
       <p class="note">Barre d’espace : pause ou reprise. Entrée : montrer la réponse, puis passer à la question suivante. Il n’y a pas de temps limite : la réponse s’affiche quand tout le monde a répondu, ou quand tu cliques sur « Montrer la réponse ».</p>
       <p class="note"><a href="/apercu" target="_blank" rel="noopener">Vérifier les quiz chargés</a> · <a href="/formes" target="_blank" rel="noopener">Voir toutes les formes de pays</a></p>
     </section>
   </form>
 </div>
+<div id="custom-ov" class="ov" hidden>
+  <div class="panel ovp custom-editor" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+    <div class="ov-head"><h2 id="custom-title">Quiz des invités</h2><button id="close-custom" class="pill" type="button">Fermer</button></div>
+    <p class="note">Crée tes propres quiz sans toucher aux fichiers : « Qui est ce bébé ? » avec des photos d’enfance, « Qui a dit ça ? », des questions sur les mariés… Ils restent enregistrés sur ce PC et apparaissent dans la catégorie « Spécial invités ».</p>
+    <div class="custom-cols">
+      <aside class="custom-list">
+        <ul id="custom-quizzes"></ul>
+        <button id="custom-new" class="btn small gold" type="button">+ Nouveau quiz</button>
+        <button id="custom-baby" class="btn small" type="button">Modèle « Qui est ce bébé ? »</button>
+        <button id="custom-quote" class="btn small" type="button">Modèle « Qui a dit ça ? »</button>
+        <label class="btn small file-btn"><input id="custom-import" type="file" accept="application/json,.json">Importer (.json)</label>
+      </aside>
+      <div id="custom-edit" class="custom-edit"></div>
+    </div>
+    <p id="custom-msg" class="note" role="status"></p>
+  </div>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="/horses.js"></script>
 <script src="/common.js"></script>
 <script src="/admin.js"></script>
+<script src="/invites.js"></script>
 </body>
 </html>

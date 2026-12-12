@@ -27,9 +27,13 @@ const plain = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 const cleanCapital = (s) => String(s || '').replace(/\s*\(.*?\)\s*/g, '').trim();
 const text = (v, max = 300) => (typeof v === 'string' || typeof v === 'number' ? String(v).trim().slice(0, max) : '');
 // Prend d'abord le niveau demandé, puis les niveaux voisins s'il n'y a pas assez de questions
-function byLevel(items, level, count, exclude) {
+// Tirage : au hasard parmi les questions du niveau demandé, en passant d'abord par celles jamais posées
+// lors des parties précédentes, puis par les plus anciennes (past : clé -> rang, 0 = la plus ancienne).
+function byLevel(items, level, count, exclude, past) {
   const dist = (x) => Math.abs(x.level - level);
-  return shuffle(items.filter((x) => !exclude || !exclude.has(x.key))).sort((a, b) => dist(a) - dist(b)).slice(0, count);
+  const age = (x) => (past && past.has(x.key) ? past.get(x.key) + 1 : 0);
+  return shuffle(items.filter((x) => !exclude || !exclude.has(x.key)))
+    .sort((a, b) => dist(a) - dist(b) || age(a) - age(b)).slice(0, count);
 }
 
 /* ---------- Quiz sur les pays (générés à partir de countries.js) ---------- */
@@ -114,8 +118,8 @@ function countryQuiz(game) {
     size: pool.length,
     counts: [1, 2, 3].map((l) => pool.filter((c) => c.level === l).length),
     // exclude : questions déjà posées dans la partie (par leur clé)
-    build(level, count, exclude) {
-      return byLevel(pool, level, count, exclude).map((country) => {
+    build(level, count, exclude, past) {
+      return byLevel(pool, level, count, exclude, past).map((country) => {
         const codes = choicesFor(country, level);
         return {
           key: country.key,
@@ -140,14 +144,20 @@ function capitalsQuiz() {
   return {
     size: parts.reduce((a, [, e]) => a + e.size, 0),
     counts: [0, 1, 2].map((k) => parts.reduce((a, [, e]) => a + e.counts[k], 0)),
-    build(level, count, exclude) {
+    build(level, count, exclude, past) {
       const out = [];
-      const seen = new Set([...(exclude || [])].map((k) => String(k).replace(/^[cp]:/, '')));
+      const done = new Set([...(exclude || [])].map((k) => String(k).replace(/^[cp]:/, '')));
+      // Un pays déjà vu dans un sens compte aussi pour l'autre
+      const old = new Map();
+      for (const [k, r] of past || []) {
+        const code = String(k).replace(/^[cp]:/, '');
+        old.set(code, Math.max(r, old.get(code) ?? -1));
+      }
       for (let n = 0; n < count; n++) {
         for (const [pre, engine] of shuffle(parts.slice())) {
-          const [q] = engine.build(level, 1, seen);
+          const [q] = engine.build(level, 1, done, old);
           if (!q) continue;
-          seen.add(q.key);
+          done.add(q.key);
           out.push({ ...q, key: pre + q.key });
           break;
         }
@@ -191,6 +201,27 @@ function questionQuiz(data, warn) {
     const n = i + 1;
     const bad = (why) => warn(`question ${n} ignorée : ${why}`);
     if (!q || typeof q !== 'object') return bad('format illisible');
+    // Question d'estimation : on écrit un nombre, le plus proche gagne
+    if (q.valeur !== undefined || q.estimation !== undefined) {
+      const value = Number(String(q.valeur ?? q.estimation).replace(/\s/g, '').replace(',', '.'));
+      if (!Number.isFinite(value)) return bad('« valeur » doit être un nombre');
+      const prompt = text(q.question || q.text, 300);
+      const image = imageFrom(q.image || q.img, (w) => warn(`question ${n} : ${w}`));
+      if (!prompt) return bad('question manquante');
+      const unit = text(q.unite || q.unit, 20);
+      return list.push({
+        n,
+        key: n,
+        level: Math.max(1, Math.min(3, Number(q.niveau || q.difficulty) || 1)),
+        prompt,
+        subject: image ? null : text(q.indice, 300) || null,
+        image: image ? { guess: false, get: image } : null,
+        estimate: { value, unit },
+        choices: null,
+        answer: null,
+        reveal: { title: `${value.toLocaleString('fr-FR')}${unit ? ` ${unit}` : ''}`, details: text(q.explication || q.note, 400) },
+      });
+    }
     const answers = (q.reponses || q.answers || []).map((a) => text(a, 120));
     if (answers.length !== 4 || answers.some((a) => !a)) return bad('il faut exactement 4 réponses');
     const good = q.correct !== undefined && q.bonne === undefined ? Number(q.correct) : letterIndex(q.bonne, 4);
@@ -219,9 +250,9 @@ function questionQuiz(data, warn) {
     counts: [1, 2, 3].map((l) => list.filter((q) => q.level === l).length),
     ordered,
     list,
-    build(level, count, exclude) {
+    build(level, count, exclude, past) {
       if (ordered) return list.filter((q) => !exclude || !exclude.has(q.key)).slice(0, count);
-      return byLevel(list, level, count, exclude);
+      return byLevel(list, level, count, exclude, past);
     },
   };
 }
@@ -276,4 +307,23 @@ function loadQuizzes() {
   return { quizzes, problems };
 }
 
-module.exports = { loadQuizzes, shuffle, FLAG_DIR };
+/* ---------- Quiz « Spécial invités », créés sur le PC de l'animateur (gardés dans son navigateur) ---------- */
+function customQuiz(data, id) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.questions)) return null;
+  const warnings = [];
+  const engine = questionQuiz({ questions: data.questions.slice(0, 200), ordre: data.ordre === 'fixe' ? 'fixe' : 'aleatoire' }, (w) => warnings.push(w));
+  if (!engine.size) return null;
+  return {
+    id,
+    file: '',
+    custom: true,
+    category: 'Spécial invités',
+    name: text(data.titre, 60) || 'Quiz des invités',
+    text: text(data.description, 140),
+    order: 0,
+    warnings,
+    ...engine,
+  };
+}
+
+module.exports = { loadQuizzes, customQuiz, shuffle, FLAG_DIR };

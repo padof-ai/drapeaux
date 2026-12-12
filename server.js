@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode-terminal/vendor/QRCode');
 const QRLevel = require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel');
-const { loadQuizzes, shuffle, FLAG_DIR } = require('./quizzes');
+const { loadQuizzes, customQuiz, shuffle, FLAG_DIR } = require('./quizzes');
 const { COUNTRIES, ISO_NUM, SHAPE_LEVELS } = require('./countries');
 const { shapeSvg, hasShape } = require('./shapes');
 const { HORSES, SILKS, COATS, MOTIFS, DRAWN_FACES } = require('./public/horses');
@@ -20,7 +20,9 @@ const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
 const COUNTDOWN_MS = 3500; // « 3, 2, 1, Top ! », si l'option est activée
 const SPEED_MS = 20000; // une bonne réponse vaut de 1 000 points (immédiate) à 500 points (après 20 s ou plus)
-const VOTED_MS = 2200; // le thème gagnant reste affiché un instant avant la question
+const VOTED_MS = 2200;
+const RULES_MS = 30000; // écran « Comment on joue ? » avant la première question
+const DUEL_INTRO_MS = 7000; // présentation du duel final // le thème gagnant reste affiché un instant avant la question
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
 // Dévoilement progressif de l'image selon le niveau : grille, et temps pour que l'image soit complète
@@ -35,6 +37,13 @@ const { quizzes: QUIZZES, problems: QUIZ_PROBLEMS } = loadQuizzes();
 const catalogue = [...QUIZZES.values()].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'fr'))
   .map(({ id, category, name, text, counts, ordered }) => ({ id, category, name, text, counts, ordered }));
 const FIRST_QUIZ = catalogue.length ? catalogue[0].id : '';
+// Les quiz « Spécial invités » n'existent que dans la salle de l'animateur qui les a créés
+const getQuiz = (room, id) => (room.custom && room.custom.get(id)) || QUIZZES.get(id);
+const hasQuiz = (room, id) => !!getQuiz(room, id);
+const catalogueFor = (room) => [
+  ...[...(room.custom || new Map()).values()].map(({ id, category, name, text, counts, ordered }) => ({ id, category, name, text, counts, ordered, custom: true })),
+  ...catalogue,
+];
 
 const token = () => crypto.randomBytes(12).toString('hex');
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
@@ -44,17 +53,19 @@ const randomOf = (list) => list[crypto.randomInt(list.length)];
 const DEFAULTS = {
   mode: 'classique', themes: [FIRST_QUIZ], level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
   voteSeconds: 15, bonus: 'classique', countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
+  rules: true, teams: false, duel: false,
 };
 const ALLOWED = {
   mode: ['classique', 'course'], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
-  jokers: [true, false], jokerScope: ['partie', 'question'], voteSeconds: [10, 15, 20, 30], bonus: ['classique', 'explosif', 'aucun'],
+  jokers: [true, false], jokerScope: ['partie', 'question'], voteSeconds: [10, 15, 20, 30], bonus: ['classique', 'explosif', 'doux', 'aucun'],
   countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
+  rules: [true, false], teams: [true, false], duel: [true, false],
 };
 // Réglages qui ne changent qu'entre deux parties
-const BETWEEN_GAMES = ['mode', 'themes', 'level', 'count', 'jokers', 'jokerScope', 'bonus'];
+const BETWEEN_GAMES = ['mode', 'themes', 'level', 'count', 'jokers', 'jokerScope', 'bonus', 'teams', 'duel'];
 const isRace = (room) => room.settings.mode === 'course';
 const bonusOn = (room) => isRace(room) && room.settings.bonus !== 'aucun';
-const jokersOn = (room) => room.settings.jokers && !isRace(room); // pas de jokers en course : il y a les bonus
+const jokersOn = (room) => room.settings.jokers && !isRace(room) && !room.duel; // pas de jokers en course (il y a les bonus), ni en duel
 
 /* ---------- Jokers ---------- */
 // Vote du public simulé, comme à la télévision : plus la question est difficile, plus le public hésite
@@ -114,8 +125,10 @@ const ITEM_TABLE_X = {
   milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, demitour: 1, chrono: 2 },
   queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3, demitour: 3, chrono: 3 },
 };
-function drawItem(group, explosive) {
-  const table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]);
+// Bonus « doux » : jamais d'attaque ni de vol de chrono, seulement des coups de pouce
+const GENTLE = (id) => ITEMS[id].kind !== 'attack' && id !== 'chrono';
+function drawItem(group, explosive, soft) {
+  const table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]).filter(([id]) => !soft || GENTLE(id));
   let r = Math.random() * table.reduce((a, [, w]) => a + w, 0);
   for (const [id, w] of table) if ((r -= w) < 0) return id;
   return table[0][0];
@@ -135,10 +148,10 @@ function newCode() {
   return code;
 }
 
-function createRoom(joinBase) {
+function createRoom(joinBase, code, key) {
   const room = {
-    code: newCode(),
-    key: token(),
+    code: code || newCode(),
+    key: key || token(),
     joinBase,
     host: null,
     players: new Map(),
@@ -158,6 +171,9 @@ function createRoom(joinBase) {
     pausedAt: 0, // 0 = pas en pause
     hostSeen: Date.now(),
     faces: new Map(), // visages ajoutés par l'animateur : id -> { name, joie, triste, fit, fitT }
+    custom: new Map(), // quiz « Spécial invités » envoyés par l'animateur
+    duel: null,
+    trophies: null,
   };
   rooms.set(room.code, room);
   return room;
@@ -171,7 +187,7 @@ function closeRoom(room) {
   clearTimeout(room.timer);
   forgetQuestions(room);
   for (const p of room.players.values()) {
-    send(p.ws, { t: 'closed' });
+    send(p.ws, { t: 'closed', final: true });
     if (p.ws) p.ws.player = p.ws.room = null;
   }
   if (room.host) room.host.room = null;
@@ -197,7 +213,7 @@ function unschedule(room) {
   room.then = null;
 }
 
-const PLAYING = ['vote', 'voted', 'countdown', 'question', 'locked', 'reveal'];
+const PLAYING = ['rules', 'duel', 'vote', 'voted', 'countdown', 'question', 'locked', 'reveal'];
 
 function setPause(room, on) {
   if (on === !!room.pausedAt || !PLAYING.includes(room.phase)) return;
@@ -225,11 +241,14 @@ function ranking(room) {
     const y = finishTime(room, b);
     return x === y ? 0 : x < y ? -1 : 1;
   };
-  const list = [...room.players.values()].sort((a, b) => (race ? b.pos - a.pos || speed(a, b) : 0) || b.score - a.score || a.joined - b.joined);
+  // Duel final terminé : le vainqueur du duel est premier, l'autre finaliste deuxième
+  const d = room.duel && room.duel.winner ? room.duel : null;
+  const duelRank = (p) => (!d ? 0 : p.id === d.winner ? 0 : d.ids.includes(p.id) ? 1 : 2);
+  const list = [...room.players.values()].sort((a, b) => duelRank(a) - duelRank(b) || (race ? b.pos - a.pos || speed(a, b) : 0) || b.score - a.score || a.joined - b.joined);
   let rank = 0;
   return list.map((p, i) => {
     const prev = list[i - 1];
-    if (i === 0 || p.score !== prev.score || (race && (p.pos !== prev.pos || speed(prev, p)))) rank = i + 1;
+    if (i === 0 || p.score !== prev.score || duelRank(p) !== duelRank(prev) || (race && (p.pos !== prev.pos || speed(prev, p)))) rank = i + 1;
     return { p, rank };
   });
 }
@@ -249,6 +268,11 @@ const faceOwner = (room, id, except) => [...room.players.values()].find((o) => o
 
 function setLook(room, p, m) {
   if (room.phase !== 'lobby' && room.phase !== 'end') return;
+  applyLook(room, p, m);
+  pushAll(room);
+}
+function applyLook(room, p, m) {
+  if (!m || typeof m !== 'object') return;
   const L = { ...p.look };
   if (typeof m.horse === 'string') {
     const name = [...m.horse.replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 16).join('');
@@ -263,7 +287,6 @@ function setLook(room, p, m) {
     else if ((room.faces.has(m.face) || DRAWN_IDS.has(m.face)) && !faceOwner(room, m.face, p)) L.face = m.face;
   }
   p.look = L;
-  pushAll(room);
 }
 
 /* Visages envoyés par l'animateur (images en data URL, déjà détourées et mesurées sur son PC) */
@@ -311,14 +334,25 @@ function baseState(room) {
     index: room.index,
     playerCount: room.players.size,
     paused: !!room.pausedAt,
-    theme: room.settings.themes.length === 1 ? QUIZZES.get(room.settings.themes[0])?.name || '' : 'Thèmes au choix',
+    theme: room.settings.themes.length === 1 ? getQuiz(room, room.settings.themes[0])?.name || '' : 'Thèmes au choix',
   };
   const now = room.pausedAt || Date.now();
   if (room.phase === 'reveal' && room.then) s.next = { left: Math.max(0, room.due - now), total: room.settings.nextDelay * 1000 };
+  if (room.phase === 'rules') s.rules = { left: Math.max(0, room.due - now), total: RULES_MS, items: rulesFor(room) };
+  if (room.duel) {
+    const d = room.duel;
+    const two = d.ids.map((id) => room.players.get(id)).filter(Boolean);
+    s.duel = {
+      ids: d.ids, round: d.round, wins: d.wins, last: d.last, winner: d.winner,
+      players: two.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, look: p.look, score: p.score })),
+    };
+  }
+  if (room.settings.teams) s.teams = teamRanking(room);
+  if (room.phase === 'end' && room.trophies) s.trophies = room.trophies;
   if ((room.phase === 'vote' || room.phase === 'voted') && room.vote) {
     const v = room.vote;
     s.vote = {
-      options: v.options.map((id) => ({ id, name: QUIZZES.get(id).name, category: QUIZZES.get(id).category })),
+      options: v.options.map((id) => ({ id, name: getQuiz(room, id).name, category: getQuiz(room, id).category })),
       left: room.phase === 'vote' ? Math.max(0, room.due - now) : 0,
       total: room.settings.voteSeconds * 1000,
       winner: v.winner || null,
@@ -337,11 +371,13 @@ function baseState(room) {
       rows: q.rows,
       order: q.order,
       revealMs: q.revealMs,
+      estimate: q.estimate ? { unit: q.estimate.unit } : null,
       // figé à la clôture des réponses ; négatif pendant le compte à rebours
       elapsed: room.phase === 'locked' || room.phase === 'reveal' ? room.lockElapsed : now - room.startedAt,
     };
     if (room.phase !== 'countdown') s.q.choices = q.choices;
     if (room.phase === 'reveal') {
+      if (q.estimate) s.q.value = q.estimate.value;
       Object.assign(s.q, {
         answer: q.answer,
         anyRight: [...room.players.values()].some((p) => p.correct),
@@ -351,8 +387,9 @@ function baseState(room) {
       });
     }
   }
-  if (isRace(room)) s.events = room.events.slice(-8);
+  if (isRace(room) || room.duel) s.events = room.events.slice(-8);
   s.faces = faceList(room);
+  if (room.phase !== 'lobby') s.asked = Object.fromEntries([...room.asked].map(([id, set]) => [id, [...set]]));
   if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ name: p.name, look: p.look, pos: p.pos, reversed: p.reversed }));
   s.drawnTaken = Object.fromEntries([...room.players.values()].filter((p) => p.look && DRAWN_IDS.has(p.look.face)).map((p) => [p.look.face, p.id]));
   s.horseNames = [...room.players.values()].map((p) => p.look && p.look.horse);
@@ -360,19 +397,115 @@ function baseState(room) {
   return s;
 }
 
+/* ---------- Équipes (par table, par famille…) : la moyenne de l'équipe, pour que les petites équipes aient leur chance ---------- */
+const teamKey = (name) => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+function teamRanking(room) {
+  const teams = new Map();
+  for (const p of room.players.values()) {
+    const k = teamKey(p.team);
+    if (!k) continue;
+    if (!teams.has(k)) teams.set(k, { name: p.team, members: [] });
+    teams.get(k).members.push(p);
+  }
+  const race = isRace(room);
+  const list = [...teams.values()].map((t) => {
+    const sum = t.members.reduce((a, p) => a + (race ? p.pos : p.score), 0);
+    const value = Math.round((sum / t.members.length) * 10) / 10;
+    return { name: t.name, size: t.members.length, value, ids: t.members.map((p) => p.id), names: t.members.map((p) => p.name) };
+  }).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'fr'));
+  let rank = 0;
+  list.forEach((t, i) => { if (i === 0 || t.value !== list[i - 1].value) rank = i + 1; t.rank = rank; });
+  return list;
+}
+const cleanTeam = (v) => [...String(v || '').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 18).join('');
+
+/* ---------- Sauvegarde de la partie sur le PC de l'animateur, pour la reprendre si le serveur redémarre ---------- */
+function snapshot(room) {
+  return {
+    v: 1, at: Date.now(), code: room.code, key: room.key, settings: room.settings,
+    phase: room.phase, index: room.index, total: room.total, history: room.history,
+    asked: Object.fromEntries([...room.asked].map(([id, set]) => [id, [...set]])),
+    finished: room.finished, photoFinish: room.photoFinish, duel: room.duel, trophies: room.trophies,
+    players: [...room.players.values()].map((p) => ({
+      id: p.id, secret: p.secret, name: p.name, avatar: p.avatar, look: p.look, joined: p.joined, team: p.team || '',
+      score: p.score, streak: p.streak, used: p.used, pos: p.pos, items: p.items, reversed: p.reversed, stats: p.stats,
+    })),
+  };
+}
+function saveSnapshot(room) {
+  send(room.host, { t: 'snapshot', data: snapshot(room) });
+}
+const num = (v, min, max, fallback = 0) => (Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback);
+function restoreRoom(ws, m) {
+  const d = m.restore;
+  const code = String(m.code || '');
+  if (!d || typeof d !== 'object' || d.v !== 1 || d.code !== code || d.key !== m.key || !/^[A-Z]{4}$/.test(code) || rooms.has(code)) return null;
+  if (typeof d.key !== 'string' || !/^[a-f0-9]{24}$/.test(d.key) || !Array.isArray(d.players)) return null;
+  const room = createRoom(ws.joinBase, code, d.key);
+  const st = d.settings && typeof d.settings === 'object' ? d.settings : {};
+  for (const key of Object.keys(DEFAULTS)) {
+    if (key === 'themes') room.settings.themes = Array.isArray(st.themes) ? st.themes.filter((id) => typeof id === 'string').slice(0, 100) : room.settings.themes;
+    else if (key in st) room.settings[key] = pick(st[key], ALLOWED[key], DEFAULTS[key]);
+  }
+  for (const x of d.players.slice(0, MAX_PLAYERS)) {
+    if (!x || typeof x.id !== 'string' || typeof x.secret !== 'string' || !/^[a-f0-9]{24}$/.test(x.id) || !/^[a-f0-9]{24}$/.test(x.secret)) continue;
+    const p = {
+      id: x.id, secret: x.secret, name: [...String(x.name || 'Joueur')].slice(0, 16).join(''), avatar: pick(x.avatar, AVATARS, AVATARS[0]),
+      ws: null, joined: num(x.joined, 0, Date.now() + 1e9, Date.now()), team: cleanTeam(x.team), ...freshGame(), ...freshAnswer(),
+    };
+    p.look = defaultLook(room, p);
+    applyLook(room, p, x.look);
+    // Les visages reviennent juste après, envoyés par le PC de l'animateur
+    if (x.look && typeof x.look.face === 'string' && /^(d:)?[a-z0-9-]{1,24}$/.test(x.look.face)) p.look.face = x.look.face;
+    p.score = num(x.score, -1e9, 1e9);
+    p.streak = num(x.streak, 0, 1000);
+    p.pos = num(x.pos, 0, 1000);
+    p.used = x.used && typeof x.used === 'object' ? { fifty: !!x.used.fifty, public: !!x.used.public } : {};
+    p.items = Array.isArray(x.items) ? x.items.filter((id) => ITEMS[id]).slice(0, MAX_ITEMS) : [];
+    p.reversed = !!x.reversed;
+    if (x.stats && typeof x.stats === 'object') for (const k of Object.keys(p.stats)) p.stats[k] = num(x.stats[k], 0, 1e6);
+    room.players.set(p.id, p);
+  }
+  room.total = num(d.total, 0, 1000);
+  room.index = num(d.index, -1, 10000, -1);
+  room.history = Array.isArray(d.history) ? d.history.filter((h) => typeof h === 'string').slice(-2000) : [];
+  if (d.asked && typeof d.asked === 'object') {
+    for (const [id, keys] of Object.entries(d.asked)) if (Array.isArray(keys)) room.asked.set(id, new Set(keys.filter((k) => typeof k === 'number' || typeof k === 'string')));
+  }
+  room.finished = !!d.finished;
+  room.photoFinish = d.photoFinish && typeof d.photoFinish === 'object' ? { winner: String(d.photoFinish.winner || ''), others: (d.photoFinish.others || []).map(String) } : null;
+  const ids = [...room.players.keys()];
+  if (d.duel && Array.isArray(d.duel.ids) && d.duel.ids.every((id) => ids.includes(id)) && d.duel.ids.length === 2) {
+    room.duel = { ids: d.duel.ids, wins: (d.duel.wins || [0, 0]).map((n) => num(n, 0, 10)), round: num(d.duel.round, 0, 10), winner: ids.includes(d.duel.winner) ? d.duel.winner : null, last: null };
+  }
+  room.past = readHistory(room, m.history);
+  if (d.phase === 'lobby' || !room.players.size) room.phase = 'lobby';
+  else if (d.phase === 'end') {
+    room.phase = 'end';
+    room.trophies = trophies(room);
+  } else {
+    room.phase = 'restored';
+    room.restoredFrom = { index: d.phase === 'reveal' ? room.index : room.index - 1, total: room.total }; // dernière question terminée
+  }
+  return room;
+}
+
 function pushHost(room) {
   if (!room.host) return;
   const s = baseState(room);
   s.joinUrl = `${room.joinBase}/?c=${room.code}`;
-  if (room.phase === 'lobby') Object.assign(s, { catalogue, problems: QUIZ_PROBLEMS });
+  if (room.phase === 'lobby' || room.phase === 'end') Object.assign(s, { catalogue: catalogueFor(room), problems: QUIZ_PROBLEMS });
+  if (room.phase === 'restored') s.restored = room.restoredFrom;
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
+    team: p.team || '', guess: room.phase === 'reveal' && p.answer !== null && room.questions[room.index]?.estimate ? p.answer : null,
     look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, reversed: p.reversed, choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone,
   }));
-  if (room.phase === 'reveal') {
+  if (room.phase === 'reveal' && !s.q.estimate) {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
   }
+  if (room.phase === 'reveal' && s.q.estimate) s.q.votes = [0, 0, 0, 0];
   if (s.vote) s.vote.votes = room.vote.options.map((_, i) => [...room.vote.ballots.values()].filter((b) => b === i).length);
   send(room.host, s);
 }
@@ -407,7 +540,8 @@ function pushPlayer(room, p, list) {
   if (room.phase === 'reveal' || room.phase === 'end') s.board = excerpt(room, list, p);
   s.me = {
     name: p.name, avatar: p.avatar, score: p.score, streak: p.streak,
-    rank, answer: p.answer, jokers: jokerState(room, p), look: p.look, pos: p.pos, id: p.id,
+    rank, answer: p.answer, jokers: jokerState(room, p), look: p.look, pos: p.pos, id: p.id, team: p.team || '',
+    spectator: !inDuel(room, p),
   };
   if (s.vote && room.vote.ballots.has(p.id)) s.me.ballot = room.vote.ballots.get(p.id);
   // Course : son bonus, les cibles possibles (les chevaux devant), ce qu'on lui a lancé
@@ -419,12 +553,13 @@ function pushPlayer(room, p, list) {
     s.me.hits = p.hits;
     s.me.sent = p.sent;
     s.me.lastStretch = lastStretch(room);
+    s.me.hurry = room.phase === 'question' && !!room.bonusWait;
     if (p.items.some((id) => ITEMS[id].kind === 'attack')) {
       s.me.targets = list.filter((r) => r.p !== p && r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos }));
     }
   }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest, stole: p.stole, robbed: p.robbed, refund: p.refund });
+  if (room.phase === 'reveal') Object.assign(s.me, { closest: p.closest, gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest, stole: p.stole, robbed: p.robbed, refund: p.refund });
   send(p.ws, s);
 }
 
@@ -438,40 +573,51 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
 const freshAnswer = () => ({
-  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], bonusDone: false, fastest: false, stole: null, robbed: null, refund: false,
+  answer: null, at: 0, base: 0, gain: 0, correct: false, closest: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], bonusDone: false, fastest: false, stole: null, robbed: null, refund: false,
 });
-const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], reversed: false });
+const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0 });
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], reversed: false, stats: freshStats() });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
-const remaining = (room, id) => QUIZZES.get(id).size - (room.asked.get(id)?.size || 0);
+const remaining = (room, id) => getQuiz(room, id).size - (room.asked.get(id)?.size || 0);
 
 function startGame(room) {
-  const themes = room.settings.themes.filter((id) => QUIZZES.has(id));
+  const themes = room.settings.themes.filter((id) => hasQuiz(room, id));
   if (!themes.length) return;
   forgetQuestions(room);
-  const available = themes.reduce((a, id) => a + QUIZZES.get(id).size, 0);
+  const available = themes.reduce((a, id) => a + getQuiz(room, id).size, 0);
   Object.assign(room, {
     questions: [], asked: new Map(), history: [], vote: null, events: [], index: -1,
     total: isRace(room) ? room.settings.count : Math.min(room.settings.count, available),
-    finished: false, photoFinish: null,
+    finished: false, photoFinish: null, duel: null, trophies: null,
   });
   for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
-  nextQuestion(room);
+  if (!room.settings.rules) return nextQuestion(room);
+  // « Comment on joue ? » : les règles essentielles, 30 secondes (l'animateur peut passer)
+  room.phase = 'rules';
+  schedule(room, RULES_MS, () => nextQuestion(room));
+  pushAll(room);
 }
 
 function nextQuestion(room) {
   unschedule(room);
   // Course terminée : on garde les réponses de la dernière question, qui départagent les ex aequo (photo finish)
   if (isRace(room) && room.finished) return endGame(room);
+  if (room.duel && room.duel.winner) return endGame(room);
   room.pausedAt = 0;
   room.vote = null;
   room.events = [];
   for (const p of room.players.values()) Object.assign(p, freshAnswer());
   room.index++;
+  const themes = room.settings.themes.filter((id) => hasQuiz(room, id) && remaining(room, id) > 0);
+  // Duel final : une question tirée au hasard parmi les thèmes, sans vote
+  if (room.duel) return themes.length ? ask(room, randomOf(themes)) : endGame(room);
   // La course continue tant qu'aucun cheval n'a franchi toutes les haies (avec une limite de sécurité)
-  if (isRace(room) ? room.finished || room.index >= room.total * 4 : room.index >= room.total) return endGame(room);
-  const themes = room.settings.themes.filter((id) => QUIZZES.has(id) && remaining(room, id) > 0);
-  if (!themes.length) return endGame(room);
+  const over = isRace(room) ? room.finished || room.index >= room.total * 4 : room.index >= room.total;
+  if (over || !themes.length) {
+    if (!isRace(room) && room.settings.duel && room.players.size >= 3 && themes.length) return startDuel(room);
+    return endGame(room);
+  }
   if (themes.length === 1) return ask(room, themes[0]);
   startVote(room, themes);
 }
@@ -522,10 +668,10 @@ function closeVote(room) {
 /* ---------- Questions ---------- */
 function ask(room, themeId) {
   room.bonusWait = false;
-  const quiz = QUIZZES.get(themeId);
+  const quiz = getQuiz(room, themeId);
   const { level, imageMode } = room.settings;
   if (!room.asked.has(themeId)) room.asked.set(themeId, new Set());
-  const [built] = quiz.build(level, 1, room.asked.get(themeId));
+  const [built] = quiz.build(level, 1, room.asked.get(themeId), room.past && room.past.get(themeId));
   if (!built) return endGame(room);
   room.asked.get(themeId).add(built.key);
   room.history.push(themeId);
@@ -543,6 +689,7 @@ function ask(room, themeId) {
   room.questions[room.index] = q;
   questionTokens.set(q.token, q);
   room.vote = null;
+  saveSnapshot(room);
   // Pas de temps limite : la question attend que tout le monde ait répondu, ou le clic de l'animateur
   const go = () => {
     room.phase = 'question';
@@ -574,9 +721,26 @@ function reveal(room) {
   room.questions[room.index].revealed = true;
   const race = isRace(room);
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
+  const q = room.questions[room.index];
+  // Estimation : le tiers des joueurs le plus proche de la bonne valeur a « juste » (au moins un joueur, ex aequo compris)
+  if (q.estimate) {
+    const guessed = [...room.players.values()].filter((p) => p.answer !== null);
+    const dist = (p) => Math.abs(p.answer - q.estimate.value);
+    guessed.sort((a, b) => dist(a) - dist(b) || a.at - b.at);
+    const keep = Math.max(1, Math.ceil(guessed.length / 3));
+    const limit = guessed.length ? dist(guessed[keep - 1]) : 0;
+    guessed.forEach((p, i) => {
+      p.correct = dist(p) <= limit;
+      p.closest = i === 0;
+      p.base = p.correct ? (dist(p) === dist(guessed[0]) ? 1000 : 700) : 0;
+    });
+  }
+  if (room.duel) return revealDuel(room, q);
   // Le plus rapide à répondre juste saute une haie de plus… sauf si un « voleur de chrono » lui prend sa place
   const all = [...room.players.values()];
-  let fastest = race ? all.filter((p) => p.correct && !p.reversed && !p.fx.geante && !p.fx.chrono).sort((a, b) => a.at - b.at)[0] : null;
+  // (estimation : le plus proche plutôt que le plus rapide)
+  const speedOrder = (a, b) => (q.estimate ? Math.abs(a.answer - q.estimate.value) - Math.abs(b.answer - q.estimate.value) : 0) || a.at - b.at;
+  let fastest = race ? all.filter((p) => p.correct && !p.reversed && !p.fx.geante && !p.fx.chrono).sort(speedOrder)[0] : null;
   let thief = null;
   const thieves = race ? all.filter((p) => p.fx.chrono).sort((a, b) => a.fx.chrono - b.fx.chrono) : [];
   thieves.forEach((p, k) => {
@@ -594,8 +758,11 @@ function reveal(room) {
   if (thief) fastest = null;
   if (fastest) {
     fastest.fastest = true;
-    room.events.push(`⏱️ ${fastest.name}, le plus rapide, saute une haie de plus`);
+    room.events.push(q.estimate ? `🎯 ${fastest.name}, le plus proche, saute une haie de plus` : `⏱️ ${fastest.name}, le plus rapide, saute une haie de plus`);
   }
+  // Pour les trophées de fin de soirée : le plus rapide à répondre juste (dans les deux jeux)
+  const quickest = all.filter((p) => p.correct).sort(speedOrder)[0];
+  if (quickest) quickest.stats.fast++;
   for (const p of room.players.values()) {
     if (p.correct) {
       p.streak++;
@@ -635,10 +802,18 @@ function reveal(room) {
       }
     }
     p.score += p.gain;
+    const st = p.stats;
+    if (p.correct) st.rights++;
+    else if (p.answer !== null) st.misses++;
+    st.bestStreak = Math.max(st.bestStreak, p.streak);
+    if (race && ['faute', 'geante', 'glisse', 'recul'].includes(p.jump)) st.falls++;
   }
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
   const list = ranking(room);
-  list.forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
+  list.forEach(({ p, rank }) => {
+    p.move = room.index ? before.get(p) - rank : 0;
+    if (room.index >= 2) p.stats.worst = Math.max(p.stats.worst, rank); // pour la « plus belle remontée »
+  });
   if (race && list.some(({ p }) => p.pos >= room.total)) {
     room.finished = true;
     // Plusieurs chevaux franchissent la ligne ensemble : photo finish sur cette dernière question
@@ -646,6 +821,7 @@ function reveal(room) {
     if (arrived.length > 1) room.photoFinish = { winner: arrived[0].p.name, others: arrived.slice(1).map(({ p }) => p.name) };
   }
   if (bonusOn(room) && !room.finished) giveItems(room, list);
+  saveSnapshot(room);
   // Question suivante : au clic de l'animateur, ou toute seule si l'enchaînement automatique est activé
   if (room.settings.autoNext) schedule(room, room.settings.nextDelay * 1000, () => nextQuestion(room));
   else unschedule(room);
@@ -670,7 +846,7 @@ function giveItems(room, list) {
     if (Math.random() > (explosive ? 0.3 + 0.6 * r : 0.12 + 0.55 * r)) return;
     const leader = list[0].p.pos === p.pos;
     const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
-    const id = drawItem(group, explosive);
+    const id = drawItem(group, explosive, room.settings.bonus === 'doux');
     p.items.push(id);
     p.newItems = [id];
   });
@@ -694,6 +870,7 @@ function useItem(room, p, k, targetId) {
       note(`${item.icon} ${p.name} lance ${what} sur ${target.name}${id === 'demitour' ? ' : son cheval part à l’envers !' : ''}`);
       target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: false });
       p.sent.push({ icon: item.icon, name: item.name, to: target.name });
+      p.stats.attacks++;
     }
   } else {
     if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
@@ -705,24 +882,130 @@ function useItem(room, p, k, targetId) {
   }
   p.items.splice(k, 1);
   pushAll(room);
+  checkAllAnswered(room); // plus de bonus en poche : inutile de l'attendre
 }
 
 // Dernière ligne droite : un cheval peut franchir la ligne sur cette question
 const lastStretch = (room) => [...room.players.values()].some((o) => o.pos >= room.total - 2);
+
+// Questions posées lors des parties précédentes, gardées sur le PC de l'animateur : { quiz: [clés, de la plus ancienne à la plus récente] }
+function readHistory(room, h) {
+  const past = new Map();
+  if (!h || typeof h !== 'object') return past;
+  for (const [id, keys] of Object.entries(h).slice(0, 300)) {
+    if (!Array.isArray(keys)) continue;
+    const list = keys.slice(-1000).filter((k) => (typeof k === 'number' && Number.isFinite(k)) || (typeof k === 'string' && k.length <= 40));
+    past.set(id, new Map(list.map((k, i) => [k, i])));
+  }
+  return past;
+}
 
 function endGame(room) {
   unschedule(room);
   room.pausedAt = 0;
   room.vote = null;
   room.phase = 'end';
+  room.trophies = trophies(room);
+  saveSnapshot(room);
   pushAll(room);
 }
 
+/* ---------- « Comment on joue ? » : trois ou quatre règles essentielles, selon les réglages ---------- */
+function rulesFor(room) {
+  const st = room.settings;
+  const themes = st.themes.map((id) => getQuiz(room, id)).filter(Boolean);
+  const out = [];
+  if (isRace(room)) {
+    out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse : ton cheval saute une haie. Une mauvaise : il la renverse et reste derrière.']);
+    out.push(['⏱️', 'Le plus rapide à répondre juste saute une haie de plus. Pas de chrono : la réponse s’affiche quand tout le monde a répondu.']);
+    out.push(['🏁', `Le premier cheval qui franchit les ${room.total} haies gagne la course. À égalité : photo finish, le plus rapide à la dernière question.`]);
+    if (st.bonus === 'doux') out.push(['🎁', 'Les derniers reçoivent des bonus (carotte, trèfle, cravache…) : on les choisit juste après avoir répondu. Pas d’attaque dans cette course.']);
+    else if (st.bonus !== 'aucun') out.push(['🎁', 'Les derniers reçoivent des bonus : on les choisit juste après avoir répondu. Certains sont des attaques contre les chevaux de devant !']);
+  } else {
+    out.push(['📱', 'Réponds sur ton téléphone en touchant A, B, C ou D. Une seule réponse, pas de retour en arrière.']);
+    out.push(['⚡', 'Une bonne réponse rapporte de 500 à 1 000 points : plus tu es rapide, plus tu gagnes. Les séries rapportent un bonus.']);
+    if (st.jokers) out.push(['🃏', `Jokers 50:50 et vote du public, ${st.jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'} : chacun divise les points de la question par deux.`]);
+    if (st.duel && room.players.size >= 3) out.push(['⚔️', 'À la fin, les deux premiers s’affrontent en duel, en trois manches : le vainqueur du duel gagne la partie.']);
+  }
+  if (themes.some((q) => q.list && q.list.some((x) => x.estimate))) out.push(['🔢', 'Questions « juste nombre » : écris un nombre, le tiers le plus proche a juste.']);
+  if (themes.length > 1) out.push(['🗳️', 'Avant chaque question, votez pour le thème : celui qui a le plus de voix l’emporte.']);
+  if (st.teams) out.push(['👨‍👩‍👧', 'Par équipes : chaque équipe est classée à la moyenne de ses joueurs, les petites équipes ont donc leur chance.']);
+  return out.map(([icon, text]) => ({ icon, text }));
+}
+
+/* ---------- Trophées de fin de soirée ---------- */
+function trophies(room) {
+  const list = ranking(room);
+  const race = isRace(room);
+  const out = [];
+  const best = (value, min, icon, title, detail) => {
+    const top = Math.max(...list.map(({ p }) => value(p)));
+    if (!(top >= min)) return;
+    const who = list.filter(({ p }) => value(p) === top).map(({ p }) => p);
+    if (who.length > 3) return; // trop d'ex aequo : pas de trophée
+    out.push({ icon, title, ids: who.map((p) => p.id), names: who.map((p) => p.name), detail: detail(top) });
+  };
+  const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+  best((p) => p.stats.fast, 2, '⚡', 'L’éclair', (n) => `le plus rapide à répondre juste ${plural(n, 'fois', 'fois')}`);
+  best((p) => p.stats.bestStreak, 3, '🎯', 'Sans faute', (n) => `${n} bonnes réponses d’affilée`);
+  if (bonusOn(room)) best((p) => p.stats.attacks, 1, '💣', 'Roi des attaques', (n) => plural(n, 'attaque lancée', 'attaques lancées'));
+  if (race) best((p) => p.stats.falls, 2, '🍀', 'Pas de chance', (n) => `${plural(n, 'haie renversée', 'haies renversées')} ou glissades`);
+  else best((p) => p.stats.misses, 3, '🍀', 'Pas de chance', (n) => plural(n, 'réponse fausse', 'réponses fausses'));
+  const final = new Map(list.map(({ p, rank }) => [p, rank]));
+  best((p) => (p.stats.worst ? p.stats.worst - final.get(p) : 0), 2, '🚀', 'Plus belle remontée', (n) => `${plural(n, 'place gagnée', 'places gagnées')} depuis son plus mauvais classement`);
+  return out;
+}
+
+/* ---------- Duel final (« Qui veut gagner des millions ») : les deux premiers, en trois manches ---------- */
+function startDuel(room) {
+  const [a, b] = ranking(room).map(({ p }) => p);
+  room.duel = { ids: [a.id, b.id], wins: [0, 0], round: 0, winner: null, last: null };
+  room.phase = 'duel';
+  room.events = [];
+  room.index--; // la présentation ne compte pas comme une question
+  schedule(room, DUEL_INTRO_MS, () => nextQuestion(room));
+  pushAll(room);
+}
+
+function revealDuel(room, q) {
+  const d = room.duel;
+  const [a, b] = d.ids.map((id) => room.players.get(id));
+  // La manche revient au plus rapide (au plus proche pour une estimation) des deux à avoir juste
+  const order = (x, y) => (q.estimate ? Math.abs(x.answer - q.estimate.value) - Math.abs(y.answer - q.estimate.value) : 0) || x.at - y.at;
+  const right = [a, b].filter((p) => p && p.correct).sort(order);
+  d.round++;
+  d.last = right.length ? right[0].id : null;
+  if (right.length) {
+    d.wins[d.ids.indexOf(right[0].id)]++;
+    room.events = [`🏆 Manche ${d.round} pour ${right[0].name} !`];
+  } else room.events = [`Manche ${d.round} : personne n’a trouvé, on rejoue !`];
+  for (const p of room.players.values()) p.gain = 0;
+  // Deux manches gagnées ; après trois manches, une manche d'avance suffit ; au bout de sept, les points départagent
+  const [x, y] = d.wins;
+  if (x >= 2 || y >= 2 || (d.round >= 3 && x !== y) || d.round >= 7) {
+    d.winner = x > y ? d.ids[0] : y > x ? d.ids[1] : (a.score >= b.score ? a.id : b.id);
+  }
+  if (room.settings.autoNext) schedule(room, room.settings.nextDelay * 1000, () => nextQuestion(room));
+  else unschedule(room);
+  pushAll(room);
+}
+
+const inDuel = (room, p) => !room.duel || room.duel.ids.includes(p.id);
 function answer(room, player, choice) {
-  if (room.phase !== 'question' || room.pausedAt || player.answer !== null) return;
-  if (!Number.isInteger(choice) || choice < 0 || choice > 3 || (player.jk.fifty || []).includes(choice)) return;
+  if (room.phase !== 'question' || room.pausedAt || player.answer !== null || !inDuel(room, player)) return;
   const q = room.questions[room.index];
   const elapsed = Date.now() - room.startedAt;
+  if (q.estimate) {
+    // Estimation : un nombre ; qui est juste (le tiers le plus proche) se décide à la correction
+    const value = Number(String(choice).replace(/\s/g, '').replace(',', '.'));
+    if (!Number.isFinite(value) || Math.abs(value) > 1e15) return;
+    player.answer = value;
+    player.at = elapsed;
+    pushHost(room);
+    send(player.ws, { t: 'answered', choice: value });
+    return checkAllAnswered(room);
+  }
+  if (!Number.isInteger(choice) || choice < 0 || choice > 3 || (player.jk.fifty || []).includes(choice)) return;
   player.answer = choice;
   player.at = elapsed;
   player.correct = choice === q.answer;
@@ -737,6 +1020,7 @@ function useJoker(room, p, kind) {
   if (room.phase !== 'question' || room.pausedAt || p.answer !== null) return;
   if (!['fifty', 'public'].includes(kind) || !jokerState(room, p)[kind]) return;
   const q = room.questions[room.index];
+  if (q.estimate) return;
   p.used[kind] = true;
   if (kind === 'fifty') {
     p.jk.fifty = shuffle([0, 1, 2, 3].filter((i) => i !== q.answer && !(p.jk.public || []).includes(i))).slice(0, 2);
@@ -749,7 +1033,7 @@ function useJoker(room, p, kind) {
 
 function checkAllAnswered(room) {
   if (room.phase !== 'question' || room.pausedAt) return;
-  const online = [...room.players.values()].filter((p) => p.ws);
+  const online = [...room.players.values()].filter((p) => p.ws && inDuel(room, p));
   if (!online.length || !online.every((p) => p.answer !== null)) return;
   // En course avec bonus, on laisse à chacun le temps de choisir ses bonus après sa réponse (20 s au plus)
   const choosing = bonusOn(room) && online.some((p) => p.items.length && !p.bonusDone);
@@ -760,7 +1044,7 @@ function checkAllAnswered(room) {
     pushHost(room);
   }
 }
-const BONUS_WAIT_MS = 20000;
+const BONUS_WAIT_MS = 8000;
 function bonusDone(room, p) {
   if (room.phase !== 'question' || p.answer === null) return;
   p.bonusDone = true;
@@ -778,7 +1062,7 @@ function hostMessage(ws, m) {
       for (const key of Object.keys(DEFAULTS)) {
         if (!(key in m) || (BETWEEN_GAMES.includes(key) && room.phase !== 'lobby')) continue;
         if (key === 'themes') {
-          const list = Array.isArray(m.themes) ? [...new Set(m.themes.filter((id) => QUIZZES.has(id)))] : [];
+          const list = Array.isArray(m.themes) ? [...new Set(m.themes.filter((id) => hasQuiz(room, id)))] : [];
           if (list.length) next.themes = list;
           continue;
         }
@@ -800,27 +1084,45 @@ function hostMessage(ws, m) {
     }
     case 'face':
       return addFace(room, m);
+    case 'custom': {
+      // Les quiz « Spécial invités » de l'animateur (remplacent les précédents) : seulement entre deux parties
+      if (room.phase !== 'lobby' && room.phase !== 'end' && room.phase !== 'restored') return;
+      room.custom = new Map();
+      for (const data of (Array.isArray(m.quizzes) ? m.quizzes : []).slice(0, 40)) {
+        const id = `invites-${String(data && data.id || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16)}`;
+        if (id === 'invites-' || room.custom.has(id)) continue;
+        const quiz = customQuiz(data, id);
+        if (quiz) room.custom.set(id, quiz);
+      }
+      // Un quiz d'invités supprimé ne reste pas coché
+      const themes = room.settings.themes.filter((id) => hasQuiz(room, id));
+      room.settings = { ...room.settings, themes: themes.length ? themes : [FIRST_QUIZ] };
+      return pushAll(room);
+    }
     case 'faceDel':
       return removeFace(room, String(m.id || ''));
     case 'start':
-      if (room.phase === 'lobby' && room.players.size) startGame(room);
+      if (room.phase === 'lobby' && room.players.size) {
+        room.past = readHistory(room, m.history);
+        startGame(room);
+      }
       return;
     case 'pause':
       return setPause(room, !!m.on);
     case 'next':
-      if (room.phase === 'reveal' && !room.pausedAt) nextQuestion(room);
+      if (['reveal', 'rules', 'duel', 'restored'].includes(room.phase) && !room.pausedAt) nextQuestion(room);
       return;
     case 'skip':
       if (room.phase === 'question' && !room.pausedAt) lock(room);
       if (room.phase === 'vote' && !room.pausedAt) closeVote(room);
       return;
     case 'stop':
-      if (PLAYING.includes(room.phase)) endGame(room);
+      if (PLAYING.includes(room.phase) || room.phase === 'restored') endGame(room);
       return;
     case 'lobby':
       if (room.phase !== 'end') return;
       forgetQuestions(room);
-      Object.assign(room, { phase: 'lobby', index: -1, questions: [], total: 0 });
+      Object.assign(room, { phase: 'lobby', index: -1, questions: [], total: 0, duel: null, trophies: null });
       for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
       return pushAll(room);
     case 'kick': {
@@ -838,7 +1140,7 @@ function hostMessage(ws, m) {
   }
 }
 
-function attachHost(ws, room) {
+function attachHost(ws, room, restored) {
   if (room.host && room.host !== ws) {
     send(room.host, { t: 'replaced' });
     room.host.room = null;
@@ -846,7 +1148,7 @@ function attachHost(ws, room) {
   ws.room = room;
   ws.isHost = true;
   room.host = ws;
-  send(ws, { t: 'hosting', code: room.code, key: room.key });
+  send(ws, { t: 'hosting', code: room.code, key: room.key, restored: !!restored });
   pushHost(room);
 }
 
@@ -873,9 +1175,24 @@ function onMessage(ws, m) {
     }
     if (!QUIZZES.size) return send(ws, { t: 'error', text: 'Aucun quiz trouvé dans le dossier « quiz ».' });
     if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'error', text: 'Trop de parties en cours, réessaie plus tard.' });
+    // Le serveur a redémarré pendant la partie : on la reprend à partir de la sauvegarde gardée sur le PC
+    const restored = m.restore ? restoreRoom(ws, m) : null;
+    if (restored) return attachHost(ws, restored, true);
     return attachHost(ws, createRoom(ws.joinBase));
   }
 
+  // Avant de rejoindre : ce qu'il faut pour préparer son jockey sur le même écran que son prénom
+  if (m.t === 'peek') {
+    const room = rooms.get(String(m.code || '').toUpperCase().trim());
+    if (!room || ws.room) return;
+    const players = [...room.players.values()];
+    return send(ws, {
+      t: 'peek', code: room.code, mode: room.settings.mode, faces: faceList(room),
+      teamsOn: room.settings.teams, teams: teamRanking(room).map((t) => t.name).sort((a, b) => a.localeCompare(b, 'fr')),
+      drawnTaken: Object.fromEntries(players.filter((p) => DRAWN_IDS.has(p.look.face)).map((p) => [p.look.face, p.id])),
+      horseNames: players.map((p) => p.look.horse),
+    });
+  }
   if (m.t === 'join' || m.t === 'rejoin') {
     if (ws.room) return;
     const room = rooms.get(String(m.code || '').toUpperCase().trim());
@@ -888,21 +1205,31 @@ function onMessage(ws, m) {
     if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'error', text: 'La partie est complète.' });
     const base = [...String(m.name || '').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 14).join('');
     if (!base) return send(ws, { t: 'error', text: 'Écris ton prénom.' });
+    const team = cleanTeam(m.team);
+    if (room.settings.teams && !team) return send(ws, { t: 'error', text: 'Écris le nom de ton équipe (ta table, ta famille…).' });
     const taken = new Set([...room.players.values()].map((p) => p.name.toLowerCase()));
     let name = base;
     for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;
     const player = {
       id: token(), secret: token(), name, avatar: pick(m.avatar, AVATARS, AVATARS[0]),
-      ws: null, joined: Date.now(), ...freshGame(), ...freshAnswer(),
+      ws: null, joined: Date.now(), team, ...freshGame(), ...freshAnswer(),
     };
     player.look = defaultLook(room, player);
+    applyLook(room, player, m.look); // le jockey préparé sur l'écran d'arrivée
     room.players.set(player.id, player);
-    return attachPlayer(ws, room, player);
+    attachPlayer(ws, room, player);
+    return saveSnapshot(room);
   }
 
   if (!ws.room) return;
   if (ws.isHost) return hostMessage(ws, m);
   if (m.t === 'look') return setLook(ws.room, ws.player, m);
+  if (m.t === 'team') {
+    if (ws.room.phase !== 'lobby' && ws.room.phase !== 'end') return;
+    const team = cleanTeam(m.team);
+    if (team) ws.player.team = team;
+    return pushAll(ws.room);
+  }
   if (m.t === 'vote') return castVote(ws.room, ws.player, m.i);
   const current = ws.room.questions[ws.room.index];
   if (!current || m.token !== current.token) return;
@@ -1087,7 +1414,7 @@ const server = http.createServer((req, res) => {
   sendFile(file);
 });
 
-const wss = new WebSocketServer({ server, maxPayload: 4 * 1024 * 1024 });
+const wss = new WebSocketServer({ server, maxPayload: 12 * 1024 * 1024 });
 wss.on('connection', (ws, req) => {
   ws.alive = true;
   ws.joinBase = publicBase(req);

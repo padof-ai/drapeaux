@@ -5,6 +5,7 @@ let state = null;
 let lastKey = '';
 const PHONE_SOUNDS = ['mauvaise-reponse', 'joker-5050', 'joker-public'];
 let voteKey = '';
+let lostAt = 0; // depuis quand la partie est introuvable (redémarrage du serveur)
 let voteReadyAt = 0;
 const board = createBoard($('.play'));
 
@@ -31,16 +32,36 @@ const send = connect({
     const saved = store.get('player');
     const wanted = $('#code').value;
     if (saved && (state || !wanted || wanted === saved.code)) send({ t: 'rejoin', ...saved });
+    else peekRoom();
   },
   onMessage(m) {
     if (m.t === 'joined') store.set('player', { code: m.code, id: m.id, secret: m.secret });
     if (m.t === 'error') $('#join-error').textContent = m.text;
-    if (m.t === 'closed') backToJoin('Cette partie est terminée. Demande le nouveau code.');
+    if (m.t === 'closed') {
+      // Le serveur vient peut-être de redémarrer : on attend que l'animateur récupère la partie (3 minutes au plus)
+      const saved = store.get('player');
+      if (!m.final && saved) {
+        if (!lostAt) lostAt = Date.now();
+        if (Date.now() - lostAt < 3 * 60 * 1000) {
+          $('#offline').hidden = false;
+          $('#offline').textContent = 'Le jeu redémarre… on attend l’animateur, ne ferme pas cette page.';
+          setTimeout(() => send({ t: 'rejoin', ...saved }), 3000);
+          return;
+        }
+      }
+      lostAt = 0;
+      backToJoin('Cette partie est terminée. Demande le nouveau code.');
+    }
+    if (m.t === 'joined') {
+      lostAt = 0;
+      $('#offline').textContent = 'Connexion perdue, on se reconnecte…';
+    }
     if (m.t === 'kicked') backToJoin('L’animateur t’a retiré de la partie.');
     if (m.t === 'answered' && state) {
       state.me.answer = m.choice;
       render(state, true);
     }
+    if (m.t === 'peek' && !state) { peek = m; paintDraft(); paintTeams(); }
     if (m.t === 'state') render(m);
   },
 });
@@ -49,11 +70,72 @@ const send = connect({
 let lookKey = '';
 const COLOR_NAMES = { '#e5232b': 'rouge', '#f97316': 'orange', '#facc15': 'jaune', '#22c55e': 'vert', '#0ea5a4': 'turquoise', '#60a5fa': 'bleu ciel', '#2f6fff': 'bleu', '#0a0c62': 'bleu marine', '#8e44ad': 'violet', '#ff7ab6': 'rose', '#ffffff': 'blanc', '#1a1a1a': 'noir' };
 const COAT_NAMES = { '#a0522d': 'alezan', '#6b3b1f': 'bai brun', '#2b2421': 'noir', '#d9a85a': 'palomino', '#b9bec6': 'gris', '#eeeae2': 'blanc' };
-const sendLook = (change) => send({ t: 'look', ...change });
+// Avant d'avoir rejoint, le jockey se prépare en local (brouillon) ; ensuite chaque changement part au serveur
+let peek = null;
+let draft = null;
+const sendLook = (change) => {
+  if (state) return send({ t: 'look', ...change });
+  Object.assign(draft, change);
+  paintDraft();
+};
+function newDraft() {
+  const taken = new Set((peek && peek.horseNames) || []);
+  const names = HORSE_NAMES.filter((n) => !taken.has(n));
+  const any = (list) => list[Math.floor(Math.random() * list.length)];
+  const c1 = any(SILKS);
+  return { horse: any(names.length ? names : HORSE_NAMES), coat: any(COATS).id, motif: any(MOTIFS), c1, c2: any(SILKS.filter((c) => c !== c1)), face: null };
+}
+function peekRoom() {
+  const code = $('#code').value.trim().toUpperCase();
+  if (code.length === 4 && !state) send({ t: 'peek', code });
+}
+$('#code').addEventListener('input', peekRoom);
+// Jeu par équipes : on écrit son équipe, ou on touche celle d'un autre joueur déjà arrivé
+let teamsKey = '';
+function paintTeams() {
+  const on = !!(peek && peek.teamsOn);
+  $('#team-field').hidden = !on;
+  $('#team').required = on;
+  const teams = (peek && peek.teams) || [];
+  const key = JSON.stringify(teams);
+  if (key === teamsKey) return;
+  teamsKey = key;
+  $('#team-list').replaceChildren(...teams.map((t) => Object.assign(el('option'), { value: t })));
+  $('#team-chips').replaceChildren(...teams.map((t) => {
+    const b = el('button', 'chip-b', t);
+    b.type = 'button';
+    b.onclick = () => { $('#team').value = t; };
+    return b;
+  }));
+}
+$('#name').addEventListener('input', () => { if (peek) paintDraft(); });
+setInterval(() => { if (!state && !$('.join').hidden) peekRoom(); }, 5000);
+// L'éditeur du jockey est le même bloc, sur l'écran d'arrivée puis dans la salle d'attente
+function placeLook(where) {
+  const look = $('#look');
+  if (where === 'join' && look.parentElement !== $('#join-form')) $('#join-form').insertBefore(look, $('#join-error'));
+  if (where === 'wait' && look.parentElement === $('#join-form')) $('.wait[data-view="lobby"] .panel').insertBefore(look, $('#edit-look'));
+}
+function paintDraft() {
+  if (!peek || state) return;
+  if (!draft) draft = newDraft();
+  setFaces({ code: peek.code, faces: peek.faces });
+  const race = peek.mode === 'course';
+  $('#mascot-field').hidden = race;
+  document.body.classList.toggle('course', race);
+  $('.join h1').textContent = race ? 'Prépare ton jockey et en piste !' : 'Trouve la bonne réponse avant les autres !';
+  placeLook('join');
+  $('#look').classList.remove('collapsed');
+  paintLook({ race, me: { id: null, name: $('#name').value.trim() || 'Toi', look: draft, avatar: '🦊' }, faces: peek.faces, drawnTaken: peek.drawnTaken, horseNames: peek.horseNames });
+}
+$('#edit-look').onclick = () => {
+  const open = $('#look').classList.toggle('collapsed');
+  $('#edit-look').textContent = open ? 'Modifier mon jockey' : 'C’est bon';
+};
 let nameTimer = null;
 $('#horse-name').addEventListener('input', (e) => {
   clearTimeout(nameTimer);
-  nameTimer = setTimeout(() => sendLook({ horse: e.target.value }), 500);
+  nameTimer = setTimeout(() => sendLook({ horse: e.target.value }), state ? 500 : 150);
 });
 $('#horse-name').addEventListener('change', (e) => { clearTimeout(nameTimer); sendLook({ horse: e.target.value }); });
 
@@ -70,13 +152,22 @@ function swatches(box, list, current, field, names) {
 }
 
 function renderLook(s) {
-  const race = isRace(s);
-  const me = s.me;
+  placeLook('wait');
+  $('#edit-look').hidden = false;
+  if (!lookPlaced) {
+    lookPlaced = true;
+    $('#look').classList.add('collapsed'); // déjà réglé sur l'écran d'arrivée : on peut le rouvrir
+  }
+  paintLook({ race: isRace(s), me: s.me, faces: s.faces || [], drawnTaken: s.drawnTaken, horseNames: s.horseNames });
+}
+let lookPlaced = false;
+
+function paintLook({ race, me, faces, drawnTaken, horseNames }) {
   const L = me.look;
-  const faces = s.faces || [];
+  const s = { drawnTaken, horseNames };
   $('#look').hidden = false;
   document.querySelectorAll('#look .only-race').forEach((n) => { n.hidden = !race; });
-  const key = JSON.stringify([race, L, faces.map((f) => [f.id, f.owner, f.v]), s.drawnTaken, s.horseNames]);
+  const key = JSON.stringify([race, me.name, L, faces.map((f) => [f.id, f.owner, f.v]), s.drawnTaken, s.horseNames]);
   if (key === lookKey) return;
   lookKey = key;
   const pic = standingJockey(me);
@@ -155,7 +246,7 @@ function fillStandings(list, rows) {
 function renderJokers(s) {
   const { me, q } = s;
   const J = me.jokers;
-  const open = (s.phase === 'question' || s.phase === 'countdown') && me.answer === null;
+  const open = (s.phase === 'question' || s.phase === 'countdown') && me.answer === null && !(q && q.estimate) && !me.spectator;
   $('#jokers').hidden = !J.on || !open;
   $('#joker-fifty').disabled = !J.fifty || s.phase !== 'question' || s.paused;
   $('#joker-public').disabled = !J.public || s.phase !== 'question' || s.paused;
@@ -245,7 +336,7 @@ function renderBonus(s) {
     return;
   }
   box.hidden = false;
-  const parts = [el('p', 'bonus-ok', 'Réponse enregistrée ✓'), el('h2', 'bonus-title', items.length ? 'Tu veux utiliser un bonus ?' : 'Tes bonus')];
+  const parts = [el('p', 'bonus-ok', me.hurry ? '⏳ Tout le monde a répondu : vite, quelques secondes pour tes bonus !' : 'Réponse enregistrée ✓'), el('h2', 'bonus-title', items.length ? 'Tu veux utiliser un bonus ?' : 'Tes bonus')];
   parts[1].id = 'bonus-title';
   if (me.reversed) parts.push(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
   if (items.length) {
@@ -297,6 +388,18 @@ function render(s, local) {
   const { me, q } = s;
   const answered = s.phase === 'question' && me.answer !== null;
   show(answered ? 'answered' : s.phase);
+  const est = !!(q && q.estimate);
+  const spectator = !!me.spectator;
+  // Duel final : les autres joueurs regardent
+  $('#spectator').hidden = !spectator || !s.duel;
+  if (spectator && s.duel) {
+    const [a, b] = s.duel.players;
+    $('#spectator').textContent = `⚔️ Duel final entre ${a.name} et ${b.name} (${s.duel.wins[0]} – ${s.duel.wins[1]}) : regarde le grand écran et encourage-les !`;
+  }
+  document.body.classList.toggle('spectating', spectator);
+  document.body.classList.toggle('estimating', est);
+  $('#slates').hidden = est || !['countdown', 'question', 'answered', 'locked'].includes(document.body.dataset.screen);
+  renderEstimateInput(s, est, spectator);
   // Son sur le téléphone à la révélation : petite fanfare si c'est juste, la musique « mauvaise réponse » sinon
   const key = `${s.phase}${s.index}`;
   if (key !== lastKey && s.phase === 'reveal' && me.answer !== null && s.settings.phoneSounds && !isRace(s)) Sound.play(me.correct ? 'bonne' : 'mauvaise-reponse');
@@ -321,6 +424,27 @@ function render(s, local) {
   $('#my-rank').textContent = `${ordinal(me.rank)} sur ${s.playerCount}`;
   $('#my-score').textContent = race ? `${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}` : points(me.score);
 
+  if (s.phase === 'rules' && s.rules) {
+    $('#prules-title').textContent = race ? 'Comment on court ?' : 'Comment on joue ?';
+    const key = JSON.stringify(s.rules.items);
+    if ($('#prules').dataset.key !== key) {
+      $('#prules').dataset.key = key;
+      $('#prules').replaceChildren(...s.rules.items.map((it) => {
+        const li = el('li', 'rule');
+        li.append(el('span', 'rule-icon', it.icon), el('span', 'rule-text', it.text));
+        return li;
+      }));
+    }
+  }
+  if (s.phase === 'duel' && s.duel) {
+    const mine = s.duel.ids.includes(me.id);
+    const [a, b] = s.duel.players;
+    $('#pduel-text').textContent = mine
+      ? `Tu es en finale contre ${(a.id === me.id ? b : a).name} ! Trois manches : à chaque question, le plus rapide des deux à répondre juste gagne la manche.`
+      : `${a.name} et ${b.name} s’affrontent en trois manches. Tu ne réponds pas : regarde le grand écran !`;
+  }
+  $('#my-team').hidden = !(s.settings.teams && me.team);
+  $('#my-team').textContent = `Équipe ${me.team}`;
   if (s.phase === 'lobby') {
     const w = face(me, race);
     w.id = 'wait-avatar';
@@ -337,7 +461,7 @@ function render(s, local) {
       const b = el('button', 'ans');
       b.type = 'button';
       const removed = me.jokers.gone.includes(i); // retirée par le joker 50:50
-      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked' || removed;
+      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked' || removed || spectator;
       if (me.answer !== null) b.classList.add(i === me.answer ? 'sel' : 'gone');
       else if (removed) b.classList.add('gone');
       b.append(el('b', 'L', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
@@ -361,9 +485,18 @@ function render(s, local) {
     $('#facts').textContent = q.details;
     $('#facts').hidden = !q.details;
     $('#result').className = `result ${me.correct ? 'good' : me.answer === null ? '' : 'bad'}`;
-    $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Pas de réponse' : 'Raté !';
+    $('#result-title').textContent = me.correct ? (est ? `Bien vu ! +${me.gain}` : `Juste ! +${me.gain}`) : me.answer === null ? 'Pas de réponse' : est ? 'Trop loin !' : 'Raté !';
+    if (s.duel) {
+      const mine = s.duel.ids.includes(me.id);
+      const winner = s.duel.players.find((p) => p.id === s.duel.last);
+      $('#result').className = `result ${mine ? (s.duel.last === me.id ? 'good' : 'bad') : ''}`;
+      $('#result-title').textContent = winner ? (winner.id === me.id ? 'Manche gagnée !' : `Manche pour ${winner.name}`) : 'Personne n’a trouvé : on rejoue !';
+    }
     const streak = me.correct && me.streak > 1 ? `${me.streak} bonnes réponses d’affilée. ` : '';
-    const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
+    const unit = est && q.estimate.unit ? ` ${q.estimate.unit}` : '';
+    const wrong = est
+      ? (me.answer !== null ? `Tu avais répondu ${Number(me.answer).toLocaleString('fr-FR')}${unit}${me.closest ? ' : le plus proche de tous !' : '.'} ` : '')
+      : !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
     const jokers = me.correct && me.jokers.used && !isRace(s) ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
     // Course : ce qui est arrivé au cheval
     if (isRace(s)) {
@@ -383,7 +516,9 @@ function render(s, local) {
     if (race && me.refund) notes.push('⏱️ Pas de chrono à voler cette fois : ton bonus t’est rendu.');
     if (race) for (const h of me.hits || []) notes.push(`${h.icon} ${h.from} t’a lancé : ${h.name}.`);
     const fast = notes.length ? `${notes.join(' ')} ` : '';
-    $('#result-text').textContent = `${fast}${race ? '' : streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    $('#result-text').textContent = s.duel ? `Duel : ${s.duel.players[0].name} ${s.duel.wins[0]} – ${s.duel.wins[1]} ${s.duel.players[1].name}${s.duel.winner ? ` · ${s.duel.players.find((p) => p.id === s.duel.winner).name} remporte le duel !` : ''}`
+      : `${fast}${race ? '' : streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    teamLine($('#team-line'), s);
     fillStandings($('#standings'), s.board);
     // Un nouveau bonus gagné à cette correction
     const fresh = s.me.newItems || [];
@@ -406,6 +541,14 @@ function render(s, local) {
     $('#end-avatar').classList.add('huge');
     const won = race ? 'Ton cheval gagne la course !' : 'Tu gagnes la partie !';
     $('#end-rank').textContent = me.rank === 1 ? won : `${ordinal(me.rank)} place sur ${s.playerCount}`;
+    // Trophées de la soirée : les siens d'abord
+    const all = (s.trophies || []).slice().sort((a, b) => b.ids.includes(me.id) - a.ids.includes(me.id));
+    $('#my-trophies').replaceChildren(...all.map((t) => {
+      const card = el('div', `trophy ${t.ids.includes(me.id) ? 'mine' : ''}`);
+      card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', t.ids.includes(me.id) ? 'Toi !' : t.names.join(' et ')), el('small', '', t.detail));
+      return card;
+    }));
+    teamLine($('#end-team'), s);
     $('#end-text').textContent = race
       ? `${me.look.horse} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'} sur ${s.total}.${s.photoFinish && me.rank <= 2 ? ' Photo finish : départagé par la vitesse de réponse à la dernière question.' : ''} Reste là pour la prochaine course.`
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
@@ -413,14 +556,58 @@ function render(s, local) {
   }
 }
 
+function teamLine(node, s) {
+  const t = (s.teams || []).find((x) => x.ids.includes(s.me.id));
+  node.hidden = !t;
+  if (!t) return;
+  const n = s.teams.length;
+  node.textContent = `👨‍👩‍👧 Équipe ${t.name} : ${t.rank === 1 ? 'en tête' : `${ordinal(t.rank)} sur ${n}`}${s.phase === 'end' && t.rank === 1 ? ', bravo à toute l’équipe !' : ''}`;
+}
+
+/* ---------- Estimation : un nombre à écrire ---------- */
+let estimateKey = '';
+function renderEstimateInput(s, est, spectator) {
+  const form = $('#estimate');
+  const screen = document.body.dataset.screen;
+  form.hidden = !est || spectator || !['question', 'answered', 'locked'].includes(screen);
+  if (form.hidden) return;
+  const { me, q } = s;
+  $('#estimate-unit').textContent = q.estimate.unit || '';
+  const done = me.answer !== null || s.phase !== 'question' || s.paused;
+  const input = $('#estimate-value');
+  if (estimateKey !== q.token) {
+    estimateKey = q.token;
+    input.value = '';
+  }
+  input.disabled = done;
+  form.querySelector('button').disabled = done;
+  if (me.answer !== null) input.value = Number(me.answer).toLocaleString('fr-FR');
+  $('#estimate-label').textContent = me.answer !== null ? 'Réponse enregistrée ✓' : 'Ta réponse';
+}
+$('#estimate').onsubmit = (e) => {
+  e.preventDefault();
+  const raw = $('#estimate-value').value.replace(/\s/g, '').replace(',', '.');
+  if (!raw || !Number.isFinite(Number(raw)) || !state || !state.q) {
+    $('#estimate-value').focus();
+    return;
+  }
+  Sound.unlock(PHONE_SOUNDS);
+  send({ t: 'answer', choice: Number(raw), token: state.q.token });
+  $('#estimate-value').blur();
+};
+
 $('#join-form').onsubmit = (e) => {
   e.preventDefault();
   $('#join-error').textContent = '';
   Sound.unlock(PHONE_SOUNDS);
+  clearTimeout(nameTimer);
+  if (draft) draft.horse = $('#horse-name').value || draft.horse;
   send({
     t: 'join',
     code: $('#code').value,
     name: $('#name').value,
+    look: draft,
+    team: $('#team').value,
     avatar: new FormData(e.target).get('avatar'),
   });
 };

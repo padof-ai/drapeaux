@@ -1,0 +1,624 @@
+{
+  "categorie": "Séries, films et musique",
+  "titre": "Soaps et séries cultes",
+  "description": "De Dallas à Plus belle la vie",
+  "ordre_affichage": 76,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans Dallas, quelle est la famille au cœur de la série ?",
+      "reponses": [
+        "Les Newman",
+        "Les Carrington",
+        "Les Ewing",
+        "Les Forrester"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel État américain se passe Dallas ?",
+      "reponses": [
+        "La Floride",
+        "La Californie",
+        "Le Texas",
+        "Le Colorado"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Grâce à quoi la famille Ewing est-elle devenue riche ?",
+      "reponses": [
+        "Le pétrole",
+        "L’immobilier",
+        "La mode",
+        "Le vin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Dallas, comment s’appelle le frère cruel de Bobby, toujours en chapeau de cow-boy ?",
+      "reponses": [
+        "Cliff",
+        "J.R.",
+        "Gary",
+        "Ray"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la grande entreprise de la famille Forrester dans Amour, gloire et beauté ?",
+      "reponses": [
+        "Une compagnie pétrolière",
+        "Une maison de couture",
+        "Un hôpital",
+        "Une chaîne d’hôtels"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se passe Amour, gloire et beauté ?",
+      "reponses": [
+        "New York",
+        "Miami",
+        "Chicago",
+        "Los Angeles"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Friends, comment s’appelle le café où se retrouvent les six amis ?",
+      "reponses": [
+        "Peach Pit",
+        "Le Mistral",
+        "Monk’s Café",
+        "Central Perk"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se passe Friends ?",
+      "reponses": [
+        "Boston",
+        "Los Angeles",
+        "New York",
+        "Chicago"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien d’amis forment la bande de Friends ?",
+      "reponses": [
+        "4",
+        "7",
+        "5",
+        "6"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Friends, quel est le métier de Monica ?",
+      "reponses": [
+        "Infirmière",
+        "Cheffe cuisinière",
+        "Avocate",
+        "Coiffeuse"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Friends, quelle chanson Phoebe chante-t-elle sur un chat ?",
+      "reponses": [
+        "Pussycat",
+        "Stray Cat",
+        "Smelly Cat",
+        "Black Cat"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se passe Plus belle la vie ?",
+      "reponses": [
+        "Nice",
+        "Marseille",
+        "Toulon",
+        "Montpellier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se passe Demain nous appartient ?",
+      "reponses": [
+        "Sète",
+        "La Rochelle",
+        "Marseille",
+        "Biarritz"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quelle chaîne est diffusé Demain nous appartient ?",
+      "reponses": [
+        "TF1",
+        "France 3",
+        "France 2",
+        "M6"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se passe Un si grand soleil ?",
+      "reponses": [
+        "Marseille",
+        "Perpignan",
+        "Montpellier",
+        "Nîmes"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville de la Côte d’Azur se passe Sous le soleil ?",
+      "reponses": [
+        "Nice",
+        "Saint-Tropez",
+        "Cannes",
+        "Antibes"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse jouait le rôle principal d’Hélène et les garçons ?",
+      "reponses": [
+        "Mylène Farmer",
+        "Hélène Rollès",
+        "Lio",
+        "Dorothée"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Desperate Housewives, dans quelle rue vivent les héroïnes ?",
+      "reponses": [
+        "Wisteria Lane",
+        "Elm Street",
+        "Sunset Boulevard",
+        "Melrose Place"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le grand ranch de la famille Ewing ?",
+      "reponses": [
+        "Ponderosa",
+        "Southfork",
+        "Northfield",
+        "Blue Ridge"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel acteur jouait J.R. Ewing ?",
+      "reponses": [
+        "Larry Hagman",
+        "Robert Redford",
+        "Charlton Heston",
+        "Patrick Duffy"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la femme de J.R. dans Dallas ?",
+      "reponses": [
+        "Sue Ellen",
+        "Lucy",
+        "Pamela",
+        "Miss Ellie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle question a tenu toute l’Amérique en haleine en 1980 ?",
+      "reponses": [
+        "Qui est le père de Ridge ?",
+        "Qui a tiré sur J.R. ?",
+        "Où est passé Bobby ?",
+        "Qui a tué Laura Palmer ?"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se passe Dynastie ?",
+      "reponses": [
+        "San Francisco",
+        "Dallas",
+        "Seattle",
+        "Denver"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la riche famille de Dynastie ?",
+      "reponses": [
+        "Les Capwell",
+        "Les Ewing",
+        "Les Abbott",
+        "Les Carrington"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle petite ville se passe Les Feux de l’amour ?",
+      "reponses": [
+        "Genoa City",
+        "Springfield",
+        "Santa Barbara",
+        "Pine Valley"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel homme d’affaires est le personnage le plus célèbre des Feux de l’amour ?",
+      "reponses": [
+        "Eric Forrester",
+        "Blake Carrington",
+        "Victor Newman",
+        "J.R. Ewing"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Amour, gloire et beauté, quel Forrester a épousé Brooke Logan plusieurs fois ?",
+      "reponses": [
+        "Rick",
+        "Ridge",
+        "Eric",
+        "Thorne"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Friends, quel est le métier de Ross ?",
+      "reponses": [
+        "Médecin",
+        "Paléontologue",
+        "Acteur",
+        "Cuisinier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Friends, quelle phrase de drague Joey répète-t-il ?",
+      "reponses": [
+        "Hello there !",
+        "How you doin’ ?",
+        "What’s up, doc ?",
+        "Hey, beautiful !"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Friends, comment s’appelle le singe de Ross ?",
+      "reponses": [
+        "Marcel",
+        "Bubbles",
+        "Charlie",
+        "George"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de saisons compte Friends ?",
+      "reponses": [
+        "8",
+        "10",
+        "12",
+        "9"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Friends, comment s’appelle le serveur de Central Perk amoureux de Rachel ?",
+      "reponses": [
+        "Mike",
+        "Janice",
+        "Richard",
+        "Gunther"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le quartier imaginaire de Plus belle la vie ?",
+      "reponses": [
+        "Le Vieux-Port",
+        "Le Mistral",
+        "La Canebière",
+        "Le Panier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quelle chaîne Plus belle la vie a-t-il été diffusé de 2004 à 2022 ?",
+      "reponses": [
+        "France 2",
+        "M6",
+        "France 3",
+        "TF1"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quelle chaîne Plus belle la vie est-il revenu en 2024 ?",
+      "reponses": [
+        "M6",
+        "Netflix",
+        "TF1",
+        "France 3"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série de TF1 se déroule dans un institut de cuisine en Camargue ?",
+      "reponses": [
+        "Ici tout commence",
+        "Léo Mattéï",
+        "Un si grand soleil",
+        "Demain nous appartient"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quelle chaîne est diffusé Un si grand soleil ?",
+      "reponses": [
+        "TF1",
+        "M6",
+        "France 2",
+        "France 3"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Beverly Hills 90210, que représente le nombre 90210 ?",
+      "reponses": [
+        "Leur numéro de téléphone",
+        "Le code postal",
+        "Le numéro de leur lycée",
+        "L’année de naissance des héros"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a tiré sur J.R. Ewing en 1980 ?",
+      "reponses": [
+        "Bobby Ewing",
+        "Cliff Barnes",
+        "Kristin Shepard",
+        "Sue Ellen"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Dallas, comment a-t-on expliqué le retour de Bobby, mort une saison plus tôt ?",
+      "reponses": [
+        "Il avait un jumeau",
+        "Il avait simulé sa mort",
+        "Toute la saison n’était qu’un rêve de Pamela",
+        "Il revenait en fantôme"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle série dérivée de Dallas suit Gary Ewing, le frère de J.R. et Bobby ?",
+      "reponses": [
+        "Côte Ouest",
+        "Santa Barbara",
+        "Dynastie",
+        "Melrose Place"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle actrice britannique jouait Alexis, la terrible ex-femme de Dynastie ?",
+      "reponses": [
+        "Jane Seymour",
+        "Joan Collins",
+        "Linda Evans",
+        "Elizabeth Taylor"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Depuis quelle année Les Feux de l’amour sont-ils diffusés aux États-Unis ?",
+      "reponses": [
+        "1981",
+        "1973",
+        "1965",
+        "1990"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel couple a créé à la fois Les Feux de l’amour et Amour, gloire et beauté ?",
+      "reponses": [
+        "Aaron et Candy Spelling",
+        "Agnes et Robert Nixon",
+        "William J. Bell et Lee Phillip Bell",
+        "Douglas et Joan Marland"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Les Feux de l’amour, quelle famille dirige l’entreprise de cosmétiques Jabot ?",
+      "reponses": [
+        "Les Chancellor",
+        "Les Winters",
+        "Les Abbott",
+        "Les Newman"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quels sont les titres originaux américains des Feux de l’amour et d’Amour, gloire et beauté ?",
+      "reponses": [
+        "The Young and the Restless et The Bold and the Beautiful",
+        "Santa Barbara et Dynasty",
+        "Days of Our Lives et General Hospital",
+        "As the World Turns et Guiding Light"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Santa Barbara, quelles sont les deux grandes familles rivales ?",
+      "reponses": [
+        "Les Forrester et les Spencer",
+        "Les Carrington et les Colby",
+        "Les Capwell et les Lockridge",
+        "Les Ewing et les Barnes"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Friends, dans quel soap Joey joue-t-il le docteur Drake Ramoray ?",
+      "reponses": [
+        "Des jours et des vies",
+        "Les Feux de l’amour",
+        "Santa Barbara",
+        "Hôpital central"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Friends, comment s’appelle la fille de Ross et Rachel ?",
+      "reponses": [
+        "Erica",
+        "Ben",
+        "Ursula",
+        "Emma"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Friends, comment s’appelle la sœur jumelle de Phoebe ?",
+      "reponses": [
+        "Carol",
+        "Janice",
+        "Ursula",
+        "Emily"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle série a pris la suite d’Hélène et les garçons ?",
+      "reponses": [
+        "Le Miracle de l’amour",
+        "Premiers baisers",
+        "Les Vacances de l’amour",
+        "Le Miel et les Abeilles"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Plus belle la vie, comment s’appelle le patron du bar du Mistral, présent dès le début ?",
+      "reponses": [
+        "Charles Frémont",
+        "Thomas Marci",
+        "Vincent Chaumette",
+        "Roland Marci"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle série Ici tout commence est-elle la série dérivée ?",
+      "reponses": [
+        "Plus belle la vie",
+        "Sous le soleil",
+        "Demain nous appartient",
+        "Un si grand soleil"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel feuilleton britannique, diffusé depuis 1960, est le plus ancien soap encore à l’antenne ?",
+      "reponses": [
+        "Emmerdale",
+        "EastEnders",
+        "Hollyoaks",
+        "Coronation Street"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle chanteuse australienne a commencé sa carrière dans le soap Les Voisins (Neighbours) ?",
+      "reponses": [
+        "Kylie Minogue",
+        "Delta Goodrem",
+        "Natalie Imbruglia",
+        "Sia"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "D’où vient le nom « soap opera » ?",
+      "reponses": [
+        "Le premier s’appelait Soap",
+        "Les acteurs tournaient dans une savonnerie",
+        "Ces feuilletons étaient financés par des fabricants de savon",
+        "Les épisodes duraient le temps d’un bain"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

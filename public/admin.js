@@ -56,6 +56,8 @@ function soundtrack(s, changed) {
     music(s, 'fanfare');
   }
   if (s.phase === 'lobby' && woke) music(s, 'generique', { volume: 0.8 });
+  if (s.phase === 'rules') music(s, 'question', { loop: true, volume: 0.3 });
+  if (s.phase === 'duel') music(s, 'suspense', { loop: true, volume: 0.7 });
 }
 
 const board = createBoard($('.game'), {
@@ -66,11 +68,24 @@ const board = createBoard($('.game'), {
 });
 
 /* ---------- Connexion ---------- */
+/* Sauvegarde de la partie sur ce PC : si le serveur redémarre (Render gratuit), la partie reprend où elle en était */
+const SNAP_KEY = 'carre-sauvegarde';
+function hostHello(extra) {
+  const snap = local.get(SNAP_KEY);
+  const fresh = snap && Date.now() - snap.at < 6 * 3600 * 1000;
+  // Onglet rouvert : la sauvegarde donne le code de la salle, si elle est récente et toujours en cours
+  const host = store.get('host') || (fresh && !['lobby', 'end'].includes(snap.phase) ? { code: snap.code, key: snap.key } : {});
+  const restore = fresh && snap.code === host.code ? snap : null;
+  send({ t: 'host', ...host, ...extra, restore, history: restore ? local.get(HISTORY_KEY) || {} : undefined });
+}
 const send = connect({
-  onOpen: () => send({ t: 'host', ...(store.get('host') || {}) }),
+  onOpen: () => hostHello(),
   onMessage(m) {
+    if (m.t === 'snapshot') local.set(SNAP_KEY, m.data);
     if (m.t === 'hosting') {
       store.set('host', { code: m.code, key: m.key });
+      sentFaces.clear(); // nouvelle salle ou serveur redémarré : les visages sont renvoyés
+      if (typeof sendCustomQuizzes === 'function') sendCustomQuizzes();
       // Les réglages de l'animateur, gardés sur ce PC
       const saved = local.get('carre-reglages');
       if (saved && saved.theme && !saved.themes) saved.themes = [saved.theme]; // anciens réglages
@@ -96,6 +111,8 @@ function render(s) {
   state = s;
   setFaces(s);
   syncFaces(s);
+  if (s.phase === 'lobby') notedThisGame.clear();
+  if (s.asked) rememberAsked(s.asked);
   if (fresh) show(s.phase);
   document.querySelectorAll('.code-text').forEach((n) => { n.textContent = s.code; });
   document.body.classList.toggle('paused', s.paused);
@@ -105,6 +122,9 @@ function render(s) {
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, fresh);
   else if (s.phase === 'vote' || s.phase === 'voted') renderVote(s, fresh);
+  else if (s.phase === 'rules') renderRules(s);
+  else if (s.phase === 'duel') renderDuel(s);
+  else if (s.phase === 'restored') renderRestored(s);
   else renderGame(s);
   soundtrack(s, fresh && s.phase);
   Sound.hold(s.paused);
@@ -182,7 +202,7 @@ function renderLobby(s) {
   $('#scan-text').textContent = race ? 'Scanne pour courir' : 'Scanne pour jouer';
   $('#start').textContent = race ? 'Ouvrir les stalles de départ' : 'Lancer la partie';
   $('#problems').hidden = !(s.problems && s.problems.length);
-  const BONUS = { classique: 'bonus classiques', explosif: 'bonus explosifs', aucun: 'sans bonus' };
+  const BONUS = { classique: 'bonus classiques', explosif: 'bonus explosifs', doux: 'bonus doux (sans attaque)', aucun: 'sans bonus' };
   $('#summary').textContent = [
     LEVEL_NAMES[s.settings.level],
     race ? `${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
@@ -190,12 +210,14 @@ function renderLobby(s) {
     imageMode === 'progressif' ? 'images petit à petit' : 'images d’un coup',
     race ? BONUS[bonus] : jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
     autoNext ? 'enchaînement automatique' : 'suite au clic',
-  ].join(' · ');
+    s.settings.teams ? 'par équipes' : '',
+    !race && s.settings.duel ? 'duel final' : '',
+  ].filter(Boolean).join(' · ');
   const n = s.players.length;
   $('#start').disabled = !n;
   $('#lobby-count').textContent = n ? `${n} ${race ? (n > 1 ? 'jockeys inscrits' : 'jockey inscrit') : n > 1 ? 'joueurs connectés' : 'joueur connecté'}` : 'En attente du premier joueur…';
   $('#pupils').classList.toggle('jockeys', race);
-  const key = JSON.stringify([race, s.players.map((p) => [p.id, p.name, p.online, p.look]), [...FACES.keys()]]);
+  const key = JSON.stringify([race, s.settings.teams, s.players.map((p) => [p.id, p.name, p.online, p.look, p.team]), [...FACES.keys()]]);
   if ($('#pupils').dataset.key !== key) {
     $('#pupils').dataset.key = key;
     $('#pupils').replaceChildren(...s.players.map((p) => {
@@ -207,9 +229,11 @@ function renderLobby(s) {
       if (race) {
         const plate = el('span', 'plate');
         plate.append(el('b', '', p.name), el('small', '', `sur ${p.look.horse}`));
+        if (s.settings.teams && p.team) plate.append(el('small', 'team-tag', p.team));
         li.append(standingJockey(p), plate, kick);
       } else {
         li.append(face(p, false), el('span', 'name', p.name), kick);
+        if (s.settings.teams && p.team) li.append(el('small', 'team-tag', p.team));
       }
       return li;
     }));
@@ -272,11 +296,14 @@ function renderSettings(s) {
   $('#delay-field').hidden = !s.settings.autoNext;
   $('#scope-field').hidden = !s.settings.jokers;
   $('#between-note').hidden = s.phase === 'lobby';
-  form.querySelectorAll('[name="count"], [name="jokers"], [name="jokerScope"]').forEach((i) => { i.disabled = s.phase !== 'lobby'; });
+  form.querySelectorAll('[name="count"], [name="jokers"], [name="jokerScope"], [name="teams"], [name="duel"], [name="bonus"]').forEach((i) => { i.disabled = s.phase !== 'lobby'; });
 }
 
 function nextLabel() {
-  return state.index + 1 >= state.total ? 'Voir le podium' : 'Question suivante';
+  if (state.duel) return state.duel.winner ? 'Voir le podium' : 'Manche suivante';
+  if (isRace(state)) return state.q && state.players.some((p) => p.pos >= state.total) ? 'Voir l’arrivée' : 'Question suivante';
+  if (state.index + 1 >= state.total) return state.settings.duel && state.players.length >= 3 ? 'Place au duel final !' : 'Voir le podium';
+  return 'Question suivante';
 }
 
 /* ---------- Vote du thème ---------- */
@@ -332,7 +359,11 @@ function rankLine(p, mark) {
 function renderGame(s) {
   const { q, phase, players } = s;
   const race = isRace(s);
-  $('#progress').textContent = race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#progress').textContent = s.duel ? `Duel final · manche ${s.duel.round + (phase === 'reveal' ? 0 : 1)}` : race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  renderDuelBar(s);
+  renderTeams($('#team-board'), s, phase === 'reveal');
+  $('#report').textContent = reported.has(q.token) ? '🚩 Question signalée' : '🚩 Signaler cette question';
+  $('#report').disabled = reported.has(q.token);
   // Course : à la correction, la piste prend la place de l'image
   const showRace = race && phase === 'reveal';
   $('.game .race').hidden = !showRace;
@@ -351,7 +382,10 @@ function renderGame(s) {
   if (!pel.hidden) renderPeloton(pel, players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, reversed: p.reversed })), s.total);
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 
-  $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
+  // Estimation : pas de A, B, C, D, chacun écrit un nombre sur son téléphone
+  $('#slates').hidden = !!q.estimate;
+  renderEstimate(s);
+  if (!q.estimate) $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
     const li = el('li', 'ans hex');
     li.append(el('b', 'L', `${'ABCD'[i]} :`), el('span', 'text', q.choices ? q.choices[i] : ''));
     if (phase === 'reveal') {
@@ -382,13 +416,15 @@ function renderGame(s) {
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
       const mark = el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR'));
-      mark.prepend(race ? (p.adv ? el('em', '', `${p.fastest ? '⏱️ ' : ''}+${p.adv}`) : '') : p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
+      mark.prepend(race ? (p.adv ? el('em', '', `${p.fastest ? (q.estimate ? '🎯 ' : '⏱️ ') : ''}+${p.adv}`) : '') : p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
       return rankLine(p, mark);
     }));
   } else {
     const done = players.filter((p) => p.answered).length;
     $('#book-title').textContent = `Réponses : ${done} sur ${players.length}`;
-    $('#book').replaceChildren(...players.map((p) => {
+    const playing = s.duel ? players.filter((p) => s.duel.ids.includes(p.id)) : players;
+    if (s.duel) $('#book-title').textContent = `Duel : ${playing.filter((p) => p.answered).length} réponse(s) sur 2`;
+    $('#book').replaceChildren(...playing.map((p) => {
       const mark = el('span', 'tick', p.answered ? '✓' : '');
       // Jokers utilisés sur cette question
       for (const j of p.jokers) mark.prepend(el('span', 'jk', j === 'fifty' ? '50:50' : 'Public'));
@@ -413,13 +449,189 @@ function renderEnd(s, fresh) {
   pf.hidden = !(race && s.photoFinish);
   if (race && s.photoFinish) pf.textContent = `📸 Photo finish ! ${s.photoFinish.winner} a franchi la ligne en même temps que ${s.photoFinish.others.join(', ')}, mais a répondu plus vite à la dernière question.`;
   $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR')))));
+  if (s.duel && s.duel.winner) {
+    const w = s.duel.players.find((p) => p.id === s.duel.winner);
+    pf.hidden = false;
+    pf.textContent = `⚔️ ${w ? w.name : ''} remporte le duel final ${Math.max(...s.duel.wins)} manche${Math.max(...s.duel.wins) > 1 ? 's' : ''} à ${Math.min(...s.duel.wins)} !`;
+  }
+  // Trophées de fin de soirée
+  $('#trophies').replaceChildren(...(s.trophies || []).map((t) => {
+    const card = el('div', 'trophy');
+    card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', t.names.join(' et ')), el('small', '', t.detail));
+    return card;
+  }));
+  renderTeams($('#final-teams'), s, true);
   if (fresh) confetti(4500);
 }
+
+/* ---------- « Comment on joue ? », duel final, partie récupérée ---------- */
+function timeBar(bar, key, left, total, running) {
+  if (bar.dataset.key === key) return;
+  bar.dataset.key = key;
+  bar.style.transition = 'none';
+  bar.style.width = `${(left / total) * 100}%`;
+  if (running) {
+    bar.getBoundingClientRect();
+    bar.style.transition = `width ${left}ms linear`;
+    bar.style.width = '0%';
+  }
+}
+function renderRules(s) {
+  const r = s.rules;
+  if (!r) return;
+  $('#rules-title').textContent = isRace(s) ? 'Comment on court ?' : 'Comment on joue ?';
+  const key = JSON.stringify(r.items);
+  if ($('#rules-list').dataset.key !== key) {
+    $('#rules-list').dataset.key = key;
+    $('#rules-list').classList.toggle('many', r.items.length > 4);
+    $('#rules-list').replaceChildren(...r.items.map((it, i) => {
+      const li = el('li', 'rule');
+      li.style.animationDelay = `${i * 0.35}s`;
+      li.append(el('span', 'rule-icon', it.icon), el('span', 'rule-text', it.text));
+      return li;
+    }));
+  }
+  timeBar($('.rules-screen .vote-time i'), `rules-${s.paused}`, r.left, r.total, !s.paused);
+}
+$('#rules-go').onclick = () => send({ t: 'next' });
+
+function renderDuel(s) {
+  const d = s.duel;
+  if (!d) return;
+  $('#progress').textContent = 'Duel final';
+  $('#duel-faces').replaceChildren(...d.players.flatMap((p, i) => {
+    const box = el('div', 'duelist');
+    const pic = face(p, false);
+    pic.classList.add('huge');
+    box.append(pic, el('b', '', p.name), el('small', '', points(p.score)));
+    return i ? [el('span', 'vs', 'VS'), box] : [box];
+  }));
+}
+$('#duel-go').onclick = () => send({ t: 'next' });
+
+function renderDuelBar(s) {
+  const bar = $('#duel-bar');
+  bar.hidden = !s.duel;
+  if (!s.duel) return;
+  const d = s.duel;
+  const parts = d.players.map((p, i) => {
+    const side = el('span', `ds ${d.last === p.id && s.phase === 'reveal' ? 'won' : ''}`);
+    side.append(face(p, false), el('b', '', p.name), el('span', 'wins', '●'.repeat(d.wins[i]) + '○'.repeat(Math.max(0, 2 - d.wins[i]))));
+    return side;
+  });
+  const mid = el('span', 'dmid', `${d.wins[0]} – ${d.wins[1]}`);
+  bar.replaceChildren(parts[0], mid, parts[1]);
+  if (s.phase === 'reveal' && s.events && s.events[0]) bar.append(el('p', 'devent', s.events[0]));
+}
+
+function renderRestored(s) {
+  const r = s.restored || {};
+  const race = isRace(s);
+  const online = s.players.filter((p) => p.online).length;
+  $('#restored-text').textContent = `Le serveur a redémarré, mais la partie a été sauvegardée sur ce PC. ${r.index < 0 ? 'On reprend au départ, avec les mêmes joueurs.' : race ? `Les chevaux sont à leur place, après la question ${r.index + 1}.` : `Les scores sont ceux d’après la question ${r.index + 1} sur ${r.total}.`} Les téléphones se reconnectent tout seuls (${online} sur ${s.players.length} pour l’instant). La question en cours est sautée.`;
+  $('#restored-list').replaceChildren(...s.players.map((p) => {
+    const li = el('li', p.online ? 'on' : 'off');
+    li.append(face(p, race), el('span', '', p.name), el('small', '', p.online ? 'connecté' : 'en attente…'));
+    return li;
+  }));
+}
+$('#restored-go').onclick = () => send({ t: 'next' });
+
+/* ---------- Estimation : les nombres proposés, du plus proche au plus loin ---------- */
+const fmtNum = (n) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 3 });
+function renderEstimate(s) {
+  const box = $('#estimate');
+  const { q, phase, players } = s;
+  box.hidden = !q.estimate;
+  if (!q.estimate) return;
+  const unit = q.estimate.unit ? ` ${q.estimate.unit}` : '';
+  if (phase !== 'reveal') {
+    box.replaceChildren(el('p', 'est-call', '🔢 Le juste nombre : écrivez votre réponse sur le téléphone. Le tiers le plus proche a juste !'));
+    return;
+  }
+  const guesses = players.filter((p) => p.guess !== null && p.guess !== undefined)
+    .sort((a, b) => Math.abs(a.guess - q.value) - Math.abs(b.guess - q.value));
+  const list = el('ol', 'est-list');
+  list.append(...guesses.slice(0, 12).map((p) => {
+    const li = el('li', p.correct ? 'good' : '');
+    li.append(face(p, isRace(s)), el('span', 'name', p.name), el('b', '', `${fmtNum(p.guess)}${unit}`));
+    return li;
+  }));
+  box.replaceChildren(el('p', 'est-answer', `Réponse : ${fmtNum(q.value)}${unit}`), list);
+}
+
+/* ---------- Équipes ---------- */
+function renderTeams(box, s, visible) {
+  const teams = s.teams || [];
+  box.hidden = !visible || !teams.length;
+  if (box.hidden) return;
+  const race = isRace(s);
+  $('ol', box).replaceChildren(...teams.map((t) => {
+    const li = el('li', 'team');
+    const v = race ? `${String(t.value).replace('.', ',')} haie${t.value > 1 ? 's' : ''} en moyenne` : `${Math.round(t.value).toLocaleString('fr-FR')} pts en moyenne`;
+    li.append(el('span', 'rank', t.rank), el('b', '', t.name), el('small', '', `${t.size} joueur${t.size > 1 ? 's' : ''}`), el('span', 'score', v));
+    return li;
+  }));
+}
+
+/* ---------- Signaler une question (gardé sur ce PC) ---------- */
+const REPORT_KEY = 'carre-signalements';
+const reported = new Set();
+$('#report').onclick = () => {
+  const q = state && state.q;
+  if (!q) return;
+  const list = local.get(REPORT_KEY) || [];
+  list.push({
+    date: new Date().toISOString(), quiz: q.quiz || state.theme, question: q.prompt, sujet: q.subject || '',
+    reponses: q.choices || [], bonne: q.title || (q.choices && q.answer !== undefined ? q.choices[q.answer] : ''),
+  });
+  local.set(REPORT_KEY, list.slice(-300));
+  reported.add(q.token);
+  renderReports();
+  renderGame(state);
+};
+function renderReports() {
+  const list = local.get(REPORT_KEY) || [];
+  $('#reports').replaceChildren(...(list.length ? list.slice().reverse().map((r) => {
+    const li = el('li');
+    li.append(el('b', '', r.quiz || 'Quiz'), el('span', '', ` · ${r.question}${r.sujet ? ` (${r.sujet})` : ''}`), el('small', '', `${r.bonne ? ` · réponse donnée : ${r.bonne}` : ''} · ${new Date(r.date).toLocaleDateString('fr-FR')}`));
+    return li;
+  }) : [el('li', 'note', 'Aucune question signalée.')]));
+  $('#reports-dl').disabled = !list.length;
+  $('#reports-clear').disabled = !list.length;
+}
+$('#reports-dl').onclick = () => {
+  const list = local.get(REPORT_KEY) || [];
+  const txt = list.map((r) => `[${r.quiz}] ${r.question}${r.sujet ? ` (${r.sujet})` : ''}\n  Réponses : ${r.reponses.join(' | ')}\n  Bonne réponse affichée : ${r.bonne}\n  Signalée le ${new Date(r.date).toLocaleString('fr-FR')}`).join('\n\n');
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'questions-signalees.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+let clearTimer = null;
+$('#reports-clear').onclick = () => {
+  const b = $('#reports-clear');
+  if (!clearTimer) {
+    b.textContent = 'Cliquer encore pour vider';
+    clearTimer = setTimeout(() => { clearTimer = null; b.textContent = 'Vider la liste'; }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  clearTimer = null;
+  b.textContent = 'Vider la liste';
+  local.set(REPORT_KEY, []);
+  renderReports();
+};
+setTimeout(renderReports);
+
+// Garde le serveur éveillé pendant que la page est ouverte (Render gratuit s'endort après 15 min sans visite)
+setInterval(() => { fetch('/health', { cache: 'no-store' }).catch(() => {}); }, 4 * 60 * 1000);
 
 /* ---------- Commandes ---------- */
 $('#pin-form').onsubmit = (e) => {
   e.preventDefault();
-  send({ t: 'host', pin: $('#pin').value });
+  hostHello({ pin: $('#pin').value });
 };
 /* ---------- Réglages ---------- */
 const local = {
@@ -472,7 +684,28 @@ if (local.get('carre-volume') !== null) {
   $('#volume').value = local.get('carre-volume');
   Sound.setVolume(+$('#volume').value);
 }
-$('#start').onclick = () => send({ t: 'start' });
+// Mémoire des questions déjà posées, partie après partie, gardée sur ce PC : le serveur pioche d'abord dans celles jamais vues
+const HISTORY_KEY = 'carre-historique';
+const notedThisGame = new Set();
+function rememberAsked(asked) {
+  if (!asked) return;
+  const h = local.get(HISTORY_KEY) || {};
+  let changed = false;
+  for (const [id, keys] of Object.entries(asked)) {
+    const list = h[id] || [];
+    for (const k of keys) {
+      if (notedThisGame.has(`${id}|${k}`)) continue;
+      notedThisGame.add(`${id}|${k}`);
+      const i = list.indexOf(k);
+      if (i >= 0) list.splice(i, 1); // reposée : elle redevient la plus récente
+      list.push(k);
+      changed = true;
+    }
+    h[id] = list.slice(-1000);
+  }
+  if (changed) local.set(HISTORY_KEY, h);
+}
+$('#start').onclick = () => send({ t: 'start', history: local.get(HISTORY_KEY) || {} });
 $('#next').onclick = () => send({ t: state.phase === 'reveal' ? 'next' : 'skip' });
 $('#pause').onclick = togglePause;
 function togglePause() {
@@ -481,7 +714,12 @@ function togglePause() {
 // Raccourcis : Échap ferme les Paramètres, Espace met en pause, Entrée montre la réponse puis passe à la suite
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !overlay.hidden) return closeSettings();
-  if (!overlay.hidden || e.repeat || !state || !['countdown', 'question', 'locked', 'reveal'].includes(state.phase)) return;
+  if (e.key === 'Escape' && !$('#custom-ov').hidden) return closeCustom();
+  if (!overlay.hidden || !$('#custom-ov').hidden || e.repeat || !state || !['countdown', 'question', 'locked', 'reveal', 'rules', 'duel'].includes(state.phase)) return;
+  if (['rules', 'duel'].includes(state.phase)) {
+    if (e.key === 'Enter' && !e.target.closest('button, input, a')) send({ t: 'next' });
+    return;
+  }
   if (e.target.closest('button, input, a')) return;
   if (e.code === 'Space') {
     e.preventDefault();
