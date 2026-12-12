@@ -17,7 +17,7 @@ document.addEventListener('keydown', wake, { capture: true });
 // En mode course, l'ambiance sonore est celle d'un hippodrome (sons « course-… »)
 const RACE_SOUNDS = {
   generique: 'course-generique', question: 'course-question', suspense: 'course-suspense',
-  transition: 'course-transition', fanfare: 'course-fanfare', vote: 'course-question',
+  transition: 'course-transition', fanfare: 'course-fanfare', vote: 'course-vote',
 };
 const sfx = (s, name) => (isRace(s) && RACE_SOUNDS[name]) || name;
 const music = (s, name, opts) => Sound.play(sfx(s, name), opts);
@@ -86,10 +86,9 @@ const send = connect({
       store.set('host', { code: m.code, key: m.key });
       sentFaces.clear(); // nouvelle salle ou serveur redémarré : les visages sont renvoyés
       if (typeof sendCustomQuizzes === 'function') sendCustomQuizzes();
-      // Les réglages de l'animateur, gardés sur ce PC
-      const saved = local.get('carre-reglages');
-      if (saved && saved.theme && !saved.themes) saved.themes = [saved.theme]; // anciens réglages
-      if (saved) send({ t: 'settings', ...saved });
+      // Les réglages de l'animateur, gardés sur ce PC pour chacun des deux jeux
+      const mode = currentMode();
+      send({ t: 'settings', ...savedFor(mode), mode });
     }
     if (m.t === 'replaced') show('replaced');
     if (m.t === 'pin') {
@@ -146,19 +145,45 @@ function goStep(name) {
 document.querySelectorAll('[data-goto]').forEach((b) => { b.onclick = () => goStep(b.dataset.goto); });
 document.querySelectorAll('.game-card').forEach((b) => {
   b.onclick = () => {
-    const mode = b.dataset.mode;
-    local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), mode });
-    send({ t: 'settings', mode });
+    switchMode(b.dataset.mode);
     goStep('reglages');
   };
 });
+// Chaque jeu a son propre menu Paramètres (et ses réglages gardés à part)
+document.querySelectorAll('[data-settings-mode]').forEach((b) => {
+  b.onclick = (e) => {
+    if (state && state.phase === 'lobby' && state.settings.mode !== b.dataset.settingsMode) switchMode(b.dataset.settingsMode);
+    openSettings(e);
+  };
+});
+
+/* Réglages gardés sur ce PC, séparément pour « Qui veut gagner des millions » et pour le Grand Prix */
+function legacySettings() {
+  const { mode, theme, ...rest } = local.get('carre-reglages') || {}; // réglages des versions précédentes (communs aux deux jeux)
+  if (theme && !rest.themes) rest.themes = [theme];
+  return rest;
+}
+function savedFor(mode) {
+  return local.get(`carre-reglages-${mode}`) || legacySettings();
+}
+function currentMode() {
+  return (state && state.settings.mode) || local.get('carre-mode') || (local.get('carre-reglages') || {}).mode || 'classique';
+}
+function saveSetting(change) {
+  const mode = currentMode();
+  local.set(`carre-reglages-${mode}`, { ...savedFor(mode), ...change });
+}
+function switchMode(mode) {
+  local.set('carre-mode', mode);
+  send({ t: 'settings', ...savedFor(mode), mode });
+}
 $('#gc-horse').innerHTML = horseSvg({ coat: '#a0522d', c1: '#e5232b', c2: '#ffffff', motif: 'rayures' }, { seed: 'Grand Prix', mood: 'joie' });
 
 const COUNTS = [5, 10, 15, 20, 25, 30, 40, 50];
 function stepCount(dir) {
   const i = COUNTS.indexOf(state.settings.count);
   const count = COUNTS[Math.max(0, Math.min(COUNTS.length - 1, i + dir))];
-  local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), count });
+  saveSetting({ count });
   send({ t: 'settings', count });
 }
 $('#count-less').onclick = () => stepCount(-1);
@@ -276,7 +301,7 @@ function renderThemes(catalogue, settings) {
 // Les quiz cochés : au moins un reste toujours coché
 function sendThemes(list) {
   if (!list.length) return renderThemes(state.catalogue, state.settings);
-  local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), themes: list });
+  saveSetting({ themes: list });
   send({ t: 'settings', themes: list });
 }
 $('#themes').addEventListener('change', () => sendThemes([...document.querySelectorAll('[name="themes"]:checked')].map((i) => i.value)));
@@ -286,6 +311,14 @@ $('#one-theme').onclick = () => sendThemes([state.settings.themes[0]]);
 // Le menu Paramètres reflète toujours les réglages en cours sur le serveur
 function renderSettings(s) {
   const form = $('#settings');
+  // Un menu par jeu : seuls les réglages utiles au jeu en cours sont montrés
+  const mode = s.settings.mode;
+  form.dataset.mode = mode;
+  form.querySelectorAll('[data-mode]').forEach((n) => { n.hidden = n.dataset.mode !== mode; });
+  $('#settings-title').textContent = mode === 'course' ? 'Paramètres du Grand Prix' : 'Paramètres de « Qui veut gagner des millions »';
+  $('#count-legend').textContent = mode === 'course' ? 'Nombre de haies (la course continue jusqu’à ce qu’un cheval les ait toutes franchies)' : 'Nombre de questions';
+  $('#settings-other').hidden = s.phase !== 'lobby';
+  $('#settings-other').textContent = mode === 'course' ? 'Voir les paramètres de « Qui veut gagner des millions »' : 'Voir les paramètres du Grand Prix';
   for (const [key, value] of Object.entries(s.settings)) {
     const inputs = form.querySelectorAll(`[name="${key}"]`);
     inputs.forEach((i) => {
@@ -643,11 +676,20 @@ document.addEventListener('change', (e) => {
   const input = e.target;
   if (!input.matches('[data-setting]')) return;
   const value = input.type === 'checkbox' ? input.checked : /^\d+$/.test(input.value) ? Number(input.value) : input.value;
-  const saved = { ...(local.get('carre-reglages') || {}), [input.name]: value };
-  local.set('carre-reglages', saved);
+  saveSetting({ [input.name]: value });
   send({ t: 'settings', [input.name]: value });
 });
 $('#settings').onsubmit = (e) => e.preventDefault();
+$('#settings-other').onclick = () => { if (state && state.phase === 'lobby') switchMode(state.settings.mode === 'course' ? 'classique' : 'course'); };
+// Écouter les sons depuis les Paramètres
+document.querySelectorAll('[data-try]').forEach((b) => {
+  b.onclick = () => {
+    Sound.unlock();
+    const name = b.dataset.try;
+    Sound.play(name, { loop: true });
+    if (/question|suspense|vote/.test(name)) setTimeout(() => Sound.stop(name, 600), 4000);
+  };
+});
 
 const overlay = $('#settings-ov');
 let opener = null;

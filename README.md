@@ -50,6 +50,8 @@ Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coup
 
 ## Musiques
 
+**Sons du Grand Prix** : ils sont fabriqués par le navigateur (fichier `public/sons-course.js`), avec une réverbération d'hippodrome en plein air, un placement gauche-droite et un compresseur. On y entend des cors de chasse à deux voix, des timbales, une cymbale, la sonnerie du starter, l'ouverture des stalles, le peloton au galop qui passe devant les tribunes, une foule qui murmure, crie et applaudit, un hennissement et les barres de haies qui tombent. Sur les téléphones, la version est allégée. Comme pour les autres sons, un fichier MP3 du même nom dans `public/sounds` (par exemple `galop.mp3` ou `course-fanfare.mp3`) remplace le son fabriqué.
+
 Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? », rangées dans `public/sounds`. Dépose bien ce dossier sur GitHub avec le reste.
 
 Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
@@ -333,6 +335,8 @@ Avec **Duel final** coché (3 joueurs ou plus), les deux premiers s'affrontent a
 Pendant la partie, **🚩 Signaler cette question** (sous les boutons de l'animateur) note la question sur le PC. La liste se retrouve dans le menu Paramètres, à télécharger pour corriger les fichiers ensuite.
 
 ## Le menu Paramètres
+
+**Chaque jeu a son propre menu** : « Paramètres de Qui veut gagner des millions » (jokers, duel final…) et « Paramètres du Grand Prix » (nombre de haies, bonus, sons de course…). On les ouvre depuis l'accueil (sous chaque carte de jeu) ou avec le bouton Paramètres, qui montre celui du jeu choisi. **Chaque jeu garde ses réglages à part sur le PC** : 25 questions pour les millions et 10 haies pour la course, par exemple, sans avoir à tout refaire en changeant de jeu. Les deux menus ont des boutons « Écouter » pour essayer les sons.
 
 | Réglage | Par défaut |
 |---|---|

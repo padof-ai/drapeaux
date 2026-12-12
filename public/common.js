@@ -129,7 +129,9 @@ const Sound = (() => {
   let master = 1; // volume général
   const files = new Set();
   const audios = {};
-  const loops = {}; // boucles synthétisées : nom -> minuterie
+  const loops = {}; // boucles synthétisées : nom -> minuterie, ou fonction d'arrêt (sons continus)
+  const volumes = {}; // volume demandé pour chaque son en cours
+  const volumeHooks = [];
   const playing = new Set();
   fetch('/api/sounds').then((r) => r.json()).then((list) => list.forEach((n) => files.add(n))).catch(() => {});
 
@@ -324,10 +326,15 @@ const Sound = (() => {
     return audios[name];
   }
 
+  function stopLoop(name, fade) {
+    const l = loops[name];
+    delete loops[name];
+    if (typeof l === 'function') l(fade);
+    else clearInterval(l);
+  }
   function stop(name, fade = 400) {
     playing.delete(name);
-    clearInterval(loops[name]);
-    delete loops[name];
+    stopLoop(name, fade);
     const a = audios[name];
     if (!a || a.paused) return;
     clearInterval(a.fader);
@@ -362,8 +369,12 @@ const Sound = (() => {
     }
     const s = SYNTH[name];
     if (!s) return;
-    if (typeof s === 'function') {
-      s();
+    volumes[name] = volume;
+    if (s.start) {
+      // Son continu (foule, roulement de tambour…) : il tourne jusqu'à son arrêt
+      loops[name] = s.start(volume);
+    } else if (typeof s === 'function') {
+      s(volume);
       playing.delete(name);
     } else {
       s.play();
@@ -397,6 +408,9 @@ const Sound = (() => {
         if (files.has(name) && a) {
           if (on) a.pause();
           else a.play().catch(() => {});
+        } else if (SYNTH[name] && SYNTH[name].start) {
+          if (on) stopLoop(name, 200);
+          else loops[name] = SYNTH[name].start(volumes[name] || 1);
         } else if (SYNTH[name] && SYNTH[name].every) {
           clearInterval(loops[name]);
           if (!on) {
@@ -406,8 +420,14 @@ const Sound = (() => {
         }
       }
     },
+    // Pour les sons fabriqués ailleurs (sons-course.js)
+    define(name, def) { SYNTH[name] = def; },
+    context: () => ac(),
+    level: () => master,
+    onVolume(fn) { volumeHooks.push(fn); },
     setVolume(v) {
       master = v;
+      volumeHooks.forEach((fn) => fn(v));
       Object.values(audios).forEach((a) => { if (a.base !== undefined) a.volume = a.base * master; });
     },
     setMuted(on) {

@@ -977,3 +977,11 @@ body.player.course { background-color: #0c3b21; }
 .rules-screen { gap: 1rem; }
 .estimating .hint[data-view="question"], .spectating .hint[data-view="question"], .spectating .hint[data-view="countdown"] { display: none; }
 .course .rules-screen h1, .course .duel-screen h1 { background: rgba(8, 40, 22, .78); padding: .05em .7em; border-radius: 18px; }
+.gc-wrap { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.gc-wrap .game-card { width: 100%; }
+.gc-settings { margin-top: .5rem; font-size: 1rem; }
+.game-cards { align-items: start; }
+.try-sounds { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.try-sounds .note { margin: 0; }
+#settings[data-mode="course"] { background: linear-gradient(180deg, #155a33, #0a2c18); }
+#settings[data-mode="course"] h2 { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #f3dc8f; }

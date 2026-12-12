@@ -50,6 +50,7 @@
       <h1 class="hello">À quoi on joue ce soir ?</h1>
       <p class="sub">Choisis le jeu. Les thèmes et la difficulté viennent juste après.</p>
       <div class="game-cards">
+        <div class="gc-wrap">
         <button class="game-card millions" type="button" data-mode="classique">
           <span class="gc-art" aria-hidden="true">
             <span class="coin">€</span>
@@ -57,10 +58,15 @@
           </span>
           <span class="gc-foot"><span><b class="gc-title">Qui veut gagner des millions</b><small>Jokers 50:50 et vote du public · le meilleur score gagne</small></span><span class="gc-go">Jouer</span></span>
         </button>
+        <button class="linkbtn gc-settings" type="button" data-settings-mode="classique">⚙ Paramètres de « Qui veut gagner des millions »</button>
+        </div>
+        <div class="gc-wrap">
         <button class="game-card grandprix" type="button" data-mode="course">
           <span class="gc-art" aria-hidden="true"><span class="gc-rail"></span><span id="gc-horse" class="gc-horse"></span><span class="gc-hurdle"></span></span>
           <span class="gc-foot"><span><b class="gc-title">Le Grand Prix</b><small>Course de chevaux · une bonne réponse = une haie sautée · bonus</small></span><span class="gc-go">Jouer</span></span>
         </button>
+        <button class="linkbtn gc-settings" type="button" data-settings-mode="course">⚙ Paramètres du Grand Prix</button>
+        </div>
       </div>
     </div>
 
@@ -238,11 +244,12 @@
 <div id="settings-ov" class="ov" hidden>
   <form id="settings" class="panel ovp" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="ov-head"><h2 id="settings-title">Paramètres</h2><button id="close-settings" class="pill" type="button">Fermer</button></div>
+    <p class="note">Chaque jeu garde ses propres réglages sur ce PC. <button id="settings-other" class="linkbtn" type="button"></button></p>
     <section>
       <h3>La partie</h3>
       <p id="between-note" class="note" hidden>Partie en cours : le nombre de questions et les jokers changeront à la prochaine partie.</p>
       <fieldset>
-        <legend>Nombre de questions</legend>
+        <legend id="count-legend">Nombre de questions</legend>
         <div class="options">
           <label><input type="radio" name="count" value="5" data-setting><span class="hex">5</span></label>
           <label><input type="radio" name="count" value="10" data-setting><span class="hex">10</span></label>
@@ -262,7 +269,7 @@
         </div>
       </fieldset>
     </section>
-    <section>
+    <section data-mode="classique">
       <h3>Les jokers</h3>
       <label class="switch"><input type="checkbox" name="jokers" data-setting><span></span>Jokers 50:50 et vote du public sur les téléphones</label>
       <fieldset id="scope-field">
@@ -272,10 +279,11 @@
           <label><input type="radio" name="jokerScope" value="question" data-setting><span class="hex">À chaque question</span></label>
         </div>
       </fieldset>
-      <p class="note">Chaque joker utilisé divise par deux les points de la question. En course de chevaux, les jokers sont remplacés par les bonus.</p>
+      <p class="note">Chaque joker utilisé divise par deux les points de la question.</p>
+      <label class="switch"><input type="checkbox" name="duel" data-setting><span></span>Duel final des deux premiers (3 manches, à partir de 3 joueurs)</label>
     </section>
-    <section>
-      <h3>Course de chevaux</h3>
+    <section data-mode="course">
+      <h3>Les bonus de course</h3>
       <fieldset>
         <legend>Bonus distribués pendant la course (les derniers en reçoivent le plus)</legend>
         <div class="options">
@@ -290,8 +298,7 @@
       <h3>La soirée</h3>
       <label class="switch"><input type="checkbox" name="rules" data-setting><span></span>Écran « Comment on joue ? » avant la première question (30 s)</label>
       <label class="switch"><input type="checkbox" name="teams" data-setting><span></span>Jeu par équipes : chacun écrit son équipe en arrivant (classement à la moyenne)</label>
-      <label class="switch"><input type="checkbox" name="duel" data-setting><span></span>« Qui veut gagner des millions » : duel final des deux premiers</label>
-      <p class="note">Équipes et duel se règlent entre deux parties.</p>
+      <p class="note">Les équipes se règlent entre deux parties.</p>
     </section>
     <section>
       <h3>Vote du thème</h3>
@@ -332,7 +339,26 @@
       <h3>Le son</h3>
       <label class="switch"><input type="checkbox" id="sound-on" checked><span></span>Musiques et sons sur ce PC</label>
       <label class="range" for="volume">Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="1"></label>
-      <label class="switch"><input type="checkbox" name="phoneSounds" data-setting><span></span>Sons sur les téléphones (bonne ou mauvaise réponse)</label>
+      <label class="switch"><input type="checkbox" name="phoneSounds" data-setting><span></span><span data-mode="classique">Sons sur les téléphones (jokers, bonne ou mauvaise réponse)</span><span data-mode="course">Sons sur les téléphones (galop, chute, foule à la correction)</span></label>
+      <div class="try-sounds" data-mode="course">
+        <p class="note">Écouter :</p>
+        <button class="pill" type="button" data-try="depart">Départ</button>
+        <button class="pill" type="button" data-try="course-question">Tribunes</button>
+        <button class="pill" type="button" data-try="course-suspense">Suspense</button>
+        <button class="pill" type="button" data-try="galop">Galop</button>
+        <button class="pill" type="button" data-try="chute">Chute</button>
+        <button class="pill" type="button" data-try="hennissement">Hennissement</button>
+        <button class="pill" type="button" data-try="foule">Foule</button>
+        <button class="pill" type="button" data-try="course-fanfare">Podium</button>
+      </div>
+      <div class="try-sounds" data-mode="classique">
+        <p class="note">Écouter :</p>
+        <button class="pill" type="button" data-try="generique">Générique</button>
+        <button class="pill" type="button" data-try="question">Question</button>
+        <button class="pill" type="button" data-try="revelation">Bonne réponse</button>
+        <button class="pill" type="button" data-try="mauvaise-reponse">Mauvaise réponse</button>
+        <button class="pill" type="button" data-try="applaudissements">Applaudissements</button>
+      </div>
     </section>
     <section>
       <h3>Questions signalées</h3>
@@ -367,6 +393,7 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="/horses.js"></script>
 <script src="/common.js"></script>
+<script src="/sons-course.js"></script>
 <script src="/admin.js"></script>
 <script src="/invites.js"></script>
 </body>
