@@ -174,7 +174,7 @@ function renderVote(s) {
   if (!v) return;
   const mine = s.me.ballot;
   const winner = v.options.find((o) => o.id === v.winner);
-  $('#pvote-step').textContent = isRace(s) ? `Avant la haie ${s.index + 1} sur ${s.total}` : `Avant la question ${s.index + 1} sur ${s.total}`;
+  $('#pvote-step').textContent = isRace(s) ? `Avant la question ${s.index + 1} · arrivée à la haie ${s.total}` : `Avant la question ${s.index + 1} sur ${s.total}`;
   $('#pvote-title').textContent = winner ? `Thème choisi : ${winner.name}` : 'Choisis le thème de la prochaine question';
   $('#pvote-buttons').replaceChildren(...v.options.map((o, i) => {
     const b = el('button', `ans pvote ${i === mine ? 'sel' : ''} ${winner ? (o.id === v.winner ? 'good' : 'gone') : ''}`);
@@ -187,12 +187,12 @@ function renderVote(s) {
   $('#pvote-status').textContent = winner ? 'C’est parti !' : mine !== undefined ? 'Vote enregistré. Tu peux encore changer d’avis.' : 'Le thème qui a le plus de voix l’emporte.';
 }
 
-/* ---------- Bonus de la course ---------- */
-let targeting = false;
+/* ---------- Bonus de la course : tous ceux du joueur, cumulables, en un geste ---------- */
+let aiming = -1; // bonus d'attaque en train de viser un cheval
 function renderBonus(s) {
   const { me } = s;
   const box = $('#bonus');
-  const race = isRace(s) && s.settings.bonus;
+  const race = bonusOnFor(s);
   const hits = (me.hits || []).filter(Boolean);
   // Une attaque reçue pendant cette question
   $('#hit').hidden = !race || !hits.length || s.phase === 'reveal';
@@ -200,52 +200,53 @@ function renderBonus(s) {
     ? `🛡️ Ton bouclier a arrêté ${h.name.toLowerCase()} de ${h.from} !`
     : `${h.icon} ${h.from} t’a lancé : ${h.name} !`)).join(' ');
   $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
-  if (!race || (!me.item && !me.itemUsed && !me.shield)) {
+  const items = me.items || [];
+  const active = me.active || [];
+  if (!race || (!items.length && !active.length && !me.shield)) {
     box.hidden = true;
-    targeting = false;
+    aiming = -1;
     return;
   }
   box.hidden = false;
   const usable = s.phase === 'question' && !s.paused;
-  const parts = [];
-  if (me.item) {
-    const head = el('div', 'bonus-head');
-    head.append(el('span', 'bonus-icon', me.item.icon), el('span', 'bonus-txt'));
-    head.lastChild.append(el('b', '', me.item.name), el('small', '', me.item.text));
-    parts.push(head);
-    if (me.item.kind === 'attack' && targeting) {
+  if (!usable) aiming = -1;
+  const parts = [el('p', 'bonus-title', items.length ? `Mes bonus (${items.length})` : 'Mes bonus')];
+  if (items.length) {
+    const grid = el('div', 'bonus-grid');
+    for (const it of items) {
+      const b = el('button', `bonus-btn ${it.kind} ${aiming === it.k ? 'aim' : ''}`);
+      b.type = 'button';
+      b.disabled = !usable;
+      b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', it.text));
+      b.onclick = () => {
+        if (it.kind === 'attack') {
+          aiming = aiming === it.k ? -1 : it.k;
+          render(state, true);
+        } else send({ t: 'item', k: it.k, token: s.q.token });
+      };
+      grid.append(b);
+    }
+    parts.push(grid);
+    if (aiming >= 0) {
       const list = el('div', 'targets');
-      if (!me.targets || !me.targets.length) list.append(el('p', 'hint', 'Personne devant toi pour l’instant : garde ton bonus pour plus tard.'));
+      list.append(el('p', 'hint', 'Touche le cheval à viser :'));
+      if (!me.targets || !me.targets.length) list.append(el('p', 'hint', 'Personne devant toi pour l’instant : garde ce bonus pour plus tard.'));
       for (const t of me.targets || []) {
         const b = el('button', 'target');
         b.type = 'button';
-        b.disabled = !usable;
         b.append(face(t, true), el('span', '', t.name), el('small', '', `${t.pos} ${t.pos > 1 ? 'haies' : 'haie'}`));
-        b.onclick = () => { targeting = false; send({ t: 'item', target: t.id, token: s.q.token }); };
+        b.onclick = () => { const k = aiming; aiming = -1; send({ t: 'item', k, target: t.id, token: s.q.token }); };
         list.append(b);
       }
-      const cancel = el('button', 'linkbtn', 'Annuler');
-      cancel.type = 'button';
-      cancel.onclick = () => { targeting = false; render(state, true); };
-      list.append(cancel);
       parts.push(list);
-    } else {
-      const go = el('button', 'btn gold', me.item.kind === 'attack' ? 'Choisir un cheval à viser' : 'Utiliser maintenant');
-      go.type = 'button';
-      go.disabled = !usable;
-      go.onclick = () => {
-        if (me.item.kind === 'attack') { targeting = true; render(state, true); } else send({ t: 'item', token: s.q.token });
-      };
-      parts.push(go);
-      if (!usable) parts.push(el('small', 'hint', 'Utilisable pendant une question.'));
     }
-  } else {
-    targeting = false;
-    if (me.itemUsed) parts.push(el('p', 'bonus-used', `${me.itemUsed.icon} ${me.itemUsed.name} : bonus utilisé !`));
+    if (!usable) parts.push(el('small', 'hint', 'Utilisables pendant une question, en même temps si tu veux.'));
   }
+  if (active.length) parts.push(el('p', 'bonus-used', `Activés pour cette question : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')}`));
   if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier te protège de la prochaine attaque.'));
   box.replaceChildren(...parts);
 }
+const bonusOnFor = (s) => isRace(s) && s.settings.bonus !== 'aucun';
 
 function render(s, local) {
   state = s;
@@ -271,7 +272,7 @@ function render(s, local) {
   $('#my-name').textContent = me.name;
   $('#my-rank').hidden = s.phase === 'lobby' || (s.index === 0 && s.phase !== 'reveal');
   $('#my-rank').textContent = `${ordinal(me.rank)} sur ${s.playerCount}`;
-  $('#my-score').textContent = points(me.score);
+  $('#my-score').textContent = race ? `${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}` : points(me.score);
 
   if (s.phase === 'lobby') {
     const w = face(me, race);
@@ -319,18 +320,21 @@ function render(s, local) {
     const jokers = me.correct && me.jokers.used && !isRace(s) ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
     // Course : ce qui est arrivé au cheval
     if (isRace(s)) {
+      const haies = `${me.adv} ${me.adv > 1 ? 'haies' : 'haie'}`;
       const raceTitle = me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
-        : me.adv === 2 ? `⚡ Double saut ! +${me.gain}`
-          : !me.correct && me.adv === 1 ? '🍀 Raté… mais le trèfle te fait sauter !'
+        : me.adv && me.correct ? `Juste ! +${haies}`
+          : me.adv ? `Raté… mais tu avances de ${haies} !`
             : null;
       if (raceTitle) $('#result-title').textContent = raceTitle;
       if (me.adv && !me.correct) $('#result').className = 'result good';
     }
-    $('#result-text').textContent = `${streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
+    const fast = race && me.fastest ? '⏱️ Le plus rapide : une haie de plus ! ' : '';
+    $('#result-text').textContent = `${fast}${race ? '' : streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
     // Un nouveau bonus gagné à cette correction
-    $('#new-item').hidden = !s.me.newItem;
-    if (s.me.newItem) $('#new-item').textContent = `🎁 Tu gagnes un bonus : ${s.me.newItem.icon} ${s.me.newItem.name} ! ${s.me.newItem.text}`;
+    const fresh = s.me.newItems || [];
+    $('#new-item').hidden = !fresh.length;
+    if (fresh.length) $('#new-item').textContent = `🎁 Nouveau bonus : ${fresh.map((n) => `${n.icon} ${n.name}`).join(', ')} ! ${fresh[0].text}`;
     // Course : sa propre piste, avec le saut ou la haie renversée
     $('#my-race').hidden = !race;
     if (race) {
@@ -349,7 +353,7 @@ function render(s, local) {
     const won = race ? 'Ton cheval gagne la course !' : 'Tu gagnes la partie !';
     $('#end-rank').textContent = me.rank === 1 ? won : `${ordinal(me.rank)} place sur ${s.playerCount}`;
     $('#end-text').textContent = race
-      ? `${me.look.horse} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}, avec ${points(me.score)}. Reste là pour la prochaine course.`
+      ? `${me.look.horse} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'} sur ${s.total}.${s.photoFinish && me.rank <= 2 ? ' Photo finish : départagé par la vitesse de réponse à la dernière question.' : ''} Reste là pour la prochaine course.`
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
   }

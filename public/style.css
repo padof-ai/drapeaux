@@ -739,3 +739,18 @@ body.choosing #stars, body.choosing .beam { display: none; }
 .course .podium .tn, .course .podium .tp { text-shadow: 0 2px 0 #0c3420, 0 3px 10px rgba(0, 0, 0, .7); }
 .swatch-row { flex-direction: column; align-items: stretch; gap: .25rem; }
 .swatches { justify-content: flex-start; }
+
+/* Bonus cumulables sur le téléphone */
+.bonus-title { font: 800 1rem var(--display); color: var(--gold); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; }
+.bonus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.bonus-btn { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .45rem; align-items: center; text-align: left; padding: .5rem .6rem; border-radius: .9rem; border: 2px solid var(--gold); background: rgba(0, 0, 0, .3); color: #fff; min-height: 3.6rem; }
+.bonus-btn .bonus-icon { grid-row: 1 / 3; font-size: 1.7rem; }
+.bonus-btn b { font: 800 1rem var(--display); line-height: 1.05; }
+.bonus-btn small { font-size: .68rem; line-height: 1.2; color: #d8e6dc; }
+.bonus-btn.attack { border-color: #ff8a6b; }
+.bonus-btn.aim { background: rgba(255, 138, 107, .25); }
+.bonus-btn:disabled { opacity: .55; }
+.photo-finish { font: 700 1.2rem var(--display); color: #fff; background: rgba(0, 0, 0, .55); border: 2px solid var(--gold); border-radius: 999px; padding: .3rem 1.2rem; margin: .4rem auto 0; max-width: 60rem; }
+.bonus-card { margin-bottom: .2rem; }
+.bonus-btn small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bonus-btn { min-height: 0; padding: .4rem .5rem; }

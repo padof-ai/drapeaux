@@ -279,9 +279,9 @@ function renderVote(s, fresh) {
   const v = s.vote;
   if (!v) return;
   const race = isRace(s);
-  $('#progress').textContent = race ? `Haie ${s.index + 1} sur ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#progress').textContent = race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
-  $('#vote-step').textContent = race ? `Avant la haie ${s.index + 1}` : `Avant la question ${s.index + 1}`;
+  $('#vote-step').textContent = `Avant la question ${s.index + 1}`;
   const winner = v.options.find((o) => o.id === v.winner);
   $('#vote-title').textContent = winner ? `Thème choisi : ${winner.name}` : 'Votez pour le thème de la prochaine question';
   const top = Math.max(1, ...v.votes);
@@ -318,7 +318,7 @@ function rankLine(p, mark) {
   const fell = isRace(state) && state.phase === 'reveal' && (p.jump === 'faute' || p.jump === 'geante');
   li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
   // Course : le bonus en poche et le bouclier, visibles de tous comme dans un jeu de course
-  if (isRace(state) && (p.item || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${p.item ? ITEM_ICONS[p.item] || '' : ''}`));
+  if (isRace(state) && ((p.items && p.items.length) || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
   li.append(mark);
   return li;
 }
@@ -326,7 +326,7 @@ function rankLine(p, mark) {
 function renderGame(s) {
   const { q, phase, players } = s;
   const race = isRace(s);
-  $('#progress').textContent = race ? `Haie ${s.index + 1} sur ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#progress').textContent = race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
   // Course : à la correction, la piste prend la place de l'image
   const showRace = race && phase === 'reveal';
   $('.game .race').hidden = !showRace;
@@ -371,7 +371,7 @@ function renderGame(s) {
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
       const mark = el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR'));
-      mark.prepend(p.gain ? el('em', '', race ? '+1' : `+${p.gain}`) : '', moveMark(p.move));
+      mark.prepend(race ? (p.adv ? el('em', '', `${p.fastest ? '⏱️ ' : ''}+${p.adv}`) : '') : p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
       return rankLine(p, mark);
     }));
   } else {
@@ -393,11 +393,14 @@ function renderEnd(s, fresh) {
   $('#podium').replaceChildren(...s.players.slice(0, 3).map((p, i) => {
     const li = el('li', `pod p${i + 1}`);
     const st = el('div', 'st', p.rank);
-    const detail = race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'} · ${points(p.score)}` : points(p.score);
+    const detail = race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : points(p.score);
     li.append(race ? standingJockey(p) : face(p, false), el('span', 'tn', race ? `${p.name} · ${p.look.horse}` : p.name), el('span', 'tp', detail), st);
     if (race) li.classList.add('horse-pod');
     return li;
   }));
+  const pf = $('#photo-finish');
+  pf.hidden = !(race && s.photoFinish);
+  if (race && s.photoFinish) pf.textContent = `📸 Photo finish ! ${s.photoFinish.winner} a franchi la ligne en même temps que ${s.photoFinish.others.join(', ')}, mais a répondu plus vite à la dernière question.`;
   $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR')))));
   if (fresh) confetti(4500);
 }
@@ -516,8 +519,9 @@ const faceDB = (() => {
 })();
 let localFaces = [];
 const sentFaces = new Set();
-faceDB.all().then((list) => {
+faceDB.all().then(async (list) => {
   localFaces = (list || []).sort((a, b) => a.added - b.added);
+  await splitOldFaces();
   if (state) { syncFaces(state); renderFacePanel(state); }
 }).catch(() => { $('#face-msg').textContent = 'Ce navigateur ne peut pas garder les visages : ils seront à rajouter la prochaine fois.'; });
 
@@ -640,6 +644,21 @@ async function prepareFace(file) {
   const cut = splitColumn(px, w, h);
   if (cut < 0) return [finishFace(c, px, w, 0, w, h)];
   return [finishFace(c, px, w, 0, cut, h), finishFace(c, px, w, cut, w, h)];
+}
+
+// Visages enregistrés avant que le jeu sache séparer les deux têtes d'un même fichier : on les sépare maintenant
+async function splitOldFaces() {
+  for (const f of localFaces) {
+    if (f.triste || !f.joie) continue;
+    try {
+      const parts = await prepareFace(await (await fetch(f.joie)).blob());
+      if (parts.length !== 2) continue;
+      Object.assign(f, { joie: parts[0].url, fit: parts[0].fit, triste: parts[1].url, fitT: parts[1].fit });
+      await faceDB.put(f).catch(() => {});
+      sentFaces.delete(f.id);
+      if (state) send(facePayload(f));
+    } catch { /* image illisible : on la laisse telle quelle */ }
+  }
 }
 
 // « Coline triste.png » va avec « Coline.png »

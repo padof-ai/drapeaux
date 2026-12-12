@@ -90,26 +90,26 @@ function publicVote(correct, level, gone) {
 /* ---------- Bonus de la course ----------
    Distribués après chaque correction, au hasard : plus un cheval est loin derrière, plus il en reçoit, et des plus forts.
    Les attaques ne visent qu'un cheval placé devant soi ; les chevaux de tête n'en reçoivent jamais. */
+// Bonus de course : ils ne jouent que sur l'avancée des chevaux, et se cumulent
+const MAX_ITEMS = 4;
 const ITEMS = {
-  carotte: { name: 'Carotte', icon: '🥕', text: '+500 points tout de suite.', kind: 'self' },
-  fer: { name: 'Fer d’or', icon: '✨', text: 'Tes points sont doublés sur cette question.', kind: 'self' },
+  carotte: { name: 'Carotte', icon: '🥕', text: 'Ton cheval avance d’une haie en plus, que tu aies juste ou non.', kind: 'self' },
+  sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute une haie de plus.', kind: 'self' },
+  trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie.', kind: 'self' },
   bouclier: { name: 'Bouclier', icon: '🛡️', text: 'Arrête la prochaine attaque lancée contre toi.', kind: 'self' },
-  longue: { name: 'Longue-vue', icon: '🔭', text: 'Retire deux mauvaises réponses.', kind: 'self' },
-  trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie (sans points).', kind: 'self' },
-  sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute deux haies d’un coup.', kind: 'self' },
-  geante: { name: 'Haie géante', icon: '🧱', text: 'Double la haie d’un cheval devant toi : il ne pourra pas la sauter, même s’il a juste.', kind: 'attack' },
-  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi ne gagne aucun point sur cette question.', kind: 'attack' },
+  geante: { name: 'Haie géante', icon: '🧱', text: 'Un cheval devant toi ne pourra pas sauter sa haie, même s’il a juste.', kind: 'attack' },
+  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi ne pourra sauter qu’une haie au plus.', kind: 'attack' },
 };
 const ITEM_TABLE = {
-  tete: { carotte: 4, bouclier: 4, fer: 3, longue: 1 },
-  milieu: { fer: 3, longue: 3, carotte: 2, bouclier: 2, geante: 2, boue: 2, trefle: 1 },
-  queue: { geante: 4, sprint: 3, trefle: 3, longue: 2, fer: 2, boue: 2 },
+  tete: { bouclier: 4, sprint: 2, trefle: 1 },
+  milieu: { sprint: 3, trefle: 3, bouclier: 2, geante: 2, boue: 2, carotte: 1 },
+  queue: { geante: 4, carotte: 3, sprint: 3, trefle: 3, boue: 2 },
 };
 // Bonus « explosifs » : plus d'attaques et de coups de pouce, et la tête de course en reçoit aussi
 const ITEM_TABLE_X = {
-  tete: { carotte: 3, bouclier: 4, fer: 3, longue: 1, sprint: 1 },
-  milieu: { geante: 4, boue: 3, sprint: 2, fer: 2, trefle: 2, bouclier: 1 },
-  queue: { geante: 5, sprint: 4, trefle: 3, boue: 3, fer: 1 },
+  tete: { bouclier: 4, sprint: 3, trefle: 2, boue: 1 },
+  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, bouclier: 1 },
+  queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3 },
 };
 function drawItem(group, explosive) {
   const table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]);
@@ -213,13 +213,20 @@ function setPause(room, on) {
 }
 
 // Classement : aux points ; en course, d'abord au nombre de haies franchies, puis aux points (la rapidité)
+// En course, à égalité de haies : photo finish, le plus rapide à avoir répondu juste à la dernière question passe devant
+const finishTime = (room, p) => (['reveal', 'end'].includes(room.phase) && p.correct ? p.at : Infinity);
 function ranking(room) {
   const race = isRace(room);
-  const list = [...room.players.values()].sort((a, b) => (race ? b.pos - a.pos : 0) || b.score - a.score || a.joined - b.joined);
+  const speed = (a, b) => {
+    const x = finishTime(room, a);
+    const y = finishTime(room, b);
+    return x === y ? 0 : x < y ? -1 : 1;
+  };
+  const list = [...room.players.values()].sort((a, b) => (race ? b.pos - a.pos || speed(a, b) : 0) || b.score - a.score || a.joined - b.joined);
   let rank = 0;
   return list.map((p, i) => {
     const prev = list[i - 1];
-    if (i === 0 || p.score !== prev.score || (race && p.pos !== prev.pos)) rank = i + 1;
+    if (i === 0 || p.score !== prev.score || (race && (p.pos !== prev.pos || speed(prev, p)))) rank = i + 1;
     return { p, rank };
   });
 }
@@ -343,6 +350,7 @@ function baseState(room) {
   }
   if (isRace(room)) s.events = room.events.slice(-8);
   s.faces = faceList(room);
+  if (isRace(room) && room.phase === 'end') s.photoFinish = room.photoFinish || null;
   return s;
 }
 
@@ -354,7 +362,7 @@ function pushHost(room) {
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
-    look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, item: p.item, fx: Object.keys(p.fx), shield: p.shield,
+    look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, items: p.items, fx: Object.keys(p.fx), shield: p.shield, fastest: p.fastest,
   }));
   if (room.phase === 'reveal') {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
@@ -398,17 +406,17 @@ function pushPlayer(room, p, list) {
   if (s.vote && room.vote.ballots.has(p.id)) s.me.ballot = room.vote.ballots.get(p.id);
   // Course : son bonus, les cibles possibles (les chevaux devant), ce qu'on lui a lancé
   if (bonusOn(room)) {
-    s.me.item = itemInfo(p.item);
-    s.me.itemUsed = p.itemUsed ? itemInfo(p.itemUsed) : null;
-    s.me.newItem = room.phase === 'reveal' && p.newItem ? itemInfo(p.newItem) : null;
+    s.me.items = p.items.map((id, k) => ({ ...itemInfo(id), k }));
+    s.me.active = Object.keys(p.fx).filter((id) => ITEMS[id] && ITEMS[id].kind === 'self').map(itemInfo);
+    s.me.newItems = room.phase === 'reveal' ? p.newItems.map(itemInfo) : [];
     s.me.shield = p.shield;
     s.me.hits = p.hits;
-    if (p.item && ITEMS[p.item].kind === 'attack') {
+    if (p.items.some((id) => ITEMS[id].kind === 'attack')) {
       s.me.targets = list.slice(0, at).filter((r) => r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos }));
     }
   }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv });
+  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest });
   send(p.ws, s);
 }
 
@@ -422,9 +430,9 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
 const freshAnswer = () => ({
-  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], itemUsed: null, newItem: null,
+  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], newItems: [], fastest: false,
 });
-const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, item: null, shield: false });
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
 const remaining = (room, id) => QUIZZES.get(id).size - (room.asked.get(id)?.size || 0);
@@ -436,7 +444,8 @@ function startGame(room) {
   const available = themes.reduce((a, id) => a + QUIZZES.get(id).size, 0);
   Object.assign(room, {
     questions: [], asked: new Map(), history: [], vote: null, events: [], index: -1,
-    total: Math.min(room.settings.count, available),
+    total: isRace(room) ? room.settings.count : Math.min(room.settings.count, available),
+    finished: false, photoFinish: null,
   });
   for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
   nextQuestion(room);
@@ -449,7 +458,8 @@ function nextQuestion(room) {
   room.events = [];
   for (const p of room.players.values()) Object.assign(p, freshAnswer());
   room.index++;
-  if (room.index >= room.total) return endGame(room);
+  // La course continue tant qu'aucun cheval n'a franchi toutes les haies (avec une limite de sécurité)
+  if (isRace(room) ? room.finished || room.index >= room.total * 4 : room.index >= room.total) return endGame(room);
   const themes = room.settings.themes.filter((id) => QUIZZES.has(id) && remaining(room, id) > 0);
   if (!themes.length) return endGame(room);
   if (themes.length === 1) return ask(room, themes[0]);
@@ -553,6 +563,12 @@ function reveal(room) {
   room.questions[room.index].revealed = true;
   const race = isRace(room);
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
+  // Le plus rapide à répondre juste saute une haie de plus
+  const fastest = race ? [...room.players.values()].filter((p) => p.correct).sort((a, b) => a.at - b.at)[0] : null;
+  if (fastest) {
+    fastest.fastest = true;
+    room.events.push(`⏱️ ${fastest.name}, le plus rapide, saute une haie de plus`);
+  }
   for (const p of room.players.values()) {
     if (p.correct) {
       p.streak++;
@@ -564,12 +580,12 @@ function reveal(room) {
       p.gain = 0;
     }
     if (race) {
-      if (p.fx.fer && p.correct) p.gain *= 2;
-      if (p.fx.boue) p.gain = 0;
-      // Bonne réponse : le cheval saute la haie ; sinon il la renverse et reste derrière
-      let adv = p.correct ? 1 : 0;
-      if (p.correct && p.fx.sprint) adv = 2;
-      if (!p.correct && p.fx.trefle) adv = 1;
+      // Bonne réponse : le cheval saute la haie ; sinon il la renverse et reste derrière. Les bonus se cumulent.
+      let adv = p.correct || p.fx.trefle ? 1 : 0;
+      if (p.correct && p.fx.sprint) adv++;
+      if (p === fastest) adv++;
+      if (p.fx.carotte) adv++;
+      if (p.fx.boue) adv = Math.min(adv, 1);
       if (p.fx.geante) adv = 0; // la haie géante l'arrête, même avec une bonne réponse
       adv = Math.min(adv, room.total - p.pos);
       p.adv = adv;
@@ -581,7 +597,13 @@ function reveal(room) {
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
   const list = ranking(room);
   list.forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
-  if (bonusOn(room) && room.index + 1 < room.total) giveItems(room, list);
+  if (race && list.some(({ p }) => p.pos >= room.total)) {
+    room.finished = true;
+    // Plusieurs chevaux franchissent la ligne ensemble : photo finish sur cette dernière question
+    const arrived = list.filter(({ p }) => p.pos >= room.total);
+    if (arrived.length > 1) room.photoFinish = { winner: arrived[0].p.name, others: arrived.slice(1).map(({ p }) => p.name) };
+  }
+  if (bonusOn(room) && !room.finished) giveItems(room, list);
   // Question suivante : au clic de l'animateur, ou toute seule si l'enchaînement automatique est activé
   if (room.settings.autoNext) schedule(room, room.settings.nextDelay * 1000, () => nextQuestion(room));
   else unschedule(room);
@@ -592,20 +614,22 @@ function reveal(room) {
 function giveItems(room, list) {
   const n = list.length;
   list.forEach(({ p }, i) => {
-    if (p.item || n < 2) return;
+    if (p.items.length >= MAX_ITEMS || n < 2) return;
     const r = i / (n - 1); // 0 = en tête, 1 = dernier
     const explosive = room.settings.bonus === 'explosif';
     if (Math.random() > (explosive ? 0.3 + 0.6 * r : 0.12 + 0.55 * r)) return;
     const leader = list[0].p.pos === p.pos;
     const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
-    p.item = drawItem(group, explosive);
-    p.newItem = p.item;
+    const id = drawItem(group, explosive);
+    p.items.push(id);
+    p.newItems = [id];
   });
 }
 
-function useItem(room, p, targetId) {
-  if (!bonusOn(room) || room.phase !== 'question' || room.pausedAt || !p.item) return;
-  const id = p.item;
+function useItem(room, p, k, targetId) {
+  if (!bonusOn(room) || room.phase !== 'question' || room.pausedAt) return;
+  const id = p.items[k];
+  if (!id) return;
   const item = ITEMS[id];
   const note = (text) => room.events.push(text);
   if (item.kind === 'attack') {
@@ -613,7 +637,7 @@ function useItem(room, p, targetId) {
     const at = list.findIndex((r) => r.p === p);
     const target = room.players.get(targetId);
     const ahead = target && list.findIndex((r) => r.p === target) < at && target.pos >= p.pos;
-    if (!ahead) return;
+    if (!ahead || target.fx[id]) return;
     if (target.shield) {
       target.shield = false;
       note(`🛡️ Le bouclier de ${target.name} arrête ${item.name.toLowerCase()} de ${p.name}`);
@@ -624,17 +648,12 @@ function useItem(room, p, targetId) {
       target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: false });
     }
   } else {
-    if (id === 'carotte') p.score += 500;
+    if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
     if (id === 'bouclier') p.shield = true;
-    if (id === 'longue') {
-      const q = room.questions[room.index];
-      p.jk.fifty = shuffle([0, 1, 2, 3].filter((i) => i !== q.answer && i !== p.answer)).slice(0, 2);
-    }
     p.fx[id] = true;
     note(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);
   }
-  p.item = null;
-  p.itemUsed = id;
+  p.items.splice(k, 1);
   pushAll(room);
 }
 
@@ -652,6 +671,7 @@ function answer(room, player, choice) {
   const q = room.questions[room.index];
   const elapsed = Date.now() - room.startedAt;
   player.answer = choice;
+  player.at = elapsed;
   player.correct = choice === q.answer;
   player.base = player.correct ? 500 + Math.round(500 * Math.max(0, 1 - elapsed / SPEED_MS)) : 0;
   pushHost(room);
@@ -822,7 +842,7 @@ function onMessage(ws, m) {
   if (!current || m.token !== current.token) return;
   if (m.t === 'answer') answer(ws.room, ws.player, m.choice);
   if (m.t === 'joker') useJoker(ws.room, ws.player, m.kind);
-  if (m.t === 'item') useItem(ws.room, ws.player, m.target);
+  if (m.t === 'item') useItem(ws.room, ws.player, Number(m.k), m.target);
 }
 
 /* ---------- Serveur web ---------- */

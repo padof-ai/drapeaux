@@ -672,7 +672,7 @@ function slideList(list, rows) {
   }
 }
 
-const ITEM_ICONS = { carotte: '🥕', fer: '✨', bouclier: '🛡️', longue: '🔭', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️' };
+const ITEM_ICONS = { carotte: '🥕', bouclier: '🛡️', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;

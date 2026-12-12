@@ -205,44 +205,41 @@ L'accueil se fait en trois étapes :
 
 ## Le mode « Course de chevaux »
 
-À l'accueil, l'animateur choisit le **mode de jeu** : Classique (le meilleur score gagne) ou Course de chevaux. La course fonctionne avec tous les quiz.
+À l'accueil, l'animateur choisit « Le Grand Prix ». La course fonctionne avec tous les quiz.
 
 - Chaque joueur est un jockey. En attendant le départ, il personnalise sur son téléphone :
   - le **nom de son cheval** ;
   - son **visage** ;
   - sa **casaque** : unie, à rayures, à pois ou multicolore, en deux couleurs ;
   - la **robe** (la couleur) de son cheval.
-- Au paddock, tous les jockeys sont affichés **debout sur leur cheval**.
-- Pendant la course, on les voit à cheval, le visage tourné vers nous.
-- La course compte autant de haies que de questions.
-- **Bonne réponse : le cheval saute la haie.** Mauvaise réponse ou pas de réponse : il renverse la haie et reste derrière.
-- À chaque correction, la piste s'affiche sur le grand écran : une ligne par jockey, et la caméra suit chaque cheval, si bien que le parcours défile au fil des haies, même avec beaucoup de questions. En haut, une petite carte montre tout le parcours et la place de chacun.
-- Bonne réponse : le cheval prend son élan, replie ses jambes au-dessus de la barre et se reçoit. Mauvaise réponse : il bute dans la barre, s'effondre, et le jockey passe par-dessus.
-- Chaque joueur voit aussi son propre cheval sauter ou tomber sur son téléphone.
-- Les sons de la course : sonnerie de départ (trompette puis cloche), sabots au galop, chute, hennissement et foule des tribunes.
-- Le classement se fait au nombre de haies franchies ; à égalité, le plus rapide (le plus de points) passe devant.
-- Ambiance « champ de courses » : tons verts, hippodrome, tribunes et sons propres à la course (fanfare de départ, cloche, sabots, foule).
-- **Pas de jokers** en mode course : ils sont remplacés par les bonus.
+- Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
+- Le **nombre de haies** se règle à l'accueil. La course ne s'arrête que lorsqu'un cheval a franchi **toutes les haies** : le jeu pose des questions en plus s'il le faut (jusqu'à 4 fois le nombre de haies, ou tant qu'il reste des questions).
+- **Bonne réponse : le cheval saute une haie.** Mauvaise réponse ou pas de réponse : il renverse la haie, reste derrière, et son jockey prend sa mine triste.
+- **Le plus rapide** à répondre juste saute **une haie de plus**.
+- Le classement se fait au nombre de haies franchies. Les points ne servent plus en course.
+- **Photo finish** : si plusieurs chevaux franchissent la ligne sur la même question, le plus rapide à avoir répondu juste à cette dernière question gagne.
+- Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
 
 ### Les bonus de course
 
-Au fil de la course, des chevaux reçoivent un bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir un, et des bonus plus forts.** Un joueur garde un seul bonus à la fois et choisit quand l'utiliser, avant de répondre.
+Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.**
 
-| Bonus | Effet | Pour qui |
-|---|---|---|
-| 🥕 Carotte | +500 points | Tête et milieu |
-| 🛡️ Bouclier | Protège d'une attaque à la question suivante | Tête et milieu |
-| ✨ Fer d'or | Points doublés sur la question | Tous |
-| 🔭 Longue-vue | Retire deux mauvaises réponses | Tous, surtout milieu et fin |
-| 🍀 Trèfle | Le cheval saute même si la réponse est fausse | Milieu et fin |
-| ⚡ Sprint | Bonne réponse : 2 haies d'un coup | Fin de peloton |
-| 🧱 Haie géante | Attaque : la haie d'un cheval visé est doublée, il ne peut pas la sauter même s'il répond bien | Milieu et fin |
-| 🌧️ Boue | Attaque : le cheval visé gagne 0 point sur la question | Milieu et fin |
+- Les bonus ne jouent que sur l'**avancée** des chevaux.
+- Un joueur peut en garder jusqu'à **4**, et il les voit tous sur son téléphone, au-dessus des réponses.
+- Il les utilise pendant la question, d'un seul geste. Pour une attaque, il touche ensuite le cheval visé.
+- Des bonus différents **se cumulent** sur la même question.
 
-- Les attaques ne visent que des chevaux **devant ou à égalité**. Les premiers ne reçoivent jamais de bonus qui handicape les derniers.
-- Le bouclier bloque une attaque.
-- Aucun bonus n'est distribué juste avant la dernière haie.
-- **Explosif** : deux fois plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
+| Bonus | Effet |
+|---|---|
+| 🥕 Carotte | Le cheval avance d'une haie en plus, juste ou non |
+| ⚡ Coup de cravache | Si la réponse est juste, une haie de plus |
+| 🍀 Trèfle | Même avec une mauvaise réponse, le cheval saute la haie |
+| 🛡️ Bouclier | Arrête la prochaine attaque |
+| 🧱 Haie géante | Attaque : le cheval visé ne peut pas sauter sa haie, même s'il a juste |
+| 🌧️ Terrain boueux | Attaque : le cheval visé ne peut sauter qu'une haie au plus |
+
+- Les attaques ne visent que des chevaux **devant ou à égalité**. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
+- **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
 - **Sans bonus** : une course pure, où seules les bonnes réponses comptent.
 - Le niveau des bonus se choisit à l'étape des réglages, ou dans les Paramètres.
 
@@ -264,7 +261,7 @@ Au fil de la course, des chevaux reçoivent un bonus sur leur téléphone, un pe
 | Réglage | Par défaut |
 |---|---|
 | Mode de jeu (à l'accueil) : Classique ou Course de chevaux | Classique |
-| Nombre de questions (ou de haies) | 20 |
+| Nombre de questions (ou de haies : la course continue jusqu'à ce qu'un cheval les ait toutes franchies) | 20 |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
 | Jokers 50:50 et vote du public (mode classique) | Oui |
 | Bonus de course (mode course) : classiques, explosifs ou sans bonus | Classiques |
