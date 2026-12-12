@@ -85,7 +85,8 @@
       <p class="vote-title">Vote du public <span id="vote-msg"></span></p>
       <div id="vote-bars" class="vote-bars"></div>
     </div>
-    <div id="bonus" class="bonus-card" data-view="countdown question answered locked" hidden></div>
+    <button id="bonus-teaser" class="bonus-teaser" type="button" data-view="question answered" hidden></button>
+    <div id="bonus" class="bonus-card bonus-window" data-view="answered" role="dialog" aria-labelledby="bonus-title" hidden></div>
     <div id="slates" class="answers" data-view="countdown question answered locked"></div>
     <div id="jokers" class="jokers" data-view="countdown question" hidden>
       <button id="joker-fifty" class="joker" type="button" aria-label="Joker 50:50 : retire deux mauvaises réponses">50:50</button>

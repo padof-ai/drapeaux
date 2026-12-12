@@ -803,3 +803,19 @@ body.choosing #stars, body.choosing .beam { display: none; }
 .cat-count { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ice-dim); }
 .course .cat-count { color: #cfe6d6; }
 .q-count { font-weight: 600; opacity: .7; font-size: .8em; }
+
+/* Fenêtre des bonus, juste après la réponse */
+.bonus-teaser { margin: .2rem 0 0; text-align: center; font-weight: 700; color: var(--gold); font-size: .9rem; }
+body.bonus-step .play > :not(#bonus):not(#hit) { display: none !important; }
+.bonus-window { display: flex; flex-direction: column; gap: .6rem; margin-top: .4rem; padding: 1rem; border-radius: 1.2rem; background: rgba(8, 38, 21, .92); border: 2px solid var(--gold); box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .5); animation: pop .25s ease-out; }
+.bonus-window[hidden] { display: none; }
+.bonus-ok { margin: 0; font-weight: 800; color: #9be7b0; }
+.bonus-title { margin: 0; font: italic 700 1.5rem "Playfair Display", Georgia, serif; color: #f3dc8f; }
+.bonus-window .bonus-grid { grid-template-columns: minmax(0, 1fr); }
+.bonus-window .bonus-btn { padding: .65rem .8rem; }
+.bonus-window .bonus-btn small { -webkit-line-clamp: 3; font-size: .78rem; }
+.bonus-done { width: 100%; margin-top: .3rem; }
+@keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.bonus-teaser { display: block; margin: .3rem auto 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--gold); }
+.bonus-teaser:not(:disabled) { padding: .5rem 1rem; border: 2px solid var(--gold); border-radius: 999px; }
+.bonus-teaser:disabled { cursor: default; opacity: 1; }

@@ -227,28 +227,41 @@ function renderBonus(s) {
   $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
   const items = me.items || [];
   const active = me.active || [];
-  if (!race || (!items.length && !active.length && !me.reversed && !(me.sent || []).length)) {
+  const sent = me.sent || [];
+  const token = s.q ? s.q.token : '';
+  // Avant de répondre : seulement un rappel. Les bonus se choisissent après la réponse, dans leur propre fenêtre.
+  const teaser = $('#bonus-teaser');
+  const waiting = me.answer === null;
+  teaser.hidden = !race || !items.length || s.phase !== 'question' || s.paused || (!waiting && !bonusClosed.has(token));
+  teaser.disabled = waiting;
+  if (!teaser.hidden) teaser.textContent = waiting ? `🎁 ${items.length} bonus à utiliser juste après ta réponse` : '🎁 Rouvrir mes bonus';
+  teaser.onclick = () => { bonusClosed.delete(token); render(state, true); };
+  const open = race && s.phase === 'question' && !s.paused && me.answer !== null && !bonusClosed.has(token)
+    && (items.length || active.length || sent.length || me.reversed);
+  document.body.classList.toggle('bonus-step', !!open);
+  if (!open) {
     box.hidden = true;
     aiming = -1;
     return;
   }
   box.hidden = false;
-  const usable = s.phase === 'question' && !s.paused;
-  if (!usable) aiming = -1;
-  const parts = [el('p', 'bonus-title', items.length ? `Mes bonus (${items.length})` : 'Mes bonus')];
+  const parts = [el('p', 'bonus-ok', 'Réponse enregistrée ✓'), el('h2', 'bonus-title', items.length ? 'Tu veux utiliser un bonus ?' : 'Tes bonus')];
+  parts[1].id = 'bonus-title';
+  if (me.reversed) parts.push(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
   if (items.length) {
+    parts.push(el('p', 'hint', 'Tu peux en utiliser plusieurs différents : ils se cumulent.'));
     const grid = el('div', 'bonus-grid');
     for (const it of items) {
       const b = el('button', `bonus-btn ${it.kind} ${aiming === it.k ? 'aim' : ''}`);
       b.type = 'button';
       const blocked = it.id === 'chrono' && me.lastStretch;
-      b.disabled = !usable || blocked;
+      b.disabled = blocked;
       b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', blocked ? 'Pas utilisable dans la dernière ligne droite.' : it.text));
       b.onclick = () => {
         if (it.kind === 'attack') {
           aiming = aiming === it.k ? -1 : it.k;
           render(state, true);
-        } else send({ t: 'item', k: it.k, token: s.q.token });
+        } else send({ t: 'item', k: it.k, token });
       };
       grid.append(b);
     }
@@ -261,18 +274,21 @@ function renderBonus(s) {
         const b = el('button', 'target');
         b.type = 'button';
         b.append(face(t, true), el('span', '', t.name), el('small', '', `${t.pos} ${t.pos > 1 ? 'haies' : 'haie'}`));
-        b.onclick = () => { const k = aiming; aiming = -1; send({ t: 'item', k, target: t.id, token: s.q.token }); };
+        b.onclick = () => { const k = aiming; aiming = -1; send({ t: 'item', k, target: t.id, token }); };
         list.append(b);
       }
       parts.push(list);
     }
-    if (!usable) parts.push(el('small', 'hint', 'Utilisables pendant une question, en même temps si tu veux.'));
   }
-  for (const x of me.sent || []) parts.push(el('p', 'bonus-used', `${x.icon} ${x.name} lancé sur ${x.to} ✓`));
-  if (active.length) parts.push(el('p', 'bonus-used', `Activés pour cette question : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')}`));
-  if (me.reversed) parts.unshift(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
+  for (const x of sent) parts.push(el('p', 'bonus-used', `${x.icon} ${x.name} lancé sur ${x.to} ✓`));
+  if (active.length) parts.push(el('p', 'bonus-used', `Activés : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')} ✓`));
+  const done = el('button', 'btn gold bonus-done', items.length && !active.length && !sent.length ? 'Pas de bonus cette fois' : 'C’est bon !');
+  done.type = 'button';
+  done.onclick = () => { bonusClosed.add(token); aiming = -1; render(state, true); };
+  parts.push(done);
   box.replaceChildren(...parts);
 }
+const bonusClosed = new Set(); // questions pour lesquelles le joueur a fermé la fenêtre des bonus
 const bonusOnFor = (s) => isRace(s) && s.settings.bonus !== 'aucun';
 
 function render(s, local) {
