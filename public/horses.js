@@ -31,6 +31,31 @@ const SKINS = ['#f1c7a3', '#e0ac85', '#c68c62', '#8d5a3b', '#f6d5b8'];
 const HAIRS = ['#2b1a0e', '#5a3a1e', '#c2462b', '#e0b44c', '#111111', '#8a8a8a'];
 const GENERIC_FIT = [50, 6, 42, 45];
 
+/* Noms de chevaux proposés sur le téléphone (on peut aussi écrire le sien) */
+const HORSE_NAMES = [
+  'Éclair', 'Tornade', 'Caramel', 'Neige', 'Pépite', 'Tonnerre', 'Comète', 'Réglisse', 'Sirocco', 'Mistral',
+  'Galopin', 'Cannelle', 'Orage', 'Bijou', 'Zéphyr', 'Fripon', 'Tempête', 'Pégase', 'Bucéphale', 'Sabot d’or',
+  'Flèche d’argent', 'Roi du turf', 'Crinière folle', 'Cacahuète', 'Biscotte', 'Nuage', 'Pistache', 'Gribouille',
+  'Hercule', 'Brindille', 'Petit Tonnerre', 'Fusée', 'Trottinette', 'Chocolat', 'Plume', 'Turbo',
+];
+
+/* Visages dessinés, au choix sur le téléphone en plus des caricatures ajoutées par l'animateur */
+const DRAWN_FACES = [
+  { id: 'd:rouquin', name: 'Le rouquin', skin: '#f6d5b8', hair: '#c2462b', style: 'court', freckles: true },
+  { id: 'd:lunettes', name: 'L’intello', skin: '#f1c7a3', hair: '#2b1a0e', style: 'frange', glasses: true },
+  { id: 'd:barbu', name: 'Le barbu', skin: '#e0ac85', hair: '#3b2412', style: 'court', beard: true },
+  { id: 'd:blonde', name: 'La blonde', skin: '#f6d5b8', hair: '#e0b44c', style: 'long' },
+  { id: 'd:boucles', name: 'Les boucles', skin: '#8d5a3b', hair: '#111111', style: 'boucles' },
+  { id: 'd:mamie', name: 'Mamie', skin: '#f1c7a3', hair: '#c9c9c9', style: 'chignon', glasses: true },
+  { id: 'd:papy', name: 'Papy', skin: '#e0ac85', hair: '#d6d6d6', style: 'chauve', moustache: true },
+  { id: 'd:brune', name: 'La brune', skin: '#c68c62', hair: '#2b1a0e', style: 'long', freckles: true },
+  { id: 'd:punk', name: 'Le punk', skin: '#f1c7a3', hair: '#8e44ad', style: 'crete' },
+  { id: 'd:moustache', name: 'Le moustachu', skin: '#c68c62', hair: '#1a1a1a', style: 'court', moustache: true },
+  { id: 'd:queue', name: 'La sportive', skin: '#8d5a3b', hair: '#3b2412', style: 'chignon' },
+  { id: 'd:chauve', name: 'Crâne lisse', skin: '#f1c7a3', hair: '#5a3a1e', style: 'chauve', glasses: true, beard: true },
+];
+const DRAWN_BY_ID = new Map(DRAWN_FACES.map((f) => [f.id, f]));
+
 let svgUid = 0;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hashOf = (t) => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -60,18 +85,39 @@ function capSvg(fit, fill, c2) {
     + `<ellipse cx="${cx}" cy="${by}" rx="${hw * 1.03}" ry="6" fill="${c2}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="${cx}" cy="${ty + 3}" r="4.5" fill="${c2}"/>`;
 }
 
-// Visage dessiné, pour un joueur qui n'a pas (encore) de caricature
-function genericFace(seed, sad) {
-  const n = hashOf(seed);
-  const skin = SKINS[n % SKINS.length];
-  const hair = HAIRS[(n >> 3) % HAIRS.length];
+// Visage dessiné : un des visages proposés (spec), ou un visage tiré du prénom pour un joueur sans visage
+function drawnFace(spec, sad) {
+  const { skin, hair, style = 'court' } = spec;
+  const back = {
+    long: `<path d="M6 60 Q2 6 50 4 Q98 6 94 60 L98 122 Q76 132 72 112 L28 112 Q24 132 2 122Z" fill="${hair}"/>`,
+    chignon: `<circle cx="50" cy="2" r="16" fill="${hair}"/>`,
+  }[style] || '';
+  const top = {
+    court: `<path d="M8 66 Q4 8 50 6 Q96 8 92 66 Q86 32 50 30 Q16 32 8 66Z" fill="${hair}"/>`,
+    frange: `<path d="M8 70 Q2 6 50 6 Q98 6 92 70 Q90 46 80 44 Q60 52 40 44 Q22 40 14 50 Q10 58 8 70Z" fill="${hair}"/>`,
+    long: `<path d="M10 70 Q6 10 50 8 Q94 10 90 70 Q82 34 54 30 Q40 44 18 46 Q12 56 10 70Z" fill="${hair}"/>`,
+    boucles: [[18, 30], [34, 16], [50, 12], [66, 16], [82, 30], [12, 48], [88, 48]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" fill="${hair}"/>`).join(''),
+    chignon: `<path d="M8 64 Q6 10 50 8 Q94 10 92 64 Q84 30 50 28 Q16 30 8 64Z" fill="${hair}"/>`,
+    chauve: `<path d="M6 72 Q4 50 14 42 L16 64Z M94 72 Q96 50 86 42 L84 64Z" fill="${hair}"/>`,
+    crete: `<path d="M38 30 L42 -8 L50 24 L56 -12 L62 26 L70 -4 L68 32Z" fill="${hair}"/><path d="M12 60 Q14 40 30 34 L70 34 Q86 40 88 60 Q80 42 50 40 Q20 42 12 60Z" fill="${hair}" opacity=".5"/>`,
+  }[style] || '';
   const mouth = sad ? '<path d="M34 110 Q50 98 66 110" stroke="#7a2b2b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70 80 q-3 8 0 12 q3 -4 0 -12" fill="#8fd3ff"/>'
     : '<path d="M32 102 Q50 118 68 102" stroke="#7a2b2b" stroke-width="4" fill="#fff" stroke-linecap="round"/>';
   const brows = sad ? 'M24 58 Q34 62 44 56 M56 56 Q66 62 76 58' : 'M24 60 Q34 54 44 60 M56 60 Q66 54 76 60';
-  return `<circle cx="9" cy="72" r="10" fill="${skin}"/><circle cx="91" cy="72" r="10" fill="${skin}"/><ellipse cx="50" cy="70" rx="41" ry="55" fill="${skin}"/>`
-    + `<path d="M8 66 Q4 8 50 6 Q96 8 92 66 Q86 32 50 30 Q16 32 8 66Z" fill="${hair}"/><path d="${brows}" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+  const extra = [
+    spec.beard ? `<path d="M14 84 Q16 126 50 128 Q84 126 86 84 Q80 104 68 104 Q50 96 32 104 Q20 104 14 84Z" fill="${hair}"/>` : '',
+    spec.moustache ? `<path d="M30 96 Q40 88 50 94 Q60 88 70 96 Q60 100 50 97 Q40 100 30 96Z" fill="${hair}"/>` : '',
+    spec.freckles ? [[24, 86], [30, 90], [20, 92], [76, 86], [70, 90], [80, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#b5653a" opacity=".7"/>`).join('') : '',
+    spec.glasses ? '<g fill="none" stroke="#2b1a0e" stroke-width="3"><circle cx="34" cy="72" r="11"/><circle cx="66" cy="72" r="11"/><path d="M45 72 L55 72 M23 70 L10 66 M77 70 L90 66"/></g>' : '',
+  ].join('');
+  return `${back}<circle cx="9" cy="72" r="10" fill="${skin}"/><circle cx="91" cy="72" r="10" fill="${skin}"/><ellipse cx="50" cy="70" rx="41" ry="55" fill="${skin}"/>${top}`
+    + `<path d="${brows}" stroke="${style === 'chauve' ? '#5a3a1e' : hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`
     + '<ellipse cx="34" cy="72" rx="7" ry="6" fill="#fff"/><ellipse cx="66" cy="72" rx="7" ry="6" fill="#fff"/><circle cx="35" cy="73" r="3.6" fill="#2b1a0e"/><circle cx="65" cy="73" r="3.6" fill="#2b1a0e"/>'
-    + `<path d="M50 76 Q44 92 52 94" stroke="rgba(0,0,0,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>${mouth}`;
+    + `<path d="M50 76 Q44 92 52 94" stroke="rgba(0,0,0,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>${spec.beard ? '' : mouth}${extra}${spec.beard ? mouth : ''}`;
+}
+function genericFace(seed, sad) {
+  const n = hashOf(seed);
+  return drawnFace({ skin: SKINS[n % SKINS.length], hair: HAIRS[(n >> 3) % HAIRS.length], style: 'court' }, sad);
 }
 
 /* Le visage, dans un repère de 100 × 128 (le menton en bas). f = { url, sad, fit, fitT } ou null.
@@ -80,7 +126,7 @@ function faceInner(look, f, { cap = true, mood = 'joie', seed = '', capFill = '#
   const one = (sad) => {
     const url = f && (sad && f.sad ? f.sad : f.url);
     const fit = f ? (sad && f.sad ? f.fitT || f.fit : f.fit) : GENERIC_FIT;
-    const pic = url ? `<image href="${esc(url)}" x="-14" y="0" width="128" height="128" preserveAspectRatio="xMidYMax meet"/>` : genericFace(seed, sad);
+    const pic = f && f.drawn ? drawnFace(f.drawn, sad) : url ? `<image href="${esc(url)}" x="-14" y="0" width="128" height="128" preserveAspectRatio="xMidYMax meet"/>` : genericFace(seed, sad);
     return pic + (cap ? capSvg(fit, capFill, c2) : '');
   };
   if (mood === 'deux') return `<g class="fj">${one(false)}</g><g class="ft">${one(true)}</g>`;
@@ -170,4 +216,4 @@ function shade(hex, k) {
   return `#${[n >> 16, (n >> 8) & 255, n & 255].map(f).map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
-if (typeof module !== 'undefined') module.exports = { HORSES, SILKS, COATS, MOTIFS };
+if (typeof module !== 'undefined') module.exports = { HORSES, SILKS, COATS, MOTIFS, DRAWN_FACES, HORSE_NAMES };

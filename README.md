@@ -196,7 +196,8 @@ L'accueil se fait en trois étapes :
   - **deux fichiers** : `Coline.png` pour le sourire et `Coline triste.png` pour le visage triste.
 - Le nom de la personne est celui du fichier.
 - Les visages restent enregistrés dans le navigateur de ce PC et sont renvoyés tout seuls au serveur à chaque nouvelle partie. Tu n'as donc pas besoin de les remettre, même si Render a redémarré. Ils ne sont pas stockés sur GitHub.
-- Chaque joueur choisit son visage sur son téléphone. Un visage déjà pris par un joueur n'est plus proposé aux autres.
+- Chaque joueur choisit son visage sur son téléphone : une de ces caricatures, ou un des 12 visages dessinés proposés par le jeu (aussi en mode Millions). Un visage déjà pris par un joueur n'est plus proposé aux autres.
+- Les listes de noms de chevaux et de visages dessinés sont dans `public/horses.js` (`HORSE_NAMES` et `DRAWN_FACES`) : tu peux en ajouter.
 - Le visage apparaît dans le classement, sur les réponses en direct, sur la piste et au podium.
 
 ### La photo du podium
@@ -208,8 +209,8 @@ L'accueil se fait en trois étapes :
 À l'accueil, l'animateur choisit « Le Grand Prix ». La course fonctionne avec tous les quiz.
 
 - Chaque joueur est un jockey. En attendant le départ, il personnalise sur son téléphone :
-  - le **nom de son cheval** ;
-  - son **visage** ;
+  - le **nom de son cheval** : il l'écrit, ou le choisit parmi 36 noms proposés (Éclair, Pégase, Cacahuète…) ;
+  - son **visage** : une caricature ajoutée par l'animateur, ou un des 12 visages dessinés proposés (le rouquin, l'intello, Mamie, le punk…) ;
   - sa **casaque** : unie, à rayures, à pois ou multicolore, en deux couleurs ;
   - la **robe** (la couleur) de son cheval.
 - Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
@@ -237,7 +238,10 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 | 🛡️ Bouclier | Arrête la prochaine attaque |
 | 🧱 Haie géante | Attaque : le cheval visé ne peut pas sauter sa haie, même s'il a juste |
 | 🌧️ Terrain boueux | Attaque : le cheval visé ne peut sauter qu'une haie au plus |
+| 🔄 Demi-tour | Attaque : le cheval visé se retourne et part à l'envers. Tant qu'il est à l'envers, chaque bonne réponse le fait **reculer** d'une haie |
+| 🧭 Boussole | Remet le cheval dans le bon sens. Seul un cheval à l'envers peut la recevoir : à chaque question, il a une chance sur deux de l'obtenir |
 
+- Le bouclier arrête aussi le demi-tour.
 - Les attaques ne visent que des chevaux **devant ou à égalité**. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
 - **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
 - **Sans bonus** : une course pure, où seules les bonnes réponses comptent.

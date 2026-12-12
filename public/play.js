@@ -74,9 +74,9 @@ function renderLook(s) {
   const me = s.me;
   const L = me.look;
   const faces = s.faces || [];
-  $('#look').hidden = !race && !faces.length;
+  $('#look').hidden = false;
   document.querySelectorAll('#look .only-race').forEach((n) => { n.hidden = !race; });
-  const key = JSON.stringify([race, L, faces.map((f) => [f.id, f.owner, f.v])]);
+  const key = JSON.stringify([race, L, faces.map((f) => [f.id, f.owner, f.v]), s.drawnTaken, s.horseNames]);
   if (key === lookKey) return;
   lookKey = key;
   const pic = standingJockey(me);
@@ -86,7 +86,8 @@ function renderLook(s) {
   $('#look-name').textContent = me.name;
   $('#look-horse').textContent = `sur ${L.horse}`;
   if (document.activeElement !== $('#horse-name')) $('#horse-name').value = L.horse;
-  $('#face-lbl').hidden = !faces.length;
+  $('#face-lbl').textContent = faces.length ? 'Mon visage' : 'Mon visage dessiné';
+  $('#drawn-pick').previousElementSibling.hidden = !faces.length;
   $('#face-pick').hidden = !faces.length;
   $('#face-pick').replaceChildren(...faces.map((f) => {
     const info = FACES.get(f.id);
@@ -101,6 +102,30 @@ function renderLook(s) {
     img.alt = '';
     b.append(img, el('small', '', other ? 'pris' : f.name));
     b.onclick = () => sendLook({ face: mine ? null : f.id });
+    return b;
+  }));
+  // Visages dessinés : un déjà pris par un autre joueur n'est plus proposé
+  const takenDrawn = s.drawnTaken || {};
+  $('#drawn-pick').replaceChildren(...DRAWN_FACES.map((d) => {
+    const mine = L.face === d.id;
+    const other = takenDrawn[d.id] && takenDrawn[d.id] !== me.id;
+    const b = el('button', `fp drawn ${mine ? 'on' : ''}`);
+    b.type = 'button';
+    b.disabled = !!other;
+    b.setAttribute('aria-pressed', mine);
+    const pic = el('span', 'fp-pic');
+    pic.innerHTML = faceSvg(L, { drawn: d, fit: GENERIC_FIT }, { cap: false });
+    b.append(pic, el('small', '', other ? 'pris' : d.name));
+    b.onclick = () => sendLook({ face: mine ? null : d.id });
+    return b;
+  }));
+  // Noms de chevaux proposés (ceux déjà pris par les autres sont grisés)
+  const usedNames = new Set((s.horseNames || []).filter((n) => n !== L.horse));
+  $('#name-pick').replaceChildren(...HORSE_NAMES.map((n) => {
+    const b = el('button', `chip-b ${n === L.horse ? 'on' : ''}`, n);
+    b.type = 'button';
+    b.disabled = usedNames.has(n);
+    b.onclick = () => { $('#horse-name').value = n; sendLook({ horse: n }); };
     return b;
   }));
   $('#motif-pick').replaceChildren(...MOTIFS.map((m) => {
@@ -202,7 +227,7 @@ function renderBonus(s) {
   $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
   const items = me.items || [];
   const active = me.active || [];
-  if (!race || (!items.length && !active.length && !me.shield)) {
+  if (!race || (!items.length && !active.length && !me.shield && !me.reversed)) {
     box.hidden = true;
     aiming = -1;
     return;
@@ -243,6 +268,7 @@ function renderBonus(s) {
     if (!usable) parts.push(el('small', 'hint', 'Utilisables pendant une question, en même temps si tu veux.'));
   }
   if (active.length) parts.push(el('p', 'bonus-used', `Activés pour cette question : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')}`));
+  if (me.reversed) parts.unshift(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
   if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier te protège de la prochaine attaque.'));
   box.replaceChildren(...parts);
 }
@@ -321,7 +347,7 @@ function render(s, local) {
     // Course : ce qui est arrivé au cheval
     if (isRace(s)) {
       const haies = `${me.adv} ${me.adv > 1 ? 'haies' : 'haie'}`;
-      const raceTitle = me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
+      const raceTitle = me.jump === 'recul' ? '🔄 Juste… mais ton cheval recule !' : me.jump === 'demi' ? '🔄 Ton cheval est à l’envers' : me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
         : me.adv && me.correct ? `Juste ! +${haies}`
           : me.adv ? `Raté… mais tu avances de ${haies} !`
             : null;
@@ -340,7 +366,7 @@ function render(s, local) {
     if (race) {
       const box = $('#my-race .lanes');
       const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, jump: me.jump, adv: me.adv, me: true }], s.total, {
+      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, jump: me.jump, adv: me.adv, reversed: me.reversed || me.jump === 'recul' || me.jump === 'demi', me: true }], s.total, {
         animate: box.dataset.key !== key, key, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
       });
     }

@@ -488,7 +488,11 @@ function setFaces(s) {
     sad: f.sad ? `/visage/${s.code}/${f.id}/triste?v=${f.v}` : null,
   }]));
 }
-const faceOf = (look) => (look && look.face && FACES.get(look.face)) || null;
+const faceOf = (look) => {
+  if (!look || !look.face) return null;
+  if (DRAWN_BY_ID.has(look.face)) return { drawn: DRAWN_BY_ID.get(look.face), fit: GENERIC_FIT };
+  return FACES.get(look.face) || null;
+};
 
 // Vignette du joueur : son visage (avec la toque en course), sinon sa mascotte
 function face(p, race, mood = 'joie') {
@@ -543,6 +547,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
     tag.append(el('b', '', l.name), el('span', '', ` ${l.look ? l.look.horse : ''} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
+    if (l.reversed) runner.classList.add('reverse');
     lane.append(world, dust, runner, tag);
 
     const fall = l.jump === 'faute' || l.jump === 'geante';
@@ -563,6 +568,14 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
 
     const delay = (n * 173) % 520;
     const later = (ms, fn) => setTimeout(fn, delay + ms);
+    // Cheval à l'envers : il recule d'une haie au trot, ou reste sur place
+    if (l.jump === 'recul') {
+      runner.classList.add('run');
+      lane.animate([{ '--p': l.pos + 1 }, { '--p': l.pos }], { duration: 1600, delay, easing: 'ease-in-out', fill: 'backwards' });
+      later(1600, () => runner.classList.remove('run'));
+      return lane;
+    }
+    if (l.jump === 'demi') return lane;
     runner.classList.add('run');
     if (l.jump === 'saut') {
       // Élan, appel, les jambes se replient au-dessus de la barre, réception (deux fois avec le coup de cravache)
@@ -672,7 +685,7 @@ function slideList(list, rows) {
   }
 }
 
-const ITEM_ICONS = { carotte: '🥕', bouclier: '🛡️', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️' };
+const ITEM_ICONS = { carotte: '🥕', bouclier: '🛡️', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;

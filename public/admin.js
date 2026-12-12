@@ -318,7 +318,7 @@ function rankLine(p, mark) {
   const fell = isRace(state) && state.phase === 'reveal' && (p.jump === 'faute' || p.jump === 'geante');
   li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
   // Course : le bonus en poche et le bouclier, visibles de tous comme dans un jeu de course
-  if (isRace(state) && ((p.items && p.items.length) || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
+  if (isRace(state) && ((p.items && p.items.length) || p.shield || p.reversed)) li.append(el('span', 'items', `${p.reversed ? '🔄' : ''}${p.shield ? '🛡️' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
   li.append(mark);
   return li;
 }
@@ -334,7 +334,7 @@ function renderGame(s) {
   if (showRace) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, jump: p.jump, adv: p.adv }));
+    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, reversed: p.reversed || p.jump === 'recul' || p.jump === 'demi' }));
     $('.race-events').replaceChildren(...(s.events || []).slice(-4).map((t) => el('li', '', t)));
     renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
   }
