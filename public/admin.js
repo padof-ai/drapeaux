@@ -541,9 +541,70 @@ function loadImage(file) {
     img.src = URL.createObjectURL(file);
   });
 }
+// Une image peut contenir deux visages côte à côte : à gauche celui qui sourit, à droite le triste.
+// On cherche une bande verticale vide au milieu de l'image pour les séparer.
+function splitColumn(px, w, h) {
+  if (w < h * 1.3) return -1;
+  const filled = new Array(w).fill(0);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 40) filled[x]++;
+  const empty = (x) => filled[x] <= h * 0.01;
+  let best = -1; let bestLen = 0;
+  for (let x = Math.floor(w * 0.3); x < w * 0.7; x++) {
+    if (!empty(x)) continue;
+    let e = x;
+    while (e + 1 < w * 0.7 && empty(e + 1)) e++;
+    if (e - x + 1 > bestLen) { bestLen = e - x + 1; best = Math.round((x + e) / 2); }
+    x = e;
+  }
+  if (best < 0) return -1;
+  const left = filled.slice(0, best).some((n) => n > h * 0.05);
+  const right = filled.slice(best).some((n) => n > h * 0.05);
+  return left && right ? best : -1;
+}
+
+// Recadre un morceau de l'image sur ce qui est visible et mesure la tête pour ajuster le casque
+function finishFace(src, px, W, x0, x1, H) {
+  let a = x1; let b = x0 - 1; let t = H; let u = -1;
+  for (let y = 0; y < H; y++) {
+    for (let x = x0; x < x1; x++) {
+      if (px[(y * W + x) * 4 + 3] > 40) {
+        if (x < a) a = x;
+        if (x > b) b = x;
+        if (y < t) t = y;
+        if (y > u) u = y;
+      }
+    }
+  }
+  if (b < a) throw new Error('image vide');
+  const cw = b - a + 1;
+  const ch = u - t + 1;
+  const out = document.createElement('canvas');
+  out.width = cw;
+  out.height = ch;
+  out.getContext('2d').drawImage(src, a, t, cw, ch, 0, 0, cw, ch);
+  // La tête est dessinée dans un repère de 128 × 128, le menton en bas
+  const s = Math.min(128 / cw, 128 / ch);
+  const ox = -14 + (128 - cw * s) / 2;
+  const oy = 128 - ch * s;
+  const row = Math.round(ch * 0.22);
+  let l = cw; let r = 0;
+  for (let x = 0; x < cw; x++) {
+    if (px[((row + t) * W + x + a) * 4 + 3] > 128) {
+      if (x < l) l = x;
+      r = x;
+    }
+  }
+  if (r <= l) { l = 0; r = cw - 1; }
+  const fit = [ox + ((l + r) / 2) * s, oy, oy + row * s + 4, ((r - l) / 2) * s + 4];
+  let url = out.toDataURL('image/webp', 0.9);
+  if (!url.startsWith('data:image/webp')) url = out.toDataURL('image/png');
+  return { url, fit };
+}
+
+// Charge une image, la réduit, retire un fond blanc uni ; rend un visage, ou deux (joie puis triste)
 async function prepareFace(file) {
   const img = await loadImage(file);
-  const k = Math.min(1, 520 / Math.max(img.naturalWidth, img.naturalHeight));
+  const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.max(1, Math.round(img.naturalWidth * k));
   const h = Math.max(1, Math.round(img.naturalHeight * k));
   const c = document.createElement('canvas');
@@ -576,42 +637,9 @@ async function prepareFace(file) {
     }
     g.putImageData(data, 0, 0);
   }
-  // Recadrage sur ce qui reste visible
-  let x0 = w; let y0 = h; let x1 = -1; let y1 = -1;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (px[at(x, y) + 3] > 40) {
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-    }
-  }
-  if (x1 < 0) throw new Error('image vide');
-  const cw = x1 - x0 + 1;
-  const ch = y1 - y0 + 1;
-  const out = document.createElement('canvas');
-  out.width = cw;
-  out.height = ch;
-  out.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
-  // Mesure de la tête pour ajuster le casque : la tête est dessinée dans un repère de 128 × 128 (menton en bas)
-  const s = Math.min(128 / cw, 128 / ch);
-  const ox = -14 + (128 - cw * s) / 2;
-  const oy = 128 - ch * s;
-  const row = Math.round(ch * 0.22);
-  let l = cw; let rr = 0;
-  for (let x = 0; x < cw; x++) {
-    if (px[at(x + x0, row + y0) + 3] > 128) {
-      if (x < l) l = x;
-      rr = x;
-    }
-  }
-  if (rr <= l) { l = 0; rr = cw - 1; }
-  const fit = [ox + ((l + rr) / 2) * s, oy, oy + row * s + 4, ((rr - l) / 2) * s + 4];
-  let url = out.toDataURL('image/webp', 0.9);
-  if (!url.startsWith('data:image/webp')) url = out.toDataURL('image/png');
-  return { url, fit };
+  const cut = splitColumn(px, w, h);
+  if (cut < 0) return [finishFace(c, px, w, 0, w, h)];
+  return [finishFace(c, px, w, 0, cut, h), finishFace(c, px, w, cut, w, h)];
 }
 
 // « Coline triste.png » va avec « Coline.png »
@@ -634,14 +662,15 @@ async function addFaceFiles(files) {
   for (const file of list) {
     try {
       const { name, sad } = faceName(file);
-      const { url, fit } = await prepareFace(file);
+      const parts = await prepareFace(file);
+      const { url, fit } = parts[0];
       let f = localFaces.find((x) => faceKey(x.name) === faceKey(name));
       if (!f) {
         f = { id: Math.random().toString(36).slice(2, 12) + Date.now().toString(36), name, added: Date.now() };
         localFaces.push(f);
       }
-      if (sad && f.joie) Object.assign(f, { triste: url, fitT: fit });
-      else if (sad) Object.assign(f, { joie: url, fit });
+      if (parts.length === 2) Object.assign(f, { joie: url, fit, triste: parts[1].url, fitT: parts[1].fit }); // les deux visages dans un seul fichier
+      else if (sad && f.joie) Object.assign(f, { triste: url, fitT: fit });
       else Object.assign(f, { joie: url, fit });
       await faceDB.put(f).catch(() => {});
       send(facePayload(f));

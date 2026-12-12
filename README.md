@@ -191,9 +191,10 @@ L'accueil se fait en trois étapes :
 - Utilise une caricature de la tête seule.
 - Le fond blanc est retiré tout seul et l'image est recadrée.
 - Le casque de jockey est ajusté à la taille et à la position de chaque tête.
-- Pour chaque personne, tu peux donner un visage qui sourit et un visage triste. Le triste s'affiche quand son cheval tombe. Nomme les fichiers ainsi :
-  - `Coline.png` pour le sourire ;
-  - `Coline triste.png` pour le visage triste.
+- Pour chaque personne, tu peux donner un visage qui sourit et un visage triste. Le triste s'affiche quand son cheval tombe. Deux façons de faire :
+  - **un seul fichier** `Coline.png` avec les deux visages côte à côte, le sourire à gauche et le triste à droite (le jeu les sépare tout seul) ;
+  - **deux fichiers** : `Coline.png` pour le sourire et `Coline triste.png` pour le visage triste.
+- Le nom de la personne est celui du fichier.
 - Les visages restent enregistrés dans le navigateur de ce PC et sont renvoyés tout seuls au serveur à chaque nouvelle partie. Tu n'as donc pas besoin de les remettre, même si Render a redémarré. Ils ne sont pas stockés sur GitHub.
 - Chaque joueur choisit son visage sur son téléphone. Un visage déjà pris par un joueur n'est plus proposé aux autres.
 - Le visage apparaît dans le classement, sur les réponses en direct, sur la piste et au podium.
