@@ -1,0 +1,558 @@
+{
+  "categorie": "Histoire",
+  "titre": "Inventions",
+  "description": "Qui a inventé quoi ?",
+  "ordre_affichage": 12,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Qui a inventé l’ampoule électrique à incandescence la plus connue ?",
+      "reponses": [
+        "Alexander Graham Bell",
+        "Louis Pasteur",
+        "Thomas Edison",
+        "Nikola Tesla"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est considéré comme l’inventeur du téléphone ?",
+      "reponses": [
+        "Alexander Graham Bell",
+        "Guglielmo Marconi",
+        "Samuel Morse",
+        "Thomas Edison"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quels frères ont inventé le cinématographe ?",
+      "reponses": [
+        "Les frères Lumière",
+        "Les frères Wright",
+        "Les frères Grimm",
+        "Les frères Montgolfier"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quels frères ont réalisé le premier vol en avion motorisé ?",
+      "reponses": [
+        "Les frères Montgolfier",
+        "Les frères Lumière",
+        "Les frères Wright",
+        "Les frères Renault"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quels frères ont fait voler la première montgolfière ?",
+      "reponses": [
+        "Les frères Pathé",
+        "Les frères Lumière",
+        "Les frères Montgolfier",
+        "Les frères Wright"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a inventé l’écriture pour les aveugles ?",
+      "reponses": [
+        "Louis Braille",
+        "Valentin Haüy",
+        "Charles Barbier",
+        "Louis Pasteur"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a mis au point le vaccin contre la rage ?",
+      "reponses": [
+        "Robert Koch",
+        "Edward Jenner",
+        "Alexander Fleming",
+        "Louis Pasteur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a découvert la pénicilline ?",
+      "reponses": [
+        "Alexander Fleming",
+        "Marie Curie",
+        "Louis Pasteur",
+        "Robert Koch"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a inventé l’imprimerie à caractères mobiles en Europe ?",
+      "reponses": [
+        "Érasme",
+        "Gutenberg",
+        "Léonard de Vinci",
+        "Galilée"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays a inventé le papier, il y a environ 2 000 ans ?",
+      "reponses": [
+        "La Grèce",
+        "L’Égypte",
+        "La Chine",
+        "L’Inde"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a inventé la machine à calculer appelée « pascaline » ?",
+      "reponses": [
+        "Blaise Pascal",
+        "Gottfried Leibniz",
+        "René Descartes",
+        "Isaac Newton"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a inventé la photographie, avec la première photo connue vers 1827 ?",
+      "reponses": [
+        "Louis Daguerre",
+        "Nicéphore Niépce",
+        "Les frères Lumière",
+        "Nadar"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel ingénieur a donné son nom à la tour construite pour l’Exposition universelle de 1889 ?",
+      "reponses": [
+        "Auguste Bartholdi",
+        "Le baron Haussmann",
+        "Gustave Eiffel",
+        "Le Corbusier"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle invention doit-on à Laszlo Biro ?",
+      "reponses": [
+        "Le stylo à bille",
+        "Le feutre",
+        "Le crayon à papier",
+        "La machine à écrire"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel savant a énoncé la théorie de la relativité ?",
+      "reponses": [
+        "Stephen Hawking",
+        "Niels Bohr",
+        "Albert Einstein",
+        "Isaac Newton"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle entreprise a lancé le premier iPhone en 2007 ?",
+      "reponses": [
+        "Apple",
+        "Microsoft",
+        "Nokia",
+        "Samsung"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a inventé le World Wide Web ?",
+      "reponses": [
+        "Tim Berners-Lee",
+        "Steve Jobs",
+        "Mark Zuckerberg",
+        "Bill Gates"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé le paratonnerre ?",
+      "reponses": [
+        "Thomas Edison",
+        "Nikola Tesla",
+        "Benjamin Franklin",
+        "Alessandro Volta"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé la pile électrique ?",
+      "reponses": [
+        "Benjamin Franklin",
+        "André-Marie Ampère",
+        "Michael Faraday",
+        "Alessandro Volta"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a perfectionné la machine à vapeur au XVIIIe siècle ?",
+      "reponses": [
+        "James Watt",
+        "Denis Papin",
+        "Robert Fulton",
+        "George Stephenson"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a construit la première locomotive à vapeur sur rails, en 1804 ?",
+      "reponses": [
+        "Nicolas Cugnot",
+        "James Watt",
+        "Richard Trevithick",
+        "George Stephenson"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a construit en 1769 le premier véhicule automobile, le fardier ?",
+      "reponses": [
+        "Karl Benz",
+        "Louis Renault",
+        "Henry Ford",
+        "Nicolas Cugnot"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "À qui doit-on la première automobile à moteur à essence brevetée, en 1886 ?",
+      "reponses": [
+        "Louis Renault",
+        "Henry Ford",
+        "Gottlieb Daimler",
+        "Karl Benz"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé le code télégraphique de points et de traits ?",
+      "reponses": [
+        "Samuel Morse",
+        "Guglielmo Marconi",
+        "Thomas Edison",
+        "Alexander Graham Bell"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui est un pionnier de la radio, prix Nobel en 1909 ?",
+      "reponses": [
+        "Nikola Tesla",
+        "Guglielmo Marconi",
+        "Thomas Edison",
+        "Heinrich Hertz"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé le phonographe, ancêtre du tourne-disque ?",
+      "reponses": [
+        "Alexander Graham Bell",
+        "Charles Cros",
+        "Emile Berliner",
+        "Thomas Edison"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a découvert la radioactivité naturelle, en 1896 ?",
+      "reponses": [
+        "Pierre Curie",
+        "Marie Curie",
+        "Henri Becquerel",
+        "Wilhelm Röntgen"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a découvert les rayons X ?",
+      "reponses": [
+        "Marie Curie",
+        "Wilhelm Röntgen",
+        "Ernest Rutherford",
+        "Henri Becquerel"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé la dynamite ?",
+      "reponses": [
+        "Alexander Fleming",
+        "Alfred Nobel",
+        "Louis Pasteur",
+        "Henri Becquerel"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé la lunette astronomique pour observer le ciel, au XVIIe siècle ?",
+      "reponses": [
+        "Nicolas Copernic",
+        "Isaac Newton",
+        "Johannes Kepler",
+        "Galilée"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel Français a inventé le scaphandre autonome avec Émile Gagnan ?",
+      "reponses": [
+        "Paul-Émile Victor",
+        "Jules Verne",
+        "Jacques-Yves Cousteau",
+        "Auguste Piccard"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a inventé le moteur diesel ?",
+      "reponses": [
+        "Karl Benz",
+        "Nikolaus Otto",
+        "Rudolf Diesel",
+        "Gottlieb Daimler"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays a inventé la boussole ?",
+      "reponses": [
+        "La Grèce",
+        "L’Italie",
+        "Le Portugal",
+        "La Chine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a énoncé la loi de la gravitation universelle ?",
+      "reponses": [
+        "Isaac Newton",
+        "Galilée",
+        "Johannes Kepler",
+        "Albert Einstein"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays le Minitel a-t-il été lancé, au début des années 1980 ?",
+      "reponses": [
+        "La Belgique",
+        "La France",
+        "Le Japon",
+        "Les États-Unis"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le métier à tisser programmable avec des cartes perforées ?",
+      "reponses": [
+        "Jacques de Vaucanson",
+        "Joseph-Marie Jacquard",
+        "James Watt",
+        "Charles Babbage"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le stéthoscope ?",
+      "reponses": [
+        "Claude Bernard",
+        "René Laennec",
+        "Louis Pasteur",
+        "Ambroise Paré"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le vaccin contre la variole, en 1796 ?",
+      "reponses": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Robert Koch",
+        "Edward Jenner"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé la pasteurisation ?",
+      "reponses": [
+        "Nicolas Appert",
+        "Claude Bernard",
+        "Antoine Lavoisier",
+        "Louis Pasteur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé la mise en conserve des aliments, au début du XIXe siècle ?",
+      "reponses": [
+        "Denis Papin",
+        "Louis Pasteur",
+        "Antoine Parmentier",
+        "Nicolas Appert"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé l’autocuiseur, ou « digesteur », au XVIIe siècle ?",
+      "reponses": [
+        "Nicolas Appert",
+        "Denis Papin",
+        "Blaise Pascal",
+        "James Watt"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a mis au point le daguerréotype ?",
+      "reponses": [
+        "Nadar",
+        "Hippolyte Bayard",
+        "Louis Daguerre",
+        "Nicéphore Niépce"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le pneu démontable pour vélo, en 1891 ?",
+      "reponses": [
+        "John Boyd Dunlop",
+        "Les frères Michelin",
+        "Les frères Peugeot",
+        "Charles Goodyear"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le premier pneumatique gonflable pour vélo, en 1888 ?",
+      "reponses": [
+        "Charles Goodyear",
+        "John Boyd Dunlop",
+        "Les frères Michelin",
+        "Robert William Thomson"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé le Rubik’s Cube ?",
+      "reponses": [
+        "Erik Rubin",
+        "Hans Rubik",
+        "Nikola Rubik",
+        "Ernő Rubik"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a énoncé la conservation de la masse : « Rien ne se perd, rien ne se crée, tout se transforme » ?",
+      "reponses": [
+        "Isaac Newton",
+        "Blaise Pascal",
+        "Louis Pasteur",
+        "Antoine Lavoisier"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé la machine analytique, ancêtre de l’ordinateur, au XIXe siècle ?",
+      "reponses": [
+        "Charles Babbage",
+        "Alan Turing",
+        "Blaise Pascal",
+        "John von Neumann"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel mathématicien britannique a cassé le code Enigma pendant la Seconde Guerre mondiale ?",
+      "reponses": [
+        "John von Neumann",
+        "Charles Babbage",
+        "Alan Turing",
+        "Isaac Newton"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel Français a inventé un système d’écriture en relief pour les aveugles avant Braille, l’« écriture nocturne » ?",
+      "reponses": [
+        "Denis Papin",
+        "Valentin Haüy",
+        "Charles Barbier",
+        "Louis Daguerre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a inventé l’hélicoptère moderne à un seul rotor principal, produit en série dès 1942 ?",
+      "reponses": [
+        "Paul Cornu",
+        "Louis Breguet",
+        "Igor Sikorsky",
+        "Juan de la Cierva"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

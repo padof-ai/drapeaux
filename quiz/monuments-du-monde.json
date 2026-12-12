@@ -1,0 +1,558 @@
+{
+  "categorie": "Géographie",
+  "titre": "Monuments du monde",
+  "description": "Dans quel pays, dans quelle ville ?",
+  "ordre_affichage": 5,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve la tour Eiffel ?",
+      "reponses": [
+        "Paris",
+        "Lyon",
+        "Bruxelles",
+        "Marseille"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve le Colisée ?",
+      "reponses": [
+        "Espagne",
+        "Turquie",
+        "Grèce",
+        "Italie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve la Grande Muraille ?",
+      "reponses": [
+        "Chine",
+        "Japon",
+        "Mongolie",
+        "Corée du Sud"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+      "reponses": [
+        "Soudan",
+        "Maroc",
+        "Égypte",
+        "Mexique"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve la statue de la Liberté ?",
+      "reponses": [
+        "New York",
+        "Washington",
+        "Chicago",
+        "Boston"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve le Taj Mahal ?",
+      "reponses": [
+        "Iran",
+        "Inde",
+        "Pakistan",
+        "Bangladesh"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve Big Ben ?",
+      "reponses": [
+        "Manchester",
+        "Londres",
+        "Dublin",
+        "Édimbourg"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve le Machu Picchu ?",
+      "reponses": [
+        "Mexique",
+        "Pérou",
+        "Bolivie",
+        "Chili"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve la Sagrada Família ?",
+      "reponses": [
+        "Barcelone",
+        "Madrid",
+        "Valence",
+        "Séville"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve l’opéra de Sydney ?",
+      "reponses": [
+        "Royaume-Uni",
+        "Nouvelle-Zélande",
+        "Australie",
+        "Canada"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve la statue du Christ Rédempteur ?",
+      "reponses": [
+        "Rio de Janeiro",
+        "São Paulo",
+        "Brasilia",
+        "Buenos Aires"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve l’Acropole ?",
+      "reponses": [
+        "Athènes",
+        "Istanbul",
+        "Rome",
+        "Sparte"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve la porte de Brandebourg ?",
+      "reponses": [
+        "Allemagne",
+        "Pologne",
+        "Suisse",
+        "Autriche"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve la Maison-Blanche ?",
+      "reponses": [
+        "Boston",
+        "Philadelphie",
+        "New York",
+        "Washington"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve Stonehenge ?",
+      "reponses": [
+        "France",
+        "Irlande",
+        "Norvège",
+        "Royaume-Uni"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve le Kremlin le plus célèbre ?",
+      "reponses": [
+        "Saint-Pétersbourg",
+        "Kiev",
+        "Moscou",
+        "Minsk"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve le pont du Golden Gate ?",
+      "reponses": [
+        "Seattle",
+        "San Francisco",
+        "San Diego",
+        "Los Angeles"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve le mont Fuji ?",
+      "reponses": [
+        "Japon",
+        "Chine",
+        "Indonésie",
+        "Corée du Sud"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve le Grand Canyon ?",
+      "reponses": [
+        "Canada",
+        "Mexique",
+        "États-Unis",
+        "Australie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville se trouve le Manneken-Pis ?",
+      "reponses": [
+        "Amsterdam",
+        "Anvers",
+        "Bruxelles",
+        "Liège"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouve la cité antique de Pétra ?",
+      "reponses": [
+        "Liban",
+        "Égypte",
+        "Syrie",
+        "Jordanie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouvent les temples d’Angkor ?",
+      "reponses": [
+        "Cambodge",
+        "Laos",
+        "Viêt Nam",
+        "Thaïlande"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle région d’Italie se trouve la tour penchée de Pise ?",
+      "reponses": [
+        "Sicile",
+        "Toscane",
+        "Lombardie",
+        "Vénétie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve l’Alhambra ?",
+      "reponses": [
+        "Séville",
+        "Grenade",
+        "Tolède",
+        "Cordoue"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouve la cité maya de Chichén Itzá ?",
+      "reponses": [
+        "Honduras",
+        "Mexique",
+        "Pérou",
+        "Guatemala"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la basilique Sainte-Sophie ?",
+      "reponses": [
+        "Istanbul",
+        "Moscou",
+        "Rome",
+        "Athènes"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la Burj Khalifa, plus haute tour du monde ?",
+      "reponses": [
+        "Dubaï",
+        "Riyad",
+        "Doha",
+        "Abou Dabi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la Cité interdite ?",
+      "reponses": [
+        "Séoul",
+        "Pékin",
+        "Shanghai",
+        "Tokyo"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve l’Atomium ?",
+      "reponses": [
+        "Bruxelles",
+        "Luxembourg",
+        "Amsterdam",
+        "Anvers"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la statue de la Petite Sirène ?",
+      "reponses": [
+        "Stockholm",
+        "Helsinki",
+        "Oslo",
+        "Copenhague"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "À quel pays appartient l’île de Pâques, célèbre pour ses statues moaï ?",
+      "reponses": [
+        "Pérou",
+        "Argentine",
+        "Chili",
+        "Nouvelle-Zélande"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle région d’Allemagne se trouve le château de Neuschwanstein ?",
+      "reponses": [
+        "Bavière",
+        "Hesse",
+        "Rhénanie",
+        "Saxe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel département français se trouve le pont du Gard ?",
+      "reponses": [
+        "Gard",
+        "Vaucluse",
+        "Bouches-du-Rhône",
+        "Hérault"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve la tour CN ?",
+      "reponses": [
+        "Vancouver",
+        "Toronto",
+        "Montréal",
+        "Ottawa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouvent les temples d’Abou Simbel ?",
+      "reponses": [
+        "Jordanie",
+        "Égypte",
+        "Éthiopie",
+        "Soudan"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve le musée du Prado ?",
+      "reponses": [
+        "Madrid",
+        "Barcelone",
+        "Séville",
+        "Lisbonne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve le Rijksmuseum ?",
+      "reponses": [
+        "Bruxelles",
+        "La Haye",
+        "Rotterdam",
+        "Amsterdam"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouve la tour de Belém ?",
+      "reponses": [
+        "Brésil",
+        "Espagne",
+        "Portugal",
+        "Italie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se trouve le rocher d’Uluru ?",
+      "reponses": [
+        "Afrique du Sud",
+        "Nouvelle-Zélande",
+        "Namibie",
+        "Australie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Le Mont-Saint-Michel se trouve à la limite de la Normandie et de quelle région ?",
+      "reponses": [
+        "Centre-Val de Loire",
+        "Pays de la Loire",
+        "Bretagne",
+        "Hauts-de-France"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays se trouve le site antique de Persépolis ?",
+      "reponses": [
+        "Syrie",
+        "Iran",
+        "Irak",
+        "Turquie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays se trouve le temple de Borobudur ?",
+      "reponses": [
+        "Inde",
+        "Indonésie",
+        "Thaïlande",
+        "Cambodge"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville se trouve la tour Space Needle ?",
+      "reponses": [
+        "Chicago",
+        "Denver",
+        "Seattle",
+        "Portland"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays se trouve la cité antique d’Éphèse ?",
+      "reponses": [
+        "Italie",
+        "Liban",
+        "Grèce",
+        "Turquie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville se trouve le palais du Potala ?",
+      "reponses": [
+        "Katmandou",
+        "Pékin",
+        "Lhassa",
+        "Thimphou"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays se trouve la grande mosquée de Djenné, en terre crue ?",
+      "reponses": [
+        "Burkina Faso",
+        "Mali",
+        "Sénégal",
+        "Niger"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel architecte a conçu la pyramide du Louvre ?",
+      "reponses": [
+        "Ieoh Ming Pei",
+        "Le Corbusier",
+        "Jean Nouvel",
+        "Renzo Piano"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville se trouvent les tours Petronas ?",
+      "reponses": [
+        "Bangkok",
+        "Kuala Lumpur",
+        "Singapour",
+        "Jakarta"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays se trouve la cité maya de Tikal ?",
+      "reponses": [
+        "Mexique",
+        "Honduras",
+        "Belize",
+        "Guatemala"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Les chutes Victoria se trouvent à la frontière de la Zambie et de quel pays ?",
+      "reponses": [
+        "Botswana",
+        "Zimbabwe",
+        "Mozambique",
+        "Namibie"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

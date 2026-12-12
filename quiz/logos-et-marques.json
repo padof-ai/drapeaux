@@ -1,0 +1,558 @@
+{
+  "categorie": "Vie quotidienne",
+  "titre": "Logos et marques",
+  "description": "Logos, slogans et pays d’origine",
+  "ordre_affichage": 53,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle marque a pour logo une pomme croquée ?",
+      "reponses": [
+        "Microsoft",
+        "Samsung",
+        "Apple",
+        "Google"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de sport a pour logo une virgule ?",
+      "reponses": [
+        "Nike",
+        "Puma",
+        "Adidas",
+        "Reebok"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de vêtements a pour logo un crocodile ?",
+      "reponses": [
+        "Ralph Lauren",
+        "Lacoste",
+        "Fila",
+        "Le Coq sportif"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile a pour logo un lion ?",
+      "reponses": [
+        "Renault",
+        "Peugeot",
+        "Opel",
+        "Citroën"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile a pour logo un losange ?",
+      "reponses": [
+        "Dacia",
+        "Peugeot",
+        "Renault",
+        "Citroën"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile a pour logo deux chevrons ?",
+      "reponses": [
+        "Alpine",
+        "Peugeot",
+        "Citroën",
+        "Renault"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile a pour logo quatre anneaux ?",
+      "reponses": [
+        "Audi",
+        "Mercedes-Benz",
+        "BMW",
+        "Volkswagen"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile italienne a pour logo un cheval cabré sur fond jaune ?",
+      "reponses": [
+        "Maserati",
+        "Ferrari",
+        "Alfa Romeo",
+        "Lamborghini"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque automobile italienne a pour logo un taureau ?",
+      "reponses": [
+        "Ferrari",
+        "Lamborghini",
+        "Maserati",
+        "Fiat"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de sport a pour logo trois bandes ?",
+      "reponses": [
+        "Adidas",
+        "Puma",
+        "Nike",
+        "Kappa"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le bonhomme blanc fait de pneus de Michelin ?",
+      "reponses": [
+        "Monsieur Pneu",
+        "Michelino",
+        "Bibendum",
+        "Pneumax"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de vêtements de sport a pour logo un coq ?",
+      "reponses": [
+        "Lacoste",
+        "Le Coq sportif",
+        "Umbro",
+        "Kappa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque de chocolat a pour symbole une vache violette ?",
+      "reponses": [
+        "Suchard",
+        "Lindt",
+        "Côte d’Or",
+        "Milka"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays vient la marque IKEA ?",
+      "reponses": [
+        "La Finlande",
+        "La Norvège",
+        "La Suède",
+        "Le Danemark"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays viennent les briques LEGO ?",
+      "reponses": [
+        "L’Allemagne",
+        "Le Danemark",
+        "La Suède",
+        "Les Pays-Bas"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle marque a pour slogan « Just Do It » ?",
+      "reponses": [
+        "Puma",
+        "Nike",
+        "Adidas",
+        "Reebok"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal figure sur le logo du WWF ?",
+      "reponses": [
+        "Le tigre",
+        "L’ours polaire",
+        "Le koala",
+        "Le panda"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile allemande a pour logo une étoile à trois branches ?",
+      "reponses": [
+        "BMW",
+        "Opel",
+        "Mercedes-Benz",
+        "Audi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile allemande a pour logo un éclair ?",
+      "reponses": [
+        "Opel",
+        "Audi",
+        "Volkswagen",
+        "Porsche"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile italienne a pour logo un trident ?",
+      "reponses": [
+        "Alfa Romeo",
+        "Lancia",
+        "Maserati",
+        "Ferrari"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile a pour logo un serpent et une croix rouge ?",
+      "reponses": [
+        "Fiat",
+        "Abarth",
+        "Lancia",
+        "Alfa Romeo"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile a pour logo un scorpion ?",
+      "reponses": [
+        "Seat",
+        "Lotus",
+        "Alfa Romeo",
+        "Abarth"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque japonaise a pour logo trois diamants rouges ?",
+      "reponses": [
+        "Mitsubishi",
+        "Mazda",
+        "Subaru",
+        "Toyota"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque automobile japonaise a des étoiles sur son logo, celles des Pléiades ?",
+      "reponses": [
+        "Mitsubishi",
+        "Nissan",
+        "Suzuki",
+        "Subaru"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chaîne de cafés a pour logo une sirène ?",
+      "reponses": [
+        "Starbucks",
+        "Costa Coffee",
+        "Columbus Café",
+        "Dunkin’"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de boissons a pour logo deux taureaux face à face ?",
+      "reponses": [
+        "Monster",
+        "Red Bull",
+        "Burn",
+        "Oasis"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal est la mascotte du système Android ?",
+      "reponses": [
+        "Un renard",
+        "Un oiseau bleu",
+        "Un manchot",
+        "Un robot vert"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal est la mascotte du système Linux ?",
+      "reponses": [
+        "Un robot vert",
+        "Un dauphin",
+        "Un manchot",
+        "Un renard"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque a pour slogan « Parce que vous le valez bien » ?",
+      "reponses": [
+        "Nivea",
+        "L’Oréal",
+        "Dove",
+        "Garnier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque a pour slogan « C’est beau la vie, pour les grands et les petits » ?",
+      "reponses": [
+        "Kinder",
+        "Lutti",
+        "Nutella",
+        "Haribo"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque a pour slogan « Il n’y a que Maille qui m’aille » ?",
+      "reponses": [
+        "Amora",
+        "Maille",
+        "Bénédicta",
+        "Lesieur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient la marque Samsung ?",
+      "reponses": [
+        "La Chine",
+        "La Corée du Sud",
+        "Taïwan",
+        "Le Japon"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient la marque Nokia ?",
+      "reponses": [
+        "Le Danemark",
+        "La Norvège",
+        "La Suède",
+        "La Finlande"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient la marque Haribo ?",
+      "reponses": [
+        "L’Allemagne",
+        "L’Autriche",
+        "La Belgique",
+        "Les Pays-Bas"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient la marque de montres Rolex ?",
+      "reponses": [
+        "L’Allemagne",
+        "La France",
+        "La Suisse",
+        "Le Japon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque automobile américaine a pour logo un « nœud papillon » doré ?",
+      "reponses": [
+        "Cadillac",
+        "Ford",
+        "Chevrolet",
+        "Dodge"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque automobile a pour logo un cercle avec une flèche, symbole du fer ?",
+      "reponses": [
+        "Skoda",
+        "Saab",
+        "Volvo",
+        "Seat"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque automobile allemande a pour logo un cheval cabré sur un blason ?",
+      "reponses": [
+        "Audi",
+        "Porsche",
+        "Mercedes-Benz",
+        "BMW"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque a pour logo un renard enroulé autour de la Terre ?",
+      "reponses": [
+        "Chrome",
+        "Opera",
+        "Firefox",
+        "Safari"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle entreprise française a pour logo un oiseau stylisé, bleu et jaune ?",
+      "reponses": [
+        "La SNCF",
+        "Air France",
+        "Orange",
+        "La Poste"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque a pour slogan « Avec Carrefour, je positive » ?",
+      "reponses": [
+        "Intermarché",
+        "Leclerc",
+        "Auchan",
+        "Carrefour"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque a pour slogan « Think Different » ?",
+      "reponses": [
+        "IBM",
+        "Microsoft",
+        "Apple",
+        "Sony"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a fondé Microsoft avec Paul Allen en 1975 ?",
+      "reponses": [
+        "Steve Wozniak",
+        "Larry Page",
+        "Bill Gates",
+        "Steve Jobs"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a fondé Amazon en 1994 ?",
+      "reponses": [
+        "Larry Ellison",
+        "Bill Gates",
+        "Elon Musk",
+        "Jeff Bezos"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient la marque Zara ?",
+      "reponses": [
+        "L’Italie",
+        "La France",
+        "L’Espagne",
+        "Le Portugal"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient la marque Nutella ?",
+      "reponses": [
+        "La Belgique",
+        "La France",
+        "L’Italie",
+        "La Suisse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque de stylos à bille française est connue pour son « Cristal » ?",
+      "reponses": [
+        "Waterman",
+        "Parker",
+        "Reynolds",
+        "Bic"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque de fromage a pour logo une vache rouge qui rit ?",
+      "reponses": [
+        "Kiri",
+        "Président",
+        "Babybel",
+        "La Vache qui rit"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient la marque de chocolat Lindt ?",
+      "reponses": [
+        "L’Allemagne",
+        "L’Autriche",
+        "La Suisse",
+        "La Belgique"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle marque de lunettes de soleil américaine porte le nom d’un rayon de lumière ?",
+      "reponses": [
+        "Persol",
+        "Ray-Ban",
+        "Oakley",
+        "Vuarnet"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

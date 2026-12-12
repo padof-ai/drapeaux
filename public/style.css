@@ -256,7 +256,13 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 .panel-title { font-size: 1.6rem; text-align: center; margin-bottom: .3rem; }
 .themes { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .7rem; }
 .category legend { font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-.theme-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.theme-list { display: flex; flex-direction: column; gap: .3rem; }
+/* Les quiz, rangés en colonnes par catégorie, en étiquettes compactes (la description apparaît au survol) */
+.themes { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1rem; }
+.category legend { font-size: .95rem !important; margin-bottom: .2rem; }
+.theme-list .hex { --p: .7rem; padding: .22rem 1.1rem !important; text-align: left; }
+.theme-list .hex > span { display: none; }
+.theme-list b { font-size: 1rem !important; color: #fff; }
 .theme-list .hex { padding: .35rem 1.6rem; font-size: .95rem; }
 .theme-list b { font-size: 1.3rem; }
 .summary { margin-top: 1rem; color: var(--ice-dim); }
@@ -456,6 +462,124 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 .stall:disabled { opacity: .4; }
 .wait .panel:has(.stable:not([hidden])) { padding-top: 1.2rem; }
 
+
+/* ================= Vote du thème ================= */
+.vote-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 1rem 3rem 3rem; text-align: center; }
+.admin[data-screen="vote"], .admin[data-screen="voted"] { height: 100dvh; }
+.vote-step { font-family: var(--display); font-weight: 700; color: var(--gold); font-size: 1.4rem; letter-spacing: .06em; text-transform: uppercase; }
+.vote-screen h1 { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+.vote-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; width: min(100%, 80rem); }
+.vote-card { position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 1rem; align-items: center; padding: 1.2rem 1.4rem 1.6rem; text-align: left; background: var(--panel); border: 2px solid var(--edge); overflow: hidden; transition: transform .3s, opacity .3s; }
+.vote-card .L { grid-row: 1 / 3; font-family: var(--display); font-weight: 800; font-size: 2.6rem; color: var(--gold); }
+.vote-card .vname { font-family: var(--display); font-weight: 800; font-size: 1.8rem; color: #fff; line-height: 1.05; }
+.vote-card .vcat { grid-column: 2; color: var(--ice-dim); }
+.vote-card .vnum { grid-row: 1 / 3; grid-column: 3; font-family: var(--display); font-weight: 800; font-size: 2.6rem; color: #fff; }
+.vote-card .vbar { position: absolute; left: 0; bottom: 0; height: .5rem; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width .4s; }
+.vote-card.won { transform: scale(1.06); border-color: var(--gold); box-shadow: 0 0 2.5rem rgba(242, 193, 78, .45); }
+.vote-card.lost { opacity: .35; }
+.vote-foot { display: flex; align-items: center; gap: 1.4rem; width: min(100%, 60rem); color: #fff; font-size: 1.2rem; }
+.vote-time { flex: 1; height: .8rem; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.vote-time i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.quiz-chip { display: inline-block; margin: 0 auto .3rem; padding: .1rem .9rem; border-radius: 999px; background: var(--gold); color: #1a1240; font-family: var(--display); font-weight: 800; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+.play .quiz-chip { align-self: center; margin: 0; }
+.vote-phone { display: flex; flex-direction: column; gap: .9rem; padding-top: 1rem; text-align: center; }
+.vote-phone h1 { font-size: 1.9rem; }
+.pvote-buttons { display: flex; flex-direction: column; gap: .7rem; }
+.pvote { min-height: 4rem; font-size: 1.3rem; }
+
+/* ================= Bonus de la course ================= */
+.race-events { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 0; }
+.race-events:empty { display: none; }
+.race-events li { padding: .2rem .8rem; border-radius: 999px; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); color: #fff; font-size: 1rem; }
+.rk .items { font-size: .95em; margin-right: .3rem; }
+.hurdle.giant { height: 124cqh; }
+.hurdle.giant .num { color: #ff8a8f; }
+.runner.boost { filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 4px 3px rgba(0, 0, 0, .4)); }
+.bonus-card { display: flex; flex-direction: column; gap: .6rem; padding: .8rem 1rem; background: var(--panel); border: 2px solid var(--gold); border-radius: 14px; box-shadow: 0 0 1.2rem rgba(242, 193, 78, .25); }
+.bonus-head { display: flex; align-items: center; gap: .8rem; text-align: left; }
+.bonus-icon { font-size: 2.4rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.bonus-txt { display: flex; flex-direction: column; }
+.bonus-txt b { font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: #fff; }
+.bonus-txt small { color: var(--ice-dim); line-height: 1.3; }
+.bonus-card .btn { font-size: 1.2rem; }
+.bonus-used { color: var(--gold); font-weight: 600; text-align: center; }
+.targets { display: flex; flex-direction: column; gap: .4rem; }
+.target { display: flex; align-items: center; gap: .6rem; padding: .3rem .6rem; border-radius: 10px; border: 2px solid var(--line); background: rgba(0, 0, 0, .3); color: #fff; font-weight: 600; text-align: left; }
+.target span { flex: 1; }
+.target small { color: var(--gold); }
+.target .av { font-size: .9rem; }
+.hit { padding: .6rem 1rem; border-radius: 12px; background: var(--red); color: #fff; font-weight: 700; text-align: center; }
+.hit.blocked { background: #1d7a45; }
+.new-item { padding: .7rem 1rem; border-radius: 12px; border: 2px dashed var(--gold); color: #fff; text-align: center; font-weight: 600; }
+
+/* ================= Ambiance « course hippique » (mode course) ================= */
+body.course {
+  --night: #0c2416; --violet: #0f3d24; --violet-2: #155a33; --violet-3: #1d7a45;
+  --ice: #eef3e6; --ice-dim: #c2d3b6; --edge: #f4efe0; --gold: #e6c35a; --gold-2: #a8832b;
+  --panel: rgba(8, 38, 21, .9); --line: rgba(244, 239, 224, .35);
+  --capsule: linear-gradient(180deg, #1d7444, #0c3b21);
+  --display: "Playfair Display", "Barlow Condensed", Georgia, serif;
+  background:
+    /* tribunes au loin, lisse blanche, pelouse tondue en bandes */
+    linear-gradient(180deg, transparent 0 26%, #1f3b2b 26% 27%, #e9e4d6 27% 27.6%, #2d5a3c 27.6% 30%, #f4efe0 30% 30.8%, transparent 30.8%),
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, .05) 0 6%, transparent 6% 12%),
+    linear-gradient(180deg, #7fb6d9 0%, #c9e3ef 24%, #3d8f57 30%, #2c7444 55%, #1b5532 100%) fixed;
+}
+.course #stars, .course .beam { display: none; }
+/* Sur le téléphone, pas de ciel : une pelouse sombre, pour bien lire */
+body.player.course { background: repeating-linear-gradient(100deg, rgba(255, 255, 255, .045) 0 7%, transparent 7% 14%), linear-gradient(180deg, #1d6a3c, #0c3420) fixed; }
+.course .brand { color: var(--gold); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.course .topbar { background: linear-gradient(180deg, rgba(8, 38, 21, .92), rgba(8, 38, 21, .75)); border-bottom: 3px solid var(--edge); }
+.course .lesson { color: #fff; }
+.course h1, .course h2, .course .title-bar, .course .vname { font-family: var(--display); }
+.course .podium-wrap h1, .course .vote-screen h1 { text-shadow: 0 2px 0 #0c3420, 0 4px 14px rgba(0, 0, 0, .7); }
+/* plus de bouts pointus : des panneaux arrondis, comme les tableaux d'affichage des hippodromes */
+.course .hex, .course .ans, .course .btn, .course .result { clip-path: inset(0 round 1rem); }
+.course .hex::before, .course .ans::before, .course .result::before { clip-path: inset(0 round .85rem); }
+.course .btn::before { clip-path: inset(0 round .9rem); }
+.course .btn.gold { background: #fff3c4; color: #1d2a12; }
+.course .btn.gold::before { background: linear-gradient(180deg, #f3d77a, var(--gold-2)); }
+.course .ans .L { color: var(--gold); font-family: var(--display); }
+.course .ans.sel { --fill: linear-gradient(180deg, #f3d77a, #c99a2e); color: #1d2a12; }
+.course .ans.sel .L { color: #1d2a12; }
+.course .ans.good { --fill: linear-gradient(180deg, #ffffff, #dfe9d6); color: #0c3b21; }
+.course .ans.good .L { color: #0c3b21; }
+.course .title-bar { --rim: var(--edge); --fill: linear-gradient(180deg, #1d7444, #0c3b21); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); font-style: italic; }
+.course .qrcard { box-shadow: 0 6px 24px rgba(0, 0, 0, .4); border: 4px solid var(--edge); }
+.course .qrtxt, .course .big-code { color: #0c3b21; }
+.course .panel, .course .ovp { border-color: var(--edge); }
+.course .ovp { background: linear-gradient(180deg, #155a33, #0a2c18); }
+.course .rk { background: rgba(0, 0, 0, .3); }
+.course .rk.me, .course .chip { background: linear-gradient(180deg, #f3d77a, var(--gold-2)); color: #1d2a12; }
+.course .tiles i::before { background: linear-gradient(180deg, #1f7a47, #0c3b21); box-shadow: inset 0 1px 0 rgba(244, 239, 224, .5); }
+.course .flag { border-color: var(--edge); box-shadow: 0 6px 24px rgba(0, 0, 0, .4); }
+.course .subject-card { --fill: radial-gradient(ellipse at 50% 30%, #1f7a47, #0a2c18 75%); --rim: var(--edge); }
+.course .options input:checked + .hex { --fill: linear-gradient(180deg, #f3d77a, var(--gold-2)); --rim: #fff3c4; color: #1d2a12; }
+.course .options input:checked + .hex b { color: #1d2a12; }
+.course .wire::before { background: linear-gradient(90deg, transparent, var(--edge) 15%, var(--edge) 85%, transparent); }
+.course .pod .st { background: linear-gradient(180deg, #1f7a47, #0c3b21); border-color: var(--edge); color: var(--gold); }
+.course .vote-card { border-color: var(--edge); }
+.course .lanes { border-color: var(--edge); }
+.course .race-map { background: var(--panel); border-color: var(--edge); }
+.course .result::before { background: linear-gradient(180deg, #1d7444, #0c3b21); }
+.course .result.good::before { background: linear-gradient(180deg, #ffffff, #dfe9d6); }
+.course .result.good { color: #0c3b21; }
+.course .result.bad::before { background: linear-gradient(180deg, #e24b4b, #a51c1c); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Accueil compact : tout tient sur un écran de PC, bouton « Lancer » compris */
+.admin .title-bar { font-size: 2rem; padding: .15em 1.8em; }
+.admin .lobby-main { gap: .5rem; }
+.admin .lobby { padding-top: .2rem; }
+.admin #setup .panel-title { font-size: 1.3rem; margin: 0; }
+.admin .center-note { margin-bottom: .2rem; font-size: .9rem; }
+.admin .levels .hex { padding: .25rem 1rem !important; font-size: .8rem; }
+.admin .levels b { display: inline !important; font-size: 1.1rem !important; margin-right: .4rem; }
+.admin .levels .hex::after { display: inline !important; margin-left: .4rem; }
+.admin .mode-list .hex { padding: .2rem 1.2rem; }
+.admin #setup .summary { margin-top: .3rem; font-size: .9rem; }
+.admin #setup .start-row { margin-top: .4rem; }
+.admin #setup .btn.big { font-size: 1.4rem; padding: .35em 1.8em; }

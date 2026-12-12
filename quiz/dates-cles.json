@@ -1,0 +1,558 @@
+{
+  "categorie": "Histoire",
+  "titre": "Dates clés",
+  "description": "En quelle année… ?",
+  "ordre_affichage": 11,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "En quelle année a eu lieu la prise de la Bastille ?",
+      "reponses": [
+        "1815",
+        "1776",
+        "1789",
+        "1793"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année Christophe Colomb atteint-il l’Amérique ?",
+      "reponses": [
+        "1453",
+        "1515",
+        "1498",
+        "1492"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a commencé la Première Guerre mondiale ?",
+      "reponses": [
+        "1918",
+        "1916",
+        "1914",
+        "1912"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année s’est terminée la Seconde Guerre mondiale ?",
+      "reponses": [
+        "1946",
+        "1944",
+        "1939",
+        "1945"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année l’homme a-t-il marché sur la Lune pour la première fois ?",
+      "reponses": [
+        "1972",
+        "1961",
+        "1965",
+        "1969"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année est tombé le mur de Berlin ?",
+      "reponses": [
+        "1991",
+        "1990",
+        "1987",
+        "1989"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a eu lieu la bataille de Marignan ?",
+      "reponses": [
+        "1415",
+        "1610",
+        "1492",
+        "1515"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a été signé l’armistice de la Première Guerre mondiale ?",
+      "reponses": [
+        "1914",
+        "1918",
+        "1917",
+        "1919"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année l’euro est-il devenu la monnaie en pièces et billets en France ?",
+      "reponses": [
+        "2002",
+        "1999",
+        "2000",
+        "2005"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a eu lieu le débarquement en Normandie ?",
+      "reponses": [
+        "1944",
+        "1943",
+        "1945",
+        "1942"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a eu lieu la bataille de Waterloo ?",
+      "reponses": [
+        "1805",
+        "1815",
+        "1830",
+        "1812"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année Charlemagne a-t-il été couronné empereur ?",
+      "reponses": [
+        "1066",
+        "732",
+        "800",
+        "987"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année ont eu lieu les attentats du 11 septembre aux États-Unis ?",
+      "reponses": [
+        "1999",
+        "2003",
+        "2000",
+        "2001"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année la France a-t-elle gagné sa première Coupe du monde de football ?",
+      "reponses": [
+        "1994",
+        "2002",
+        "1998",
+        "2006"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année la tour Eiffel a-t-elle été inaugurée ?",
+      "reponses": [
+        "1867",
+        "1900",
+        "1889",
+        "1878"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année Louis XVI a-t-il été guillotiné ?",
+      "reponses": [
+        "1793",
+        "1792",
+        "1799",
+        "1789"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "En quelle année a été proclamée la Déclaration d’indépendance des États-Unis ?",
+      "reponses": [
+        "1776",
+        "1789",
+        "1783",
+        "1765"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a eu lieu la bataille d’Hastings ?",
+      "reponses": [
+        "1099",
+        "1066",
+        "1215",
+        "987"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Hugues Capet devient-il roi des Francs ?",
+      "reponses": [
+        "800",
+        "1066",
+        "987",
+        "1214"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Jeanne d’Arc délivre-t-elle Orléans ?",
+      "reponses": [
+        "1415",
+        "1492",
+        "1453",
+        "1429"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Napoléon Bonaparte est-il sacré empereur ?",
+      "reponses": [
+        "1815",
+        "1810",
+        "1804",
+        "1799"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année l’esclavage est-il définitivement aboli dans les colonies françaises ?",
+      "reponses": [
+        "1870",
+        "1830",
+        "1848",
+        "1794"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année les femmes votent-elles pour la première fois en France ?",
+      "reponses": [
+        "1936",
+        "1945",
+        "1919",
+        "1958"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a été votée la loi de séparation des Églises et de l’État en France ?",
+      "reponses": [
+        "1881",
+        "1789",
+        "1905",
+        "1914"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année la Ve République a-t-elle été fondée ?",
+      "reponses": [
+        "1958",
+        "1968",
+        "1962",
+        "1946"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année ont eu lieu les événements de Mai 68 ?",
+      "reponses": [
+        "1969",
+        "1970",
+        "1968",
+        "1967"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Constantinople est-elle prise par les Ottomans ?",
+      "reponses": [
+        "1517",
+        "1204",
+        "1453",
+        "1492"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année l’URSS a-t-elle été dissoute ?",
+      "reponses": [
+        "1993",
+        "1985",
+        "1991",
+        "1989"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Youri Gagarine devient-il le premier homme dans l’espace ?",
+      "reponses": [
+        "1965",
+        "1961",
+        "1969",
+        "1957"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a été signé le traité de Versailles, après la Première Guerre mondiale ?",
+      "reponses": [
+        "1914",
+        "1919",
+        "1920",
+        "1918"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année Nelson Mandela est-il libéré de prison ?",
+      "reponses": [
+        "1990",
+        "1985",
+        "1989",
+        "1994"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a eu lieu la catastrophe de Tchernobyl ?",
+      "reponses": [
+        "1991",
+        "1986",
+        "1984",
+        "1979"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année la peine de mort a-t-elle été abolie en France ?",
+      "reponses": [
+        "1990",
+        "1975",
+        "1981",
+        "1968"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a été signé l’édit de Nantes ?",
+      "reponses": [
+        "1572",
+        "1685",
+        "1610",
+        "1598"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a eu lieu le massacre de la Saint-Barthélemy ?",
+      "reponses": [
+        "1572",
+        "1515",
+        "1610",
+        "1598"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année la Grande Charte (Magna Carta) est-elle signée en Angleterre ?",
+      "reponses": [
+        "1066",
+        "1215",
+        "1415",
+        "1302"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a eu lieu la bataille de Poitiers où Charles Martel arrête les Omeyyades ?",
+      "reponses": [
+        "711",
+        "732",
+        "800",
+        "843"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Clovis est-il baptisé, selon la date la plus souvent retenue ?",
+      "reponses": [
+        "481",
+        "496",
+        "511",
+        "732"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a été signé le traité de Verdun, qui partage l’empire de Charlemagne ?",
+      "reponses": [
+        "843",
+        "814",
+        "800",
+        "987"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a eu lieu la bataille d’Azincourt ?",
+      "reponses": [
+        "1453",
+        "1415",
+        "1429",
+        "1346"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année l’édit de Nantes est-il révoqué ?",
+      "reponses": [
+        "1661",
+        "1598",
+        "1715",
+        "1685"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a eu lieu la bataille d’Austerlitz ?",
+      "reponses": [
+        "1805",
+        "1812",
+        "1809",
+        "1806"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année la Commune de Paris a-t-elle eu lieu ?",
+      "reponses": [
+        "1870",
+        "1830",
+        "1848",
+        "1871"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a été créée la Communauté économique européenne (traité de Rome) ?",
+      "reponses": [
+        "1951",
+        "1992",
+        "1957",
+        "1962"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année l’Algérie devient-elle indépendante ?",
+      "reponses": [
+        "1958",
+        "1954",
+        "1962",
+        "1960"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a été adoptée la Déclaration universelle des droits de l’homme ?",
+      "reponses": [
+        "1948",
+        "1945",
+        "1789",
+        "1958"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année le Titanic a-t-il fait naufrage ?",
+      "reponses": [
+        "1915",
+        "1912",
+        "1920",
+        "1905"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a eu lieu le krach boursier de Wall Street ?",
+      "reponses": [
+        "1933",
+        "1939",
+        "1929",
+        "1919"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année la Révolution russe d’Octobre a-t-elle eu lieu ?",
+      "reponses": [
+        "1914",
+        "1921",
+        "1905",
+        "1917"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année a été inauguré le tunnel sous la Manche ?",
+      "reponses": [
+        "2000",
+        "1989",
+        "1998",
+        "1994"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

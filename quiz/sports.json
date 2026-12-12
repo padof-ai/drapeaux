@@ -1,0 +1,558 @@
+{
+  "categorie": "Vie quotidienne",
+  "titre": "Sports",
+  "description": "Règles, champions et grandes compétitions",
+  "ordre_affichage": 52,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Combien y a-t-il de joueurs par équipe sur un terrain de football ?",
+      "reponses": [
+        "10",
+        "9",
+        "11",
+        "12"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien y a-t-il de joueurs par équipe sur le terrain au rugby à XV ?",
+      "reponses": [
+        "13",
+        "16",
+        "15",
+        "11"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien y a-t-il de joueurs par équipe sur un terrain de basket ?",
+      "reponses": [
+        "7",
+        "4",
+        "5",
+        "6"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien y a-t-il de joueurs par équipe sur un terrain de handball ?",
+      "reponses": [
+        "6",
+        "8",
+        "7",
+        "5"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel maillot porte le leader du Tour de France ?",
+      "reponses": [
+        "Le maillot vert",
+        "Le maillot jaune",
+        "Le maillot à pois",
+        "Le maillot blanc"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quelle surface se joue le tournoi de Roland-Garros ?",
+      "reponses": [
+        "Le dur",
+        "Le gazon",
+        "La moquette",
+        "La terre battue"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Tous les combien d’années ont lieu les Jeux olympiques d’été ?",
+      "reponses": [
+        "3 ans",
+        "4 ans",
+        "5 ans",
+        "2 ans"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien d’anneaux compte le drapeau olympique ?",
+      "reponses": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle distance mesure un marathon ?",
+      "reponses": [
+        "40 km",
+        "42,195 km",
+        "50 km",
+        "21,1 km"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays vient le judo ?",
+      "reponses": [
+        "Le Japon",
+        "La Chine",
+        "La Corée du Sud",
+        "La Thaïlande"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Sur quelle surface se joue le tournoi de Wimbledon ?",
+      "reponses": [
+        "La terre battue",
+        "La moquette",
+        "Le gazon",
+        "Le dur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle ville a organisé les Jeux olympiques d’été de 2024 ?",
+      "reponses": [
+        "Londres",
+        "Los Angeles",
+        "Paris",
+        "Tokyo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel sport pratique Teddy Riner ?",
+      "reponses": [
+        "Le judo",
+        "La lutte",
+        "Le karaté",
+        "La boxe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel sport utilise-t-on un volant ?",
+      "reponses": [
+        "Le padel",
+        "Le squash",
+        "Le tennis de table",
+        "Le badminton"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel sport frappe-t-on un palet avec une crosse sur la glace ?",
+      "reponses": [
+        "Le bandy",
+        "Le hockey sur glace",
+        "Le patinage de vitesse",
+        "Le curling"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la petite boule qu’on vise à la pétanque ?",
+      "reponses": [
+        "Le cochonnet",
+        "Le palet",
+        "La bille",
+        "Le bouchon"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle équipe a gagné la Coupe du monde de football 2018 ?",
+      "reponses": [
+        "La Belgique",
+        "La Croatie",
+        "La France",
+        "L’Allemagne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de points vaut un essai au rugby à XV ?",
+      "reponses": [
+        "3",
+        "7",
+        "4",
+        "5"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de points vaut un panier marqué derrière la ligne des 3 points ?",
+      "reponses": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que récompense le maillot à pois du Tour de France ?",
+      "reponses": [
+        "Le plus combatif",
+        "Le meilleur jeune",
+        "Le meilleur sprinteur",
+        "Le meilleur grimpeur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de tournois du Grand Chelem y a-t-il chaque année au tennis ?",
+      "reponses": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de trous compte en général un parcours de golf ?",
+      "reponses": [
+        "18",
+        "24",
+        "9",
+        "12"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel magazine décerne le Ballon d’or ?",
+      "reponses": [
+        "France Football",
+        "Onze Mondial",
+        "So Foot",
+        "L’Équipe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se trouve le Stade de France ?",
+      "reponses": [
+        "Nanterre",
+        "Saint-Denis",
+        "Boulogne-Billancourt",
+        "Paris"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le surnom de l’équipe de France masculine de handball ?",
+      "reponses": [
+        "Les Bleus",
+        "Les Experts",
+        "Les Costauds",
+        "Les Barjots"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle course à la voile fait le tour du monde en solitaire, sans escale ?",
+      "reponses": [
+        "La Transat Jacques Vabre",
+        "La Route du Rhum",
+        "Le Vendée Globe",
+        "La Solitaire du Figaro"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle course automobile d’endurance se court pendant 24 heures dans la Sarthe ?",
+      "reponses": [
+        "Le Bol d’or",
+        "Le Grand Prix de Monaco",
+        "Les 24 Heures du Mans",
+        "Le rallye Monte-Carlo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle épreuve le « Fosbury flop » est-il utilisé ?",
+      "reponses": [
+        "Le saut à la perche",
+        "Le saut en hauteur",
+        "Le saut en longueur",
+        "Le triple saut"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année a été créé le Tour de France ?",
+      "reponses": [
+        "1903",
+        "1920",
+        "1896",
+        "1936"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville ont eu lieu les premiers Jeux olympiques modernes, en 1896 ?",
+      "reponses": [
+        "Paris",
+        "Olympie",
+        "Athènes",
+        "Londres"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a rénové les Jeux olympiques à la fin du XIXe siècle ?",
+      "reponses": [
+        "Pierre de Coubertin",
+        "Henri Desgrange",
+        "Pierre Pflimlin",
+        "Jules Rimet"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle équipe a gagné la Coupe du monde de rugby 2023, organisée en France ?",
+      "reponses": [
+        "La France",
+        "L’Afrique du Sud",
+        "La Nouvelle-Zélande",
+        "L’Angleterre"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel joueur a marqué un triplé en finale de la Coupe du monde 2022 ?",
+      "reponses": [
+        "Olivier Giroud",
+        "Antoine Griezmann",
+        "Kylian Mbappé",
+        "Lionel Messi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel joueur a marqué deux buts de la tête en finale de la Coupe du monde 1998 ?",
+      "reponses": [
+        "Emmanuel Petit",
+        "Zinédine Zidane",
+        "Youri Djorkaeff",
+        "Thierry Henry"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel champion de boxe disait « voler comme un papillon, piquer comme une abeille » ?",
+      "reponses": [
+        "Joe Frazier",
+        "Mohamed Ali",
+        "George Foreman",
+        "Mike Tyson"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle gymnaste a obtenu la première note parfaite de 10 aux Jeux olympiques, en 1976 ?",
+      "reponses": [
+        "Simone Biles",
+        "Larissa Latynina",
+        "Olga Korbut",
+        "Nadia Comăneci"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de médailles d’or olympiques le nageur Michael Phelps a-t-il remportées ?",
+      "reponses": [
+        "23",
+        "28",
+        "18",
+        "14"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel athlète américain a gagné quatre médailles d’or aux Jeux de Berlin en 1936 ?",
+      "reponses": [
+        "Carl Lewis",
+        "Bob Beamon",
+        "Jim Thorpe",
+        "Jesse Owens"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel skieur français a été triple champion olympique aux Jeux de Grenoble en 1968 ?",
+      "reponses": [
+        "Jean-Baptiste Grange",
+        "Jean-Claude Killy",
+        "Luc Alphand",
+        "Alexis Pinturault"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de fois Rafael Nadal a-t-il gagné Roland-Garros ?",
+      "reponses": [
+        "16",
+        "10",
+        "14",
+        "12"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de titres de champion du monde de Formule 1 Michael Schumacher a-t-il remportés ?",
+      "reponses": [
+        "6",
+        "8",
+        "5",
+        "7"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pilote français est surnommé « le Professeur » ?",
+      "reponses": [
+        "René Arnoux",
+        "Alain Prost",
+        "Pierre Gasly",
+        "Jean Alesi"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de titres de champion du monde des rallyes Sébastien Loeb a-t-il remportés ?",
+      "reponses": [
+        "8",
+        "10",
+        "7",
+        "9"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Yannick Noah a-t-il gagné Roland-Garros ?",
+      "reponses": [
+        "1987",
+        "1991",
+        "1983",
+        "1979"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel grand tournoi Amélie Mauresmo a-t-elle gagné en 2006, en plus de l’Open d’Australie ?",
+      "reponses": [
+        "Wimbledon",
+        "L’US Open",
+        "Le tournoi de Rome",
+        "Roland-Garros"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de Ballons d’or Michel Platini a-t-il gagnés ?",
+      "reponses": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle compétition de golf oppose l’Europe aux États-Unis ?",
+      "reponses": [
+        "Le Masters",
+        "L’Open britannique",
+        "La Coupe Davis",
+        "La Ryder Cup"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de joueurs par équipe sont dans l’eau au water-polo ?",
+      "reponses": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Où auront lieu les Jeux olympiques d’hiver de 2030 ?",
+      "reponses": [
+        "Au Japon",
+        "En Suisse",
+        "En Suède",
+        "Dans les Alpes françaises"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville du sud de la France la pétanque a-t-elle été inventée en 1907 ?",
+      "reponses": [
+        "La Ciotat",
+        "Marseille",
+        "Aubagne",
+        "Toulon"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

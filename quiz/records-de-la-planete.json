@@ -1,0 +1,558 @@
+{
+  "categorie": "Géographie",
+  "titre": "Records de la planète",
+  "description": "Le plus haut, le plus long, le plus grand…",
+  "ordre_affichage": 7,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus haute montagne du monde ?",
+      "reponses": [
+        "Le K2",
+        "L’Everest",
+        "Le Kilimandjaro",
+        "Le mont Blanc"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand océan du monde ?",
+      "reponses": [
+        "L’océan Indien",
+        "L’océan Pacifique",
+        "L’océan Arctique",
+        "L’océan Atlantique"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand pays du monde par la superficie ?",
+      "reponses": [
+        "La Russie",
+        "Les États-Unis",
+        "Le Canada",
+        "La Chine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand désert chaud du monde ?",
+      "reponses": [
+        "Le Kalahari",
+        "Le Sahara",
+        "Le désert de Gobi",
+        "Le désert d’Atacama"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus petit pays du monde ?",
+      "reponses": [
+        "Le Liechtenstein",
+        "Saint-Marin",
+        "Monaco",
+        "Le Vatican"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus long fleuve de France ?",
+      "reponses": [
+        "La Loire",
+        "La Seine",
+        "La Garonne",
+        "Le Rhône"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand continent ?",
+      "reponses": [
+        "L’Europe",
+        "L’Asie",
+        "L’Amérique",
+        "L’Afrique"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus haute montagne d’Afrique ?",
+      "reponses": [
+        "Le mont Kenya",
+        "Le Kilimandjaro",
+        "L’Atlas",
+        "Le mont Cameroun"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus grande île du monde ?",
+      "reponses": [
+        "La Nouvelle-Guinée",
+        "Madagascar",
+        "Le Groenland",
+        "Bornéo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal est le plus grand du monde ?",
+      "reponses": [
+        "La baleine bleue",
+        "Le requin-baleine",
+        "L’éléphant d’Afrique",
+        "La girafe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus haut sommet des Alpes ?",
+      "reponses": [
+        "Le mont Rose",
+        "Le mont Blanc",
+        "La Barre des Écrins",
+        "Le Cervin"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel continent est le plus froid ?",
+      "reponses": [
+        "L’Antarctique",
+        "L’Asie",
+        "L’Amérique du Nord",
+        "L’Europe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays a le plus d’habitants au monde ?",
+      "reponses": [
+        "Les États-Unis",
+        "L’Indonésie",
+        "La Chine",
+        "L’Inde"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus long fleuve d’Europe ?",
+      "reponses": [
+        "La Volga",
+        "Le Rhin",
+        "La Loire",
+        "Le Danube"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus grande forêt tropicale du monde ?",
+      "reponses": [
+        "Bornéo",
+        "Le bassin du Congo",
+        "La forêt de Sumatra",
+        "L’Amazonie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand pays d’Afrique par la superficie ?",
+      "reponses": [
+        "La Libye",
+        "La République démocratique du Congo",
+        "L’Algérie",
+        "Le Soudan"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal terrestre est le plus rapide ?",
+      "reponses": [
+        "L’antilope",
+        "Le guépard",
+        "Le lion",
+        "Le lévrier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus grand lac d’eau douce d’Afrique ?",
+      "reponses": [
+        "Le lac Malawi",
+        "Le lac Victoria",
+        "Le lac Tchad",
+        "Le lac Tanganyika"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le lac le plus profond du monde ?",
+      "reponses": [
+        "Le lac Tanganyika",
+        "Le lac Supérieur",
+        "Le lac Titicaca",
+        "Le lac Baïkal"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la plus longue chaîne de montagnes du monde, à l’air libre ?",
+      "reponses": [
+        "L’Himalaya",
+        "Les Rocheuses",
+        "L’Oural",
+        "La cordillère des Andes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la plus haute chute d’eau du monde ?",
+      "reponses": [
+        "Les chutes du Niagara",
+        "Les chutes Victoria",
+        "Le Salto Ángel",
+        "Les chutes d’Iguaçu"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la ville la plus peuplée du monde, avec son agglomération ?",
+      "reponses": [
+        "São Paulo",
+        "Tokyo",
+        "Mexico",
+        "New York"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le point le plus bas des terres émergées ?",
+      "reponses": [
+        "La Vallée de la Mort",
+        "Le lac Assal",
+        "Les rives de la mer Morte",
+        "La dépression de Qattara"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le point le plus profond des océans ?",
+      "reponses": [
+        "La fosse de Porto Rico",
+        "La fosse du Japon",
+        "La fosse des Kouriles",
+        "La fosse des Mariannes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel désert est le plus sec du monde (hors pôles) ?",
+      "reponses": [
+        "Le désert du Namib",
+        "Le désert d’Atacama",
+        "Le Sahara",
+        "Le désert de Gobi"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays a le plus de fuseaux horaires, territoires d’outre-mer compris ?",
+      "reponses": [
+        "La France",
+        "La Russie",
+        "Les États-Unis",
+        "Le Royaume-Uni"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus haut sommet d’Amérique ?",
+      "reponses": [
+        "L’Aconcagua",
+        "Le mont Whitney",
+        "Le Denali",
+        "Le Chimborazo"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle capitale est la plus haute du monde (siège du gouvernement) ?",
+      "reponses": [
+        "Quito",
+        "Bogota",
+        "La Paz",
+        "Katmandou"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus grand lac du monde ?",
+      "reponses": [
+        "Le lac Supérieur",
+        "La mer Caspienne",
+        "Le lac Victoria",
+        "Le lac Baïkal"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays possède le plus d’îles ?",
+      "reponses": [
+        "La Grèce",
+        "La Suède",
+        "Les Philippines",
+        "L’Indonésie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus long fleuve d’Asie ?",
+      "reponses": [
+        "L’Indus",
+        "Le Gange",
+        "Le Yangzi Jiang",
+        "Le Mékong"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est l’oiseau le plus grand du monde ?",
+      "reponses": [
+        "Le condor des Andes",
+        "Le casoar",
+        "L’autruche",
+        "L’émeu"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal a la plus longue durée de gestation ?",
+      "reponses": [
+        "Le rhinocéros",
+        "L’éléphant",
+        "La girafe",
+        "La baleine bleue"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus long fleuve du monde, selon les mesures les plus citées ?",
+      "reponses": [
+        "Le Mississippi",
+        "Le Yangzi Jiang",
+        "Le Congo",
+        "Le Nil"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays a la plus longue côte du monde ?",
+      "reponses": [
+        "L’Indonésie",
+        "Le Canada",
+        "La Norvège",
+        "La Russie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la plus grande île de Méditerranée ?",
+      "reponses": [
+        "La Sicile",
+        "La Corse",
+        "La Sardaigne",
+        "Chypre"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus haut sommet d’Océanie ?",
+      "reponses": [
+        "Le mont Cook",
+        "Le mont Kosciuszko",
+        "Le mont Wilhelm",
+        "Le Puncak Jaya"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus haut volcan actif d’Europe ?",
+      "reponses": [
+        "Le Stromboli",
+        "Le Vésuve",
+        "L’Etna",
+        "L’Hekla"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel fleuve a le plus grand débit du monde ?",
+      "reponses": [
+        "L’Amazone",
+        "Le Congo",
+        "Le Nil",
+        "Le Mississippi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus grand atoll du monde par sa surface de terres ?",
+      "reponses": [
+        "Bikini",
+        "Kiritimati",
+        "Malé",
+        "Rangiroa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays est le plus densément peuplé du monde ?",
+      "reponses": [
+        "Singapour",
+        "Monaco",
+        "Malte",
+        "Le Bangladesh"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la plus grande île de France métropolitaine ?",
+      "reponses": [
+        "Belle-Île-en-Mer",
+        "La Corse",
+        "L’île d’Oléron",
+        "Noirmoutier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus long glacier des Alpes ?",
+      "reponses": [
+        "Le glacier du Rhône",
+        "Le glacier d’Aletsch",
+        "La Mer de Glace",
+        "Le glacier des Bossons"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus petit pays d’Afrique continentale ?",
+      "reponses": [
+        "Djibouti",
+        "Le Rwanda",
+        "La Gambie",
+        "L’Eswatini"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel arbre est le plus haut du monde ?",
+      "reponses": [
+        "Le séquoia à feuilles d’if",
+        "Le baobab",
+        "Le cèdre du Liban",
+        "L’eucalyptus"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pays d’Amérique du Sud est le plus grand ?",
+      "reponses": [
+        "Le Pérou",
+        "L’Argentine",
+        "Le Brésil",
+        "La Colombie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le deuxième plus haut sommet du monde ?",
+      "reponses": [
+        "Le Kangchenjunga",
+        "Le K2",
+        "Le Lhotse",
+        "Le Makalu"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus long fleuve d’Afrique de l’Ouest ?",
+      "reponses": [
+        "Le Niger",
+        "La Gambie",
+        "Le Sénégal",
+        "La Volta"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la mer la plus salée du monde, parmi celles-ci ?",
+      "reponses": [
+        "La mer Baltique",
+        "La mer Morte",
+        "La mer Méditerranée",
+        "La mer Rouge"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus grand pays situé entièrement en Europe ?",
+      "reponses": [
+        "L’Ukraine",
+        "L’Espagne",
+        "La Suède",
+        "La France"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

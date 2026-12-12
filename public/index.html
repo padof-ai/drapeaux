@@ -7,13 +7,13 @@
 <title>Carré Drapeau</title>
 <link rel="icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="player" data-screen="join">
 <div id="offline" class="offline" role="status" hidden>Connexion perdue, on se reconnecte…</div>
 
-<header class="topbar" data-view="lobby countdown question answered locked reveal end" hidden>
+<header class="topbar" data-view="lobby vote voted countdown question answered locked reveal end" hidden>
   <p class="who"><span id="my-avatar" class="av avatar"></span> <span id="my-name"></span></p>
   <p class="my-score"><b id="my-rank" class="chip"></b><span id="my-score"></span></p>
 </header>
@@ -50,7 +50,15 @@
     </div>
   </section>
 
+  <section class="vote-phone" data-view="vote voted" hidden>
+    <p id="pvote-step" class="vote-step"></p>
+    <h1 id="pvote-title">Choisis le thème de la prochaine question</h1>
+    <div id="pvote-buttons" class="pvote-buttons"></div>
+    <p id="pvote-status" class="hint" role="status"></p>
+  </section>
+
   <section class="play" data-view="countdown question answered locked reveal" hidden>
+    <p id="pquiz" class="quiz-chip" data-view="countdown question answered locked" hidden></p>
     <div class="subject-card hex" hidden><p class="subject"></p></div>
     <div class="flag-chart">
       <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
@@ -68,6 +76,8 @@
       <button id="joker-public" class="joker" type="button" aria-label="Joker vote du public"><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="8" cy="7" r="4"/><circle cx="24" cy="7" r="4"/><path d="M0 22c0-5 3.6-8 8-8s8 3 8 8zM16 22c0-5 3.6-8 8-8s8 3 8 8z"/><circle cx="16" cy="9" r="4.6" stroke="#04052e" stroke-width="1.4"/><path d="M6 24c0-5.5 4.5-9 10-9s10 3.5 10 9z" stroke="#04052e" stroke-width="1.4"/></svg>Public</button>
     </div>
     <p id="joker-note" class="hint" hidden></p>
+    <p id="hit" class="hit" role="alert" hidden></p>
+    <div id="bonus" class="bonus-card" data-view="countdown question answered locked" hidden></div>
     <p class="hint" data-view="countdown" hidden>Prépare-toi…</p>
     <p class="hint" data-view="question" hidden>Pas de chrono, mais plus tu réponds vite, plus tu gagnes de points.</p>
     <p class="hint" data-view="answered" role="status" hidden>Réponse enregistrée ! On attend les autres.</p>
@@ -76,6 +86,7 @@
       <p id="result-title" class="result-title"></p>
       <p id="result-text"></p>
     </div>
+    <p id="new-item" class="new-item" data-view="reveal" hidden></p>
     <div id="my-race" class="race mini" hidden><div class="lanes"></div></div>
     <div class="panel standings-card" data-view="reveal" hidden>
       <ol id="standings" class="ranking" aria-label="Classement"></ol>

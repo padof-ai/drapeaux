@@ -1,0 +1,558 @@
+{
+  "categorie": "Géographie",
+  "titre": "Régions et départements français",
+  "description": "Chefs-lieux, numéros et spécialités",
+  "ordre_affichage": 6,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel est le numéro du département de Paris ?",
+      "reponses": [
+        "13",
+        "69",
+        "93",
+        "75"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le numéro du département des Bouches-du-Rhône ?",
+      "reponses": [
+        "06",
+        "83",
+        "13",
+        "84"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Bretagne ?",
+      "reponses": [
+        "Brest",
+        "Nantes",
+        "Rennes",
+        "Quimper"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Occitanie ?",
+      "reponses": [
+        "Montpellier",
+        "Nîmes",
+        "Perpignan",
+        "Toulouse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Nouvelle-Aquitaine ?",
+      "reponses": [
+        "La Rochelle",
+        "Bordeaux",
+        "Poitiers",
+        "Limoges"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Auvergne-Rhône-Alpes ?",
+      "reponses": [
+        "Clermont-Ferrand",
+        "Saint-Étienne",
+        "Lyon",
+        "Grenoble"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Hauts-de-France ?",
+      "reponses": [
+        "Arras",
+        "Amiens",
+        "Lille",
+        "Calais"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Grand Est ?",
+      "reponses": [
+        "Reims",
+        "Strasbourg",
+        "Nancy",
+        "Metz"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la région Provence-Alpes-Côte d’Azur ?",
+      "reponses": [
+        "Avignon",
+        "Nice",
+        "Marseille",
+        "Toulon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le numéro du département du Nord ?",
+      "reponses": [
+        "80",
+        "02",
+        "59",
+        "62"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le numéro du département des Alpes-Maritimes ?",
+      "reponses": [
+        "83",
+        "05",
+        "04",
+        "06"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le numéro du département du Rhône ?",
+      "reponses": [
+        "42",
+        "01",
+        "38",
+        "69"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien la France métropolitaine compte-t-elle de régions depuis 2016 ?",
+      "reponses": [
+        "18",
+        "12",
+        "22",
+        "13"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle région se trouve la ville de Nantes ?",
+      "reponses": [
+        "Centre-Val de Loire",
+        "Pays de la Loire",
+        "Normandie",
+        "Bretagne"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel département porte le numéro 2A ?",
+      "reponses": [
+        "Corse-du-Sud",
+        "Ain",
+        "Haute-Corse",
+        "Aisne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle région se trouve le Mont-Blanc ?",
+      "reponses": [
+        "Grand Est",
+        "Provence-Alpes-Côte d’Azur",
+        "Bourgogne-Franche-Comté",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle ville est la préfecture du Finistère ?",
+      "reponses": [
+        "Morlaix",
+        "Lorient",
+        "Quimper",
+        "Brest"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la capitale de la région Normandie ?",
+      "reponses": [
+        "Caen",
+        "Cherbourg",
+        "Rouen",
+        "Le Havre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la capitale de la région Bourgogne-Franche-Comté ?",
+      "reponses": [
+        "Auxerre",
+        "Besançon",
+        "Mâcon",
+        "Dijon"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la capitale de la région Centre-Val de Loire ?",
+      "reponses": [
+        "Blois",
+        "Tours",
+        "Orléans",
+        "Bourges"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département de la Gironde ?",
+      "reponses": [
+        "47",
+        "24",
+        "33",
+        "40"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département de la Haute-Garonne ?",
+      "reponses": [
+        "31",
+        "81",
+        "82",
+        "32"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département du Finistère ?",
+      "reponses": [
+        "29",
+        "35",
+        "56",
+        "22"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département de Loire-Atlantique ?",
+      "reponses": [
+        "49",
+        "53",
+        "85",
+        "44"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département du Bas-Rhin ?",
+      "reponses": [
+        "57",
+        "67",
+        "88",
+        "68"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le numéro du département de la Seine-Saint-Denis ?",
+      "reponses": [
+        "92",
+        "94",
+        "95",
+        "93"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture du Calvados ?",
+      "reponses": [
+        "Deauville",
+        "Lisieux",
+        "Bayeux",
+        "Caen"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture de la Savoie ?",
+      "reponses": [
+        "Annecy",
+        "Albertville",
+        "Grenoble",
+        "Chambéry"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture de la Haute-Savoie ?",
+      "reponses": [
+        "Annecy",
+        "Chamonix",
+        "Thonon-les-Bains",
+        "Chambéry"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture du Var ?",
+      "reponses": [
+        "Draguignan",
+        "Hyères",
+        "Toulon",
+        "Fréjus"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture de la Marne ?",
+      "reponses": [
+        "Vitry-le-François",
+        "Reims",
+        "Châlons-en-Champagne",
+        "Épernay"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville est la préfecture de la Gironde ?",
+      "reponses": [
+        "Arcachon",
+        "Libourne",
+        "Bordeaux",
+        "Mérignac"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel département se trouve le cirque de Gavarnie ?",
+      "reponses": [
+        "Hautes-Pyrénées",
+        "Ariège",
+        "Pyrénées-Atlantiques",
+        "Pyrénées-Orientales"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel département se trouve la dune du Pilat ?",
+      "reponses": [
+        "Gironde",
+        "Landes",
+        "Charente-Maritime",
+        "Pyrénées-Atlantiques"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus grand département de France métropolitaine ?",
+      "reponses": [
+        "Dordogne",
+        "Gironde",
+        "Côte-d’Or",
+        "Landes"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle île est un département français de l’océan Indien ?",
+      "reponses": [
+        "Les Seychelles",
+        "Maurice",
+        "La Réunion",
+        "Madagascar"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de l’Aveyron ?",
+      "reponses": [
+        "Villefranche-de-Rouergue",
+        "Millau",
+        "Rodez",
+        "Aurillac"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Lozère ?",
+      "reponses": [
+        "Mende",
+        "Marvejols",
+        "Le Puy-en-Velay",
+        "Florac"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Meuse ?",
+      "reponses": [
+        "Bar-le-Duc",
+        "Commercy",
+        "Verdun",
+        "Épinal"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Corrèze ?",
+      "reponses": [
+        "Guéret",
+        "Brive-la-Gaillarde",
+        "Tulle",
+        "Ussel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de l’Orne ?",
+      "reponses": [
+        "Argentan",
+        "Flers",
+        "Alençon",
+        "Évreux"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture des Alpes-de-Haute-Provence ?",
+      "reponses": [
+        "Manosque",
+        "Gap",
+        "Sisteron",
+        "Digne-les-Bains"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Haute-Marne ?",
+      "reponses": [
+        "Saint-Dizier",
+        "Langres",
+        "Troyes",
+        "Chaumont"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le numéro du département de la Lozère ?",
+      "reponses": [
+        "46",
+        "12",
+        "48",
+        "43"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le numéro du département de la Creuse ?",
+      "reponses": [
+        "87",
+        "23",
+        "36",
+        "19"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le numéro du département des Vosges ?",
+      "reponses": [
+        "88",
+        "54",
+        "55",
+        "70"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le numéro du département de la Mayenne ?",
+      "reponses": [
+        "53",
+        "72",
+        "49",
+        "61"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel département a le plus petit nombre d’habitants ?",
+      "reponses": [
+        "Hautes-Alpes",
+        "Cantal",
+        "Lozère",
+        "Creuse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Guyane ?",
+      "reponses": [
+        "Cayenne",
+        "Saint-Laurent-du-Maroni",
+        "Kourou",
+        "Fort-de-France"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville est la préfecture de la Martinique ?",
+      "reponses": [
+        "Pointe-à-Pitre",
+        "Le Lamentin",
+        "Basse-Terre",
+        "Fort-de-France"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

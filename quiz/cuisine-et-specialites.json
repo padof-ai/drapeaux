@@ -1,0 +1,558 @@
+{
+  "categorie": "Vie quotidienne",
+  "titre": "Cuisine et spécialités régionales",
+  "description": "De la tartiflette à la paella",
+  "ordre_affichage": 51,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "De quelle région vient la tartiflette ?",
+      "reponses": [
+        "L’Auvergne",
+        "L’Alsace",
+        "La Savoie",
+        "La Bretagne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle ville vient la bouillabaisse ?",
+      "reponses": [
+        "Nice",
+        "Toulon",
+        "Marseille",
+        "Sète"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle région vient la choucroute ?",
+      "reponses": [
+        "La Lorraine",
+        "La Normandie",
+        "L’Alsace",
+        "La Bourgogne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle région viennent les galettes de sarrasin ?",
+      "reponses": [
+        "La Normandie",
+        "La Bretagne",
+        "Le Nord",
+        "Le Pays basque"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle quiche porte le nom d’une région de l’Est ?",
+      "reponses": [
+        "La quiche vosgienne",
+        "La quiche champenoise",
+        "La quiche alsacienne",
+        "La quiche lorraine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle région vient le camembert ?",
+      "reponses": [
+        "La Normandie",
+        "La Bretagne",
+        "La Savoie",
+        "L’Auvergne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle ville vient la moutarde la plus célèbre de France ?",
+      "reponses": [
+        "Reims",
+        "Orléans",
+        "Dijon",
+        "Lyon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays vient la paella ?",
+      "reponses": [
+        "Le Mexique",
+        "L’Italie",
+        "Le Portugal",
+        "L’Espagne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays viennent les sushis ?",
+      "reponses": [
+        "La Corée du Sud",
+        "La Thaïlande",
+        "Le Japon",
+        "La Chine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays vient la moussaka ?",
+      "reponses": [
+        "Le Liban",
+        "La Turquie",
+        "La Grèce",
+        "L’Italie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel fruit est l’ingrédient principal du guacamole ?",
+      "reponses": [
+        "Le citron vert",
+        "Le poivron",
+        "La tomate",
+        "L’avocat"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle herbe est l’ingrédient principal du pesto ?",
+      "reponses": [
+        "La menthe",
+        "La coriandre",
+        "Le persil",
+        "Le basilic"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle ville viennent les canelés ?",
+      "reponses": [
+        "Nantes",
+        "Lyon",
+        "Bordeaux",
+        "Toulouse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle ville vient le nougat le plus célèbre ?",
+      "reponses": [
+        "Grenoble",
+        "Nice",
+        "Avignon",
+        "Montélimar"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle ville viennent les calissons ?",
+      "reponses": [
+        "Nîmes",
+        "Montpellier",
+        "Aix-en-Provence",
+        "Marseille"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel légume est la base des frites ?",
+      "reponses": [
+        "La patate douce",
+        "La pomme de terre",
+        "Le topinambour",
+        "Le manioc"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "De quel pays vient la poutine, frites au fromage et à la sauce ?",
+      "reponses": [
+        "La Suisse",
+        "Le Canada (Québec)",
+        "Les États-Unis",
+        "La Belgique"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le cassoulet ?",
+      "reponses": [
+        "La Provence",
+        "Le Limousin",
+        "La Bourgogne",
+        "Le Languedoc"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le kouign-amann ?",
+      "reponses": [
+        "La Vendée",
+        "La Normandie",
+        "L’Alsace",
+        "La Bretagne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle ville viennent les bêtises, bonbons à la menthe ?",
+      "reponses": [
+        "Arras",
+        "Lille",
+        "Amiens",
+        "Cambrai"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle ville viennent les madeleines les plus célèbres ?",
+      "reponses": [
+        "Metz",
+        "Reims",
+        "Nancy",
+        "Commercy"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient l’aligot, purée au fromage filante ?",
+      "reponses": [
+        "Les Vosges",
+        "La Savoie",
+        "Le Jura",
+        "L’Aubrac"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le gratin dauphinois ?",
+      "reponses": [
+        "La Savoie",
+        "Le Lyonnais",
+        "La Bresse",
+        "Le Dauphiné"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le bœuf bourguignon ?",
+      "reponses": [
+        "La Champagne",
+        "La Bourgogne",
+        "Le Beaujolais",
+        "La Franche-Comté"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient la flammekueche, ou tarte flambée ?",
+      "reponses": [
+        "L’Alsace",
+        "Le Nord",
+        "La Lorraine",
+        "La Champagne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle ville vient la socca, galette de farine de pois chiches ?",
+      "reponses": [
+        "Marseille",
+        "Nice",
+        "Toulon",
+        "Menton"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle ville viennent les rillettes les plus réputées ?",
+      "reponses": [
+        "Le Mans",
+        "Angers",
+        "Rennes",
+        "Laval"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle région la tarte Tatin a-t-elle été inventée ?",
+      "reponses": [
+        "La Touraine",
+        "L’Anjou",
+        "La Normandie",
+        "La Sologne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le reblochon ?",
+      "reponses": [
+        "Le Jura",
+        "L’Alsace",
+        "L’Auvergne",
+        "La Savoie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le comté ?",
+      "reponses": [
+        "La Franche-Comté",
+        "La Bourgogne",
+        "L’Auvergne",
+        "La Savoie"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le munster ?",
+      "reponses": [
+        "Le Nord",
+        "La Savoie",
+        "L’Alsace et les Vosges",
+        "La Normandie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel fromage est fabriqué avec du lait de brebis dans des caves de l’Aveyron ?",
+      "reponses": [
+        "Le cantal",
+        "Le bleu d’Auvergne",
+        "Le roquefort",
+        "Le saint-nectaire"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle région vient le piment d’Espelette ?",
+      "reponses": [
+        "Le Roussillon",
+        "Le Pays basque",
+        "La Corse",
+        "La Provence"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient le goulasch ?",
+      "reponses": [
+        "La Roumanie",
+        "La Pologne",
+        "L’Autriche",
+        "La Hongrie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient le kimchi, chou fermenté pimenté ?",
+      "reponses": [
+        "Le Viêt Nam",
+        "La Corée",
+        "La Chine",
+        "Le Japon"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "De quel pays vient la feijoada, plat de haricots noirs ?",
+      "reponses": [
+        "Le Mexique",
+        "Le Brésil",
+        "Cuba",
+        "Le Portugal"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle ville viennent les quenelles et les bugnes ?",
+      "reponses": [
+        "Lyon",
+        "Dijon",
+        "Grenoble",
+        "Saint-Étienne"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient le potjevleesch, terrine de viandes en gelée ?",
+      "reponses": [
+        "La Lorraine",
+        "L’Alsace",
+        "La Flandre",
+        "La Picardie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient la ficelle picarde ?",
+      "reponses": [
+        "La Champagne",
+        "Le Nord",
+        "La Normandie",
+        "La Picardie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle ville vient la tielle, tourte au poulpe ?",
+      "reponses": [
+        "Sète",
+        "Collioure",
+        "Marseille",
+        "Agde"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient la cancoillotte, fromage fondu ?",
+      "reponses": [
+        "Les Ardennes",
+        "La Lorraine",
+        "La Savoie",
+        "La Franche-Comté"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient le maroilles ?",
+      "reponses": [
+        "La Normandie",
+        "La Brie",
+        "Le Berry",
+        "La Thiérache, dans le Nord"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient le crottin de Chavignol ?",
+      "reponses": [
+        "Le Poitou",
+        "La Bourgogne",
+        "Le Berry",
+        "La Touraine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient la truffade ?",
+      "reponses": [
+        "La Savoie",
+        "Le Limousin",
+        "L’Auvergne",
+        "Le Périgord"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient le far, flan aux pruneaux ?",
+      "reponses": [
+        "La Normandie",
+        "Le Limousin",
+        "Le Poitou",
+        "La Bretagne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle ville viennent les pralines roses de la tarte aux pralines ?",
+      "reponses": [
+        "Montargis",
+        "Aix-en-Provence",
+        "Lyon",
+        "Toulouse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville du Loiret est célèbre pour ses pralines grillées ?",
+      "reponses": [
+        "Montargis",
+        "Orléans",
+        "Pithiviers",
+        "Gien"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle région vient la garbure, soupe au chou et au confit ?",
+      "reponses": [
+        "La Bretagne",
+        "La Provence",
+        "L’Alsace",
+        "La Gascogne et le Béarn"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "De quel pays vient le ceviche, poisson mariné au citron ?",
+      "reponses": [
+        "Le Mexique",
+        "Le Chili",
+        "Le Pérou",
+        "L’Espagne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quels sont les principaux ingrédients de la sauce béchamel ?",
+      "reponses": [
+        "Beurre, farine et lait",
+        "Crème, ail et persil",
+        "Tomates, oignons et basilic",
+        "Œufs, huile et moutarde"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

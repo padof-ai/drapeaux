@@ -1,0 +1,558 @@
+{
+  "categorie": "Nature et sciences",
+  "titre": "Le corps humain",
+  "description": "Organes, os et chiffres étonnants",
+  "ordre_affichage": 42,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel organe pompe le sang dans le corps ?",
+      "reponses": [
+        "Le foie",
+        "Les poumons",
+        "L’estomac",
+        "Le cœur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de dents a un adulte, dents de sagesse comprises ?",
+      "reponses": [
+        "28",
+        "30",
+        "36",
+        "32"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand organe du corps humain ?",
+      "reponses": [
+        "Le cerveau",
+        "Le foie",
+        "La peau",
+        "Les intestins"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel organe nous permet de respirer ?",
+      "reponses": [
+        "Les poumons",
+        "Les reins",
+        "Le foie",
+        "Le cœur"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien d’os compte environ le squelette d’un adulte ?",
+      "reponses": [
+        "150",
+        "306",
+        "206",
+        "412"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est l’os le plus long du corps humain ?",
+      "reponses": [
+        "Le fémur",
+        "Le tibia",
+        "Le péroné",
+        "L’humérus"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de sens possède-t-on traditionnellement ?",
+      "reponses": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel organe contrôle tout le corps ?",
+      "reponses": [
+        "La moelle épinière",
+        "Le cerveau",
+        "Le foie",
+        "Le cœur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel liquide rouge circule dans nos veines ?",
+      "reponses": [
+        "La lymphe",
+        "La salive",
+        "Le sang",
+        "La bile"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Où se trouve la rotule ?",
+      "reponses": [
+        "À l’épaule",
+        "Au coude",
+        "Au genou",
+        "À la cheville"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de poumons avons-nous ?",
+      "reponses": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appellent les dents de devant qui servent à couper ?",
+      "reponses": [
+        "Les canines",
+        "Les molaires",
+        "Les prémolaires",
+        "Les incisives"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel organe digère les aliments après la bouche et l’œsophage ?",
+      "reponses": [
+        "Le foie",
+        "L’estomac",
+        "Le pancréas",
+        "La vésicule biliaire"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Avec quel organe sentons-nous les odeurs ?",
+      "reponses": [
+        "Les oreilles",
+        "La langue",
+        "Le nez",
+        "Les yeux"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle partie de l’œil est colorée ?",
+      "reponses": [
+        "L’iris",
+        "Le cristallin",
+        "La pupille",
+        "La rétine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de vertèbres cervicales (au cou) avons-nous ?",
+      "reponses": [
+        "24",
+        "12",
+        "5",
+        "7"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle vitamine le soleil aide-t-il notre peau à fabriquer ?",
+      "reponses": [
+        "La vitamine C",
+        "La vitamine A",
+        "La vitamine D",
+        "La vitamine B12"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quels organes filtrent le sang pour fabriquer l’urine ?",
+      "reponses": [
+        "La rate",
+        "Les poumons",
+        "Le foie",
+        "Les reins"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus petit os du corps humain ?",
+      "reponses": [
+        "La phalange du petit orteil",
+        "La rotule",
+        "Le coccyx",
+        "L’étrier, dans l’oreille"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le muscle le plus puissant au regard de sa taille ?",
+      "reponses": [
+        "Le biceps",
+        "Le mollet",
+        "Le masséter, pour mâcher",
+        "Le cœur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de litres de sang contient environ le corps d’un adulte ?",
+      "reponses": [
+        "2 litres",
+        "5 litres",
+        "10 litres",
+        "15 litres"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de fois environ le cœur bat-il par minute au repos ?",
+      "reponses": [
+        "60 à 80 fois",
+        "20 à 30 fois",
+        "200 fois",
+        "120 à 150 fois"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel groupe sanguin est appelé « donneur universel » ?",
+      "reponses": [
+        "AB positif",
+        "O négatif",
+        "B négatif",
+        "A positif"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel organe produit la bile ?",
+      "reponses": [
+        "La rate",
+        "Le pancréas",
+        "Le foie",
+        "L’estomac"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel organe produit l’insuline ?",
+      "reponses": [
+        "Le foie",
+        "La thyroïde",
+        "Les reins",
+        "Le pancréas"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de dents de lait a un enfant ?",
+      "reponses": [
+        "16",
+        "28",
+        "20",
+        "24"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle l’os du crâne qui protège le front ?",
+      "reponses": [
+        "Le pariétal",
+        "L’os frontal",
+        "L’occipital",
+        "Le temporal"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appellent les cellules du sang qui transportent l’oxygène ?",
+      "reponses": [
+        "Les globules blancs",
+        "Les globules rouges",
+        "Les neurones",
+        "Les plaquettes"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le rôle principal des globules blancs ?",
+      "reponses": [
+        "Digérer les graisses",
+        "Défendre le corps contre les infections",
+        "Coaguler le sang",
+        "Transporter l’oxygène"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de paires de chromosomes possède l’être humain ?",
+      "reponses": [
+        "46",
+        "23",
+        "32",
+        "21"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le muscle situé à l’avant du bras ?",
+      "reponses": [
+        "Le biceps",
+        "Le deltoïde",
+        "Le triceps",
+        "Le pectoral"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle glande se trouve dans le cou et règle le métabolisme ?",
+      "reponses": [
+        "L’hypophyse",
+        "Le thymus",
+        "La surrénale",
+        "La thyroïde"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le tube qui relie la bouche à l’estomac ?",
+      "reponses": [
+        "Le larynx",
+        "La trachée",
+        "L’œsophage",
+        "Le duodénum"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la température normale du corps humain, environ ?",
+      "reponses": [
+        "39 °C",
+        "40 °C",
+        "37 °C",
+        "35 °C"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus gros muscle du corps humain ?",
+      "reponses": [
+        "Le pectoral",
+        "Le quadriceps",
+        "Le grand fessier",
+        "Le dorsal"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de muscles compte environ le corps humain ?",
+      "reponses": [
+        "Environ 100",
+        "Plus de 600",
+        "Plus de 2 000",
+        "Environ 250"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la partie du cerveau qui gère l’équilibre ?",
+      "reponses": [
+        "Le bulbe rachidien",
+        "Le cervelet",
+        "Le cortex frontal",
+        "L’hypothalamus"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de mètres mesure environ l’intestin grêle d’un adulte ?",
+      "reponses": [
+        "1 mètre",
+        "2 mètres",
+        "15 mètres",
+        "6 à 7 mètres"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de vertèbres compte la colonne vertébrale (sans le sacrum ni le coccyx) ?",
+      "reponses": [
+        "33",
+        "12",
+        "40",
+        "24"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle partie de l’œil transforme la lumière en signaux pour le cerveau ?",
+      "reponses": [
+        "La rétine",
+        "La cornée",
+        "L’iris",
+        "Le cristallin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle l’os du bras, entre l’épaule et le coude ?",
+      "reponses": [
+        "Le radius",
+        "Le cubitus",
+        "L’humérus",
+        "La clavicule"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel scientifique a découvert la circulation sanguine au XVIIe siècle ?",
+      "reponses": [
+        "Claude Bernard",
+        "William Harvey",
+        "Ambroise Paré",
+        "Louis Pasteur"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la membrane vibrante au fond du conduit de l’oreille ?",
+      "reponses": [
+        "Le tympan",
+        "La cochlée",
+        "Le marteau",
+        "L’enclume"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle molécule porte notre information génétique ?",
+      "reponses": [
+        "L’ADN",
+        "L’ATP",
+        "L’hémoglobine",
+        "La kératine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "De quelle protéine sont faits principalement les cheveux et les ongles ?",
+      "reponses": [
+        "L’hémoglobine",
+        "Le collagène",
+        "La kératine",
+        "La mélanine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle protéine des globules rouges transporte l’oxygène ?",
+      "reponses": [
+        "L’insuline",
+        "L’hémoglobine",
+        "La myoglobine",
+        "La kératine"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Où se trouve l’os appelé « hyoïde » ?",
+      "reponses": [
+        "Dans le cou",
+        "Dans le pied",
+        "Dans la main",
+        "Dans l’oreille"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien d’os compte une main humaine, poignet compris ?",
+      "reponses": [
+        "19",
+        "35",
+        "12",
+        "27"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel pigment donne sa couleur à la peau ?",
+      "reponses": [
+        "La kératine",
+        "Le carotène",
+        "La chlorophylle",
+        "La mélanine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de litres d’air un adulte respire-t-il environ par jour ?",
+      "reponses": [
+        "Environ 2 000 litres",
+        "Environ 500 litres",
+        "Plus de 10 000 litres",
+        "Plus de 100 000 litres"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

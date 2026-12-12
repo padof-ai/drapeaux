@@ -1,0 +1,558 @@
+{
+  "categorie": "Nature et sciences",
+  "titre": "Animaux",
+  "description": "Records, cris et curiosités",
+  "ordre_affichage": 41,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel est l’animal terrestre le plus rapide ?",
+      "reponses": [
+        "Le cheval",
+        "L’antilope",
+        "Le lion",
+        "Le guépard"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plus grand animal du monde ?",
+      "reponses": [
+        "La baleine bleue",
+        "L’éléphant d’Afrique",
+        "Le cachalot",
+        "Le requin-baleine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de pattes a une araignée ?",
+      "reponses": [
+        "10",
+        "12",
+        "6",
+        "8"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de pattes a un insecte ?",
+      "reponses": [
+        "6",
+        "8",
+        "10",
+        "4"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le petit de la vache ?",
+      "reponses": [
+        "Le poulain",
+        "Le veau",
+        "L’agneau",
+        "Le chevreau"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le petit du cheval ?",
+      "reponses": [
+        "Le faon",
+        "Le cabri",
+        "Le poulain",
+        "Le veau"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que mange principalement le panda géant ?",
+      "reponses": [
+        "Des insectes",
+        "Du poisson",
+        "Du bambou",
+        "Des fruits"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal est surnommé le « roi des animaux » ?",
+      "reponses": [
+        "L’aigle",
+        "Le tigre",
+        "L’éléphant",
+        "Le lion"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel oiseau ne peut pas voler et vit en Antarctique ?",
+      "reponses": [
+        "Le macareux",
+        "Le pingouin torda",
+        "L’albatros",
+        "Le manchot"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal possède une trompe et des défenses en ivoire ?",
+      "reponses": [
+        "Le rhinocéros",
+        "L’éléphant",
+        "Le morse",
+        "Le phacochère"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal porte son petit dans une poche ventrale ?",
+      "reponses": [
+        "Le lémurien",
+        "Le castor",
+        "Le paresseux",
+        "Le kangourou"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel mammifère est capable de voler ?",
+      "reponses": [
+        "Le colugo",
+        "La chauve-souris",
+        "L’écureuil volant",
+        "Le poisson volant"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le cri du cheval ?",
+      "reponses": [
+        "Le braiment",
+        "Le hennissement",
+        "Le bêlement",
+        "Le meuglement"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le cri de la vache ?",
+      "reponses": [
+        "Le grognement",
+        "Le hennissement",
+        "Le meuglement",
+        "Le barrissement"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal change de couleur pour se camoufler ?",
+      "reponses": [
+        "La salamandre",
+        "L’iguane",
+        "Le caméléon",
+        "Le gecko"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est l’animal le plus grand en hauteur ?",
+      "reponses": [
+        "Le chameau",
+        "L’éléphant",
+        "La girafe",
+        "L’autruche"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de bosses a un dromadaire ?",
+      "reponses": [
+        "Trois",
+        "Deux",
+        "Aucune",
+        "Une"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le cri de l’éléphant ?",
+      "reponses": [
+        "Le mugissement",
+        "Le rugissement",
+        "Le brame",
+        "Le barrissement"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le cri du cerf ?",
+      "reponses": [
+        "Le glapissement",
+        "Le brame",
+        "Le barrissement",
+        "Le hurlement"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le petit du lièvre ?",
+      "reponses": [
+        "Le levraut",
+        "Le marcassin",
+        "Le lapereau",
+        "Le faon"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le petit du sanglier ?",
+      "reponses": [
+        "Le louveteau",
+        "Le porcelet",
+        "Le marcassin",
+        "Le renardeau"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus grand félin du monde ?",
+      "reponses": [
+        "Le léopard",
+        "Le tigre",
+        "Le jaguar",
+        "Le lion"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de cœurs possède une pieuvre ?",
+      "reponses": [
+        "3",
+        "1",
+        "8",
+        "2"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal dort la tête en bas, accroché par les pattes ?",
+      "reponses": [
+        "La chauve-souris",
+        "Le hibou",
+        "Le koala",
+        "Le paresseux"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel mammifère pond des œufs ?",
+      "reponses": [
+        "L’ornithorynque",
+        "Le tatou",
+        "Le koala",
+        "Le hérisson"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "De quoi se nourrit principalement le koala ?",
+      "reponses": [
+        "De feuilles d’eucalyptus",
+        "D’insectes",
+        "De bambou",
+        "De fruits"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le seul oiseau capable de voler en arrière ?",
+      "reponses": [
+        "Le colibri",
+        "Le martin-pêcheur",
+        "L’hirondelle",
+        "Le moineau"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la femelle du sanglier ?",
+      "reponses": [
+        "La biche",
+        "La hase",
+        "La truie",
+        "La laie"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la femelle du lièvre ?",
+      "reponses": [
+        "La lapine",
+        "La chevrette",
+        "La hase",
+        "La laie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal construit des barrages sur les rivières ?",
+      "reponses": [
+        "Le rat musqué",
+        "La loutre",
+        "Le castor",
+        "Le ragondin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est l’oiseau le plus rapide en piqué ?",
+      "reponses": [
+        "Le faucon pèlerin",
+        "L’épervier",
+        "L’aigle royal",
+        "Le martinet"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel insecte fabrique le miel ?",
+      "reponses": [
+        "La guêpe",
+        "Le frelon",
+        "La fourmi",
+        "L’abeille"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de temps dure environ la gestation d’un éléphant ?",
+      "reponses": [
+        "Environ 12 mois",
+        "Environ 36 mois",
+        "Environ 22 mois",
+        "Environ 9 mois"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel poisson est capable de gonfler son corps comme un ballon ?",
+      "reponses": [
+        "Le poisson-chat",
+        "L’hippocampe",
+        "Le poisson-globe",
+        "Le poisson-clown"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Chez l’hippocampe, qui porte les œufs jusqu’à l’éclosion ?",
+      "reponses": [
+        "Aucun des deux",
+        "La femelle",
+        "Le mâle",
+        "Les deux parents"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal a les plus gros yeux du règne animal ?",
+      "reponses": [
+        "Le calmar géant",
+        "Le tarsier",
+        "La baleine bleue",
+        "La chouette"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le cri du hibou ?",
+      "reponses": [
+        "Le jacassement",
+        "Le hululement",
+        "Le roucoulement",
+        "Le croassement"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le cri de la pie ?",
+      "reponses": [
+        "Le roucoulement",
+        "Le croassement",
+        "Le jacassement",
+        "Le hululement"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le petit de l’oie ?",
+      "reponses": [
+        "Le caneton",
+        "L’oison",
+        "Le poussin",
+        "Le dindonneau"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal marin a souvent cinq bras, qui repoussent s’ils sont coupés ?",
+      "reponses": [
+        "L’étoile de mer",
+        "Le corail",
+        "La méduse",
+        "L’oursin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus grand reptile vivant ?",
+      "reponses": [
+        "La tortue luth",
+        "L’anaconda",
+        "Le crocodile marin",
+        "Le dragon de Komodo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel mammifère marin chante de longues mélodies ?",
+      "reponses": [
+        "Le dauphin",
+        "Le phoque",
+        "Le béluga",
+        "La baleine à bosse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal de Madagascar est un primate ?",
+      "reponses": [
+        "Le caméléon",
+        "Le lémurien",
+        "Le tenrec",
+        "Le fossa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est l’animal national de l’Australie, avec l’émeu, sur ses armoiries ?",
+      "reponses": [
+        "L’ornithorynque",
+        "Le koala",
+        "Le kangourou",
+        "Le wombat"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on un animal qui mange de tout ?",
+      "reponses": [
+        "Carnivore",
+        "Insectivore",
+        "Omnivore",
+        "Herbivore"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on un animal actif la nuit ?",
+      "reponses": [
+        "Nocturne",
+        "Diurne",
+        "Hibernant",
+        "Crépusculaire"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien d’estomacs, ou de poches, a une vache ?",
+      "reponses": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal a la langue la plus longue par rapport à son corps ?",
+      "reponses": [
+        "Le chien",
+        "La vache",
+        "Le caméléon",
+        "La girafe"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel serpent est le plus long du monde ?",
+      "reponses": [
+        "Le boa constricteur",
+        "Le python réticulé",
+        "Le cobra royal",
+        "L’anaconda vert"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel oiseau a la plus grande envergure ?",
+      "reponses": [
+        "Le pélican",
+        "Le condor des Andes",
+        "L’aigle royal",
+        "L’albatros hurleur"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

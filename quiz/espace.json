@@ -1,0 +1,558 @@
+{
+  "categorie": "Nature et sciences",
+  "titre": "L’espace",
+  "description": "Planètes, étoiles et astronautes",
+  "ordre_affichage": 43,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle est la planète la plus proche du Soleil ?",
+      "reponses": [
+        "La Terre",
+        "Mercure",
+        "Mars",
+        "Vénus"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la plus grande planète du système solaire ?",
+      "reponses": [
+        "Neptune",
+        "Jupiter",
+        "Saturne",
+        "Uranus"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle planète est surnommée la « planète rouge » ?",
+      "reponses": [
+        "Jupiter",
+        "Mercure",
+        "Vénus",
+        "Mars"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle planète est célèbre pour ses anneaux bien visibles ?",
+      "reponses": [
+        "Jupiter",
+        "Neptune",
+        "Saturne",
+        "Uranus"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de planètes compte le système solaire ?",
+      "reponses": [
+        "8",
+        "10",
+        "7",
+        "9"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a été le premier homme à marcher sur la Lune ?",
+      "reponses": [
+        "John Glenn",
+        "Youri Gagarine",
+        "Buzz Aldrin",
+        "Neil Armstrong"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a été le premier homme à voyager dans l’espace ?",
+      "reponses": [
+        "Alan Shepard",
+        "Neil Armstrong",
+        "Alexeï Leonov",
+        "Youri Gagarine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le satellite naturel de la Terre ?",
+      "reponses": [
+        "Phobos",
+        "Titan",
+        "Europe",
+        "La Lune"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "De quoi est principalement fait le Soleil ?",
+      "reponses": [
+        "De roches brûlantes",
+        "De fer en fusion",
+        "D’oxygène",
+        "D’hydrogène et d’hélium"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle notre galaxie ?",
+      "reponses": [
+        "Le Grand Nuage de Magellan",
+        "Andromède",
+        "La galaxie du Triangle",
+        "La Voie lactée"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle planète est la plus éloignée du Soleil ?",
+      "reponses": [
+        "Pluton",
+        "Uranus",
+        "Neptune",
+        "Saturne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Depuis 2006, comment classe-t-on Pluton ?",
+      "reponses": [
+        "Satellite",
+        "Planète naine",
+        "Comète",
+        "Planète"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel astronaute français a séjourné dans la Station spatiale internationale en 2016-2017 et en 2021 ?",
+      "reponses": [
+        "Thomas Pesquet",
+        "Patrick Baudry",
+        "Jean-Loup Chrétien",
+        "Claudie Haigneré"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de temps met environ la Terre pour faire le tour du Soleil ?",
+      "reponses": [
+        "365 jours",
+        "1 000 jours",
+        "30 jours",
+        "24 heures"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel engin habité a emmené les premiers hommes sur la Lune ?",
+      "reponses": [
+        "Spoutnik 1",
+        "Vostok 1",
+        "Gemini 4",
+        "Apollo 11"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle étoile est la plus proche de la Terre ?",
+      "reponses": [
+        "L’étoile Polaire",
+        "Proxima du Centaure",
+        "Le Soleil",
+        "Sirius"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le nom de la station spatiale habitée en permanence depuis 2000 ?",
+      "reponses": [
+        "Skylab",
+        "Saliout",
+        "Mir",
+        "La Station spatiale internationale"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle est la planète la plus chaude du système solaire ?",
+      "reponses": [
+        "Jupiter",
+        "Mars",
+        "Vénus",
+        "Mercure"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de temps met la lumière du Soleil pour atteindre la Terre ?",
+      "reponses": [
+        "Environ 1 heure",
+        "Environ 8 minutes",
+        "Environ 8 secondes",
+        "Environ 1 jour"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le premier satellite artificiel, lancé en 1957 ?",
+      "reponses": [
+        "Telstar",
+        "Explorer 1",
+        "Vostok 1",
+        "Spoutnik 1"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chienne a été le premier animal mis en orbite, en 1957 ?",
+      "reponses": [
+        "Strelka",
+        "Belka",
+        "Félicette",
+        "Laïka"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle planète tourne « couchée » sur le côté ?",
+      "reponses": [
+        "Uranus",
+        "Saturne",
+        "Neptune",
+        "Mars"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la grande tempête rouge de Jupiter ?",
+      "reponses": [
+        "La Grande Tache rouge",
+        "Le Grand Cyclone",
+        "La Tache sombre",
+        "L’Œil de Jupiter"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le plus grand volcan connu du système solaire, sur Mars ?",
+      "reponses": [
+        "Le Kilimandjaro",
+        "Maxwell Montes",
+        "Olympus Mons",
+        "Mauna Kea"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la plus grande lune de Saturne ?",
+      "reponses": [
+        "Europe",
+        "Encelade",
+        "Ganymède",
+        "Titan"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle la plus grande lune du système solaire ?",
+      "reponses": [
+        "Titan",
+        "Callisto",
+        "Ganymède",
+        "Io"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appellent les deux lunes de Mars ?",
+      "reponses": [
+        "Phobos et Déimos",
+        "Triton et Néréide",
+        "Io et Europe",
+        "Titan et Rhéa"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle étoile indique le nord dans le ciel ?",
+      "reponses": [
+        "Sirius",
+        "L’étoile Polaire",
+        "Véga",
+        "Bételgeuse"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel télescope spatial, lancé en 1990, porte le nom d’un astronome américain ?",
+      "reponses": [
+        "Hubble",
+        "Spitzer",
+        "James Webb",
+        "Kepler"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel télescope spatial a été lancé le 25 décembre 2021 ?",
+      "reponses": [
+        "Gaia",
+        "Euclid",
+        "Hubble",
+        "James Webb"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le nom du robot de la NASA qui explore Mars depuis 2021 ?",
+      "reponses": [
+        "Sojourner",
+        "Curiosity",
+        "Perseverance",
+        "Spirit"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle femme a été la première à aller dans l’espace, en 1963 ?",
+      "reponses": [
+        "Claudie Haigneré",
+        "Valentina Terechkova",
+        "Sally Ride",
+        "Svetlana Savitskaïa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelait l’engin spatial réutilisable de la NASA, utilisé de 1981 à 2011 ?",
+      "reponses": [
+        "La navette spatiale",
+        "La fusée Saturn V",
+        "La capsule Dragon",
+        "Le Soyouz"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Depuis quelle base sont lancées les fusées Ariane ?",
+      "reponses": [
+        "Baïkonour",
+        "Cap Canaveral",
+        "Kourou, en Guyane",
+        "Toulouse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de jours dure environ une année sur Mars ?",
+      "reponses": [
+        "365 jours",
+        "687 jours",
+        "1 200 jours",
+        "225 jours"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle planète a une journée plus longue que son année ?",
+      "reponses": [
+        "Vénus",
+        "Mars",
+        "Neptune",
+        "Mercure"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est l’étoile la plus brillante du ciel nocturne ?",
+      "reponses": [
+        "Bételgeuse",
+        "Sirius",
+        "Véga",
+        "L’étoile Polaire"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel Français a été le premier à aller dans l’espace, en 1982 ?",
+      "reponses": [
+        "Jean-Loup Chrétien",
+        "Jean-Pierre Haigneré",
+        "Patrick Baudry",
+        "Thomas Pesquet"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle a été la première Française à aller dans l’espace ?",
+      "reponses": [
+        "Jeanne Baret",
+        "Hélène Boucher",
+        "Claudie Haigneré",
+        "Valentina Terechkova"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle galaxie est la grande voisine de la Voie lactée ?",
+      "reponses": [
+        "Le Sombrero",
+        "Andromède",
+        "Le Tourbillon",
+        "M87"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle la ceinture d’astéroïdes située entre Mars et Jupiter ?",
+      "reponses": [
+        "La ceinture de Van Allen",
+        "La ceinture de Kuiper",
+        "Le nuage d’Oort",
+        "La ceinture principale"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle sonde spatiale est l’objet humain le plus lointain ?",
+      "reponses": [
+        "Pioneer 10",
+        "Voyager 1",
+        "New Horizons",
+        "Voyager 2"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle sonde a survolé Pluton en 2015 ?",
+      "reponses": [
+        "Voyager 2",
+        "Rosetta",
+        "Cassini",
+        "New Horizons"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle sonde européenne s’est posée sur une comète grâce à son robot Philae ?",
+      "reponses": [
+        "Rosetta",
+        "Mars Express",
+        "Huygens",
+        "Giotto"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel astronome a affirmé que la Terre tourne autour du Soleil, au XVIe siècle ?",
+      "reponses": [
+        "Aristote",
+        "Tycho Brahe",
+        "Nicolas Copernic",
+        "Ptolémée"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle unité mesure la distance parcourue par la lumière en un an ?",
+      "reponses": [
+        "Le parsec par seconde",
+        "L’année-lumière",
+        "Le kilomètre-lumière",
+        "L’unité astronomique"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Environ combien de kilomètres séparent la Terre de la Lune ?",
+      "reponses": [
+        "384 000 km",
+        "150 millions de km",
+        "38 000 km",
+        "3,8 millions de km"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle planète possède la lune Triton, qui tourne à l’envers ?",
+      "reponses": [
+        "Saturne",
+        "Jupiter",
+        "Neptune",
+        "Uranus"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la deuxième planète du système solaire en partant du Soleil ?",
+      "reponses": [
+        "Vénus",
+        "Mercure",
+        "Mars",
+        "La Terre"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle comète célèbre revient tous les 76 ans environ ?",
+      "reponses": [
+        "La comète de Halley",
+        "La comète Shoemaker-Levy 9",
+        "La comète Hale-Bopp",
+        "La comète Tchouri"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

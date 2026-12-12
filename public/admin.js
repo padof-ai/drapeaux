@@ -8,45 +8,54 @@ let lastIndex = -1;
 let woke = false;
 function wake() {
   Sound.unlock();
-  if (!woke && state && state.phase === 'lobby') Sound.play('generique', { volume: 0.8 });
+  if (!woke && state && state.phase === 'lobby') music(state, 'generique', { volume: 0.8 });
   woke = true;
 }
 document.addEventListener('pointerdown', wake, { capture: true });
 document.addEventListener('keydown', wake, { capture: true });
 
+// En mode course, l'ambiance sonore est celle d'un hippodrome (sons « course-… »)
+const RACE_SOUNDS = {
+  generique: 'course-generique', question: 'course-question', suspense: 'course-suspense',
+  transition: 'course-transition', fanfare: 'course-fanfare', vote: 'course-question',
+};
+const sfx = (s, name) => (isRace(s) && RACE_SOUNDS[name]) || name;
+const music = (s, name, opts) => Sound.play(sfx(s, name), opts);
+
 function soundtrack(s, changed) {
   if (!changed) return;
   Sound.stopAll(changed === 'reveal' ? 150 : 400);
-  if (s.phase === 'countdown') Sound.play('transition');
+  const loopQuestion = () => music(s, 'question', { loop: true, volume: isRace(s) ? 0.8 : 0.55 });
+  if (s.phase === 'vote') {
+    music(s, 'transition');
+    setTimeout(() => { if (state.phase === 'vote') music(s, isRace(s) ? 'vote' : 'question', { loop: true, volume: 0.35 }); }, 900);
+  }
+  if (s.phase === 'voted') music(s, 'transition');
+  if (s.phase === 'countdown') music(s, 'transition');
   if (s.phase === 'question' && isRace(s) && s.index === 0) {
     // Course : sonnerie de départ avant la première haie
     Sound.play('depart');
-    setTimeout(() => {
-      if (state.phase === 'question' && state.index === 0) Sound.play('question', { loop: true, volume: 0.55 });
-    }, 3200);
+    setTimeout(() => { if (state.phase === 'question' && state.index === 0) loopQuestion(); }, 3200);
   } else if (s.phase === 'question') {
-    if (lastPhase === 'countdown') Sound.play('question', { loop: true, volume: 0.55 });
+    if (lastPhase === 'countdown' || lastPhase === 'voted') loopQuestion();
     else {
       // Sans compte à rebours : petite transition, puis la musique de la question
-      Sound.play('transition');
+      music(s, 'transition');
       const at = s.index;
-      setTimeout(() => {
-        if (state.phase === 'question' && state.index === at) Sound.play('question', { loop: true, volume: 0.55 });
-      }, 900);
+      setTimeout(() => { if (state.phase === 'question' && state.index === at) loopQuestion(); }, 900);
     }
   }
-  if (s.phase === 'locked') Sound.play('suspense', { loop: true, volume: 0.9 });
+  if (s.phase === 'locked') music(s, 'suspense', { loop: true, volume: 0.9 });
   // En course, ce sont les sabots, la foule et les chevaux qu'on entend à la correction
   if (s.phase === 'reveal' && !isRace(s)) Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
   if (s.phase === 'end') {
     if (isRace(s)) {
       Sound.play('foule');
-      setTimeout(() => Sound.play('hennissement'), 900);
-    }
-    Sound.play('fanfare');
-    Sound.play('applaudissements');
+      setTimeout(() => Sound.play('hennissement'), 1400);
+    } else Sound.play('applaudissements');
+    music(s, 'fanfare');
   }
-  if (s.phase === 'lobby' && woke) Sound.play('generique', { volume: 0.8 });
+  if (s.phase === 'lobby' && woke) music(s, 'generique', { volume: 0.8 });
 }
 
 const board = createBoard($('.game'), {
@@ -64,6 +73,7 @@ const send = connect({
       store.set('host', { code: m.code, key: m.key });
       // Les réglages de l'animateur, gardés sur ce PC
       const saved = local.get('carre-reglages');
+      if (saved && saved.theme && !saved.themes) saved.themes = [saved.theme]; // anciens réglages
       if (saved) send({ t: 'settings', ...saved });
     }
     if (m.t === 'replaced') show('replaced');
@@ -89,8 +99,10 @@ function render(s) {
   document.body.classList.toggle('paused', s.paused);
   board.update(s);
   renderSettings(s);
+  document.body.classList.toggle('course', isRace(s));
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, fresh);
+  else if (s.phase === 'vote' || s.phase === 'voted') renderVote(s, fresh);
   else renderGame(s);
   soundtrack(s, fresh && s.phase);
   Sound.hold(s.paused);
@@ -105,21 +117,24 @@ function renderLobby(s) {
   $('#join-host').textContent = new URL(s.joinUrl).host;
   if (s.catalogue) renderThemes(s.catalogue, s.settings);
   $(`[name="level"][value="${s.settings.level}"]`).checked = true;
-  const { count, imageMode, jokers, jokerScope, autoNext } = s.settings;
-  const quiz = (s.catalogue || []).find((t) => t.id === s.settings.theme);
-  const available = quiz ? quiz.counts.reduce((a, b) => a + b, 0) : count;
-  // Le choix du niveau n'a pas de sens pour un quiz à questions dans l'ordre ou sans niveaux
-  $('#level-field').hidden = !quiz || quiz.ordered || quiz.counts.filter(Boolean).length < 2;
-  if (quiz) {
-    document.querySelectorAll('[name="level"]').forEach((i) => {
-      i.nextElementSibling.dataset.count = `${quiz.counts[i.value - 1]} questions`;
-    });
-  }
+  const { count, imageMode, jokers, jokerScope, autoNext, themes, mode, bonus } = s.settings;
+  const chosen = (s.catalogue || []).filter((t) => themes.includes(t.id));
+  const counts = [0, 1, 2].map((k) => chosen.reduce((a, t) => a + t.counts[k], 0));
+  const available = counts.reduce((a, b) => a + b, 0) || count;
+  const race = mode === 'course';
+  $(`[name="mode"][value="${mode}"]`).checked = true;
+  // Le choix du niveau n'a pas de sens pour un quiz unique à questions dans l'ordre, ou sans niveaux
+  $('#level-field').hidden = !chosen.length || (chosen.length === 1 && chosen[0].ordered) || counts.filter(Boolean).length < 2;
+  document.querySelectorAll('[name="level"]').forEach((i) => {
+    i.nextElementSibling.dataset.count = `${counts[i.value - 1]} questions`;
+  });
+  $('.title-bar span').textContent = race ? 'Le Grand Prix' : 'Carré Drapeau';
   $('#problems').hidden = !(s.problems && s.problems.length);
   $('#summary').textContent = [
-    s.settings.mode === 'course' ? `course de ${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
+    race ? `course de ${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
+    chosen.length > 1 ? `${chosen.length} thèmes au vote` : chosen[0]?.name || '',
     imageMode === 'progressif' ? 'images dévoilées petit à petit' : 'images affichées d’un coup',
-    jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
+    race ? (bonus ? 'bonus de course' : 'sans bonus') : jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
     autoNext ? 'enchaînement automatique' : 'question suivante au clic',
   ].join(' · ');
   const n = s.players.length;
@@ -149,10 +164,10 @@ function renderThemes(catalogue, settings) {
       for (const t of catalogue.filter((x) => x.category === cat)) {
         const label = el('label');
         const input = el('input');
-        Object.assign(input, { type: 'radio', name: 'theme', value: t.id });
-        input.dataset.setting = '';
+        Object.assign(input, { type: 'checkbox', name: 'themes', value: t.id });
         const card = el('span', 'hex');
         card.append(el('b', '', t.name), el('span', '', t.text));
+        label.title = t.text;
         label.append(input, card);
         row.append(label);
       }
@@ -160,9 +175,18 @@ function renderThemes(catalogue, settings) {
       return box;
     }));
   }
-  const input = $(`[name="theme"][value="${settings.theme}"]`);
-  if (input) input.checked = true;
+  document.querySelectorAll('[name="themes"]').forEach((i) => { i.checked = settings.themes.includes(i.value); });
 }
+
+// Les quiz cochés : au moins un reste toujours coché
+function sendThemes(list) {
+  if (!list.length) return renderThemes(state.catalogue, state.settings);
+  local.set('carre-reglages', { ...(local.get('carre-reglages') || {}), themes: list });
+  send({ t: 'settings', themes: list });
+}
+$('#themes').addEventListener('change', () => sendThemes([...document.querySelectorAll('[name="themes"]:checked')].map((i) => i.value)));
+$('#all-themes').onclick = () => sendThemes(state.catalogue.map((t) => t.id));
+$('#one-theme').onclick = () => sendThemes([state.settings.themes[0]]);
 
 // Le menu Paramètres reflète toujours les réglages en cours sur le serveur
 function renderSettings(s) {
@@ -184,11 +208,50 @@ function nextLabel() {
   return state.index + 1 >= state.total ? 'Voir le podium' : 'Question suivante';
 }
 
+/* ---------- Vote du thème ---------- */
+function renderVote(s, fresh) {
+  const v = s.vote;
+  if (!v) return;
+  const race = isRace(s);
+  $('#progress').textContent = race ? `Haie ${s.index + 1} sur ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
+  $('#vote-step').textContent = race ? `Avant la haie ${s.index + 1}` : `Avant la question ${s.index + 1}`;
+  const winner = v.options.find((o) => o.id === v.winner);
+  $('#vote-title').textContent = winner ? `Thème choisi : ${winner.name}` : 'Votez pour le thème de la prochaine question';
+  const top = Math.max(1, ...v.votes);
+  $('#vote-options').replaceChildren(...v.options.map((o, i) => {
+    const li = el('li', `vote-card ${o.id === v.winner ? 'won' : v.winner ? 'lost' : ''}`);
+    const bar = el('i', 'vbar');
+    bar.style.width = `${(v.votes[i] / top) * 100}%`;
+    li.append(el('b', 'L', 'ABCDE'[i]), el('span', 'vname', o.name), el('small', 'vcat', o.category), el('span', 'vnum', v.votes[i]), bar);
+    return li;
+  }));
+  $('#vote-count').textContent = `${v.count} ${v.count > 1 ? 'votes' : 'vote'} sur ${s.playerCount}`;
+  // Barre du temps restant : elle se vide toute seule, et s'arrête pendant la pause
+  const bar = $('.vote-time i');
+  const key = `${s.index}-${s.phase}-${s.paused}`;
+  if (bar.dataset.key !== key) {
+    bar.dataset.key = key;
+    bar.style.transition = 'none';
+    bar.style.width = `${(v.left / v.total) * 100}%`;
+    if (!s.paused && s.phase === 'vote') {
+      bar.getBoundingClientRect();
+      bar.style.transition = `width ${v.left}ms linear`;
+      bar.style.width = '0%';
+    }
+  }
+  $('#close-vote').disabled = s.paused || s.phase !== 'vote';
+}
+$('#close-vote').onclick = () => send({ t: 'skip' });
+
 function rankLine(p, mark) {
   const li = el('li', `rk ${p.online ? '' : 'away'}`);
   li.dataset.key = p.id;
   const ranked = p.score || state.phase === 'reveal' || state.phase === 'end';
-  li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state)), el('span', 'name', p.name), mark);
+  li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state)), el('span', 'name', p.name));
+  // Course : le bonus en poche et le bouclier, visibles de tous comme dans un jeu de course
+  if (isRace(state) && (p.item || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${p.item ? ITEM_ICONS[p.item] || '' : ''}`));
+  li.append(mark);
   return li;
 }
 
@@ -203,7 +266,8 @@ function renderGame(s) {
   if (showRace) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, horse: p.horse, pos: p.pos, jump: p.jump }));
+    const lanes = players.map((p) => ({ name: p.name, horse: p.horse, pos: p.pos, jump: p.jump, adv: p.adv }));
+    $('.race-events').replaceChildren(...(s.events || []).slice(-4).map((t) => el('li', '', t)));
     renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
   }
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
@@ -225,6 +289,8 @@ function renderGame(s) {
   if (phase !== 'reveal') next.textContent = 'Montrer la réponse';
   else if (!s.next) next.textContent = nextLabel();
   $('#prompt').textContent = q.prompt;
+  $('#quiz-name').hidden = s.settings.themes.length < 2;
+  $('#quiz-name').textContent = q.quiz;
   $('.side .next-bar').classList.toggle('off', !s.next);
   $('#pause').textContent = s.paused ? 'Reprendre' : 'Mettre en pause';
 
@@ -281,7 +347,7 @@ const local = {
 document.addEventListener('change', (e) => {
   const input = e.target;
   if (!input.matches('[data-setting]')) return;
-  const value = input.type === 'checkbox' ? input.checked : input.name !== 'theme' && /^\d+$/.test(input.value) ? Number(input.value) : input.value;
+  const value = input.type === 'checkbox' ? input.checked : /^\d+$/.test(input.value) ? Number(input.value) : input.value;
   const saved = { ...(local.get('carre-reglages') || {}), [input.name]: value };
   local.set('carre-reglages', saved);
   send({ t: 'settings', [input.name]: value });

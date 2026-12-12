@@ -1,0 +1,558 @@
+{
+  "categorie": "Divertissement",
+  "titre": "Chansons françaises",
+  "description": "Qui chante… ?",
+  "ordre_affichage": 33,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Qui chante « La Bohème » ?",
+      "reponses": [
+        "Jacques Brel",
+        "Serge Gainsbourg",
+        "Charles Aznavour",
+        "Gilbert Bécaud"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Non, je ne regrette rien » ?",
+      "reponses": [
+        "Juliette Gréco",
+        "Édith Piaf",
+        "Dalida",
+        "Barbara"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Alexandrie Alexandra » ?",
+      "reponses": [
+        "Mike Brant",
+        "Claude François",
+        "Joe Dassin",
+        "Michel Sardou"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Ne me quitte pas » ?",
+      "reponses": [
+        "Léo Ferré",
+        "Georges Brassens",
+        "Jacques Brel",
+        "Charles Aznavour"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Les Champs-Élysées » ?",
+      "reponses": [
+        "Joe Dassin",
+        "Michel Delpech",
+        "Claude François",
+        "Yves Montand"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Allumer le feu » ?",
+      "reponses": [
+        "Florent Pagny",
+        "Eddy Mitchell",
+        "Johnny Hallyday",
+        "Pascal Obispo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Papaoutai » ?",
+      "reponses": [
+        "Maître Gims",
+        "Stromae",
+        "Soprano",
+        "Kendji Girac"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Je veux » ?",
+      "reponses": [
+        "Indila",
+        "Zaz",
+        "Nolwenn Leroy",
+        "Louane"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Le Sud » ?",
+      "reponses": [
+        "Hugues Aufray",
+        "Joe Dassin",
+        "Michel Fugain",
+        "Nino Ferrer"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « La Vie en rose » ?",
+      "reponses": [
+        "Mireille Mathieu",
+        "Édith Piaf",
+        "Barbara",
+        "Dalida"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Les Lacs du Connemara » ?",
+      "reponses": [
+        "Johnny Hallyday",
+        "Hugues Aufray",
+        "Julien Clerc",
+        "Michel Sardou"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Formidable » ?",
+      "reponses": [
+        "Stromae",
+        "Angèle",
+        "Bigflo et Oli",
+        "Orelsan"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Djadja » ?",
+      "reponses": [
+        "Angèle",
+        "Wejdene",
+        "Louane",
+        "Aya Nakamura"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Comme d’habitude » ?",
+      "reponses": [
+        "Joe Dassin",
+        "Claude François",
+        "Frank Sinatra",
+        "Michel Sardou"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Balance ton quoi » ?",
+      "reponses": [
+        "Zaz",
+        "Angèle",
+        "Clara Luciani",
+        "Louane"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Mistral gagnant » ?",
+      "reponses": [
+        "Francis Cabrel",
+        "Maxime Le Forestier",
+        "Renaud",
+        "Alain Souchon"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui chante « Envole-moi » ?",
+      "reponses": [
+        "Michel Berger",
+        "Daniel Balavoine",
+        "Jean-Jacques Goldman",
+        "Patrick Bruel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « L’Aventurier » ?",
+      "reponses": [
+        "Téléphone",
+        "Noir Désir",
+        "Indochine",
+        "Les Rita Mitsouko"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Résiste » ?",
+      "reponses": [
+        "Véronique Sanson",
+        "Jeanne Mas",
+        "France Gall",
+        "Sylvie Vartan"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Tous les garçons et les filles » ?",
+      "reponses": [
+        "Sylvie Vartan",
+        "France Gall",
+        "Sheila",
+        "Françoise Hardy"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Il venait d’avoir 18 ans » ?",
+      "reponses": [
+        "Mireille Mathieu",
+        "Nana Mouskouri",
+        "Dalida",
+        "Barbara"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Le Chanteur » ?",
+      "reponses": [
+        "Jean-Jacques Goldman",
+        "Alain Bashung",
+        "Daniel Balavoine",
+        "Michel Berger"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Quand la musique est bonne » ?",
+      "reponses": [
+        "Daniel Balavoine",
+        "Florent Pagny",
+        "Jean-Jacques Goldman",
+        "Patrick Bruel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Les Mots bleus » ?",
+      "reponses": [
+        "Michel Jonasz",
+        "Julien Clerc",
+        "Christophe",
+        "Alain Bashung"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Ma préférence » ?",
+      "reponses": [
+        "Michel Berger",
+        "Alain Souchon",
+        "Laurent Voulzy",
+        "Julien Clerc"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Je l’aime à mourir » ?",
+      "reponses": [
+        "Alain Souchon",
+        "Francis Cabrel",
+        "Renaud",
+        "Maxime Le Forestier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Pour que tu m’aimes encore » ?",
+      "reponses": [
+        "Patricia Kaas",
+        "Lara Fabian",
+        "Céline Dion",
+        "Isabelle Boulay"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Désenchantée » ?",
+      "reponses": [
+        "Vanessa Paradis",
+        "Jeanne Mas",
+        "Mylène Farmer",
+        "Elsa"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Joe le taxi » ?",
+      "reponses": [
+        "Lio",
+        "Vanessa Paradis",
+        "Jeanne Mas",
+        "Elsa"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « L’Été indien » ?",
+      "reponses": [
+        "Claude François",
+        "Joe Dassin",
+        "Michel Delpech",
+        "Julio Iglesias"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Elle a les yeux revolver » ?",
+      "reponses": [
+        "Patrick Bruel",
+        "Jean-Louis Aubert",
+        "Étienne Daho",
+        "Marc Lavoine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Il est cinq heures, Paris s’éveille » ?",
+      "reponses": [
+        "Eddy Mitchell",
+        "Serge Gainsbourg",
+        "Jacques Dutronc",
+        "Michel Polnareff"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « Les Copains d’abord » ?",
+      "reponses": [
+        "Georges Brassens",
+        "Jacques Brel",
+        "Georges Moustaki",
+        "Léo Ferré"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui chante « La Javanaise » ?",
+      "reponses": [
+        "Boris Vian",
+        "Jacques Dutronc",
+        "Serge Gainsbourg",
+        "Henri Salvador"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Le Poinçonneur des Lilas » ?",
+      "reponses": [
+        "Boris Vian",
+        "Serge Gainsbourg",
+        "Jacques Brel",
+        "Bourvil"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « La Mer » ?",
+      "reponses": [
+        "Yves Montand",
+        "Tino Rossi",
+        "Georges Brassens",
+        "Charles Trenet"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Le Déserteur » ?",
+      "reponses": [
+        "Jean Ferrat",
+        "Léo Ferré",
+        "Boris Vian",
+        "Georges Brassens"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « La Montagne » ?",
+      "reponses": [
+        "Michel Sardou",
+        "Jean-Jacques Goldman",
+        "Jean Ferrat",
+        "Gilbert Bécaud"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « L’Aigle noir » ?",
+      "reponses": [
+        "Dalida",
+        "Juliette Gréco",
+        "Anne Sylvestre",
+        "Barbara"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « San Francisco » ?",
+      "reponses": [
+        "Maxime Le Forestier",
+        "Michel Delpech",
+        "Alain Souchon",
+        "Yves Simon"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Femme libérée » ?",
+      "reponses": [
+        "Cookie Dingler",
+        "Début de soirée",
+        "Images",
+        "Gold"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Nuit de folie » ?",
+      "reponses": [
+        "Gold",
+        "Images",
+        "Partenaire Particulier",
+        "Début de soirée"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Les Démons de minuit » ?",
+      "reponses": [
+        "Images",
+        "Partenaire Particulier",
+        "Début de soirée",
+        "Gold"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Mademoiselle chante le blues » ?",
+      "reponses": [
+        "Viktor Lazlo",
+        "Jeanne Mas",
+        "Patricia Kaas",
+        "Liane Foly"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Et maintenant » ?",
+      "reponses": [
+        "Charles Aznavour",
+        "Yves Montand",
+        "Jacques Brel",
+        "Gilbert Bécaud"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Lettre à France » ?",
+      "reponses": [
+        "Christophe",
+        "Jacques Dutronc",
+        "Michel Polnareff",
+        "Michel Berger"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Les Sunlights des tropiques » ?",
+      "reponses": [
+        "Gilbert Montagné",
+        "Michel Fugain",
+        "Hervé Vilard",
+        "Patrick Hernandez"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Tombé pour la France » ?",
+      "reponses": [
+        "Marc Lavoine",
+        "Étienne Daho",
+        "Daniel Balavoine",
+        "Alain Bashung"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Mon vieux » ?",
+      "reponses": [
+        "Daniel Balavoine",
+        "Michel Sardou",
+        "Daniel Guichard",
+        "Serge Lama"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui chante « Göttingen » ?",
+      "reponses": [
+        "Juliette Gréco",
+        "Anne Sylvestre",
+        "Édith Piaf",
+        "Barbara"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

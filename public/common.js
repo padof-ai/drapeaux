@@ -249,6 +249,36 @@ const Sound = (() => {
     'mauvaise-reponse': () => [[392, 370, 0, 0.42], [370, 349, 0.48, 0.42], [349, 330, 0.96, 0.42], [330, 247, 1.44, 1.3]].forEach(([a, b, t, d]) => { tone(a, t, d, 'sawtooth', 0.09, b); tone(a / 2, t, d, 'triangle', 0.1, b / 2); }),
     applaudissements: () => { for (let i = 0; i < 100; i++) noise(i / 30 + Math.random() * 0.02, 0.06, 0.05 + Math.random() * 0.08, 1800 + Math.random() * 2500, 1.2); },
     fanfare: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.13, i === 5 ? 0.9 : 0.2, 'triangle', 0.17)); tone(262, 0, 1.4, 'sine', 0.12); },
+    /* Ambiance « hippodrome » du mode course (remplaçables par des fichiers course-….mp3) */
+    // Accueil : air de cor de chasse et timbales
+    'course-generique': () => {
+      [[587, 0, 0.22], [440, 0.25, 0.22], [587, 0.5, 0.22], [740, 0.75, 0.35], [880, 1.15, 0.22], [740, 1.4, 0.22], [880, 1.65, 0.22], [1175, 1.9, 0.9]]
+        .forEach(([f, t, d]) => brass(f, t, d));
+      for (let i = 0; i < 14; i++) tone(73, 2.2 + i * 0.05, 0.12, 'sine', 0.06 + i * 0.008);
+      tone(73, 2.9, 1.2, 'sine', 0.3, 60);
+    },
+    // Pendant la question : la rumeur des tribunes
+    'course-question': { every: 3.6, play: () => {
+      [380, 620, 900, 1300].forEach((f, i) => noise(i * 0.2, 4.4, 0.035, f, 0.8));
+      for (let i = 0; i < 4; i++) noise(Math.random() * 3.4, 0.25, 0.02, 500 + Math.random() * 900, 2);
+    } },
+    // Réponses verrouillées : roulement de caisse claire et timbale
+    'course-suspense': { every: 1.3, play: () => {
+      for (let i = 0; i < 32; i++) noise(i * 0.04, 0.035, 0.03 + i * 0.0016, 2600, 0.8);
+      tone(82, 0, 1.25, 'sine', 0.18, 78);
+    } },
+    // Entre deux étapes : deux notes de trompette et la cloche
+    'course-transition': () => {
+      brass(440, 0, 0.18);
+      brass(587, 0.2, 0.42);
+      [1, 2.76, 5.4].forEach((m, k) => tone(1320 * m, 0.7, 0.9, 'sine', [0.12, 0.06, 0.03][k]));
+    },
+    // Podium : grande fanfare de cuivres
+    'course-fanfare': () => {
+      [[523, 0, 0.18], [523, 0.2, 0.18], [523, 0.4, 0.18], [659, 0.6, 0.5], [587, 1.15, 0.18], [659, 1.35, 0.18], [784, 1.55, 1.1]]
+        .forEach(([f, t, d]) => { brass(f, t, d); brass(f / 2, t, d); });
+      for (let i = 0; i < 20; i++) tone(65, 2.7 + i * 0.05, 0.12, 'sine', 0.05 + i * 0.008);
+    },
     // Sonnerie de départ : appel de trompette, puis la cloche du starter
     depart: () => {
       [[392, 0, 0.16], [523, 0.18, 0.16], [659, 0.36, 0.16], [784, 0.54, 0.34], [659, 0.92, 0.14], [784, 1.08, 0.6]]
@@ -498,8 +528,11 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     tag.append(el('b', '', l.name), el('span', '', ` ${h.name} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
     lane.append(world, dust, runner, tag);
 
-    const fall = l.jump === 'faute';
+    const fall = l.jump === 'faute' || l.jump === 'geante';
+    const adv = l.adv || (l.jump === 'saut' ? 1 : 0);
     const target = hurdles[fall ? l.pos : l.pos - 1];
+    // Haie géante : un bonus adverse a doublé sa hauteur
+    if (l.jump === 'geante' && target) target.classList.add('giant');
     lane.style.setProperty('--p', fall ? l.pos + 0.17 : l.pos);
     if (fall) falls++;
     if (l.jump === 'saut') jumps++;
@@ -515,22 +548,21 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     const later = (ms, fn) => setTimeout(fn, delay + ms);
     runner.classList.add('run');
     if (l.jump === 'saut') {
-      // Élan, appel, les jambes se replient au-dessus de la barre, réception
-      lane.animate([{ '--p': l.pos - 1 }, { '--p': l.pos }], { duration: RUN_MS, delay, easing: 'linear', fill: 'backwards' });
-      runner.animate([
-        { translate: '-50% 0', rotate: '0deg' },
-        { translate: '-50% 0', rotate: '0deg', offset: 0.27 },
-        { translate: '-50% -10%', rotate: '-16deg', offset: 0.34 },
-        { translate: '-50% -55%', rotate: '-3deg', offset: 0.49 },
-        { translate: '-50% -34%', rotate: '11deg', offset: 0.62 },
-        { translate: '-50% 2%', rotate: '5deg', offset: 0.71 },
-        { translate: '-50% 0', rotate: '0deg', offset: 0.8 },
-        { translate: '-50% 0', rotate: '0deg' },
-      ], { duration: RUN_MS, delay, fill: 'backwards' });
-      later(RUN_MS * 0.3, () => runner.classList.add('air'));
-      later(RUN_MS * 0.7, () => runner.classList.remove('air'));
-      later(RUN_MS * 0.71, () => dust.classList.add('puff', 'small'));
-      later(RUN_MS, () => runner.classList.remove('run'));
+      // Élan, appel, les jambes se replient au-dessus de la barre, réception (deux fois avec le coup de cravache)
+      const total = RUN_MS * (adv > 1 ? 1.7 : 1);
+      const arc = [[0.27, '0', '0deg'], [0.34, '-10%', '-16deg'], [0.49, '-55%', '-3deg'], [0.62, '-34%', '11deg'], [0.71, '2%', '5deg'], [0.8, '0', '0deg']];
+      const frames = [{ translate: '-50% 0', rotate: '0deg', offset: 0 }];
+      for (let k = 0; k < adv; k++) {
+        for (const [o, y, a] of arc) frames.push({ translate: `-50% ${y}`, rotate: a, offset: (k + o) / adv });
+        later(total * ((k + 0.3) / adv), () => runner.classList.add('air'));
+        later(total * ((k + 0.7) / adv), () => runner.classList.remove('air'));
+        later(total * ((k + 0.71) / adv), () => { dust.classList.remove('puff'); dust.getBoundingClientRect(); dust.classList.add('puff', 'small'); });
+      }
+      frames.push({ translate: '-50% 0', rotate: '0deg', offset: 1 });
+      lane.animate([{ '--p': l.pos - adv }, { '--p': l.pos }], { duration: total, delay, easing: 'linear', fill: 'backwards' });
+      runner.animate(frames, { duration: total, delay, fill: 'backwards' });
+      if (adv > 1) runner.classList.add('boost');
+      later(total, () => runner.classList.remove('run', 'boost'));
     } else {
       // Le cheval arrive sur la haie, bute dans la barre, s'effondre ; le jockey passe par-dessus
       const hit = 1150;
@@ -624,6 +656,7 @@ function slideList(list, rows) {
   }
 }
 
+const ITEM_ICONS = { carotte: '🥕', fer: '✨', bouclier: '🛡️', longue: '🔭', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;

@@ -7,7 +7,7 @@
 <title>Carré Drapeau, écran de l’animateur</title>
 <link rel="icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="admin" data-screen="loading">
@@ -17,12 +17,12 @@
 
 <header class="topbar">
   <p class="brand">Carré Drapeau</p>
-  <p class="lesson" data-view="countdown question locked reveal" hidden><span id="progress"></span><span id="level-tag" class="chip"></span></p>
+  <p class="lesson" data-view="vote voted countdown question locked reveal" hidden><span id="progress"></span><span id="level-tag" class="chip"></span></p>
   <div class="tools">
-    <span class="pill" data-view="countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
+    <span class="pill" data-view="vote voted countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
     <button id="sound" class="pill" type="button" aria-pressed="true">Son activé</button>
-    <button id="open-settings" class="pill" type="button" data-view="lobby countdown question locked reveal end" hidden>Paramètres</button>
-    <button id="stop" class="pill" type="button" data-view="countdown question locked reveal" hidden>Terminer</button>
+    <button id="open-settings" class="pill" type="button" data-view="lobby vote voted countdown question locked reveal end" hidden>Paramètres</button>
+    <button id="stop" class="pill" type="button" data-view="vote voted countdown question locked reveal" hidden>Terminer</button>
   </div>
 </header>
 
@@ -56,7 +56,8 @@
             <label><input type="radio" name="mode" value="course" data-setting><span class="hex"><b>Course de chevaux</b>Une bonne réponse = une haie sautée</span></label>
           </div>
         </fieldset>
-        <h2 class="panel-title">Choisis ton quiz</h2>
+        <h2 class="panel-title">Choisis un ou plusieurs quiz</h2>
+        <p class="note center-note">Avec plusieurs quiz, les joueurs votent pour le thème de chaque question. <button id="all-themes" class="linkbtn" type="button">Tout cocher</button> · <button id="one-theme" class="linkbtn" type="button">Un seul</button></p>
         <div id="themes" class="themes"></div>
         <fieldset id="level-field">
           <legend>Niveau</legend>
@@ -84,9 +85,10 @@
         <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
         <p class="subject-caption"></p>
       </div>
-      <div class="race" hidden><div class="race-map"></div><div class="lanes"></div></div>
+      <div class="race" hidden><div class="race-map"></div><ul class="race-events" aria-live="polite"></ul><div class="lanes"></div></div>
       <div class="wire">
         <div class="qbox hex">
+          <p id="quiz-name" class="quiz-chip" data-view="countdown question locked" hidden></p>
           <p id="prompt" data-view="countdown question"></p>
           <p data-view="locked" hidden>Les réponses sont verrouillées…</p>
           <div data-view="reveal" class="country" hidden><h2><img id="reveal-flag" alt="" hidden><span id="country"></span></h2><p id="facts"></p></div>
@@ -101,6 +103,17 @@
       <button id="pause" class="btn gold" type="button">Mettre en pause</button>
       <button id="next" class="btn" type="button"></button>
     </aside>
+  </section>
+
+  <section class="vote-screen" data-view="vote voted" hidden>
+    <p class="vote-step" id="vote-step"></p>
+    <h1 id="vote-title">Votez pour le thème de la prochaine question</h1>
+    <ol id="vote-options" class="vote-options"></ol>
+    <div class="vote-foot" data-view="vote">
+      <div class="vote-time"><i></i></div>
+      <p id="vote-count"></p>
+      <button id="close-vote" class="btn gold" type="button">Clore le vote</button>
+    </div>
   </section>
 
   <section class="final" data-view="end" hidden>
@@ -152,7 +165,24 @@
           <label><input type="radio" name="jokerScope" value="question" data-setting><span class="hex">À chaque question</span></label>
         </div>
       </fieldset>
-      <p class="note">Chaque joker utilisé divise par deux les points de la question.</p>
+      <p class="note">Chaque joker utilisé divise par deux les points de la question. En course de chevaux, les jokers sont remplacés par les bonus.</p>
+    </section>
+    <section>
+      <h3>Course de chevaux</h3>
+      <label class="switch"><input type="checkbox" name="bonus" data-setting><span></span>Bonus distribués pendant la course (les derniers en reçoivent le plus)</label>
+    </section>
+    <section>
+      <h3>Vote du thème</h3>
+      <p class="note">Quand plusieurs quiz sont cochés à l’accueil, les joueurs votent avant chaque question. Le même thème ne revient jamais deux fois de suite.</p>
+      <fieldset>
+        <legend>Durée du vote</legend>
+        <div class="options">
+          <label><input type="radio" name="voteSeconds" value="10" data-setting><span class="hex">10 s</span></label>
+          <label><input type="radio" name="voteSeconds" value="15" data-setting><span class="hex">15 s</span></label>
+          <label><input type="radio" name="voteSeconds" value="20" data-setting><span class="hex">20 s</span></label>
+          <label><input type="radio" name="voteSeconds" value="30" data-setting><span class="hex">30 s</span></label>
+        </div>
+      </fieldset>
     </section>
     <section>
       <h3>Le déroulé</h3>

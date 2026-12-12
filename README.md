@@ -58,6 +58,11 @@ Pour la course de chevaux, le jeu fabrique ses propres sons. Tu peux les remplac
 | `chute.mp3` | Quand un cheval renverse une haie |
 | `hennissement.mp3` | Après une chute, et au podium |
 | `foule.mp3` | La foule, après un saut réussi et au podium |
+| `course-generique.mp3` | Accueil et vote du thème, en mode course |
+| `course-question.mp3` | Pendant la question, en mode course (en boucle) |
+| `course-suspense.mp3` | Réponses verrouillées, en mode course |
+| `course-transition.mp3` | Thème choisi, juste avant la question |
+| `course-fanfare.mp3` | Arrivée de la course |
 
 S'il manque un fichier, le jeu le remplace par un son fabriqué par le navigateur. La pause interrompt la musique, qui reprend là où elle en était.
 
@@ -80,7 +85,36 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 | Géographie | Formes de pays | `quiz/formes-de-pays.json` |
 | Géographie | Capitales 1 : on donne la capitale, il faut trouver le pays | `quiz/capitales-1.json` |
 | Géographie | Capitales 2 : on donne le pays, il faut trouver sa capitale | `quiz/capitales-2.json` |
+| Géographie | Monuments du monde | `quiz/monuments-du-monde.json` |
+| Géographie | Régions et départements français | `quiz/regions-et-departements.json` |
+| Géographie | Records de la planète | `quiz/records-de-la-planete.json` |
 | Histoire | Hommes et femmes célèbres de l'histoire (55 personnages, avec un indice) | `quiz/personnages-celebres.json` |
+| Histoire | Dates clés | `quiz/dates-cles.json` |
+| Histoire | Inventions | `quiz/inventions.json` |
+| Histoire | Rois et reines de France | `quiz/rois-et-reines.json` |
+| Culture | Peintures célèbres | `quiz/peintures-celebres.json` |
+| Culture | Proverbes et expressions | `quiz/proverbes-et-expressions.json` |
+| Culture | Littérature jeunesse et contes | `quiz/litterature-jeunesse-et-contes.json` |
+| Divertissement | Dessins animés et films de famille | `quiz/dessins-animes-et-films.json` |
+| Divertissement | Années 80, 90 et 2000 | `quiz/annees-80-90-2000.json` |
+| Divertissement | Chansons françaises | `quiz/chansons-francaises.json` |
+| Nature et sciences | Animaux | `quiz/animaux.json` |
+| Nature et sciences | Le corps humain | `quiz/corps-humain.json` |
+| Nature et sciences | L'espace | `quiz/espace.json` |
+| Vie quotidienne | Cuisine et spécialités régionales | `quiz/cuisine-et-specialites.json` |
+| Vie quotidienne | Sports | `quiz/sports.json` |
+| Vie quotidienne | Logos et marques | `quiz/logos-et-marques.json` |
+
+Chaque nouveau quiz compte 50 questions réparties sur les 3 niveaux. Pour relire toutes les questions et réponses d'un quiz, ouvre `/apercu` sur ton site.
+
+### Le vote du thème
+
+Coche plusieurs quiz à l'accueil (ou « Tout cocher ») : avant chaque question, les joueurs votent sur leur téléphone entre 4 thèmes (5 quand au moins 10 quiz sont cochés). Le thème qui a le plus de voix donne la question suivante.
+
+- En cas d'égalité, le thème le moins joué jusque-là gagne ; s'il reste une égalité, il est tiré au sort.
+- Les 2 derniers thèmes joués ne sont pas proposés, donc un même thème ne revient jamais deux fois de suite.
+- Le vote se ferme dès que tout le monde a voté, ou au bout de 15 s (réglable). L'animateur peut le fermer plus tôt.
+- Avec un seul quiz coché, il n'y a pas de vote.
 
 Les quiz de géographie sont fabriqués à partir de la liste des pays de `countries.js`. Dans les quiz des capitales, les pays dont la capitale porte le même nom (Luxembourg, Koweït…) ou dont la capitale est discutée (Bolivie, Afrique du Sud, Sri Lanka, Israël, Palestine, Nauru) ne sont pas posés.
 
@@ -150,7 +184,28 @@ Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à 
 - Chaque joueur voit aussi son propre cheval sauter ou tomber sur son téléphone.
 - Les sons de la course : sonnerie de départ (trompette puis cloche), sabots au galop, chute, hennissement et foule des tribunes.
 - Le classement se fait au nombre de haies franchies ; à égalité, le plus rapide (le plus de points) passe devant.
-- Les jokers fonctionnent aussi : ils réduisent les points, mais le cheval saute quand même si la réponse est juste.
+- Ambiance « champ de courses » : tons verts, hippodrome, tribunes et sons propres à la course (fanfare de départ, cloche, sabots, foule).
+- **Pas de jokers** en mode course : ils sont remplacés par les bonus.
+
+### Les bonus de course
+
+Au fil de la course, des chevaux reçoivent un bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir un, et des bonus plus forts.** Un joueur garde un seul bonus à la fois et choisit quand l'utiliser, avant de répondre.
+
+| Bonus | Effet | Pour qui |
+|---|---|---|
+| 🥕 Carotte | +500 points | Tête et milieu |
+| 🛡️ Bouclier | Protège d'une attaque à la question suivante | Tête et milieu |
+| ✨ Fer d'or | Points doublés sur la question | Tous |
+| 🔭 Longue-vue | Retire deux mauvaises réponses | Tous, surtout milieu et fin |
+| 🍀 Trèfle | Le cheval saute même si la réponse est fausse | Milieu et fin |
+| ⚡ Sprint | Bonne réponse : 2 haies d'un coup | Fin de peloton |
+| 🧱 Haie géante | Attaque : la haie d'un cheval visé est doublée, il ne peut pas la sauter même s'il répond bien | Milieu et fin |
+| 🌧️ Boue | Attaque : le cheval visé gagne 0 point sur la question | Milieu et fin |
+
+- Les attaques ne visent que des chevaux **devant ou à égalité**. Les premiers ne reçoivent jamais de bonus qui handicape les derniers.
+- Le bouclier bloque une attaque.
+- Aucun bonus n'est distribué juste avant la dernière haie.
+- Les bonus peuvent être désactivés dans les Paramètres.
 
 ## Les règles
 
@@ -172,7 +227,9 @@ Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à 
 | Mode de jeu (à l'accueil) : Classique ou Course de chevaux | Classique |
 | Nombre de questions (ou de haies) | 20 |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
-| Jokers 50:50 et vote du public | Oui |
+| Jokers 50:50 et vote du public (mode classique) | Oui |
+| Bonus de course (mode course) | Oui |
+| Durée du vote du thème | 15 s |
 | Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |
 | Compte à rebours « 3, 2, 1, Top ! » avant chaque question | Non |
 | Passer tout seul à la question suivante (après 5, 8, 12 ou 20 s) | Non |

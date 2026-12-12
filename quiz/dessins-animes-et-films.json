@@ -1,0 +1,558 @@
+{
+  "categorie": "Divertissement",
+  "titre": "Dessins animés et films de famille",
+  "description": "Les héros de nos écrans",
+  "ordre_affichage": 31,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans Le Roi Lion, comment s’appelle le père de Simba ?",
+      "reponses": [
+        "Zazu",
+        "Mufasa",
+        "Scar",
+        "Rafiki"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le cow-boy de Toy Story ?",
+      "reponses": [
+        "Woody",
+        "Zigzag",
+        "Rex",
+        "Buzz l’Éclair"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage de Toy Story lance « Vers l’infini et au-delà ! » ?",
+      "reponses": [
+        "Bayonne",
+        "Woody",
+        "Buzz l’Éclair",
+        "Monsieur Patate"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la sœur d’Elsa dans La Reine des neiges ?",
+      "reponses": [
+        "Raiponce",
+        "Belle",
+        "Anna",
+        "Ariel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le bonhomme de neige de La Reine des neiges ?",
+      "reponses": [
+        "Sven",
+        "Hans",
+        "Olaf",
+        "Kristoff"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’ogre vert qui vit dans un marais ?",
+      "reponses": [
+        "Le Grinch",
+        "Shrek",
+        "Hulk",
+        "Gru"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est le meilleur ami de Shrek ?",
+      "reponses": [
+        "Le Chat Potté",
+        "L’Âne",
+        "Ti-Biscuit",
+        "Pinocchio"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appellent les petits personnages jaunes de Moi, moche et méchant ?",
+      "reponses": [
+        "Les Trolls",
+        "Les Schtroumpfs",
+        "Les Minions",
+        "Les Lapins Crétins"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chat poursuit la souris Jerry ?",
+      "reponses": [
+        "Garfield",
+        "Félix",
+        "Tom",
+        "Sylvestre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle la petite sirène de Disney ?",
+      "reponses": [
+        "Marina",
+        "Vaiana",
+        "Ariel",
+        "Ondine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Ratatouille, comment s’appelle le rat cuisinier ?",
+      "reponses": [
+        "Émile",
+        "Linguini",
+        "Gusteau",
+        "Rémy"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Le Monde de Nemo, quel poisson a des trous de mémoire ?",
+      "reponses": [
+        "Marin",
+        "Gill",
+        "Dory",
+        "Crush"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que sait faire Dumbo grâce à ses grandes oreilles ?",
+      "reponses": [
+        "Creuser",
+        "Voler",
+        "Nager",
+        "Chanter"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le pirate ennemi de Peter Pan ?",
+      "reponses": [
+        "Jack Sparrow",
+        "Barbe Noire",
+        "Long John Silver",
+        "Le capitaine Crochet"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Cars, comment s’appelle la voiture de course rouge ?",
+      "reponses": [
+        "Flash McQueen",
+        "Sally",
+        "Doc Hudson",
+        "Martin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel Pokémon jaune envoie des décharges électriques ?",
+      "reponses": [
+        "Pikachu",
+        "Salamèche",
+        "Bulbizarre",
+        "Évoli"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle méchante veut faire un manteau avec les 101 dalmatiens ?",
+      "reponses": [
+        "Cruella d’Enfer",
+        "Maléfique",
+        "Ursula",
+        "Médusa"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Aladdin, comment s’appelle le singe d’Aladdin ?",
+      "reponses": [
+        "Abu",
+        "Iago",
+        "Rafiki",
+        "Rajah"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans La Belle et la Bête, comment s’appelle le chandelier ?",
+      "reponses": [
+        "Big Ben",
+        "Zip",
+        "Lumière",
+        "Plumette"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Le Livre de la jungle, comment s’appelle le tigre ?",
+      "reponses": [
+        "Kaa",
+        "Bagheera",
+        "Baloo",
+        "Shere Khan"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Le Roi Lion, comment s’appelle le phacochère ami de Simba ?",
+      "reponses": [
+        "Zazu",
+        "Rafiki",
+        "Timon",
+        "Pumbaa"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Vice-Versa, quelle émotion est représentée en bleu ?",
+      "reponses": [
+        "Dégoût",
+        "Colère",
+        "Tristesse",
+        "Peur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio a réalisé Toy Story ?",
+      "reponses": [
+        "DreamWorks",
+        "Illumination",
+        "Ghibli",
+        "Pixar"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio a réalisé Shrek ?",
+      "reponses": [
+        "Disney",
+        "Pixar",
+        "Blue Sky",
+        "DreamWorks"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel studio japonais a réalisé Mon voisin Totoro ?",
+      "reponses": [
+        "Toei",
+        "Ghibli",
+        "Pixar",
+        "Sunrise"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a réalisé Le Voyage de Chihiro ?",
+      "reponses": [
+        "Mamoru Hosoda",
+        "Makoto Shinkai",
+        "Hayao Miyazaki",
+        "Isao Takahata"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel a été le premier long métrage d’animation de Disney, en 1937 ?",
+      "reponses": [
+        "Pinocchio",
+        "Blanche-Neige et les Sept Nains",
+        "Fantasia",
+        "Bambi"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays se déroule le film Coco ?",
+      "reponses": [
+        "Argentine",
+        "Brésil",
+        "Espagne",
+        "Mexique"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Raiponce, comment s’appelle le caméléon ?",
+      "reponses": [
+        "Maximus",
+        "Abu",
+        "Pascal",
+        "Sven"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans La Reine des neiges, comment s’appelle le renne de Kristoff ?",
+      "reponses": [
+        "Maximus",
+        "Olaf",
+        "Sven",
+        "Bambi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville se déroule Ratatouille ?",
+      "reponses": [
+        "Lyon",
+        "Rome",
+        "Paris",
+        "Marseille"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Zootopie, comment s’appelle la lapine policière ?",
+      "reponses": [
+        "Nick Wilde",
+        "Clawhauser",
+        "Judy Hopps",
+        "Bellwether"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Vaiana, comment s’appelle le demi-dieu ?",
+      "reponses": [
+        "Tamatoa",
+        "Maui",
+        "Hei Hei",
+        "Te Kā"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Mulan, comment s’appelle le petit dragon ?",
+      "reponses": [
+        "Shan Yu",
+        "Khan",
+        "Cri-Kee",
+        "Mushu"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a créé Kirikou et la Sorcière ?",
+      "reponses": [
+        "Michel Ocelot",
+        "Sylvain Chomet",
+        "Paul Grimault",
+        "René Goscinny"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Le Roi Lion, comment s’appelle l’amie d’enfance de Simba ?",
+      "reponses": [
+        "Sarabi",
+        "Shenzi",
+        "Kiara",
+        "Nala"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Dans Moi, moche et méchant, comment s’appelle le méchant devenu papa ?",
+      "reponses": [
+        "Nefario",
+        "Gru",
+        "Balthazar",
+        "Vector"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans WALL-E, comment s’appelle la robot dont il tombe amoureux ?",
+      "reponses": [
+        "AUTO",
+        "M-O",
+        "GO-4",
+        "EVE"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Là-haut, comment s’appelle le jeune scout ?",
+      "reponses": [
+        "Russell",
+        "Carl",
+        "Kevin",
+        "Doug"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Mon voisin Totoro, comment s’appellent les deux sœurs ?",
+      "reponses": [
+        "Chihiro et Lin",
+        "Satsuki et Mei",
+        "Kiki et Ursula",
+        "Sophie et Lettie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel a été le premier long métrage entièrement en images de synthèse, en 1995 ?",
+      "reponses": [
+        "Toy Story",
+        "Fourmiz",
+        "Shrek",
+        "1001 Pattes"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Les Indestructibles, comment s’appelle la styliste des super-héros ?",
+      "reponses": [
+        "Mirage",
+        "Violette",
+        "Edna Mode",
+        "Hélène Parr"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans La Petite Sirène, comment s’appelle le crabe ?",
+      "reponses": [
+        "Eurêka",
+        "Polochon",
+        "Flotsam",
+        "Sébastien"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Pinocchio de Disney, quel insecte sert de conscience à Pinocchio ?",
+      "reponses": [
+        "Cri-Kee",
+        "Jiminy Cricket",
+        "Flik",
+        "Gégé"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a réalisé Le Roi et l’Oiseau ?",
+      "reponses": [
+        "Sylvain Chomet",
+        "Jacques Prévert",
+        "Michel Ocelot",
+        "Paul Grimault"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a réalisé Les Triplettes de Belleville ?",
+      "reponses": [
+        "Paul Grimault",
+        "Jean-François Laguionie",
+        "Sylvain Chomet",
+        "Michel Ocelot"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Encanto, quel est le nom de la famille magique ?",
+      "reponses": [
+        "Flores",
+        "Rivera",
+        "Ortega",
+        "Madrigal"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Toy Story, à qui appartiennent les jouets au début de la saga ?",
+      "reponses": [
+        "Andy",
+        "Bonnie",
+        "Al",
+        "Sid"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Kirikou et la Sorcière, comment s’appelle la sorcière ?",
+      "reponses": [
+        "Malefica",
+        "Baba Yaga",
+        "Karaba",
+        "Kaa"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans Bambi, comment s’appelle le lapin ami de Bambi ?",
+      "reponses": [
+        "Tic",
+        "Fleur",
+        "Panpan",
+        "Bourriquet"
+      ],
+      "bonne": "C"
+    }
+  ]
+}

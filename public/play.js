@@ -121,6 +121,85 @@ function useJoker(kind) {
 $('#joker-fifty').onclick = () => useJoker('fifty');
 $('#joker-public').onclick = () => useJoker('public');
 
+/* ---------- Vote du thème ---------- */
+function renderVote(s) {
+  const v = s.vote;
+  if (!v) return;
+  const mine = s.me.ballot;
+  const winner = v.options.find((o) => o.id === v.winner);
+  $('#pvote-step').textContent = isRace(s) ? `Avant la haie ${s.index + 1} sur ${s.total}` : `Avant la question ${s.index + 1} sur ${s.total}`;
+  $('#pvote-title').textContent = winner ? `Thème choisi : ${winner.name}` : 'Choisis le thème de la prochaine question';
+  $('#pvote-buttons').replaceChildren(...v.options.map((o, i) => {
+    const b = el('button', `ans pvote ${i === mine ? 'sel' : ''} ${winner ? (o.id === v.winner ? 'good' : 'gone') : ''}`);
+    b.type = 'button';
+    b.disabled = s.phase !== 'vote' || s.paused;
+    b.append(el('b', 'L', 'ABCDE'[i]), el('span', 'text', o.name));
+    b.onclick = () => send({ t: 'vote', i });
+    return b;
+  }));
+  $('#pvote-status').textContent = winner ? 'C’est parti !' : mine !== undefined ? 'Vote enregistré. Tu peux encore changer d’avis.' : 'Le thème qui a le plus de voix l’emporte.';
+}
+
+/* ---------- Bonus de la course ---------- */
+let targeting = false;
+function renderBonus(s) {
+  const { me } = s;
+  const box = $('#bonus');
+  const race = isRace(s) && s.settings.bonus;
+  const hits = (me.hits || []).filter(Boolean);
+  // Une attaque reçue pendant cette question
+  $('#hit').hidden = !race || !hits.length || s.phase === 'reveal';
+  $('#hit').textContent = hits.map((h) => (h.blocked
+    ? `🛡️ Ton bouclier a arrêté ${h.name.toLowerCase()} de ${h.from} !`
+    : `${h.icon} ${h.from} t’a lancé : ${h.name} !`)).join(' ');
+  $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
+  if (!race || (!me.item && !me.itemUsed && !me.shield)) {
+    box.hidden = true;
+    targeting = false;
+    return;
+  }
+  box.hidden = false;
+  const usable = s.phase === 'question' && !s.paused;
+  const parts = [];
+  if (me.item) {
+    const head = el('div', 'bonus-head');
+    head.append(el('span', 'bonus-icon', me.item.icon), el('span', 'bonus-txt'));
+    head.lastChild.append(el('b', '', me.item.name), el('small', '', me.item.text));
+    parts.push(head);
+    if (me.item.kind === 'attack' && targeting) {
+      const list = el('div', 'targets');
+      if (!me.targets || !me.targets.length) list.append(el('p', 'hint', 'Personne devant toi pour l’instant : garde ton bonus pour plus tard.'));
+      for (const t of me.targets || []) {
+        const b = el('button', 'target');
+        b.type = 'button';
+        b.disabled = !usable;
+        b.append(face(t, true), el('span', '', t.name), el('small', '', `${t.pos} ${t.pos > 1 ? 'haies' : 'haie'}`));
+        b.onclick = () => { targeting = false; send({ t: 'item', target: t.id, token: s.q.token }); };
+        list.append(b);
+      }
+      const cancel = el('button', 'linkbtn', 'Annuler');
+      cancel.type = 'button';
+      cancel.onclick = () => { targeting = false; render(state, true); };
+      list.append(cancel);
+      parts.push(list);
+    } else {
+      const go = el('button', 'btn gold', me.item.kind === 'attack' ? 'Choisir un cheval à viser' : 'Utiliser maintenant');
+      go.type = 'button';
+      go.disabled = !usable;
+      go.onclick = () => {
+        if (me.item.kind === 'attack') { targeting = true; render(state, true); } else send({ t: 'item', token: s.q.token });
+      };
+      parts.push(go);
+      if (!usable) parts.push(el('small', 'hint', 'Utilisable pendant une question.'));
+    }
+  } else {
+    targeting = false;
+    if (me.itemUsed) parts.push(el('p', 'bonus-used', `${me.itemUsed.icon} ${me.itemUsed.name} : bonus utilisé !`));
+  }
+  if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier te protège de la prochaine attaque.'));
+  box.replaceChildren(...parts);
+}
+
 function render(s, local) {
   state = s;
   const { me, q } = s;
@@ -133,6 +212,13 @@ function render(s, local) {
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
   const race = isRace(s);
+  document.body.classList.toggle('course', race);
+  if (s.phase === 'vote' || s.phase === 'voted') renderVote(s);
+  if (q) {
+    $('#pquiz').hidden = s.settings.themes.length < 2;
+    $('#pquiz').textContent = q.quiz;
+  }
+  renderBonus(s);
   $('#my-avatar').replaceWith(Object.assign(face(me, race), { id: 'my-avatar' }));
   $('#my-name').textContent = me.name;
   $('#my-rank').hidden = s.phase === 'lobby' || (s.index === 0 && s.phase !== 'reveal');
@@ -180,9 +266,21 @@ function render(s, local) {
     $('#result-title').textContent = me.correct ? `Juste ! +${me.gain}` : me.answer === null ? 'Pas de réponse' : 'Raté !';
     const streak = me.correct && me.streak > 1 ? `${me.streak} bonnes réponses d’affilée. ` : '';
     const wrong = !me.correct && me.answer !== null ? `Tu avais répondu ${q.choices[me.answer]}. ` : '';
-    const jokers = me.correct && me.jokers.used ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
+    const jokers = me.correct && me.jokers.used && !isRace(s) ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
+    // Course : ce qui est arrivé au cheval
+    if (isRace(s)) {
+      const raceTitle = me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
+        : me.adv === 2 ? `⚡ Double saut ! +${me.gain}`
+          : !me.correct && me.adv === 1 ? '🍀 Raté… mais le trèfle te fait sauter !'
+            : null;
+      if (raceTitle) $('#result-title').textContent = raceTitle;
+      if (me.adv && !me.correct) $('#result').className = 'result good';
+    }
     $('#result-text').textContent = `${streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
+    // Un nouveau bonus gagné à cette correction
+    $('#new-item').hidden = !s.me.newItem;
+    if (s.me.newItem) $('#new-item').textContent = `🎁 Tu gagnes un bonus : ${s.me.newItem.icon} ${s.me.newItem.name} ! ${s.me.newItem.text}`;
     // Course : sa propre piste, avec le saut ou la haie renversée
     $('#my-race').hidden = !race;
     if (race) {

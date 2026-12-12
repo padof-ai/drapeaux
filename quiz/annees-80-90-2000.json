@@ -1,0 +1,558 @@
+{
+  "categorie": "Divertissement",
+  "titre": "Années 80, 90 et 2000",
+  "description": "Objets, jeux, séries et événements cultes",
+  "ordre_affichage": 32,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel casse-tête coloré à six faces a été la star des années 80 ?",
+      "reponses": [
+        "Le Rubik’s Cube",
+        "Le Taquin",
+        "Le Mastermind",
+        "Le Tangram"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal virtuel japonais, à élever dans un petit œuf, a fait fureur à la fin des années 90 ?",
+      "reponses": [
+        "Le Furby",
+        "Le Pokémon",
+        "Le Polly Pocket",
+        "Le Tamagotchi"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel plombier moustachu est la mascotte de Nintendo ?",
+      "reponses": [
+        "Luigi",
+        "Mario",
+        "Sonic",
+        "Wario"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel service français, sur petit écran et clavier, était l’ancêtre d’internet ?",
+      "reponses": [
+        "Le Fax",
+        "Le Minitel",
+        "Le Tatoo",
+        "Le Bi-Bop"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel téléphone tactile Apple a présenté en 2007 ?",
+      "reponses": [
+        "L’iPhone",
+        "Le BlackBerry",
+        "Le Galaxy",
+        "L’iPod"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel groupe de cinq chanteuses britanniques a chanté « Wannabe » ?",
+      "reponses": [
+        "Les All Saints",
+        "Les Spice Girls",
+        "Les Pussycat Dolls",
+        "Destiny’s Child"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel film de 1997 raconte le naufrage d’un paquebot célèbre ?",
+      "reponses": [
+        "Pearl Harbor",
+        "Poséidon",
+        "Titanic",
+        "Abyss"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel jeu vidéo une boule jaune mange-t-elle des pac-gommes ?",
+      "reponses": [
+        "Tetris",
+        "Space Invaders",
+        "Pac-Man",
+        "Donkey Kong"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Contre quelle équipe la France a-t-elle gagné la finale de la Coupe du monde 1998 ?",
+      "reponses": [
+        "L’Argentine",
+        "Le Brésil",
+        "L’Allemagne",
+        "L’Italie"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle était la mascotte de la Coupe du monde 1998 en France ?",
+      "reponses": [
+        "Footix",
+        "Zakumi",
+        "Striker",
+        "Goleo"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle télé-réalité de 2001 enfermait ses candidats dans un loft ?",
+      "reponses": [
+        "Loft Story",
+        "Koh-Lanta",
+        "Star Academy",
+        "Secret Story"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle émission de 2001 formait de jeunes chanteurs dans un château ?",
+      "reponses": [
+        "Star Academy",
+        "The Voice",
+        "Nouvelle Star",
+        "Popstars"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel baladeur à cassettes de Sony est devenu culte ?",
+      "reponses": [
+        "Le Tamagotchi",
+        "Le Discman",
+        "L’iPod",
+        "Le Walkman"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle console portable Nintendo est sortie en 1989 ?",
+      "reponses": [
+        "La Lynx",
+        "La Game Gear",
+        "La Game Boy",
+        "La Nintendo DS"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jeu vidéo fait tomber des blocs qu’il faut emboîter ?",
+      "reponses": [
+        "Pac-Man",
+        "Tetris",
+        "Lemmings",
+        "Pong"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel hérisson bleu est la mascotte de Sega ?",
+      "reponses": [
+        "Crash",
+        "Rayman",
+        "Sonic",
+        "Spyro"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle série américaine suit six amis à New York, de 1994 à 2004 ?",
+      "reponses": [
+        "Seinfeld",
+        "How I Met Your Mother",
+        "Urgences",
+        "Friends"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quelle chaîne était diffusé le Club Dorothée ?",
+      "reponses": [
+        "M6",
+        "La Cinq",
+        "Antenne 2",
+        "TF1"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année la PlayStation est-elle sortie en Europe ?",
+      "reponses": [
+        "1998",
+        "1992",
+        "2000",
+        "1995"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de 1985 fait voyager dans le temps à bord d’une DeLorean ?",
+      "reponses": [
+        "Terminator",
+        "Les Goonies",
+        "SOS Fantômes",
+        "Retour vers le futur"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de Steven Spielberg de 1982 raconte l’amitié d’un enfant et d’un extraterrestre ?",
+      "reponses": [
+        "Rencontres du troisième type",
+        "Les Goonies",
+        "Gremlins",
+        "E.T. l’extra-terrestre"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a chanté « Like a Virgin » en 1984 ?",
+      "reponses": [
+        "Kylie Minogue",
+        "Cyndi Lauper",
+        "Madonna",
+        "Whitney Houston"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel album de Michael Jackson, sorti en 1982, est le plus vendu de l’histoire ?",
+      "reponses": [
+        "Dangerous",
+        "Off the Wall",
+        "Thriller",
+        "Bad"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel groupe a chanté « Wonderwall » en 1995 ?",
+      "reponses": [
+        "Blur",
+        "Pulp",
+        "Oasis",
+        "Radiohead"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel réseau social Mark Zuckerberg a-t-il créé en 2004 ?",
+      "reponses": [
+        "Instagram",
+        "Facebook",
+        "Twitter",
+        "MySpace"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle famille jaune de dessin animé est apparue à la télévision en 1989 ?",
+      "reponses": [
+        "Les Bob’s Burgers",
+        "Les Pierrafeu",
+        "Les Simpson",
+        "Les Griffin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de 2001 suit Amélie, serveuse à Montmartre ?",
+      "reponses": [
+        "La Môme",
+        "Les Choristes",
+        "Le Dîner de cons",
+        "Le Fabuleux Destin d’Amélie Poulain"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de 2008 avec Dany Boon se passe dans le Nord ?",
+      "reponses": [
+        "Les Visiteurs",
+        "Intouchables",
+        "Bienvenue chez les Ch’tis",
+        "Le Dîner de cons"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel téléphone Nokia est célèbre pour sa robustesse et son jeu Snake ?",
+      "reponses": [
+        "Le Nokia 3310",
+        "Le Nokia 6600",
+        "Le Nokia 8210",
+        "Le Nokia N95"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle sitcom française des années 90 se passe dans une fac avec Hélène et ses amis ?",
+      "reponses": [
+        "Le Miel et les Abeilles",
+        "Hélène et les Garçons",
+        "Premiers Baisers",
+        "Salut les musclés"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle série des années 90 suivait des sauveteurs sur une plage de Californie ?",
+      "reponses": [
+        "Melrose Place",
+        "Alerte à Malibu",
+        "Beverly Hills",
+        "Dawson"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel lecteur de musique Apple a été lancé en 2001 ?",
+      "reponses": [
+        "Le Walkman",
+        "L’iPod",
+        "L’iPhone",
+        "Le Zune"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de 1993 de Steven Spielberg fait revivre des dinosaures ?",
+      "reponses": [
+        "King Kong",
+        "Godzilla",
+        "Le Monde perdu",
+        "Jurassic Park"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel film de 1993 raconte le voyage dans le temps d’un chevalier et de son écuyer ?",
+      "reponses": [
+        "Les Visiteurs",
+        "La Cité de la peur",
+        "Astérix et Obélix",
+        "Le Père Noël est une ordure"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle chaîne de télévision française a cessé d’émettre en 1992 ?",
+      "reponses": [
+        "La Sept",
+        "TV6",
+        "Canal+",
+        "La Cinq"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelait la mascotte des Jeux olympiques d’Albertville en 1992 ?",
+      "reponses": [
+        "Schuss",
+        "Magique",
+        "Footix",
+        "Phryge"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel groupe a chanté « Smells Like Teen Spirit » en 1991 ?",
+      "reponses": [
+        "Green Day",
+        "Nirvana",
+        "Metallica",
+        "Pearl Jam"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel film de 1999 a rendu célèbres les ralentis à 360 degrés autour des acteurs ?",
+      "reponses": [
+        "Le Cinquième Élément",
+        "Fight Club",
+        "Gladiator",
+        "Matrix"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel ordinateur Apple a été lancé en 1984 ?",
+      "reponses": [
+        "Le Macintosh",
+        "L’iMac",
+        "Le Lisa",
+        "L’Apple II"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Google a-t-il été fondé ?",
+      "reponses": [
+        "1998",
+        "2001",
+        "2004",
+        "1995"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année YouTube a-t-il été créé ?",
+      "reponses": [
+        "2008",
+        "2010",
+        "2005",
+        "2002"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année Wikipédia a-t-elle été lancée ?",
+      "reponses": [
+        "1998",
+        "2004",
+        "2001",
+        "2006"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année la princesse Diana est-elle morte à Paris ?",
+      "reponses": [
+        "2001",
+        "1995",
+        "1999",
+        "1997"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu vidéo de 1996 a pour héroïne l’aventurière Lara Croft ?",
+      "reponses": [
+        "Prince of Persia",
+        "Tomb Raider",
+        "Resident Evil",
+        "Uncharted"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année le tout premier SMS a-t-il été envoyé ?",
+      "reponses": [
+        "1992",
+        "2000",
+        "1996",
+        "1986"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel pays sont nés les Pokémon, en 1996 ?",
+      "reponses": [
+        "États-Unis",
+        "Chine",
+        "Corée du Sud",
+        "Japon"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel président de la République française a été élu en 1981 ?",
+      "reponses": [
+        "François Mitterrand",
+        "Jacques Chirac",
+        "Georges Pompidou",
+        "Valéry Giscard d’Estaing"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel président de la République française a été élu en 1995 ?",
+      "reponses": [
+        "Nicolas Sarkozy",
+        "Lionel Jospin",
+        "François Mitterrand",
+        "Jacques Chirac"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel jeu de société à questions, avec ses camemberts, a été un grand succès des années 80 ?",
+      "reponses": [
+        "Pictionary",
+        "Monopoly",
+        "Trivial Pursuit",
+        "Scrabble"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle était la monnaie de l’Allemagne avant l’euro ?",
+      "reponses": [
+        "Le franc allemand",
+        "Le schilling",
+        "Le florin",
+        "Le Deutsche Mark"
+      ],
+      "bonne": "D"
+    }
+  ]
+}

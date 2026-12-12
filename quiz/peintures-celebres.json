@@ -1,0 +1,558 @@
+{
+  "categorie": "Culture",
+  "titre": "Peintures célèbres",
+  "description": "Qui a peint… ?",
+  "ordre_affichage": 21,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Joconde ?",
+      "reponses": [
+        "Raphaël",
+        "Botticelli",
+        "Michel-Ange",
+        "Léonard de Vinci"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Nuit étoilée ?",
+      "reponses": [
+        "Paul Gauguin",
+        "Claude Monet",
+        "Paul Cézanne",
+        "Vincent van Gogh"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint Les Tournesols ?",
+      "reponses": [
+        "Vincent van Gogh",
+        "Auguste Renoir",
+        "Henri Matisse",
+        "Paul Gauguin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint Guernica ?",
+      "reponses": [
+        "Pablo Picasso",
+        "Francisco de Goya",
+        "Salvador Dalí",
+        "Joan Miró"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint Le Cri ?",
+      "reponses": [
+        "Vincent van Gogh",
+        "Edvard Munch",
+        "Egon Schiele",
+        "Gustav Klimt"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint la série des Nymphéas ?",
+      "reponses": [
+        "Edgar Degas",
+        "Édouard Manet",
+        "Auguste Renoir",
+        "Claude Monet"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Jeune Fille à la perle ?",
+      "reponses": [
+        "Johannes Vermeer",
+        "Frans Hals",
+        "Rembrandt",
+        "Rubens"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint le plafond de la chapelle Sixtine ?",
+      "reponses": [
+        "Léonard de Vinci",
+        "Le Caravage",
+        "Michel-Ange",
+        "Raphaël"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Naissance de Vénus ?",
+      "reponses": [
+        "Léonard de Vinci",
+        "Botticelli",
+        "Titien",
+        "Raphaël"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint Le Baiser, couvert de feuilles d’or ?",
+      "reponses": [
+        "Edvard Munch",
+        "Gustav Klimt",
+        "Egon Schiele",
+        "Alfons Mucha"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel peintre est célèbre pour ses montres molles ?",
+      "reponses": [
+        "Pablo Picasso",
+        "René Magritte",
+        "Salvador Dalí",
+        "Joan Miró"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel musée est exposée La Joconde ?",
+      "reponses": [
+        "Les Offices",
+        "Le Louvre",
+        "Le Prado",
+        "Le musée d’Orsay"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Liberté guidant le peuple ?",
+      "reponses": [
+        "Gustave Courbet",
+        "Eugène Delacroix",
+        "Jacques-Louis David",
+        "Théodore Géricault"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel peintre s’est coupé une partie de l’oreille ?",
+      "reponses": [
+        "Edvard Munch",
+        "Paul Gauguin",
+        "Toulouse-Lautrec",
+        "Vincent van Gogh"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a peint La Cène, sur le mur d’un couvent de Milan ?",
+      "reponses": [
+        "Léonard de Vinci",
+        "Michel-Ange",
+        "Le Caravage",
+        "Giotto"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle peintre mexicaine est célèbre pour ses autoportraits ?",
+      "reponses": [
+        "Tamara de Lempicka",
+        "Frida Kahlo",
+        "Georgia O’Keeffe",
+        "Berthe Morisot"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel artiste américain a peint des boîtes de soupe Campbell’s ?",
+      "reponses": [
+        "Jackson Pollock",
+        "Keith Haring",
+        "Andy Warhol",
+        "Roy Lichtenstein"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Impression, soleil levant, qui a donné son nom à l’impressionnisme ?",
+      "reponses": [
+        "Camille Pissarro",
+        "Claude Monet",
+        "Alfred Sisley",
+        "Édouard Manet"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Le Déjeuner sur l’herbe, qui fit scandale en 1863 ?",
+      "reponses": [
+        "Gustave Courbet",
+        "Édouard Manet",
+        "Paul Cézanne",
+        "Claude Monet"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Le Radeau de la Méduse ?",
+      "reponses": [
+        "Jacques-Louis David",
+        "Ingres",
+        "Eugène Delacroix",
+        "Théodore Géricault"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Le Sacre de Napoléon ?",
+      "reponses": [
+        "Jacques-Louis David",
+        "Antoine-Jean Gros",
+        "Eugène Delacroix",
+        "Ingres"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint La Ronde de nuit ?",
+      "reponses": [
+        "Rembrandt",
+        "Rubens",
+        "Frans Hals",
+        "Johannes Vermeer"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Les Demoiselles d’Avignon ?",
+      "reponses": [
+        "Amedeo Modigliani",
+        "Henri Matisse",
+        "Georges Braque",
+        "Pablo Picasso"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Le Bal du moulin de la Galette ?",
+      "reponses": [
+        "Auguste Renoir",
+        "Edgar Degas",
+        "Henri de Toulouse-Lautrec",
+        "Claude Monet"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre est célèbre pour ses danseuses de l’Opéra ?",
+      "reponses": [
+        "Claude Monet",
+        "Henri Matisse",
+        "Edgar Degas",
+        "Auguste Renoir"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Les Ménines ?",
+      "reponses": [
+        "Francisco de Goya",
+        "Le Greco",
+        "Diego Velázquez",
+        "Murillo"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint La Persistance de la mémoire ?",
+      "reponses": [
+        "René Magritte",
+        "Max Ernst",
+        "Salvador Dalí",
+        "Giorgio De Chirico"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint Ceci n’est pas une pipe ?",
+      "reponses": [
+        "René Magritte",
+        "Joan Miró",
+        "Marcel Duchamp",
+        "Salvador Dalí"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre a vécu à Tahiti et en a peint les habitants ?",
+      "reponses": [
+        "Henri Rousseau",
+        "Vincent van Gogh",
+        "Paul Gauguin",
+        "Paul Cézanne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre a représenté de nombreuses fois la montagne Sainte-Victoire ?",
+      "reponses": [
+        "Claude Monet",
+        "Paul Signac",
+        "Vincent van Gogh",
+        "Paul Cézanne"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre est célèbre pour ses affiches du Moulin-Rouge ?",
+      "reponses": [
+        "Jules Chéret",
+        "Edgar Degas",
+        "Alfons Mucha",
+        "Henri de Toulouse-Lautrec"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a peint L’École d’Athènes, au Vatican ?",
+      "reponses": [
+        "Titien",
+        "Léonard de Vinci",
+        "Michel-Ange",
+        "Raphaël"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre américain projetait la peinture sur ses toiles posées au sol ?",
+      "reponses": [
+        "Andy Warhol",
+        "Mark Rothko",
+        "Jackson Pollock",
+        "Edward Hopper"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre néerlandais a créé des tableaux de lignes noires et de couleurs primaires ?",
+      "reponses": [
+        "Paul Klee",
+        "Kasimir Malevitch",
+        "Vassily Kandinsky",
+        "Piet Mondrian"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Un dimanche après-midi à l’île de la Grande Jatte ?",
+      "reponses": [
+        "Georges Seurat",
+        "Camille Pissarro",
+        "Paul Signac",
+        "Henri-Edmond Cross"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Le Jardin des délices ?",
+      "reponses": [
+        "Jan van Eyck",
+        "Albrecht Dürer",
+        "Jérôme Bosch",
+        "Pieter Brueghel l’Ancien"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Les Époux Arnolfini ?",
+      "reponses": [
+        "Jan van Eyck",
+        "Hans Holbein",
+        "Albrecht Dürer",
+        "Rogier van der Weyden"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Tres de Mayo, ou Le 3 mai 1808 ?",
+      "reponses": [
+        "Francisco de Goya",
+        "Diego Velázquez",
+        "Eugène Delacroix",
+        "Le Greco"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint La Grande Vague de Kanagawa ?",
+      "reponses": [
+        "Hiroshige",
+        "Hokusai",
+        "Sesshū",
+        "Utamaro"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Nighthawks (Les Noctambules) ?",
+      "reponses": [
+        "Grant Wood",
+        "Norman Rockwell",
+        "Edward Hopper",
+        "Andrew Wyeth"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint American Gothic ?",
+      "reponses": [
+        "Norman Rockwell",
+        "Edward Hopper",
+        "Grant Wood",
+        "Winslow Homer"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Le Carré noir sur fond blanc ?",
+      "reponses": [
+        "Vassily Kandinsky",
+        "Mark Rothko",
+        "Kasimir Malevitch",
+        "Piet Mondrian"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint La Grande Odalisque ?",
+      "reponses": [
+        "Jacques-Louis David",
+        "Jean-Auguste-Dominique Ingres",
+        "Alexandre Cabanel",
+        "Eugène Delacroix"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint L’Origine du monde et Un enterrement à Ornans ?",
+      "reponses": [
+        "Édouard Manet",
+        "Jean-François Millet",
+        "Honoré Daumier",
+        "Gustave Courbet"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint L’Angélus et Des glaneuses ?",
+      "reponses": [
+        "Camille Corot",
+        "Gustave Courbet",
+        "Jean-François Millet",
+        "Jules Breton"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint La Danse, avec ses personnages rouges sur fond bleu et vert ?",
+      "reponses": [
+        "André Derain",
+        "Pablo Picasso",
+        "Raoul Dufy",
+        "Henri Matisse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Le Fils de l’homme, un homme au chapeau melon caché par une pomme ?",
+      "reponses": [
+        "Max Ernst",
+        "Paul Delvaux",
+        "René Magritte",
+        "Salvador Dalí"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint La Tour de Babel en 1563 ?",
+      "reponses": [
+        "Rubens",
+        "Albrecht Dürer",
+        "Pieter Brueghel l’Ancien",
+        "Jérôme Bosch"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a peint Le Rêve, où une femme dort sur un canapé dans la jungle ?",
+      "reponses": [
+        "Marc Chagall",
+        "Paul Gauguin",
+        "Henri Rousseau",
+        "Henri Matisse"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel peintre a réalisé le plafond de l’Opéra Garnier, en 1964 ?",
+      "reponses": [
+        "Joan Miró",
+        "Marc Chagall",
+        "Pablo Picasso",
+        "Fernand Léger"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

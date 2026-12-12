@@ -1,0 +1,558 @@
+{
+  "categorie": "Culture",
+  "titre": "Proverbes et expressions",
+  "description": "Complète le proverbe ou trouve le sens",
+  "ordre_affichage": 22,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Complète : « Qui vole un œuf… »",
+      "reponses": [
+        "vole un poulet",
+        "vole un veau",
+        "vole un mouton",
+        "vole un bœuf"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Petit à petit… »",
+      "reponses": [
+        "l’oiseau fait son nid",
+        "la poule pond",
+        "on va loin",
+        "on devient grand"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Les chiens aboient… »",
+      "reponses": [
+        "la caravane passe",
+        "le loup s’enfuit",
+        "les chats miaulent",
+        "le facteur passe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Rien ne sert de courir… »",
+      "reponses": [
+        "il faut savoir s’arrêter",
+        "il faut marcher vite",
+        "il faut partir à point",
+        "il faut se reposer"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Pierre qui roule… »",
+      "reponses": [
+        "fait du bruit",
+        "ne s’arrête jamais",
+        "n’amasse pas mousse",
+        "finit au fond"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « L’habit ne fait pas… »",
+      "reponses": [
+        "le soldat",
+        "le bonheur",
+        "le moine",
+        "le roi"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Quand le chat n’est pas là… »",
+      "reponses": [
+        "la maison est calme",
+        "les souris dansent",
+        "les oiseaux chantent",
+        "les chiens dorment"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Il ne faut pas vendre la peau de l’ours… »",
+      "reponses": [
+        "avant l’hiver",
+        "au marché",
+        "avant de l’avoir tué",
+        "sans la tanner"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Mieux vaut tard… »",
+      "reponses": [
+        "que jamais",
+        "que rien",
+        "que demain",
+        "que trop tôt"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Après la pluie… »",
+      "reponses": [
+        "le vent",
+        "le beau temps",
+        "la neige",
+        "l’arc-en-ciel"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Loin des yeux… »",
+      "reponses": [
+        "loin de l’esprit",
+        "près du cœur",
+        "loin du cœur",
+        "proche du ciel"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « Qui sème le vent… »",
+      "reponses": [
+        "attend le soleil",
+        "récolte la tempête",
+        "récolte la pluie",
+        "perd ses graines"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Complète : « La nuit, tous les chats… »",
+      "reponses": [
+        "dorment",
+        "sont noirs",
+        "chassent",
+        "sont gris"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « poser un lapin » ?",
+      "reponses": [
+        "Offrir un cadeau",
+        "Dire un mensonge",
+        "Partir très vite",
+        "Ne pas venir à un rendez-vous"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « avoir le cafard » ?",
+      "reponses": [
+        "Avoir peur",
+        "Être triste",
+        "Avoir faim",
+        "Être malade"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « avoir un chat dans la gorge » ?",
+      "reponses": [
+        "Mentir",
+        "Avoir peur",
+        "Être enroué",
+        "Avoir faim"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Que veut dire « coûter les yeux de la tête » ?",
+      "reponses": [
+        "Coûter très cher",
+        "Être dangereux",
+        "Être fatigant",
+        "Faire peur"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Il ne faut pas mettre la charrue… »",
+      "reponses": [
+        "dans le champ",
+        "sur le chemin",
+        "après le cheval",
+        "avant les bœufs"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Tant va la cruche à l’eau… »",
+      "reponses": [
+        "qu’elle se remplit",
+        "qu’elle se perd",
+        "qu’elle déborde",
+        "qu’à la fin elle se casse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « On ne fait pas d’omelette… »",
+      "reponses": [
+        "avec des pommes",
+        "sans poêle",
+        "sans beurre",
+        "sans casser des œufs"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Chat échaudé… »",
+      "reponses": [
+        "dort au soleil",
+        "ne revient pas",
+        "griffe toujours",
+        "craint l’eau froide"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Les cordonniers sont toujours… »",
+      "reponses": [
+        "les derniers servis",
+        "les plus habiles",
+        "les plus riches",
+        "les plus mal chaussés"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Un tiens vaut mieux… »",
+      "reponses": [
+        "que deux tu verras",
+        "que rien du tout",
+        "que deux tu l’auras",
+        "que trois promesses"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « À bon chat… »",
+      "reponses": [
+        "bonne souris",
+        "bon chien",
+        "bon rat",
+        "bon maître"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Qui va à la chasse… »",
+      "reponses": [
+        "revient bredouille",
+        "rentre tard",
+        "perd sa place",
+        "trouve du gibier"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Il faut battre le fer… »",
+      "reponses": [
+        "pendant qu’il est chaud",
+        "à l’enclume",
+        "avec un marteau",
+        "avant qu’il ne rouille"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Une hirondelle… »",
+      "reponses": [
+        "revient au nid",
+        "annonce la pluie",
+        "ne fait pas le printemps",
+        "vole toujours seule"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Complète : « Les petits ruisseaux… »",
+      "reponses": [
+        "n’ont pas de pont",
+        "vont à la mer",
+        "font les grandes rivières",
+        "coulent sans bruit"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « tirer les vers du nez » ?",
+      "reponses": [
+        "Faire parler quelqu’un",
+        "Se moquer de quelqu’un",
+        "Soigner quelqu’un",
+        "Faire peur à quelqu’un"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « mettre les pieds dans le plat » ?",
+      "reponses": [
+        "Aborder maladroitement un sujet gênant",
+        "Arriver en retard",
+        "Faire la cuisine",
+        "Être très gourmand"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « donner sa langue au chat » ?",
+      "reponses": [
+        "Mentir",
+        "Se taire par politesse",
+        "Dire un secret",
+        "Renoncer à trouver la réponse"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « avoir la main verte » ?",
+      "reponses": [
+        "Être avare",
+        "Être jaloux",
+        "Être doué pour le jardinage",
+        "Être malade"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « tomber dans les pommes » ?",
+      "reponses": [
+        "Avoir de la chance",
+        "Tomber amoureux",
+        "S’évanouir",
+        "Faire une erreur"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « avoir une dent contre quelqu’un » ?",
+      "reponses": [
+        "Lui devoir de l’argent",
+        "Lui en vouloir",
+        "Le mordre",
+        "Le trouver drôle"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Bien mal acquis… »",
+      "reponses": [
+        "finit toujours rendu",
+        "coûte cher",
+        "ne profite jamais",
+        "se paie un jour"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « La parole est d’argent… »",
+      "reponses": [
+        "et la promesse de fer",
+        "et l’écrit est de bronze",
+        "et le silence est d’or",
+        "et le regard de cuivre"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Il n’y a pas de fumée… »",
+      "reponses": [
+        "sans odeur",
+        "sans feu",
+        "sans cheminée",
+        "sans bois"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Qui trop embrasse… »",
+      "reponses": [
+        "finit seul",
+        "perd ses amis",
+        "mal étreint",
+        "se fatigue"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Ventre affamé… »",
+      "reponses": [
+        "n’a point d’oreilles",
+        "crie toujours",
+        "dort mal",
+        "n’a point de cœur"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Comme on fait son lit… »",
+      "reponses": [
+        "on dort",
+        "on se couche",
+        "on rêve",
+        "on se réveille"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « À l’impossible… »",
+      "reponses": [
+        "tout est permis",
+        "on ne croit pas",
+        "on s’habitue",
+        "nul n’est tenu"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Ce n’est pas au vieux singe… »",
+      "reponses": [
+        "qu’on montre les arbres",
+        "qu’on donne des leçons",
+        "qu’on vole les bananes",
+        "qu’on apprend à faire la grimace"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Complète : « Paris ne s’est pas fait… »",
+      "reponses": [
+        "tout seul",
+        "sans pierres",
+        "sans peine",
+        "en un jour"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « faire chou blanc » ?",
+      "reponses": [
+        "Rester discret",
+        "Gagner facilement",
+        "Échouer",
+        "Faire la cuisine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « tenir la chandelle » ?",
+      "reponses": [
+        "Veiller un malade",
+        "Faire le guet",
+        "Éclairer le chemin",
+        "Être de trop entre deux amoureux"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « rouler quelqu’un dans la farine » ?",
+      "reponses": [
+        "Le féliciter",
+        "Le tromper",
+        "L’aider en cuisine",
+        "Le faire rire"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « se faire l’avocat du diable » ?",
+      "reponses": [
+        "Trahir un ami",
+        "Mentir à un juge",
+        "Défendre une position difficile pour discuter",
+        "Faire une bêtise"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « avoir maille à partir avec quelqu’un » ?",
+      "reponses": [
+        "Voyager avec lui",
+        "Partager ses biens",
+        "Avoir un différend avec lui",
+        "Lui tricoter un pull"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « ménager la chèvre et le chou » ?",
+      "reponses": [
+        "Faire des économies",
+        "Ne fâcher aucun des deux camps",
+        "Préparer un bon repas",
+        "Bien nourrir ses animaux"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Que veut dire « être à l’ouest » ?",
+      "reponses": [
+        "Être distrait, déboussolé",
+        "Être en retard",
+        "Habiter en Bretagne",
+        "Être de bonne humeur"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

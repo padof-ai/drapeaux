@@ -1,0 +1,558 @@
+{
+  "categorie": "Histoire",
+  "titre": "Rois et reines de France",
+  "description": "Des Mérovingiens à la monarchie de Juillet",
+  "ordre_affichage": 13,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel roi était surnommé le « Roi-Soleil » ?",
+      "reponses": [
+        "Louis XIII",
+        "Louis XIV",
+        "Louis XVI",
+        "Louis XV"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a été guillotiné en 1793 ?",
+      "reponses": [
+        "Louis XVIII",
+        "Louis XV",
+        "Charles X",
+        "Louis XVI"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle reine était l’épouse de Louis XVI ?",
+      "reponses": [
+        "Marie-Antoinette",
+        "Anne d’Autriche",
+        "Joséphine de Beauharnais",
+        "Marie de Médicis"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi des Francs a été baptisé à Reims ?",
+      "reponses": [
+        "Pépin le Bref",
+        "Clovis",
+        "Charlemagne",
+        "Dagobert"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel souverain a été couronné empereur en l’an 800 ?",
+      "reponses": [
+        "Charlemagne",
+        "Charles Martel",
+        "Clovis",
+        "Louis le Pieux"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a fait construire le château de Versailles tel qu’on le connaît ?",
+      "reponses": [
+        "Henri IV",
+        "François Ier",
+        "Louis XIV",
+        "Louis XVI"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a signé l’édit de Nantes ?",
+      "reponses": [
+        "Louis XIII",
+        "Henri IV",
+        "Henri III",
+        "François Ier"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a gagné la bataille de Marignan ?",
+      "reponses": [
+        "Charles VIII",
+        "François Ier",
+        "Henri II",
+        "Louis XII"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a été assassiné par Ravaillac en 1610 ?",
+      "reponses": [
+        "Henri IV",
+        "Henri III",
+        "François Ier",
+        "Louis XIII"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel était le surnom d’Henri IV ?",
+      "reponses": [
+        "Le Vert Galant",
+        "Le Juste",
+        "Le Sage",
+        "Le Bien-Aimé"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle célèbre jeune fille a aidé Charles VII à être sacré à Reims ?",
+      "reponses": [
+        "Jeanne d’Arc",
+        "Blanche de Castille",
+        "Anne de Bretagne",
+        "Aliénor d’Aquitaine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville étaient traditionnellement sacrés les rois de France ?",
+      "reponses": [
+        "Saint-Denis",
+        "Reims",
+        "Paris",
+        "Orléans"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle basilique sont enterrés la plupart des rois de France ?",
+      "reponses": [
+        "Reims",
+        "Chartres",
+        "Notre-Dame de Paris",
+        "Saint-Denis"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a été le dernier roi à régner en France, jusqu’en 1848 ?",
+      "reponses": [
+        "Louis XVI",
+        "Charles X",
+        "Louis-Philippe Ier",
+        "Louis XVIII"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a été le premier empereur des Français ?",
+      "reponses": [
+        "Louis XIV",
+        "Napoléon Ier",
+        "Napoléon III",
+        "Charlemagne"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel roi a régné le plus longtemps en France ?",
+      "reponses": [
+        "Louis XIV",
+        "Louis XV",
+        "Saint Louis",
+        "Philippe Auguste"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Sous quel nom connaît-on le roi Louis IX ?",
+      "reponses": [
+        "Louis le Pieux",
+        "Louis le Gros",
+        "Saint Louis",
+        "Louis le Hutin"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi était surnommé « le Bien-Aimé » ?",
+      "reponses": [
+        "Louis XV",
+        "Henri IV",
+        "Louis XIV",
+        "Louis XIII"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a été le premier de la dynastie capétienne ?",
+      "reponses": [
+        "Philippe Auguste",
+        "Robert le Pieux",
+        "Hugues Capet",
+        "Charles le Simple"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel était le surnom de Pépin, père de Charlemagne ?",
+      "reponses": [
+        "Le Gros",
+        "Le Hardi",
+        "Le Pieux",
+        "Le Bref"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a gagné la bataille de Bouvines en 1214 ?",
+      "reponses": [
+        "Philippe le Bel",
+        "Louis VI",
+        "Philippe Auguste",
+        "Saint Louis"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a fait arrêter les Templiers en 1307 ?",
+      "reponses": [
+        "Louis X",
+        "Saint Louis",
+        "Philippe le Bel",
+        "Philippe Auguste"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle reine, mère de trois rois, est associée au massacre de la Saint-Barthélemy ?",
+      "reponses": [
+        "Catherine de Médicis",
+        "Marguerite de Valois",
+        "Anne d’Autriche",
+        "Marie de Médicis"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel cardinal était le principal ministre de Louis XIII ?",
+      "reponses": [
+        "Richelieu",
+        "Fleury",
+        "Mazarin",
+        "Dubois"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel cardinal a gouverné pendant l’enfance de Louis XIV ?",
+      "reponses": [
+        "Fleury",
+        "Retz",
+        "Richelieu",
+        "Mazarin"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle reine a été régente pendant l’enfance de Louis XIV ?",
+      "reponses": [
+        "Marie-Thérèse",
+        "Marie de Médicis",
+        "Anne d’Autriche",
+        "Catherine de Médicis"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a régné après la chute de Napoléon en 1814 ?",
+      "reponses": [
+        "Louis XVII",
+        "Louis-Philippe Ier",
+        "Charles X",
+        "Louis XVIII"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a été renversé par la révolution de juillet 1830 ?",
+      "reponses": [
+        "Louis XVI",
+        "Louis-Philippe Ier",
+        "Charles X",
+        "Louis XVIII"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle duchesse a été deux fois reine de France, épouse de Charles VIII puis de Louis XII ?",
+      "reponses": [
+        "Anne de Bretagne",
+        "Marie Stuart",
+        "Claude de France",
+        "Aliénor d’Aquitaine"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle reine a été reine de France puis reine d’Angleterre au XIIe siècle ?",
+      "reponses": [
+        "Blanche de Castille",
+        "Isabeau de Bavière",
+        "Anne de Bretagne",
+        "Aliénor d’Aquitaine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi a perdu la bataille de Pavie en 1525 et a été fait prisonnier ?",
+      "reponses": [
+        "Charles IX",
+        "Louis XII",
+        "François Ier",
+        "Henri II"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi est mort lors d’un tournoi en 1559, blessé à l’œil ?",
+      "reponses": [
+        "Henri III",
+        "François II",
+        "Henri II",
+        "Charles IX"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi régnait lors du massacre de la Saint-Barthélemy en 1572 ?",
+      "reponses": [
+        "Henri IV",
+        "Charles IX",
+        "Henri III",
+        "François II"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi mérovingien est connu pour une chanson sur sa culotte mise à l’envers ?",
+      "reponses": [
+        "Clotaire",
+        "Clovis",
+        "Dagobert",
+        "Childéric"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été surnommé « le Hutin » ?",
+      "reponses": [
+        "Louis X",
+        "Louis VII",
+        "Louis VI",
+        "Louis XI"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi était surnommé « l’universelle aragne » ?",
+      "reponses": [
+        "Charles VII",
+        "Charles VIII",
+        "Louis XII",
+        "Louis XI"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi était surnommé « le Père du peuple » ?",
+      "reponses": [
+        "Henri IV",
+        "Charles V",
+        "Louis XII",
+        "Louis IX"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été surnommé « le Sage » et a fait construire la Bastille ?",
+      "reponses": [
+        "Charles V",
+        "Charles VI",
+        "Philippe VI",
+        "Charles VII"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été surnommé « le Fol » ou « le Bien-Aimé » ?",
+      "reponses": [
+        "Charles VII",
+        "Louis X",
+        "Charles V",
+        "Charles VI"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi est surnommé « le Victorieux » pour avoir achevé la guerre de Cent Ans ?",
+      "reponses": [
+        "Charles VII",
+        "Charles VI",
+        "Louis XI",
+        "Charles V"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle reine a été régente pendant la minorité de Saint Louis ?",
+      "reponses": [
+        "Blanche de Castille",
+        "Marguerite de Provence",
+        "Aliénor d’Aquitaine",
+        "Isabelle de France"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été le premier de la dynastie des Valois ?",
+      "reponses": [
+        "Philippe VI",
+        "Jean II le Bon",
+        "Philippe IV",
+        "Charles V"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été le premier de la dynastie des Bourbons ?",
+      "reponses": [
+        "François Ier",
+        "Louis XIII",
+        "Henri IV",
+        "Henri III"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui était le père de Louis XIV ?",
+      "reponses": [
+        "Gaston d’Orléans",
+        "Louis XIII",
+        "Louis XV",
+        "Henri IV"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel lien de parenté unit Louis XV à Louis XIV ?",
+      "reponses": [
+        "Fils",
+        "Neveu",
+        "Petit-fils",
+        "Arrière-petit-fils"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été fait prisonnier par les Anglais à la bataille de Poitiers en 1356 ?",
+      "reponses": [
+        "Charles V",
+        "Charles VI",
+        "Jean II le Bon",
+        "Philippe VI"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle reine, surnommée « la reine Margot », était l’épouse d’Henri IV ?",
+      "reponses": [
+        "Anne de Bretagne",
+        "Catherine de Médicis",
+        "Marie de Médicis",
+        "Marguerite de Valois"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a été assassiné en 1589 par le moine Jacques Clément ?",
+      "reponses": [
+        "Charles IX",
+        "François II",
+        "Henri III",
+        "Henri IV"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi a régné pendant seulement un an, de 1559 à 1560, et était l’époux de Marie Stuart ?",
+      "reponses": [
+        "Louis X",
+        "François II",
+        "Charles IX",
+        "Henri II"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel fils de Louis XVI, mort enfant au Temple, est appelé « Louis XVII » ?",
+      "reponses": [
+        "Louis-Charles",
+        "Louis-Philippe",
+        "Louis-Antoine",
+        "Louis-Joseph"
+      ],
+      "bonne": "A"
+    }
+  ]
+}

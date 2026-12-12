@@ -27,9 +27,9 @@ const plain = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 const cleanCapital = (s) => String(s || '').replace(/\s*\(.*?\)\s*/g, '').trim();
 const text = (v, max = 300) => (typeof v === 'string' || typeof v === 'number' ? String(v).trim().slice(0, max) : '');
 // Prend d'abord le niveau demandé, puis les niveaux voisins s'il n'y a pas assez de questions
-function byLevel(items, level, count) {
+function byLevel(items, level, count, exclude) {
   const dist = (x) => Math.abs(x.level - level);
-  return shuffle(items).sort((a, b) => dist(a) - dist(b)).slice(0, count);
+  return shuffle(items.filter((x) => !exclude || !exclude.has(x.key))).sort((a, b) => dist(a) - dist(b)).slice(0, count);
 }
 
 /* ---------- Quiz sur les pays (générés à partir de countries.js) ---------- */
@@ -79,7 +79,7 @@ const COUNTRY_GAMES = {
 function countryQuiz(game) {
   const def = COUNTRY_GAMES[game];
   if (!def) return null;
-  const pool = def.pool();
+  const pool = def.pool().map((c) => ({ ...c, key: c.code }));
   const byCode = new Map(pool.map((c) => [c.code, c]));
 
   function choicesFor(country, level) {
@@ -113,10 +113,12 @@ function countryQuiz(game) {
   return {
     size: pool.length,
     counts: [1, 2, 3].map((l) => pool.filter((c) => c.level === l).length),
-    build(level, count) {
-      return byLevel(pool, level, count).map((country) => {
+    // exclude : questions déjà posées dans la partie (par leur clé)
+    build(level, count, exclude) {
+      return byLevel(pool, level, count, exclude).map((country) => {
         const codes = choicesFor(country, level);
         return {
+          key: country.key,
           level: country.level,
           prompt: def.prompt,
           subject: def.subject ? def.subject(country) : null,
@@ -175,6 +177,7 @@ function questionQuiz(data, warn) {
     const difficulty = Number(q.niveau || q.difficulty) || 1;
     list.push({
       n,
+      key: n,
       level: Math.max(1, Math.min(3, difficulty)),
       prompt: prompt || 'Quelle est la bonne réponse ?',
       // L'indice n'est montré que s'il n'y a pas d'image (sinon, il donnerait la réponse)
@@ -191,9 +194,9 @@ function questionQuiz(data, warn) {
     counts: [1, 2, 3].map((l) => list.filter((q) => q.level === l).length),
     ordered,
     list,
-    build(level, count) {
-      if (ordered) return list.slice(0, count);
-      return byLevel(list, level, count);
+    build(level, count, exclude) {
+      if (ordered) return list.filter((q) => !exclude || !exclude.has(q.key)).slice(0, count);
+      return byLevel(list, level, count, exclude);
     },
   };
 }

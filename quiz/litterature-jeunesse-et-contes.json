@@ -1,0 +1,558 @@
+{
+  "categorie": "Culture",
+  "titre": "Littérature jeunesse et contes",
+  "description": "Contes, romans et héros de notre enfance",
+  "ordre_affichage": 23,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Dans le conte, que perd Cendrillon en quittant le bal ?",
+      "reponses": [
+        "Un collier",
+        "Un gant",
+        "Une pantoufle de verre",
+        "Sa couronne"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a écrit Le Petit Prince ?",
+      "reponses": [
+        "Antoine de Saint-Exupéry",
+        "Jules Verne",
+        "Victor Hugo",
+        "Marcel Pagnol"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal trompe le Petit Chaperon rouge dans les bois ?",
+      "reponses": [
+        "Un sanglier",
+        "Un renard",
+        "Un ours",
+        "Un loup"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de nains vivent avec Blanche-Neige ?",
+      "reponses": [
+        "Cinq",
+        "Six",
+        "Sept",
+        "Huit"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le nom de l’école de sorciers d’Harry Potter ?",
+      "reponses": [
+        "Poudlard",
+        "Durmstrang",
+        "Pré-au-Lard",
+        "Beauxbâtons"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a écrit Les Fables où l’on trouve Le Corbeau et le Renard ?",
+      "reponses": [
+        "Charles Perrault",
+        "Molière",
+        "Ésope",
+        "Jean de La Fontaine"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pantin de bois voit son nez s’allonger quand il ment ?",
+      "reponses": [
+        "Petit Poucet",
+        "Peter Pan",
+        "Gepetto",
+        "Pinocchio"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Les Trois Petits Cochons, en quoi est la maison qui résiste au loup ?",
+      "reponses": [
+        "En pierre de taille",
+        "En bois",
+        "En briques",
+        "En paille"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui est le meilleur ami de Tintin, capitaine au caractère bien trempé ?",
+      "reponses": [
+        "Le professeur Tournesol",
+        "Le capitaine Haddock",
+        "Le capitaine Fracasse",
+        "Dupond"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le chien de Tintin ?",
+      "reponses": [
+        "Idéfix",
+        "Rantanplan",
+        "Bill",
+        "Milou"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle le petit chien d’Obélix ?",
+      "reponses": [
+        "Pif",
+        "Idéfix",
+        "Rantanplan",
+        "Milou"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a écrit Vingt Mille Lieues sous les mers ?",
+      "reponses": [
+        "H. G. Wells",
+        "Jules Verne",
+        "Alexandre Dumas",
+        "Victor Hugo"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans Peter Pan, comment s’appelle la petite fée ?",
+      "reponses": [
+        "Fée Mélusine",
+        "Fée Viviane",
+        "Fée Clochette",
+        "Fée Marraine"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage de conte dort cent ans ?",
+      "reponses": [
+        "Cendrillon",
+        "La Belle au bois dormant",
+        "Raiponce",
+        "Blanche-Neige"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui a écrit Le Petit Nicolas, avec Sempé ?",
+      "reponses": [
+        "René Goscinny",
+        "Albert Uderzo",
+        "Marcel Pagnol",
+        "Hergé"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s’appelle l’héroïne qui tombe dans un terrier de lapin ?",
+      "reponses": [
+        "Alice",
+        "Dorothée",
+        "Wendy",
+        "Heidi"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays vit Heidi ?",
+      "reponses": [
+        "La Suisse",
+        "L’Allemagne",
+        "La Norvège",
+        "L’Autriche"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit les contes Le Petit Poucet et Barbe bleue ?",
+      "reponses": [
+        "Hans Christian Andersen",
+        "Charles Perrault",
+        "Jean de La Fontaine",
+        "Les frères Grimm"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit La Petite Sirène et La Petite Fille aux allumettes ?",
+      "reponses": [
+        "Lewis Carroll",
+        "Hans Christian Andersen",
+        "Charles Perrault",
+        "Les frères Grimm"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Quels frères allemands ont recueilli Hansel et Gretel ?",
+      "reponses": [
+        "Les frères Lumière",
+        "Les frères Grimm",
+        "Les frères Montgolfier",
+        "Les frères Perrault"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Alice au pays des merveilles ?",
+      "reponses": [
+        "Roald Dahl",
+        "J. M. Barrie",
+        "C. S. Lewis",
+        "Lewis Carroll"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Charlie et la Chocolaterie ?",
+      "reponses": [
+        "Michael Ende",
+        "J. K. Rowling",
+        "Lewis Carroll",
+        "Roald Dahl"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit la série Harry Potter ?",
+      "reponses": [
+        "J. K. Rowling",
+        "J. R. R. Tolkien",
+        "C. S. Lewis",
+        "Philip Pullman"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Le Hobbit ?",
+      "reponses": [
+        "Terry Pratchett",
+        "J. R. R. Tolkien",
+        "C. S. Lewis",
+        "J. K. Rowling"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Le Livre de la jungle ?",
+      "reponses": [
+        "Rudyard Kipling",
+        "Robert Louis Stevenson",
+        "Jack London",
+        "Mark Twain"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle l’ours ami de Mowgli ?",
+      "reponses": [
+        "Bagheera",
+        "Shere Khan",
+        "Baloo",
+        "Kaa"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit L’Île au trésor ?",
+      "reponses": [
+        "Robert Louis Stevenson",
+        "Jules Verne",
+        "Jonathan Swift",
+        "Daniel Defoe"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Les Malheurs de Sophie ?",
+      "reponses": [
+        "George Sand",
+        "La comtesse de Ségur",
+        "Colette",
+        "Madame de La Fayette"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Le Tour du monde en quatre-vingts jours ?",
+      "reponses": [
+        "Victor Hugo",
+        "Alexandre Dumas",
+        "Jules Verne",
+        "Hector Malot"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s’appelle le valet de Phileas Fogg dans Le Tour du monde en quatre-vingts jours ?",
+      "reponses": [
+        "Passepartout",
+        "Vendredi",
+        "Planchet",
+        "Sancho"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Croc-Blanc ?",
+      "reponses": [
+        "James Fenimore Cooper",
+        "Jack London",
+        "Mark Twain",
+        "Rudyard Kipling"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit Les Aventures de Tom Sawyer ?",
+      "reponses": [
+        "Mark Twain",
+        "Charles Dickens",
+        "Jack London",
+        "Robert Louis Stevenson"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a créé Les Aventures de Tintin ?",
+      "reponses": [
+        "Hergé",
+        "Goscinny",
+        "Peyo",
+        "Franquin"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a créé les Schtroumpfs ?",
+      "reponses": [
+        "Morris",
+        "Peyo",
+        "Franquin",
+        "Hergé"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Sans famille ?",
+      "reponses": [
+        "Émile Zola",
+        "Jules Vallès",
+        "Hector Malot",
+        "Alphonse Daudet"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s’appelle le chien qui accompagne Rémi dans Sans famille ?",
+      "reponses": [
+        "Rex",
+        "Capi",
+        "Belle",
+        "Médor"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Le Lion, l’histoire de l’amitié entre une fillette et un lion au Kenya ?",
+      "reponses": [
+        "Maurice Druon",
+        "Henri Bosco",
+        "Romain Gary",
+        "Joseph Kessel"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit L’Enfant et la Rivière ?",
+      "reponses": [
+        "Marcel Pagnol",
+        "Henri Bosco",
+        "Alain-Fournier",
+        "Jean Giono"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Le Grand Meaulnes ?",
+      "reponses": [
+        "Henri Bosco",
+        "Alain-Fournier",
+        "Marcel Pagnol",
+        "Louis Pergaud"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit La Guerre des boutons ?",
+      "reponses": [
+        "Louis Pergaud",
+        "Jules Renard",
+        "Marcel Pagnol",
+        "Alphonse Daudet"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Poil de carotte ?",
+      "reponses": [
+        "Hector Malot",
+        "Jules Renard",
+        "Louis Pergaud",
+        "Alphonse Daudet"
+      ],
+      "bonne": "B"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Les Lettres de mon moulin, avec La Chèvre de monsieur Seguin ?",
+      "reponses": [
+        "Marcel Pagnol",
+        "Jean Giono",
+        "Alphonse Daudet",
+        "Frédéric Mistral"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Le Monde de Narnia ?",
+      "reponses": [
+        "J. R. R. Tolkien",
+        "Lewis Carroll",
+        "Philip Pullman",
+        "C. S. Lewis"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit L’Histoire sans fin ?",
+      "reponses": [
+        "Michael Ende",
+        "Astrid Lindgren",
+        "Roald Dahl",
+        "Cornelia Funke"
+      ],
+      "bonne": "A"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Fifi Brindacier ?",
+      "reponses": [
+        "Johanna Spyri",
+        "Selma Lagerlöf",
+        "Astrid Lindgren",
+        "Tove Jansson"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Le Merveilleux Voyage de Nils Holgersson ?",
+      "reponses": [
+        "Astrid Lindgren",
+        "Tove Jansson",
+        "Selma Lagerlöf",
+        "Hans Christian Andersen"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Heidi ?",
+      "reponses": [
+        "Astrid Lindgren",
+        "Selma Lagerlöf",
+        "Johanna Spyri",
+        "Louisa May Alcott"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Les Quatre Filles du docteur March ?",
+      "reponses": [
+        "Lucy Maud Montgomery",
+        "Jane Austen",
+        "Charlotte Brontë",
+        "Louisa May Alcott"
+      ],
+      "bonne": "D"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Le Magicien d’Oz ?",
+      "reponses": [
+        "Lewis Carroll",
+        "Mark Twain",
+        "L. Frank Baum",
+        "J. M. Barrie"
+      ],
+      "bonne": "C"
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a écrit Peter Pan ?",
+      "reponses": [
+        "Kenneth Grahame",
+        "J. M. Barrie",
+        "Roald Dahl",
+        "Lewis Carroll"
+      ],
+      "bonne": "B"
+    }
+  ]
+}

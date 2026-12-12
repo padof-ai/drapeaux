@@ -19,6 +19,7 @@ const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
 const COUNTDOWN_MS = 3500; // « 3, 2, 1, Top ! », si l'option est activée
 const SPEED_MS = 20000; // une bonne réponse vaut de 1 000 points (immédiate) à 500 points (après 20 s ou plus)
+const VOTED_MS = 2200; // le thème gagnant reste affiché un instant avant la question
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
 // Dévoilement progressif de l'image selon le niveau : grille, et temps pour que l'image soit complète
@@ -36,19 +37,22 @@ const FIRST_QUIZ = catalogue.length ? catalogue[0].id : '';
 
 const token = () => crypto.randomBytes(12).toString('hex');
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+const randomOf = (list) => list[crypto.randomInt(list.length)];
 
-/* ---------- Réglages d'une partie (menu Paramètres de l'animateur) ---------- */
+/* ---------- Réglages d'une partie (accueil et menu Paramètres de l'animateur) ---------- */
 const DEFAULTS = {
-  mode: 'classique', theme: FIRST_QUIZ, level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
-  countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
+  mode: 'classique', themes: [FIRST_QUIZ], level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
+  voteSeconds: 15, bonus: true, countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
 };
 const ALLOWED = {
-  mode: ['classique', 'course'], theme: [...QUIZZES.keys()], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
-  jokers: [true, false], jokerScope: ['partie', 'question'],
+  mode: ['classique', 'course'], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
+  jokers: [true, false], jokerScope: ['partie', 'question'], voteSeconds: [10, 15, 20, 30], bonus: [true, false],
   countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
 };
 // Réglages qui ne changent qu'entre deux parties
-const BETWEEN_GAMES = ['mode', 'theme', 'level', 'count', 'jokers', 'jokerScope'];
+const BETWEEN_GAMES = ['mode', 'themes', 'level', 'count', 'jokers', 'jokerScope', 'bonus'];
+const isRace = (room) => room.settings.mode === 'course';
+const jokersOn = (room) => room.settings.jokers && !isRace(room); // pas de jokers en course : il y a les bonus
 
 /* ---------- Jokers ---------- */
 // Vote du public simulé, comme à la télévision : plus la question est difficile, plus le public hésite
@@ -82,6 +86,32 @@ function publicVote(correct, level, gone) {
   return out;
 }
 
+/* ---------- Bonus de la course ----------
+   Distribués après chaque correction, au hasard : plus un cheval est loin derrière, plus il en reçoit, et des plus forts.
+   Les attaques ne visent qu'un cheval placé devant soi ; les chevaux de tête n'en reçoivent jamais. */
+const ITEMS = {
+  carotte: { name: 'Carotte', icon: '🥕', text: '+500 points tout de suite.', kind: 'self' },
+  fer: { name: 'Fer d’or', icon: '✨', text: 'Tes points sont doublés sur cette question.', kind: 'self' },
+  bouclier: { name: 'Bouclier', icon: '🛡️', text: 'Arrête la prochaine attaque lancée contre toi.', kind: 'self' },
+  longue: { name: 'Longue-vue', icon: '🔭', text: 'Retire deux mauvaises réponses.', kind: 'self' },
+  trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie (sans points).', kind: 'self' },
+  sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute deux haies d’un coup.', kind: 'self' },
+  geante: { name: 'Haie géante', icon: '🧱', text: 'Double la haie d’un cheval devant toi : il ne pourra pas la sauter, même s’il a juste.', kind: 'attack' },
+  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi ne gagne aucun point sur cette question.', kind: 'attack' },
+};
+const ITEM_TABLE = {
+  tete: { carotte: 4, bouclier: 4, fer: 3, longue: 1 },
+  milieu: { fer: 3, longue: 3, carotte: 2, bouclier: 2, geante: 2, boue: 2, trefle: 1 },
+  queue: { geante: 4, sprint: 3, trefle: 3, longue: 2, fer: 2, boue: 2 },
+};
+function drawItem(group) {
+  const table = Object.entries(ITEM_TABLE[group]);
+  let r = Math.random() * table.reduce((a, [, w]) => a + w, 0);
+  for (const [id, w] of table) if ((r -= w) < 0) return id;
+  return table[0][0];
+}
+const itemInfo = (id) => (id ? { id, ...ITEMS[id] } : null);
+
 /* ---------- Salles ---------- */
 const rooms = new Map();
 const questionTokens = new Map(); // jeton de question -> question (pour servir son image)
@@ -105,7 +135,12 @@ function createRoom(joinBase) {
     settings: { ...DEFAULTS },
     phase: 'lobby',
     index: -1,
+    total: 0,
     questions: [],
+    asked: new Map(), // quiz -> questions déjà posées
+    history: [], // thème de chaque question
+    vote: null,
+    events: [], // ce qui s'est passé avec les bonus depuis la dernière correction
     startedAt: 0,
     timer: null, // minuterie en cours, avec son échéance (due) et son action (then)
     due: 0,
@@ -151,8 +186,10 @@ function unschedule(room) {
   room.then = null;
 }
 
+const PLAYING = ['vote', 'voted', 'countdown', 'question', 'locked', 'reveal'];
+
 function setPause(room, on) {
-  if (on === !!room.pausedAt || !['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) return;
+  if (on === !!room.pausedAt || !PLAYING.includes(room.phase)) return;
   if (on) {
     clearTimeout(room.timer);
     room.pausedAt = Date.now();
@@ -162,13 +199,14 @@ function setPause(room, on) {
     room.pausedAt = 0;
     if (room.then) schedule(room, left, room.then);
     checkAllAnswered(room);
+    checkAllVoted(room);
   }
   pushAll(room);
 }
 
 // Classement : aux points ; en course, d'abord au nombre de haies franchies, puis aux points (la rapidité)
 function ranking(room) {
-  const race = room.settings.mode === 'course';
+  const race = isRace(room);
   const list = [...room.players.values()].sort((a, b) => (race ? b.pos - a.pos : 0) || b.score - a.score || a.joined - b.joined);
   let rank = 0;
   return list.map((p, i) => {
@@ -182,7 +220,7 @@ function ranking(room) {
 function freeHorse(room, except) {
   const taken = new Set([...room.players.values()].filter((p) => p !== except).map((p) => p.horse));
   const free = HORSE_IDS.filter((id) => !taken.has(id));
-  return free.length ? free[crypto.randomInt(free.length)] : HORSE_IDS[crypto.randomInt(HORSE_IDS.length)];
+  return free.length ? randomOf(free) : randomOf(HORSE_IDS);
 }
 
 function chooseHorse(room, p, id) {
@@ -203,18 +241,29 @@ function baseState(room) {
     phase: room.phase,
     code: room.code,
     settings: room.settings,
-    total: room.questions.length,
+    total: room.total,
     index: room.index,
     playerCount: room.players.size,
     paused: !!room.pausedAt,
-    theme: QUIZZES.get(room.settings.theme)?.name || '',
+    theme: room.settings.themes.length === 1 ? QUIZZES.get(room.settings.themes[0])?.name || '' : 'Thèmes au choix',
   };
   const now = room.pausedAt || Date.now();
   if (room.phase === 'reveal' && room.then) s.next = { left: Math.max(0, room.due - now), total: room.settings.nextDelay * 1000 };
+  if ((room.phase === 'vote' || room.phase === 'voted') && room.vote) {
+    const v = room.vote;
+    s.vote = {
+      options: v.options.map((id) => ({ id, name: QUIZZES.get(id).name, category: QUIZZES.get(id).category })),
+      left: room.phase === 'vote' ? Math.max(0, room.due - now) : 0,
+      total: room.settings.voteSeconds * 1000,
+      winner: v.winner || null,
+      count: v.ballots.size,
+    };
+  }
   const q = room.questions[room.index];
-  if (q && room.phase !== 'lobby' && room.phase !== 'end') {
+  if (q && ['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) {
     s.q = {
       token: q.token,
+      quiz: q.quizName,
       prompt: q.prompt,
       subject: q.subject,
       image: !!q.image,
@@ -236,6 +285,7 @@ function baseState(room) {
       });
     }
   }
+  if (isRace(room)) s.events = room.events.slice(-8);
   return s;
 }
 
@@ -247,11 +297,12 @@ function pushHost(room) {
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
-    horse: p.horse, pos: p.pos, jump: p.jump,
+    horse: p.horse, pos: p.pos, jump: p.jump, adv: p.adv, item: p.item, fx: Object.keys(p.fx), shield: p.shield,
   }));
   if (room.phase === 'reveal') {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
   }
+  if (s.vote) s.vote.votes = room.vote.options.map((_, i) => [...room.vote.ballots.values()].filter((b) => b === i).length);
   send(room.host, s);
 }
 
@@ -265,10 +316,11 @@ function excerpt(room, list, me) {
 }
 
 function jokerState(room, p) {
-  const { jokers, jokerScope } = room.settings;
-  const can = (k) => jokers && !p.jk[k] && (jokerScope === 'question' || !p.used[k]);
+  const { jokerScope } = room.settings;
+  const on = jokersOn(room);
+  const can = (k) => on && !p.jk[k] && (jokerScope === 'question' || !p.used[k]);
   return {
-    on: jokers,
+    on,
     fifty: can('fifty'),
     public: can('public'),
     gone: p.jk.fifty || [],
@@ -279,12 +331,27 @@ function jokerState(room, p) {
 
 function pushPlayer(room, p, list) {
   const s = baseState(room);
-  const { rank } = list.find((r) => r.p === p);
+  const at = list.findIndex((r) => r.p === p);
+  const { rank } = list[at];
   if (room.phase === 'reveal' || room.phase === 'end') s.board = excerpt(room, list, p);
   s.me = {
     name: p.name, avatar: p.avatar, score: p.score, streak: p.streak,
     rank, answer: p.answer, jokers: jokerState(room, p), horse: p.horse, pos: p.pos,
   };
+  if (s.vote && room.vote.ballots.has(p.id)) s.me.ballot = room.vote.ballots.get(p.id);
+  // Course : son bonus, les cibles possibles (les chevaux devant), ce qu'on lui a lancé
+  if (isRace(room) && room.settings.bonus) {
+    s.me.item = itemInfo(p.item);
+    s.me.itemUsed = p.itemUsed ? itemInfo(p.itemUsed) : null;
+    s.me.newItem = room.phase === 'reveal' && p.newItem ? itemInfo(p.newItem) : null;
+    s.me.shield = p.shield;
+    s.me.hits = p.hits;
+    if (p.item && ITEMS[p.item].kind === 'attack') {
+      s.me.targets = list.slice(0, at).filter((r) => r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, horse: r.p.horse, pos: r.p.pos }));
+    }
+  }
+  // Juste ou faux ? Secret jusqu'à la correction.
+  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv });
   // Dans la salle d'attente : quels chevaux sont déjà pris, et par qui
   if (room.phase === 'lobby' || room.phase === 'end') {
     s.stable = HORSE_IDS.map((id) => {
@@ -293,8 +360,6 @@ function pushPlayer(room, p, list) {
     });
     s.stableFull = room.players.size > HORSE_IDS.length;
   }
-  // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump });
   send(p.ws, s);
 }
 
@@ -307,51 +372,120 @@ function pushAll(room) {
 const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
-const freshAnswer = () => ({ answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '' });
+const freshAnswer = () => ({
+  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], itemUsed: null, newItem: null,
+});
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, item: null, shield: false });
+
+// Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
+const remaining = (room, id) => QUIZZES.get(id).size - (room.asked.get(id)?.size || 0);
 
 function startGame(room) {
-  const quiz = QUIZZES.get(room.settings.theme);
-  if (!quiz) return;
+  const themes = room.settings.themes.filter((id) => QUIZZES.has(id));
+  if (!themes.length) return;
   forgetQuestions(room);
-  const { level, count, imageMode } = room.settings;
-  room.questions = quiz.build(level, count).map((q) => {
-    const tiles = q.image && q.image.guess && imageMode === 'progressif';
-    const grid = GRIDS[level];
-    return {
-      ...q,
-      token: token(),
-      cols: tiles ? grid.cols : 0,
-      rows: tiles ? grid.rows : 0,
-      order: tiles ? shuffle([...Array(grid.cols * grid.rows).keys()]) : [],
-      revealMs: grid.revealMs,
-    };
+  const available = themes.reduce((a, id) => a + QUIZZES.get(id).size, 0);
+  Object.assign(room, {
+    questions: [], asked: new Map(), history: [], vote: null, events: [], index: -1,
+    total: Math.min(room.settings.count, available),
   });
-  room.index = -1;
-  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {}, pos: 0, jump: '' });
+  for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
   nextQuestion(room);
 }
 
 function nextQuestion(room) {
   unschedule(room);
   room.pausedAt = 0;
+  room.vote = null;
+  room.events = [];
   for (const p of room.players.values()) Object.assign(p, freshAnswer());
   room.index++;
-  if (room.index >= room.questions.length) return endGame(room);
-  const q = room.questions[room.index];
+  if (room.index >= room.total) return endGame(room);
+  const themes = room.settings.themes.filter((id) => QUIZZES.has(id) && remaining(room, id) > 0);
+  if (!themes.length) return endGame(room);
+  if (themes.length === 1) return ask(room, themes[0]);
+  startVote(room, themes);
+}
+
+/* ---------- Vote du thème de la question suivante ---------- */
+function startVote(room, themes) {
+  // Les thèmes des deux dernières questions ne sont pas proposés (s'il en reste assez)
+  const recent = room.history.slice(-2);
+  let pool = themes.filter((id) => !recent.includes(id));
+  if (pool.length < 2) pool = themes.filter((id) => id !== room.history[room.history.length - 1]);
+  if (pool.length < 2) pool = themes;
+  const size = pool.length >= 10 ? 5 : 4;
+  room.vote = { options: shuffle(pool).slice(0, size), ballots: new Map(), winner: null };
+  room.phase = 'vote';
+  schedule(room, room.settings.voteSeconds * 1000, () => closeVote(room));
+  pushAll(room);
+}
+
+function castVote(room, p, i) {
+  if (room.phase !== 'vote' || room.pausedAt || !Number.isInteger(i) || !room.vote.options[i]) return;
+  room.vote.ballots.set(p.id, i);
+  pushAll(room);
+  checkAllVoted(room);
+}
+
+function checkAllVoted(room) {
+  if (room.phase !== 'vote' || room.pausedAt) return;
+  const online = [...room.players.values()].filter((p) => p.ws);
+  if (online.length && online.every((p) => room.vote.ballots.has(p.id))) schedule(room, 800, () => closeVote(room));
+}
+
+function closeVote(room) {
+  if (room.phase !== 'vote') return;
+  const { options, ballots } = room.vote;
+  const counts = options.map((_, i) => [...ballots.values()].filter((b) => b === i).length);
+  const best = Math.max(...counts);
+  // Égalité : le thème le moins joué jusqu'ici, puis le hasard
+  const tied = options.filter((_, i) => counts[i] === best);
+  const played = (id) => room.history.filter((h) => h === id).length;
+  const fewest = Math.min(...tied.map(played));
+  const winner = randomOf(tied.filter((id) => played(id) === fewest));
+  room.vote.winner = winner;
+  room.phase = 'voted';
+  schedule(room, VOTED_MS, () => ask(room, winner));
+  pushAll(room);
+}
+
+/* ---------- Questions ---------- */
+function ask(room, themeId) {
+  const quiz = QUIZZES.get(themeId);
+  const { level, imageMode } = room.settings;
+  if (!room.asked.has(themeId)) room.asked.set(themeId, new Set());
+  const [built] = quiz.build(level, 1, room.asked.get(themeId));
+  if (!built) return endGame(room);
+  room.asked.get(themeId).add(built.key);
+  room.history.push(themeId);
+  const tiles = built.image && built.image.guess && imageMode === 'progressif';
+  const grid = GRIDS[level];
+  const q = {
+    ...built,
+    quizName: quiz.name,
+    token: token(),
+    cols: tiles ? grid.cols : 0,
+    rows: tiles ? grid.rows : 0,
+    order: tiles ? shuffle([...Array(grid.cols * grid.rows).keys()]) : [],
+    revealMs: grid.revealMs,
+  };
+  room.questions[room.index] = q;
   questionTokens.set(q.token, q);
+  room.vote = null;
   // Pas de temps limite : la question attend que tout le monde ait répondu, ou le clic de l'animateur
-  const ask = () => {
+  const go = () => {
     room.phase = 'question';
     unschedule(room);
     pushAll(room);
   };
   if (!room.settings.countdown) {
     room.startedAt = Date.now();
-    return ask();
+    return go();
   }
   room.phase = 'countdown';
   room.startedAt = Date.now() + COUNTDOWN_MS;
-  schedule(room, COUNTDOWN_MS, ask);
+  schedule(room, COUNTDOWN_MS, go);
   pushAll(room);
 }
 
@@ -368,35 +502,96 @@ function reveal(room) {
   if (room.phase !== 'locked') return;
   room.phase = 'reveal';
   room.questions[room.index].revealed = true;
+  const race = isRace(room);
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
   for (const p of room.players.values()) {
     if (p.correct) {
       p.streak++;
       const bonus = Math.min(p.streak - 1, 3) * 50; // série de bonnes réponses : +50, +100, puis +150
       // Chaque joker utilisé sur la question divise les points par deux
-      p.gain = Math.round((p.base + bonus) / 2 ** usedHere(p).length);
-      p.score += p.gain;
+      p.gain = Math.round((p.base + bonus) / 2 ** (race ? 0 : usedHere(p).length));
     } else {
       p.streak = 0;
       p.gain = 0;
     }
-    // Course : bonne réponse, le cheval saute la haie ; sinon, il la renverse et reste derrière
-    if (room.settings.mode === 'course') {
-      p.jump = p.correct ? 'saut' : 'faute';
-      if (p.correct) p.pos++;
+    if (race) {
+      if (p.fx.fer && p.correct) p.gain *= 2;
+      if (p.fx.boue) p.gain = 0;
+      // Bonne réponse : le cheval saute la haie ; sinon il la renverse et reste derrière
+      let adv = p.correct ? 1 : 0;
+      if (p.correct && p.fx.sprint) adv = 2;
+      if (!p.correct && p.fx.trefle) adv = 1;
+      if (p.fx.geante) adv = 0; // la haie géante l'arrête, même avec une bonne réponse
+      adv = Math.min(adv, room.total - p.pos);
+      p.adv = adv;
+      p.jump = adv ? 'saut' : p.fx.geante ? 'geante' : 'faute';
+      p.pos += adv;
     }
+    p.score += p.gain;
   }
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
-  ranking(room).forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
+  const list = ranking(room);
+  list.forEach(({ p, rank }) => { p.move = room.index ? before.get(p) - rank : 0; });
+  if (race && room.settings.bonus && room.index + 1 < room.total) giveItems(room, list);
   // Question suivante : au clic de l'animateur, ou toute seule si l'enchaînement automatique est activé
   if (room.settings.autoNext) schedule(room, room.settings.nextDelay * 1000, () => nextQuestion(room));
   else unschedule(room);
   pushAll(room);
 }
 
+// Distribution des bonus, selon la place : la tête en reçoit peu (et jamais d'attaque), la queue beaucoup
+function giveItems(room, list) {
+  const n = list.length;
+  list.forEach(({ p }, i) => {
+    if (p.item || n < 2) return;
+    const r = i / (n - 1); // 0 = en tête, 1 = dernier
+    if (Math.random() > 0.12 + 0.55 * r) return;
+    const leader = list[0].p.pos === p.pos;
+    const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
+    p.item = drawItem(group);
+    p.newItem = p.item;
+  });
+}
+
+function useItem(room, p, targetId) {
+  if (!isRace(room) || !room.settings.bonus || room.phase !== 'question' || room.pausedAt || !p.item) return;
+  const id = p.item;
+  const item = ITEMS[id];
+  const note = (text) => room.events.push(text);
+  if (item.kind === 'attack') {
+    const list = ranking(room);
+    const at = list.findIndex((r) => r.p === p);
+    const target = room.players.get(targetId);
+    const ahead = target && list.findIndex((r) => r.p === target) < at && target.pos >= p.pos;
+    if (!ahead) return;
+    if (target.shield) {
+      target.shield = false;
+      note(`🛡️ Le bouclier de ${target.name} arrête ${item.name.toLowerCase()} de ${p.name}`);
+      target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: true });
+    } else {
+      target.fx[id] = p.name;
+      note(`${item.icon} ${p.name} lance ${id === 'geante' ? 'une haie géante' : 'un terrain boueux'} sur ${target.name}`);
+      target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: false });
+    }
+  } else {
+    if (id === 'carotte') p.score += 500;
+    if (id === 'bouclier') p.shield = true;
+    if (id === 'longue') {
+      const q = room.questions[room.index];
+      p.jk.fifty = shuffle([0, 1, 2, 3].filter((i) => i !== q.answer && i !== p.answer)).slice(0, 2);
+    }
+    p.fx[id] = true;
+    note(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);
+  }
+  p.item = null;
+  p.itemUsed = id;
+  pushAll(room);
+}
+
 function endGame(room) {
   unschedule(room);
   room.pausedAt = 0;
+  room.vote = null;
   room.phase = 'end';
   pushAll(room);
 }
@@ -446,6 +641,11 @@ function hostMessage(ws, m) {
       const next = { ...before };
       for (const key of Object.keys(DEFAULTS)) {
         if (!(key in m) || (BETWEEN_GAMES.includes(key) && room.phase !== 'lobby')) continue;
+        if (key === 'themes') {
+          const list = Array.isArray(m.themes) ? [...new Set(m.themes.filter((id) => QUIZZES.has(id)))] : [];
+          if (list.length) next.themes = list;
+          continue;
+        }
         next[key] = pick(m[key], ALLOWED[key], before[key]);
       }
       room.settings = next;
@@ -471,15 +671,16 @@ function hostMessage(ws, m) {
       return;
     case 'skip':
       if (room.phase === 'question' && !room.pausedAt) lock(room);
+      if (room.phase === 'vote' && !room.pausedAt) closeVote(room);
       return;
     case 'stop':
-      if (['countdown', 'question', 'locked', 'reveal'].includes(room.phase)) endGame(room);
+      if (PLAYING.includes(room.phase)) endGame(room);
       return;
     case 'lobby':
       if (room.phase !== 'end') return;
       forgetQuestions(room);
-      Object.assign(room, { phase: 'lobby', index: -1, questions: [] });
-      for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {}, pos: 0 }, freshAnswer());
+      Object.assign(room, { phase: 'lobby', index: -1, questions: [], total: 0 });
+      for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
       return pushAll(room);
     case 'kick': {
       const p = room.players.get(m.id);
@@ -490,6 +691,7 @@ function hostMessage(ws, m) {
         p.ws.room = p.ws.player = null;
       }
       pushHost(room);
+      checkAllVoted(room);
       return checkAllAnswered(room);
     }
   }
@@ -550,7 +752,7 @@ function onMessage(ws, m) {
     for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;
     const player = {
       id: token(), secret: token(), name, avatar: pick(m.avatar, AVATARS, AVATARS[0]),
-      ws: null, score: 0, streak: 0, move: 0, used: {}, pos: 0, joined: Date.now(), ...freshAnswer(),
+      ws: null, joined: Date.now(), ...freshGame(), ...freshAnswer(),
     };
     player.horse = freeHorse(room, player);
     room.players.set(player.id, player);
@@ -560,12 +762,15 @@ function onMessage(ws, m) {
   if (!ws.room) return;
   if (ws.isHost) return hostMessage(ws, m);
   if (m.t === 'horse') return chooseHorse(ws.room, ws.player, m.id);
+  if (m.t === 'vote') return castVote(ws.room, ws.player, m.i);
   const current = ws.room.questions[ws.room.index];
   if (!current || m.token !== current.token) return;
   if (m.t === 'answer') answer(ws.room, ws.player, m.choice);
   if (m.t === 'joker') useJoker(ws.room, ws.player, m.kind);
+  if (m.t === 'item') useItem(ws.room, ws.player, m.target);
 }
 
+/* ---------- Serveur web ---------- */
 /* ---------- Serveur web ---------- */
 function lanAddress() {
   for (const list of Object.values(os.networkInterfaces())) {
@@ -759,6 +964,7 @@ wss.on('connection', (ws, req) => {
       player.ws = null;
       pushHost(room);
       checkAllAnswered(room);
+      checkAllVoted(room);
     }
   });
 });
