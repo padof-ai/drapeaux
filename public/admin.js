@@ -106,7 +106,7 @@ function renderLobby(s) {
   }
   $('#problems').hidden = !(s.problems && s.problems.length);
   $('#summary').textContent = [
-    `${Math.min(count, available)} questions`,
+    s.settings.mode === 'course' ? `course de ${Math.min(count, available)} haies` : `${Math.min(count, available)} questions`,
     imageMode === 'progressif' ? 'images dévoilées petit à petit' : 'images affichées d’un coup',
     jokers ? `jokers ${jokerScope === 'partie' ? 'une fois par partie' : 'à chaque question'}` : 'sans jokers',
     autoNext ? 'enchaînement automatique' : 'question suivante au clic',
@@ -120,7 +120,7 @@ function renderLobby(s) {
     kick.type = 'button';
     kick.setAttribute('aria-label', `Retirer ${p.name}`);
     kick.onclick = () => send({ t: 'kick', id: p.id });
-    li.append(ball(p.avatar), el('span', 'name', p.name), kick);
+    li.append(face(p, isRace(s)), el('span', 'name', p.name), kick);
     return li;
   }));
 }
@@ -177,13 +177,24 @@ function rankLine(p, mark) {
   const li = el('li', `rk ${p.online ? '' : 'away'}`);
   li.dataset.key = p.id;
   const ranked = p.score || state.phase === 'reveal' || state.phase === 'end';
-  li.append(el('span', 'rank', ranked ? p.rank : ''), ball(p.avatar), el('span', 'name', p.name), mark);
+  li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state)), el('span', 'name', p.name), mark);
   return li;
 }
 
 function renderGame(s) {
   const { q, phase, players } = s;
-  $('#progress').textContent = `Question ${s.index + 1} sur ${s.total}`;
+  const race = isRace(s);
+  $('#progress').textContent = race ? `Haie ${s.index + 1} sur ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  // Course : à la correction, la piste prend la place de l'image
+  const showRace = race && phase === 'reveal';
+  $('.game .race').hidden = !showRace;
+  document.body.classList.toggle('racing', showRace);
+  if (showRace) {
+    const key = `${s.index}`;
+    const box = $('.game .lanes');
+    const lanes = players.map((p) => ({ name: p.name, horse: p.horse, pos: p.pos, jump: p.jump }));
+    renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, onSound: (n) => Sound.play(n) });
+  }
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 
   $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
@@ -214,8 +225,8 @@ function renderGame(s) {
     $('#facts').hidden = !q.details;
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
-      const mark = el('span', 'score', p.score.toLocaleString('fr-FR'));
-      mark.prepend(p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
+      const mark = el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR'));
+      mark.prepend(p.gain ? el('em', '', race ? '+1' : `+${p.gain}`) : '', moveMark(p.move));
       return rankLine(p, mark);
     }));
   } else {
@@ -231,13 +242,17 @@ function renderGame(s) {
 }
 
 function renderEnd(s, fresh) {
+  const race = isRace(s);
+  $('.podium-wrap h1').textContent = race ? 'L’arrivée de la course !' : 'Bravo à nos champions !';
   $('#podium').replaceChildren(...s.players.slice(0, 3).map((p, i) => {
     const li = el('li', `pod p${i + 1}`);
     const st = el('div', 'st', p.rank);
-    li.append(ball(p.avatar), el('span', 'tn', p.name), el('span', 'tp', points(p.score)), st);
+    const detail = race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'} · ${points(p.score)}` : points(p.score);
+    li.append(face(p, race), el('span', 'tn', p.name), el('span', 'tp', detail), st);
+    if (race) li.classList.add('horse-pod');
     return li;
   }));
-  $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', p.score.toLocaleString('fr-FR')))));
+  $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR')))));
   if (fresh) confetti(4500);
 }
 

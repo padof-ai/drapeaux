@@ -42,6 +42,10 @@
       <span id="wait-avatar" class="av avatar huge"></span>
       <h1>Tu es sur le plateau !</h1>
       <p>La partie commence dès que l’animateur est prêt. Garde cette page ouverte.</p>
+      <div id="stable" class="stable" hidden>
+        <h2>Choisis ton cheval</h2>
+        <div id="stable-grid" class="stable-grid"></div>
+      </div>
       <div class="pulse" aria-hidden="true"></div>
     </div>
   </section>
@@ -72,6 +76,7 @@
       <p id="result-title" class="result-title"></p>
       <p id="result-text"></p>
     </div>
+    <div id="my-race" class="race mini" hidden><div class="lanes"></div></div>
     <div class="panel standings-card" data-view="reveal" hidden>
       <ol id="standings" class="ranking" aria-label="Classement"></ol>
       <div class="next-bar"><i></i></div>
@@ -87,6 +92,7 @@
     </div>
   </section>
 </main>
+<script src="/horses.js"></script>
 <script src="/common.js"></script>
 <script src="/play.js"></script>
 </body>

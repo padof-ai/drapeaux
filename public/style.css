@@ -187,7 +187,7 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 #setup { padding-block: .8rem 1rem; }
 #setup .start-row { margin-top: .7rem; }
 #setup .summary { margin-top: .6rem; }
-.title-bar { --p: 2.2rem; padding: .25em 2em; font-size: 2.8rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; filter: drop-shadow(0 0 1.6rem rgba(120, 140, 255, .5)); }
+.title-bar { --p: 2rem; padding: .2em 2em; font-size: 2.4rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; filter: drop-shadow(0 0 1.6rem rgba(120, 140, 255, .5)); }
 .title-bar span { background: linear-gradient(180deg, #fff3c4, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tagline { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.25rem; color: #fff; background: var(--panel); border: 1px solid var(--line); padding: .3em 1.2em; border-radius: 999px; text-align: center; }
 #settings { width: 100%; max-width: 54rem; }
@@ -359,6 +359,72 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 #result-text { font-weight: 600; text-wrap: balance; }
 .standings-card { padding: .8rem; }
 .standings-card .rk { font-size: 1.15rem; }
+
+
+/* ================= Course de chevaux ================= */
+@property --f { syntax: '<number>'; inherits: false; initial-value: 0; }
+.horse-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.av.horse-av { width: 2.7em; padding: .1em .15em 0; }
+.horse-av .jockey { display: none; }
+.pupils .horse-av { width: 4.4rem; height: 3.2rem; font-size: 1rem; }
+.pod .horse-av { width: clamp(7rem, 20vh, 11rem); height: auto; aspect-ratio: 140 / 96; font-size: 1rem; background: none; }
+.pod .horse-av .jockey { display: inline; }
+.huge.horse-av { width: 10rem; height: auto; aspect-ratio: 140 / 100; font-size: 1rem; }
+.huge.horse-av .jockey, .who .horse-av .jockey { display: inline; }
+
+.mode-list { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: .5rem; }
+.mode-list .hex { padding: .35rem 1.6rem; font-size: .95rem; }
+.mode-list b { font-size: 1.3rem; }
+
+.race { width: 100%; display: flex; flex-direction: column; min-height: 0; }
+.admin .race { flex: 1; min-height: 0; }
+.racing .game .answers { display: none; }
+.racing .stage { justify-content: flex-start; }
+.racing .game .flag-chart, .racing .game .subject-card { display: none !important; }
+.lanes { flex: 1; display: grid; grid-template-rows: repeat(var(--lanes, 1), minmax(0, 1fr)); gap: 3px; min-height: 0; padding: .4rem; background: rgba(4, 5, 46, .7); border: 2px solid var(--edge); box-shadow: 0 0 2rem rgba(120, 140, 255, .35); }
+.lane { position: relative; display: grid; grid-template-columns: 9.5rem 1fr; min-height: 0; --h: 100%; }
+.gate { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 .6rem; background: linear-gradient(90deg, #141893, #0a0c62); border-right: 3px solid #f4f1ea; overflow: hidden; }
+.gate b { font-family: var(--display); font-weight: 800; color: #fff; font-size: clamp(.8rem, 1.6vh + .3rem, 1.25rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.gate span { font-size: clamp(.65rem, 1.2vh + .2rem, .9rem); color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lane.me .gate { background: linear-gradient(90deg, #ffd979, var(--gold-2)); }
+.lane.me .gate b, .lane.me .gate span { color: #1a1240; }
+.turf { position: relative; min-height: 0; container-type: size; --x0: 125cqh;
+  background: repeating-linear-gradient(90deg, #2f8a4c 0 5%, #2a7d44 5% 10%), #2f8a4c;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .25); }
+.turf > * { left: calc(var(--x0) + (100cqw - var(--x0) - 3cqw) * var(--f, 0)); }
+.hurdle { position: absolute; bottom: 4%; height: 58%; aspect-ratio: 30 / 40; transform: translateX(-50%); }
+.hurdle svg { width: 100%; height: 100%; overflow: visible; }
+.hurdle .bar { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .35s cubic-bezier(.5, 0, .7, 1.4); }
+.hurdle.down .bar { transform: translate(4%, 520%) rotate(-12deg); }
+.hurdle.passed { opacity: .55; }
+.finish { position: absolute; top: 0; bottom: 0; width: 6px; transform: translateX(-50%); background: repeating-linear-gradient(#fff 0 6px, #111 6px 12px); }
+.runner { position: absolute; bottom: 2%; height: 96%; aspect-ratio: 140 / 96; transform: translateX(-88%); z-index: 2; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35)); }
+.runner .leg { transition: transform .25s; }
+.runner.air .front { transform: rotate(-70deg); }
+.runner.air .back { transform: rotate(52deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .runner.run:not(.air) .near.front, .runner.run:not(.air) .far.back { animation: stride .32s ease-in-out infinite alternate; }
+  .runner.run:not(.air) .far.front, .runner.run:not(.air) .near.back { animation: stride .32s ease-in-out infinite alternate-reverse; }
+  .runner.run:not(.air) .horse-svg { animation: bob .16s ease-in-out infinite alternate; }
+}
+@keyframes stride { from { transform: rotate(-28deg); } to { transform: rotate(24deg); } }
+@keyframes bob { to { transform: translateY(-3%); } }
+
+/* Téléphone : sa piste, et l'écurie pour choisir son cheval */
+.race.mini .lanes { height: 6.5rem; flex: none; padding: .3rem; }
+.race.mini .lane { grid-template-columns: 1fr; }
+.race.mini .gate { display: none; }
+.stable { width: 100%; margin-top: .6rem; }
+.stable h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+.stable-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
+.stall { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .4rem .3rem .5rem; border-radius: 12px; border: 2px solid var(--line); background: rgba(4, 5, 46, .6); color: #fff; }
+.stall .pic { width: 100%; aspect-ratio: 140 / 96; background: linear-gradient(transparent 70%, #2f8a4c 70%); border-radius: 8px; }
+.stall b { font-family: var(--display); font-size: 1.15rem; }
+.stall small { font-size: .75rem; color: var(--ice-dim); }
+.stall.mine { border-color: var(--gold); background: linear-gradient(180deg, #2328a8, var(--violet)); box-shadow: 0 0 0 3px rgba(242, 193, 78, .35); }
+.stall.mine small { color: var(--gold); font-weight: 700; }
+.stall:disabled { opacity: .4; }
+.wait .panel:has(.stable:not([hidden])) { padding-top: 1.2rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

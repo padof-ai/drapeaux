@@ -10,6 +10,8 @@ const QRLevel = require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel');
 const { loadQuizzes, shuffle, FLAG_DIR } = require('./quizzes');
 const { COUNTRIES, ISO_NUM, SHAPE_LEVELS } = require('./countries');
 const { shapeSvg, hasShape } = require('./shapes');
+const { HORSES } = require('./public/horses');
+const HORSE_IDS = HORSES.map((h) => h.id);
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '';
@@ -37,16 +39,16 @@ const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fa
 
 /* ---------- Réglages d'une partie (menu Paramètres de l'animateur) ---------- */
 const DEFAULTS = {
-  theme: FIRST_QUIZ, level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
+  mode: 'classique', theme: FIRST_QUIZ, level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
   countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
 };
 const ALLOWED = {
-  theme: [...QUIZZES.keys()], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
+  mode: ['classique', 'course'], theme: [...QUIZZES.keys()], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
   jokers: [true, false], jokerScope: ['partie', 'question'],
   countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
 };
 // Réglages qui ne changent qu'entre deux parties
-const BETWEEN_GAMES = ['theme', 'level', 'count', 'jokers', 'jokerScope'];
+const BETWEEN_GAMES = ['mode', 'theme', 'level', 'count', 'jokers', 'jokerScope'];
 
 /* ---------- Jokers ---------- */
 // Vote du public simulé, comme à la télévision : plus la question est difficile, plus le public hésite
@@ -164,13 +166,33 @@ function setPause(room, on) {
   pushAll(room);
 }
 
+// Classement : aux points ; en course, d'abord au nombre de haies franchies, puis aux points (la rapidité)
 function ranking(room) {
-  const list = [...room.players.values()].sort((a, b) => b.score - a.score || a.joined - b.joined);
+  const race = room.settings.mode === 'course';
+  const list = [...room.players.values()].sort((a, b) => (race ? b.pos - a.pos : 0) || b.score - a.score || a.joined - b.joined);
   let rank = 0;
   return list.map((p, i) => {
-    if (i === 0 || p.score !== list[i - 1].score) rank = i + 1;
+    const prev = list[i - 1];
+    if (i === 0 || p.score !== prev.score || (race && p.pos !== prev.pos)) rank = i + 1;
     return { p, rank };
   });
+}
+
+// Chaque joueur a son cheval ; tant qu'il en reste de libres, deux joueurs n'ont pas le même
+function freeHorse(room, except) {
+  const taken = new Set([...room.players.values()].filter((p) => p !== except).map((p) => p.horse));
+  const free = HORSE_IDS.filter((id) => !taken.has(id));
+  return free.length ? free[crypto.randomInt(free.length)] : HORSE_IDS[crypto.randomInt(HORSE_IDS.length)];
+}
+
+function chooseHorse(room, p, id) {
+  if (room.phase !== 'lobby' && room.phase !== 'end') return;
+  if (!HORSE_IDS.includes(id)) return;
+  const taken = [...room.players.values()].some((o) => o !== p && o.horse === id);
+  const allTaken = room.players.size > HORSE_IDS.length;
+  if (taken && !allTaken) return;
+  p.horse = id;
+  pushAll(room);
 }
 
 const usedHere = (p) => Object.keys(p.jk).filter((k) => p.jk[k]);
@@ -225,6 +247,7 @@ function pushHost(room) {
   s.players = ranking(room).map(({ p, rank }) => ({
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
+    horse: p.horse, pos: p.pos, jump: p.jump,
   }));
   if (room.phase === 'reveal') {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
@@ -237,7 +260,7 @@ function excerpt(room, list, me) {
   const at = list.findIndex((r) => r.p === me);
   const top = room.phase === 'end' ? 10 : 3;
   return list
-    .map((r, i) => ({ i, rank: r.rank, name: r.p.name, avatar: r.p.avatar, score: r.p.score, move: r.p.move, me: r.p === me }))
+    .map((r, i) => ({ i, rank: r.rank, name: r.p.name, avatar: r.p.avatar, horse: r.p.horse, pos: r.p.pos, score: r.p.score, move: r.p.move, me: r.p === me }))
     .filter((r) => r.i < top || Math.abs(r.i - at) <= 1);
 }
 
@@ -260,10 +283,18 @@ function pushPlayer(room, p, list) {
   if (room.phase === 'reveal' || room.phase === 'end') s.board = excerpt(room, list, p);
   s.me = {
     name: p.name, avatar: p.avatar, score: p.score, streak: p.streak,
-    rank, answer: p.answer, jokers: jokerState(room, p),
+    rank, answer: p.answer, jokers: jokerState(room, p), horse: p.horse, pos: p.pos,
   };
+  // Dans la salle d'attente : quels chevaux sont déjà pris, et par qui
+  if (room.phase === 'lobby' || room.phase === 'end') {
+    s.stable = HORSE_IDS.map((id) => {
+      const rider = [...room.players.values()].find((o) => o !== p && o.horse === id);
+      return { id, rider: rider ? rider.name : null };
+    });
+    s.stableFull = room.players.size > HORSE_IDS.length;
+  }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct });
+  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump });
   send(p.ws, s);
 }
 
@@ -276,7 +307,7 @@ function pushAll(room) {
 const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
-const freshAnswer = () => ({ answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {} });
+const freshAnswer = () => ({ answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '' });
 
 function startGame(room) {
   const quiz = QUIZZES.get(room.settings.theme);
@@ -296,7 +327,7 @@ function startGame(room) {
     };
   });
   room.index = -1;
-  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {} });
+  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {}, pos: 0, jump: '' });
   nextQuestion(room);
 }
 
@@ -348,6 +379,11 @@ function reveal(room) {
     } else {
       p.streak = 0;
       p.gain = 0;
+    }
+    // Course : bonne réponse, le cheval saute la haie ; sinon, il la renverse et reste derrière
+    if (room.settings.mode === 'course') {
+      p.jump = p.correct ? 'saut' : 'faute';
+      if (p.correct) p.pos++;
     }
   }
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
@@ -443,7 +479,7 @@ function hostMessage(ws, m) {
       if (room.phase !== 'end') return;
       forgetQuestions(room);
       Object.assign(room, { phase: 'lobby', index: -1, questions: [] });
-      for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {} }, freshAnswer());
+      for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, move: 0, used: {}, pos: 0 }, freshAnswer());
       return pushAll(room);
     case 'kick': {
       const p = room.players.get(m.id);
@@ -514,14 +550,16 @@ function onMessage(ws, m) {
     for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;
     const player = {
       id: token(), secret: token(), name, avatar: pick(m.avatar, AVATARS, AVATARS[0]),
-      ws: null, score: 0, streak: 0, move: 0, used: {}, joined: Date.now(), ...freshAnswer(),
+      ws: null, score: 0, streak: 0, move: 0, used: {}, pos: 0, joined: Date.now(), ...freshAnswer(),
     };
+    player.horse = freeHorse(room, player);
     room.players.set(player.id, player);
     return attachPlayer(ws, room, player);
   }
 
   if (!ws.room) return;
   if (ws.isHost) return hostMessage(ws, m);
+  if (m.t === 'horse') return chooseHorse(ws.room, ws.player, m.id);
   const current = ws.room.questions[ws.room.index];
   if (!current || m.token !== current.token) return;
   if (m.t === 'answer') answer(ws.room, ws.player, m.choice);

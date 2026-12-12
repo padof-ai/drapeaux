@@ -1,6 +1,6 @@
 # Carré Drapeau
 
-Un jeu de quiz multijoueur en ligne, façon plateau télé : l'animateur projette les questions depuis son PC, chacun répond sur son téléphone, avec jokers 50:50 et vote du public. Plus on répond vite, plus on gagne de points.
+Un jeu de quiz multijoueur en ligne, façon plateau télé : l'animateur projette les questions depuis son PC, chacun répond sur son téléphone, avec jokers 50:50 et vote du public. En mode « Course de chevaux », chaque bonne réponse fait sauter une haie à son cheval. Plus on répond vite, plus on gagne de points.
 
 - **Animateur (PC)** : `https://ton-adresse/admin`
 - **Joueurs (téléphone)** : en scannant le QR code affiché à l'écran
@@ -128,6 +128,17 @@ Les fichiers dont le nom commence par `_` (comme `_modele.json`) sont ignorés.
 
 Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à la place, dépose-la dans `quiz/images` (par exemple `napoleon.jpg`) et écris son nom dans la question correspondante de `quiz/personnages-celebres.json` : `"image": "napoleon.jpg"`. L'indice disparaît alors au profit de la photo, qui se dévoile petit à petit ou d'un coup selon le réglage. Wikimedia Commons propose beaucoup de portraits historiques libres de droits ; vérifie la licence de chaque image.
 
+## Le mode « Course de chevaux »
+
+À l'accueil, l'animateur choisit le **mode de jeu** : Classique (le meilleur score gagne) ou Course de chevaux. La course fonctionne avec tous les quiz.
+
+- Chaque joueur est un jockey. En attendant le départ, il choisit son cheval sur son téléphone parmi 16 (Éclair, Tornade, Caramel…). Un cheval déjà pris n'est plus proposé ; au-delà de 16 joueurs, les chevaux peuvent se partager.
+- La course compte autant de haies que de questions.
+- **Bonne réponse : le cheval saute la haie.** Mauvaise réponse ou pas de réponse : il renverse la haie et reste derrière.
+- À chaque correction, la piste s'affiche sur le grand écran avec tous les chevaux, au son du galop. Chaque joueur voit aussi son propre cheval sur son téléphone.
+- Le classement se fait au nombre de haies franchies ; à égalité, le plus rapide (le plus de points) passe devant.
+- Les jokers fonctionnent aussi : ils réduisent les points, mais le cheval saute quand même si la réponse est juste.
+
 ## Les règles
 
 - **Pas de chrono** : la bonne réponse s'affiche dès que tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
@@ -145,7 +156,8 @@ Le quiz des personnages fonctionne avec des indices. Pour afficher une photo à 
 
 | Réglage | Par défaut |
 |---|---|
-| Nombre de questions | 20 |
+| Mode de jeu (à l'accueil) : Classique ou Course de chevaux | Classique |
+| Nombre de questions (ou de haies) | 20 |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
 | Jokers 50:50 et vote du public | Oui |
 | Chaque joker utilisable : une fois par partie, ou à chaque question | Une fois par partie |

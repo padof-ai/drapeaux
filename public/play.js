@@ -45,11 +45,34 @@ const send = connect({
   },
 });
 
+/* Écurie : choix du cheval avant le départ */
+let stableKey = '';
+function renderStable(s) {
+  const race = isRace(s);
+  $('#stable').hidden = !race || !s.stable;
+  if (!race || !s.stable) return;
+  const key = JSON.stringify([s.stable, s.me.horse, s.stableFull]);
+  if (key === stableKey) return;
+  stableKey = key;
+  $('#stable-grid').replaceChildren(...s.stable.map(({ id, rider }) => {
+    const h = HORSE_BY_ID.get(id);
+    const b = el('button', `stall ${id === s.me.horse ? 'mine' : ''}`);
+    b.type = 'button';
+    b.disabled = !!rider && !s.stableFull;
+    b.setAttribute('aria-pressed', id === s.me.horse);
+    const pic = el('span', 'pic');
+    pic.innerHTML = horseSvg(h);
+    b.append(pic, el('b', '', h.name), el('small', '', rider ? `pris par ${rider}` : id === s.me.horse ? 'ton cheval' : 'libre'));
+    b.onclick = () => send({ t: 'horse', id });
+    return b;
+  }));
+}
+
 function fillStandings(list, rows) {
   list.replaceChildren(...rows.flatMap((r, k) => {
     const li = el('li', `rk ${r.me ? 'me' : ''}`);
-    li.append(el('span', 'rank', r.rank), ball(r.avatar), el('span', 'name', r.me ? `${r.name} (toi)` : r.name),
-      moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', r.score.toLocaleString('fr-FR')));
+    li.append(el('span', 'rank', r.rank), face(r, isRace(state)), el('span', 'name', r.me ? `${r.name} (toi)` : r.name),
+      moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', isRace(state) ? `${r.pos} ${r.pos > 1 ? 'haies' : 'haie'}` : r.score.toLocaleString('fr-FR')));
     // Pointillés quand on saute des places entre la tête et le joueur
     const gap = k && r.i - rows[k - 1].i > 1 ? [el('li', 'gap')] : [];
     return [...gap, li];
@@ -109,13 +132,20 @@ function render(s, local) {
   lastKey = key;
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
-  $('#my-avatar').textContent = me.avatar;
+  const race = isRace(s);
+  $('#my-avatar').replaceWith(Object.assign(face(me, race), { id: 'my-avatar' }));
   $('#my-name').textContent = me.name;
   $('#my-rank').hidden = s.phase === 'lobby' || (s.index === 0 && s.phase !== 'reveal');
   $('#my-rank').textContent = `${ordinal(me.rank)} sur ${s.playerCount}`;
   $('#my-score').textContent = points(me.score);
 
-  if (s.phase === 'lobby') $('#wait-avatar').textContent = me.avatar;
+  if (s.phase === 'lobby') {
+    const w = face(me, race);
+    w.id = 'wait-avatar';
+    w.classList.add('huge');
+    $('#wait-avatar').replaceWith(w);
+    renderStable(s);
+  }
   if (q) $('#prompt').textContent = q.prompt;
 
   if (s.phase === 'countdown' || s.phase === 'question' || s.phase === 'locked') {
@@ -153,13 +183,24 @@ function render(s, local) {
     const jokers = me.correct && me.jokers.used ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
     $('#result-text').textContent = `${streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
+    // Course : sa propre piste, avec le saut ou la haie renversée
+    $('#my-race').hidden = !race;
+    if (race) {
+      const box = $('#my-race .lanes');
+      const key = `${s.index}`;
+      renderRace(box, [{ name: me.name, horse: me.horse, pos: me.pos, jump: me.jump, me: true }], s.total, { animate: box.dataset.key !== key, key });
+    }
     $('.standings-card .next-bar').classList.toggle('off', !s.next);
   }
 
   if (s.phase === 'end') {
-    $('#end-avatar').textContent = me.avatar;
-    $('#end-rank').textContent = me.rank === 1 ? 'Tu gagnes la partie !' : `${ordinal(me.rank)} place sur ${s.playerCount}`;
-    $('#end-text').textContent = `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
+    $('#end-avatar').replaceWith(Object.assign(face(me, race), { id: 'end-avatar' }));
+    $('#end-avatar').classList.add('huge');
+    const won = race ? 'Ton cheval gagne la course !' : 'Tu gagnes la partie !';
+    $('#end-rank').textContent = me.rank === 1 ? won : `${ordinal(me.rank)} place sur ${s.playerCount}`;
+    $('#end-text').textContent = race
+      ? `${HORSE_BY_ID.get(me.horse)?.name || 'Ton cheval'} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}, avec ${points(me.score)}. Reste là pour la prochaine course.`
+      : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
   }
 }

@@ -48,8 +48,14 @@
     </div>
     <div class="lobby-main">
       <h1 class="title-bar hex"><span>Carré Drapeau</span></h1>
-      <p class="tagline">L’image se dévoile carré par carré : trouve la réponse avant les autres !</p>
       <div id="setup" class="panel">
+        <fieldset class="modes">
+          <legend>Mode de jeu</legend>
+          <div class="options mode-list">
+            <label><input type="radio" name="mode" value="classique" data-setting><span class="hex"><b>Classique</b>Le meilleur score gagne</span></label>
+            <label><input type="radio" name="mode" value="course" data-setting><span class="hex"><b>Course de chevaux</b>Une bonne réponse = une haie sautée</span></label>
+          </div>
+        </fieldset>
         <h2 class="panel-title">Choisis ton quiz</h2>
         <div id="themes" class="themes"></div>
         <fieldset id="level-field">
@@ -78,6 +84,7 @@
         <div class="flag"><img alt=""><div class="tiles" aria-hidden="true"></div><div class="count" hidden></div><div class="pause-cover"><i></i><b>Pause</b></div></div>
         <p class="subject-caption"></p>
       </div>
+      <div class="race" hidden><div class="lanes"></div></div>
       <div class="wire">
         <div class="qbox hex">
           <p id="prompt" data-view="countdown question"></p>
@@ -183,6 +190,7 @@
   </form>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<script src="/horses.js"></script>
 <script src="/common.js"></script>
 <script src="/admin.js"></script>
 </body>
