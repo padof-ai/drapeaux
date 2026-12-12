@@ -569,7 +569,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     const delay = (n * 173) % 520;
     const later = (ms, fn) => setTimeout(fn, delay + ms);
     // Cheval à l'envers : il recule d'une haie au trot, ou reste sur place
-    if (l.jump === 'recul') {
+    if (l.jump === 'recul' || l.jump === 'glisse') {
       runner.classList.add('run');
       lane.animate([{ '--p': l.pos + 1 }, { '--p': l.pos }], { duration: 1600, delay, easing: 'ease-in-out', fill: 'backwards' });
       later(1600, () => runner.classList.remove('run'));
@@ -685,7 +685,7 @@ function slideList(list, rows) {
   }
 }
 
-const ITEM_ICONS = { carotte: '🥕', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
+const ITEM_ICONS = { chrono: '⏱️', carotte: '🥕', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;

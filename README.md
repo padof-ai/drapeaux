@@ -251,11 +251,12 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 | ⚡ Coup de cravache | Si la réponse est juste, une haie de plus |
 | 🍀 Trèfle | Même avec une mauvaise réponse, le cheval saute la haie |
 | 🧱 Haie géante | Attaque : le cheval visé ne peut pas sauter sa haie, même s'il a juste |
-| 🌧️ Terrain boueux | Attaque : le cheval visé ne peut sauter qu'une haie au plus |
+| 🌧️ Terrain boueux | Attaque : le cheval visé glisse. Il avance d'une haie de moins que prévu, et recule d'une haie s'il ne devait pas avancer |
+| ⏱️ Voleur de chrono | Prend le chrono du plus rapide à avoir répondu juste : on saute deux haies à sa place, et lui ne gagne pas sa haie en plus. S'il n'y a personne à voler, le bonus est rendu. Pas utilisable dans la dernière ligne droite (quand un cheval est à deux haies ou moins de l'arrivée) |
 | 🔄 Demi-tour | Attaque : le cheval visé se retourne et part à l'envers. Tant qu'il est à l'envers, chaque bonne réponse le fait **reculer** d'une haie |
 | 🧭 Boussole | Remet le cheval dans le bon sens. Seul un cheval à l'envers peut la recevoir : à chaque question, il a une chance sur deux de l'obtenir |
 
-- Les attaques ne visent que des chevaux **devant ou à égalité**. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
+- Les attaques ne visent que des chevaux **devant ou à égalité**. Après le lancer, le téléphone confirme « lancé sur … », et le joueur visé voit à la correction qui l'a attaqué. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
 - **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
 - **Sans bonus** : une course pure, où seules les bonnes réponses comptent.
 - Le niveau des bonus se choisit à l'étape des réglages, ou dans les Paramètres.

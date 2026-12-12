@@ -227,7 +227,7 @@ function renderBonus(s) {
   $('#hit').classList.toggle('blocked', hits.length > 0 && hits.every((h) => h.blocked));
   const items = me.items || [];
   const active = me.active || [];
-  if (!race || (!items.length && !active.length && !me.reversed)) {
+  if (!race || (!items.length && !active.length && !me.reversed && !(me.sent || []).length)) {
     box.hidden = true;
     aiming = -1;
     return;
@@ -241,8 +241,9 @@ function renderBonus(s) {
     for (const it of items) {
       const b = el('button', `bonus-btn ${it.kind} ${aiming === it.k ? 'aim' : ''}`);
       b.type = 'button';
-      b.disabled = !usable;
-      b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', it.text));
+      const blocked = it.id === 'chrono' && me.lastStretch;
+      b.disabled = !usable || blocked;
+      b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', blocked ? 'Pas utilisable dans la dernière ligne droite.' : it.text));
       b.onclick = () => {
         if (it.kind === 'attack') {
           aiming = aiming === it.k ? -1 : it.k;
@@ -267,6 +268,7 @@ function renderBonus(s) {
     }
     if (!usable) parts.push(el('small', 'hint', 'Utilisables pendant une question, en même temps si tu veux.'));
   }
+  for (const x of me.sent || []) parts.push(el('p', 'bonus-used', `${x.icon} ${x.name} lancé sur ${x.to} ✓`));
   if (active.length) parts.push(el('p', 'bonus-used', `Activés pour cette question : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')}`));
   if (me.reversed) parts.unshift(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
   box.replaceChildren(...parts);
@@ -346,14 +348,21 @@ function render(s, local) {
     // Course : ce qui est arrivé au cheval
     if (isRace(s)) {
       const haies = `${me.adv} ${me.adv > 1 ? 'haies' : 'haie'}`;
-      const raceTitle = me.jump === 'recul' ? '🔄 Juste… mais ton cheval recule !' : me.jump === 'demi' ? '🔄 Ton cheval est à l’envers' : me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
+      const raceTitle = me.jump === 'glisse' ? '🌧️ Glissade dans la boue : tu recules !' : me.stole ? `⏱️ Chrono volé ! +${me.adv} haies` : me.jump === 'recul' ? '🔄 Juste… mais ton cheval recule !' : me.jump === 'demi' ? '🔄 Ton cheval est à l’envers' : me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
         : me.adv && me.correct ? `Juste ! +${haies}`
           : me.adv ? `Raté… mais tu avances de ${haies} !`
             : null;
       if (raceTitle) $('#result-title').textContent = raceTitle;
       if (me.adv && !me.correct) $('#result').className = 'result good';
     }
-    const fast = race && me.fastest ? '⏱️ Le plus rapide : une haie de plus ! ' : '';
+    // Course : ce qui s'est passé avec les bonus
+    const notes = [];
+    if (race && me.fastest) notes.push('⏱️ Le plus rapide : une haie de plus !');
+    if (race && me.stole) notes.push(`⏱️ Tu as volé le chrono de ${me.stole}.`);
+    if (race && me.robbed) notes.push(`⏱️ ${me.robbed} t’a volé ton chrono de plus rapide !`);
+    if (race && me.refund) notes.push('⏱️ Pas de chrono à voler cette fois : ton bonus t’est rendu.');
+    if (race) for (const h of me.hits || []) notes.push(`${h.icon} ${h.from} t’a lancé : ${h.name}.`);
+    const fast = notes.length ? `${notes.join(' ')} ` : '';
     $('#result-text').textContent = `${fast}${race ? '' : streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
     fillStandings($('#standings'), s.board);
     // Un nouveau bonus gagné à cette correction

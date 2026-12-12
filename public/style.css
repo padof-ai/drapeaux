@@ -798,3 +798,8 @@ body.choosing #stars, body.choosing .beam { display: none; }
 .setup-themes .theme-list .hex { padding: .12rem .7rem !important; }
 .setup-themes .theme-list b { font-size: .88rem !important; line-height: 1.15; }
 .setup-themes .category legend { font-size: .8rem !important; }
+
+/* Nombre de questions par catégorie et par quiz */
+.cat-count { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ice-dim); }
+.course .cat-count { color: #cfe6d6; }
+.q-count { font-weight: 600; opacity: .7; font-size: .8em; }

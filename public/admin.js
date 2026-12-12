@@ -225,14 +225,19 @@ function renderThemes(catalogue, settings) {
     const categories = [...new Set(catalogue.map((t) => t.category))];
     $('#themes').replaceChildren(...categories.map((cat) => {
       const box = el('fieldset', 'category');
-      box.append(el('legend', '', cat));
+      const inCat = catalogue.filter((x) => x.category === cat).reduce((a, t) => a + t.counts.reduce((x, y) => x + y, 0), 0);
+      const legend = el('legend', '', cat);
+      legend.append(el('span', 'cat-count', ` · ${inCat} questions`));
+      box.append(legend);
       const row = el('div', 'options theme-list');
       for (const t of catalogue.filter((x) => x.category === cat)) {
         const label = el('label');
         const input = el('input');
         Object.assign(input, { type: 'checkbox', name: 'themes', value: t.id });
         const card = el('span', 'hex');
-        card.append(el('b', '', t.name), el('span', '', t.text));
+        const name = el('b', '', t.name);
+        name.append(el('small', 'q-count', ` ${t.counts.reduce((x, y) => x + y, 0)}`));
+        card.append(name, el('span', '', t.text));
         label.title = t.text;
         label.append(input, card);
         row.append(label);

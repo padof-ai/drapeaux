@@ -98,20 +98,21 @@ const ITEMS = {
   sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute une haie de plus.', kind: 'self' },
   trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie.', kind: 'self' },
   geante: { name: 'Haie géante', icon: '🧱', text: 'Un cheval devant toi ne pourra pas sauter sa haie, même s’il a juste.', kind: 'attack' },
-  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi ne pourra sauter qu’une haie au plus.', kind: 'attack' },
+  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi glisse : il avance d’une haie de moins (ou recule d’une haie).', kind: 'attack' },
+  chrono: { name: 'Voleur de chrono', icon: '⏱️', text: 'Prends le chrono du plus rapide : tu sautes deux haies à sa place. Pas dans la dernière ligne droite.', kind: 'self' },
   demitour: { name: 'Demi-tour', icon: '🔄', text: 'Un cheval devant toi se retourne : il recule à chaque bonne réponse, jusqu’à ce qu’il trouve une boussole.', kind: 'attack' },
   boussole: { name: 'Boussole', icon: '🧭', text: 'Remet ton cheval dans le bon sens.', kind: 'self' },
 };
 const ITEM_TABLE = {
   tete: { sprint: 3, trefle: 2 },
-  milieu: { sprint: 3, trefle: 3, geante: 2, boue: 2, carotte: 1 },
-  queue: { geante: 4, carotte: 3, sprint: 3, trefle: 3, boue: 2, demitour: 2 },
+  milieu: { sprint: 3, trefle: 3, geante: 2, boue: 2, carotte: 1, chrono: 2 },
+  queue: { geante: 4, carotte: 3, sprint: 3, trefle: 3, boue: 2, demitour: 2, chrono: 3 },
 };
 // Bonus « explosifs » : plus d'attaques et de coups de pouce, et la tête de course en reçoit aussi
 const ITEM_TABLE_X = {
-  tete: { sprint: 3, trefle: 2, boue: 1 },
-  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, demitour: 1 },
-  queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3, demitour: 3 },
+  tete: { sprint: 3, trefle: 2, boue: 1, chrono: 1 },
+  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, demitour: 1, chrono: 2 },
+  queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3, demitour: 3, chrono: 3 },
 };
 function drawItem(group, explosive) {
   const table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]);
@@ -415,12 +416,14 @@ function pushPlayer(room, p, list) {
     s.me.newItems = room.phase === 'reveal' ? p.newItems.map(itemInfo) : [];
     s.me.reversed = p.reversed;
     s.me.hits = p.hits;
+    s.me.sent = p.sent;
+    s.me.lastStretch = lastStretch(room);
     if (p.items.some((id) => ITEMS[id].kind === 'attack')) {
-      s.me.targets = list.slice(0, at).filter((r) => r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos }));
+      s.me.targets = list.filter((r) => r.p !== p && r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos }));
     }
   }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest });
+  if (room.phase === 'reveal') Object.assign(s.me, { gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest, stole: p.stole, robbed: p.robbed, refund: p.refund });
   send(p.ws, s);
 }
 
@@ -434,7 +437,7 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
 const freshAnswer = () => ({
-  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], newItems: [], fastest: false,
+  answer: null, at: 0, base: 0, gain: 0, correct: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], fastest: false, stole: null, robbed: null, refund: false,
 });
 const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], reversed: false });
 
@@ -457,6 +460,8 @@ function startGame(room) {
 
 function nextQuestion(room) {
   unschedule(room);
+  // Course terminée : on garde les réponses de la dernière question, qui départagent les ex aequo (photo finish)
+  if (isRace(room) && room.finished) return endGame(room);
   room.pausedAt = 0;
   room.vote = null;
   room.events = [];
@@ -567,8 +572,24 @@ function reveal(room) {
   room.questions[room.index].revealed = true;
   const race = isRace(room);
   const before = new Map(ranking(room).map((r) => [r.p, r.rank]));
-  // Le plus rapide à répondre juste saute une haie de plus
-  const fastest = race ? [...room.players.values()].filter((p) => p.correct && !p.reversed).sort((a, b) => a.at - b.at)[0] : null;
+  // Le plus rapide à répondre juste saute une haie de plus… sauf si un « voleur de chrono » lui prend sa place
+  const all = [...room.players.values()];
+  let fastest = race ? all.filter((p) => p.correct && !p.reversed && !p.fx.geante && !p.fx.chrono).sort((a, b) => a.at - b.at)[0] : null;
+  let thief = null;
+  const thieves = race ? all.filter((p) => p.fx.chrono).sort((a, b) => a.fx.chrono - b.fx.chrono) : [];
+  thieves.forEach((p, k) => {
+    if (fastest && k === 0) {
+      thief = p;
+      p.stole = fastest.name;
+      fastest.robbed = p.name;
+      room.events.push(`⏱️ ${p.name} vole le chrono de ${fastest.name} et saute deux haies à sa place !`);
+    } else {
+      // Personne à voler (ou un autre voleur a été plus rapide) : le bonus est rendu
+      p.items.push('chrono');
+      p.refund = true;
+    }
+  });
+  if (thief) fastest = null;
   if (fastest) {
     fastest.fastest = true;
     room.events.push(`⏱️ ${fastest.name}, le plus rapide, saute une haie de plus`);
@@ -588,9 +609,10 @@ function reveal(room) {
       let adv = p.correct || p.fx.trefle ? 1 : 0;
       if (p.correct && p.fx.sprint) adv++;
       if (p === fastest) adv++;
+      if (p === thief) adv = Math.max(adv, 2); // le voleur de chrono saute deux haies, juste ou non
       if (p.fx.carotte) adv++;
-      if (p.fx.boue) adv = Math.min(adv, 1);
-      if (p.fx.geante) adv = 0; // la haie géante l'arrête, même avec une bonne réponse
+      if (p.fx.boue) adv--; // le terrain boueux fait avancer d'une haie de moins, voire reculer
+      if (p.fx.geante) adv = Math.min(adv, 0); // la haie géante l'arrête, même avec une bonne réponse
       adv = Math.min(adv, room.total - p.pos);
       if (p.reversed) {
         // Cheval à l'envers (attaque « demi-tour ») : une bonne réponse le fait reculer d'une haie
@@ -598,7 +620,13 @@ function reveal(room) {
         p.adv = 0;
         p.jump = back ? 'recul' : 'demi';
         if (back) p.pos--;
+      } else if (adv < 0 && p.pos > 0) {
+        // Glissade dans la boue : il recule d'une haie
+        p.adv = 0;
+        p.jump = 'glisse';
+        p.pos--;
       } else {
+        adv = Math.max(0, adv);
         p.adv = adv;
         p.jump = adv ? 'saut' : p.fx.geante ? 'geante' : 'faute';
         p.pos += adv;
@@ -653,10 +681,9 @@ function useItem(room, p, k, targetId) {
   const item = ITEMS[id];
   const note = (text) => room.events.push(text);
   if (item.kind === 'attack') {
-    const list = ranking(room);
-    const at = list.findIndex((r) => r.p === p);
+    // On ne vise qu'un cheval devant soi ou à égalité
     const target = room.players.get(targetId);
-    const ahead = target && list.findIndex((r) => r.p === target) < at && target.pos >= p.pos;
+    const ahead = target && target !== p && target.pos >= p.pos;
     if (!ahead || target.fx[id] || (id === 'demitour' && target.reversed)) return;
     {
       target.fx[id] = p.name;
@@ -664,17 +691,22 @@ function useItem(room, p, k, targetId) {
       const what = { geante: 'une haie géante', boue: 'un terrain boueux', demitour: 'un demi-tour' }[id];
       note(`${item.icon} ${p.name} lance ${what} sur ${target.name}${id === 'demitour' ? ' : son cheval part à l’envers !' : ''}`);
       target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: false });
+      p.sent.push({ icon: item.icon, name: item.name, to: target.name });
     }
   } else {
     if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
     if (id === 'boussole' && !p.reversed) return; // garde-la pour plus tard
+    if (id === 'chrono' && lastStretch(room)) return; // pas dans la dernière ligne droite
     if (id === 'boussole') p.reversed = false;
-    p.fx[id] = true;
+    p.fx[id] = id === 'chrono' ? Date.now() : true;
     note(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);
   }
   p.items.splice(k, 1);
   pushAll(room);
 }
+
+// Dernière ligne droite : un cheval peut franchir la ligne sur cette question
+const lastStretch = (room) => [...room.players.values()].some((o) => o.pos >= room.total - 2);
 
 function endGame(room) {
   unschedule(room);
