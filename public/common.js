@@ -689,3 +689,40 @@ const ITEM_ICONS = { chrono: '⏱️', carotte: '🥕', trefle: '🍀', sprint: 
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;
+
+
+/* Le peloton pendant la question : tous les chevaux galopent, chacun à sa place dans la course,
+   sans aucune haie (la suivante n'apparaît qu'à la correction). */
+function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
+  const key = JSON.stringify([total, lanes.map((l) => [l.name, l.look, l.pos, l.reversed]), [...FACES.keys()]]);
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const order = lanes.slice().sort((a, b) => a.pos - b.pos);
+  const rows = 1;
+  box.style.setProperty('--rows', rows);
+  // Les écarts entre chevaux sont étalés sur toute la largeur : le dernier à gauche, le premier à droite
+  const lo = order.length ? order[0].pos : 0;
+  const hi = order.length ? order[order.length - 1].pos : 0;
+  const same = new Map();
+  box.replaceChildren(el('div', 'pel-rail'), ...order.map((l, i) => {
+    // Chevaux à égalité : en file, légèrement décalés en profondeur
+    const k = same.get(l.pos) || 0;
+    same.set(l.pos, k + 1);
+    const tied = order.filter((o) => o.pos === l.pos).length;
+    const base = hi > lo ? 14 + 66 * (l.pos - lo) / (hi - lo) : 48;
+    const wrap = el('div', `pel-horse ${l.name === me ? 'me' : ''}`);
+    const gap = Math.min(spread / 4, spread / tied);
+    const half = ((tied - 1) / 2) * gap;
+    const mid = Math.min(90 - half, Math.max(9 + half, base)); // la file reste dans la piste
+    wrap.style.setProperty('--x', `${mid + (k - (tied - 1) / 2) * gap}%`);
+    wrap.style.setProperty('--row', k % 3);
+    wrap.style.zIndex = 10 + (k % 3);
+    const runner = el('div', `runner run ${l.reversed ? 'reverse' : ''}`);
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, mood: 'joie' });
+    runner.style.animationDelay = `${-(i * 0.07)}s`;
+    const tag = el('span', 'pel-tag');
+    tag.append(el('b', '', l.name), el('small', '', `${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
+    wrap.append(tag, runner);
+    return wrap;
+  }));
+}

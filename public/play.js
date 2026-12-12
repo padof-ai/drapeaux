@@ -284,7 +284,7 @@ function renderBonus(s) {
   if (active.length) parts.push(el('p', 'bonus-used', `Activés : ${active.map((a) => `${a.icon} ${a.name}`).join(', ')} ✓`));
   const done = el('button', 'btn gold bonus-done', items.length && !active.length && !sent.length ? 'Pas de bonus cette fois' : 'C’est bon !');
   done.type = 'button';
-  done.onclick = () => { bonusClosed.add(token); aiming = -1; render(state, true); };
+  done.onclick = () => { bonusClosed.add(token); aiming = -1; send({ t: 'bonusDone' }); render(state, true); };
   parts.push(done);
   box.replaceChildren(...parts);
 }
@@ -304,6 +304,10 @@ function render(s, local) {
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
   const race = isRace(s);
+  // Course : tous les chevaux sur le champ de course (pas de haies pendant la question)
+  const pp = $('#pel-phone');
+  if (!race || !s.field) pp.hidden = true;
+  else if (['countdown', 'question', 'locked', 'reveal'].includes(s.phase)) renderPeloton(pp, s.field, s.total, { me: me.name, spread: 56 });
   document.body.classList.toggle('course', race);
   if (s.phase === 'vote' || s.phase === 'voted') renderVote(s);
   if (q) {

@@ -819,3 +819,32 @@ body.bonus-step .play > :not(#bonus):not(#hit) { display: none !important; }
 .bonus-teaser { display: block; margin: .3rem auto 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--gold); }
 .bonus-teaser:not(:disabled) { padding: .5rem 1rem; border: 2px solid var(--gold); border-radius: 999px; }
 .bonus-teaser:disabled { cursor: default; opacity: 1; }
+.rk .choosing { font-size: .75rem; color: var(--gold); white-space: nowrap; }
+
+/* Le peloton : piste qui défile, chevaux au galop, sans haies */
+.peloton { position: relative; width: 100%; height: clamp(8rem, 24vh, 13rem); border-radius: 1rem; overflow: hidden; flex: none;
+  background: repeating-linear-gradient(90deg, #2f8a4a 0 80px, #2a7e43 80px 160px); background-size: 160px 100%;
+  border: 2px solid rgba(255, 255, 255, .5); box-shadow: inset 0 -.6rem 0 rgba(0, 0, 0, .12); }
+.peloton[hidden] { display: none; }
+.pel-rail { position: absolute; left: 0; right: 0; top: 8%; height: 7%; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 70px), linear-gradient(#fff, #fff) 0 0 / 100% 30% no-repeat; background-size: 70px 100%, 100% 30%; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .peloton { animation: pel-ground .45s linear infinite; }
+  .pel-rail { animation: pel-rail .3s linear infinite; }
+}
+@keyframes pel-ground { to { background-position-x: -160px; } }
+@keyframes pel-rail { to { background-position-x: -70px, 0; } }
+.pel-horse { position: absolute; left: var(--x); bottom: calc(18% - var(--row) * 7%); height: 62%; aspect-ratio: 170 / 140; translate: -50% 0; transition: left .8s ease; }
+.peloton .runner { position: absolute; left: 50%; bottom: 0; top: auto; height: 100%; width: auto; aspect-ratio: 170 / 140; translate: -50% 0; }
+.pel-tag { position: absolute; left: 62%; top: 12%; translate: -50% -100%; display: flex; flex-direction: column; align-items: center; padding: .1rem .5rem; border-radius: .5rem; background: rgba(12, 52, 32, .88); color: #fff; line-height: 1.1; white-space: nowrap; z-index: 3; font-size: .8rem; }
+.pel-tag small { color: #f3dc8f; font-size: .7rem; }
+.pel-horse.me .pel-tag { background: var(--gold); color: #1d2a12; }
+.pel-horse.me .pel-tag small { color: #1d2a12; }
+.peloton.phone { height: 10rem; margin-top: .6rem; }
+/* PC, question en course : image plus petite pour laisser la place au peloton */
+.admin.pel-on .stage { gap: .8rem; }
+.admin.pel-on .flag-chart { width: min(100% - 4rem, (100dvh - 27rem - 24vh) * 4 / 3); }
+.admin.pel-on .flag-chart:has(.subject-caption:not([hidden])) { width: min(100% - 4rem, (100dvh - 31rem - 24vh) * 4 / 3); }
+.admin .peloton { height: 24vh; }
+.peloton.phone .pel-tag { font-size: .62rem; padding: 0 .3rem; }
+.peloton.phone .pel-tag small { font-size: .56rem; }
+.peloton.phone .pel-horse { height: 56%; }

@@ -322,6 +322,7 @@ function rankLine(p, mark) {
   const ranked = p.score || state.phase === 'reveal' || state.phase === 'end';
   const fell = isRace(state) && state.phase === 'reveal' && (p.jump === 'faute' || p.jump === 'geante');
   li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
+  if (p.choosing) li.append(el('span', 'choosing', '🎁 choisit ses bonus…'));
   // Course : les bonus en poche et le demi-tour, visibles de tous comme dans un jeu de course
   if (isRace(state) && ((p.items && p.items.length) || p.reversed)) li.append(el('span', 'items', `${p.reversed ? '🔄' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
   li.append(mark);
@@ -343,6 +344,11 @@ function renderGame(s) {
     $('.race-events').replaceChildren(...(s.events || []).slice(-4).map((t) => el('li', '', t)));
     renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
   }
+  // Pendant la question : le peloton galope, sans haies
+  const pel = $('.game .peloton');
+  pel.hidden = !race || showRace;
+  document.body.classList.toggle('pel-on', !pel.hidden);
+  if (!pel.hidden) renderPeloton(pel, players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, reversed: p.reversed })), s.total);
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 
   $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {

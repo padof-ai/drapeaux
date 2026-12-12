@@ -133,6 +133,31 @@ function countryQuiz(game) {
   };
 }
 
+// « Capitales » : les deux sens mélangés (le pays → sa capitale, la capitale → son pays).
+// Un même pays ne revient pas dans l'autre sens au cours de la partie.
+function capitalsQuiz() {
+  const parts = [['c:', countryQuiz('capitale')], ['p:', countryQuiz('pays-de-la-capitale')]];
+  return {
+    size: parts.reduce((a, [, e]) => a + e.size, 0),
+    counts: [0, 1, 2].map((k) => parts.reduce((a, [, e]) => a + e.counts[k], 0)),
+    build(level, count, exclude) {
+      const out = [];
+      const seen = new Set([...(exclude || [])].map((k) => String(k).replace(/^[cp]:/, '')));
+      for (let n = 0; n < count; n++) {
+        for (const [pre, engine] of shuffle(parts.slice())) {
+          const [q] = engine.build(level, 1, seen);
+          if (!q) continue;
+          seen.add(q.key);
+          out.push({ ...q, key: pre + q.key });
+          break;
+        }
+      }
+      return out;
+    },
+    warm: null,
+  };
+}
+
 /* ---------- Quiz à questions écrites dans le fichier ---------- */
 // Image d'une question : nom d'un fichier du dossier quiz/images, adresse web, ou image intégrée (data:)
 function imageFrom(value, warn) {
@@ -222,9 +247,9 @@ function loadQuizzes() {
       problems.push(`${file} : fichier illisible (${e.message.split('\n')[0]})`);
       continue;
     }
-    const engine = data.pays ? countryQuiz(data.pays) : questionQuiz(data, warn);
+    const engine = data.pays === 'capitales' ? capitalsQuiz() : data.pays ? countryQuiz(data.pays) : questionQuiz(data, warn);
     if (!engine) {
-      problems.push(`${file} : type « ${data.pays} » inconnu (drapeau, forme, capitale ou pays-de-la-capitale)`);
+      problems.push(`${file} : type « ${data.pays} » inconnu (drapeau, forme, capitales, capitale ou pays-de-la-capitale)`);
       continue;
     }
     if (engine.size < 4) {

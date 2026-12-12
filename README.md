@@ -83,8 +83,7 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 |---|---|---|
 | Géographie | Drapeaux | `quiz/drapeaux.json` |
 | Géographie | Formes de pays | `quiz/formes-de-pays.json` |
-| Géographie | Capitales 1 : on donne la capitale, il faut trouver le pays | `quiz/capitales-1.json` |
-| Géographie | Capitales 2 : on donne le pays, il faut trouver sa capitale | `quiz/capitales-2.json` |
+| Géographie | Capitales (le pays pour trouver sa capitale, ou l'inverse) | `quiz/capitales.json` |
 | Géographie | Monuments du monde | `quiz/monuments-du-monde.json` |
 | Géographie | Régions et départements français | `quiz/regions-et-departements.json` |
 | Géographie | Records de la planète | `quiz/records-de-la-planete.json` |
@@ -230,6 +229,7 @@ L'accueil se fait en trois étapes :
   - la **robe** (la couleur) de son cheval.
 - Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
 - Le **nombre de haies** se règle à l'accueil. La course ne s'arrête que lorsqu'un cheval a franchi **toutes les haies** : le jeu pose des questions en plus s'il le faut (jusqu'à 4 fois le nombre de haies, ou tant qu'il reste des questions).
+- **Pendant la question**, l'écran du PC montre le peloton au galop, chaque cheval à sa place, mais sans aucune haie : la haie suivante n'apparaît qu'à la correction. Les téléphones montrent eux aussi tous les chevaux sur le champ de course.
 - **Bonne réponse : le cheval saute une haie.** Mauvaise réponse ou pas de réponse : il renverse la haie, reste derrière, et son jockey prend sa mine triste.
 - **Le plus rapide** à répondre juste saute **une haie de plus**.
 - Le classement se fait au nombre de haies franchies. Les points ne servent plus en course.
@@ -242,7 +242,8 @@ Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un p
 
 - Les bonus ne jouent que sur l'**avancée** des chevaux.
 - Un joueur peut en garder jusqu'à **4**, et il les voit tous sur son téléphone, au-dessus des réponses.
-- Il les utilise pendant la question, d'un seul geste. Pour une attaque, il touche ensuite le cheval visé.
+- Il les choisit **après avoir répondu**, dans une fenêtre qui s'ouvre sur son téléphone. Pour une attaque, il touche ensuite le cheval visé.
+- Les réponses ne sont verrouillées que quand chacun a fermé sa fenêtre de bonus, ou au bout de 20 secondes au plus. Sur le PC, « 🎁 choisit ses bonus… » s'affiche à côté des joueurs concernés.
 - Des bonus différents **se cumulent** sur la même question.
 
 | Bonus | Effet |
