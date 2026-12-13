@@ -18,12 +18,14 @@ document.addEventListener('keydown', wake, { capture: true });
 
 const music = (s, name, opts) => Sound.play(name, opts);
 
-/* Le Grand Prix, sobre : la cloche au départ, le galop des chevaux pendant le vote et la question,
-   puis à la correction les sons de la piste (galop, sauts, chutes, broutage), joués par renderRace */
+/* Le Grand Prix est pour l'instant silencieux (les sons de course seront retravaillés) : on coupe ce qui jouait.
+   Pour les réactiver : RACE_SOUNDS = true (la cloche au départ, le galop pendant le vote et la question,
+   et à la correction les sons de la piste, joués par renderRace). */
+const RACE_SOUNDS = false;
 const GALLOP_PHASES = ['vote', 'voted', 'countdown', 'question', 'locked'];
 function raceSoundtrack(s, changed) {
   if (!changed) return;
-  if (!GALLOP_PHASES.includes(s.phase)) return Sound.stopAll(s.phase === 'reveal' ? 150 : 400);
+  if (!RACE_SOUNDS || !GALLOP_PHASES.includes(s.phase)) return Sound.stopAll(s.phase === 'reveal' ? 150 : 400);
   if (s.phase === 'question' && s.index === 0) Sound.play('depart');
   const loop = s.phase === 'vote' || s.phase === 'voted' ? 'course-vote' : 'course-question';
   ['course-vote', 'course-question'].forEach((n) => { if (n !== loop && Sound.isPlaying(n)) Sound.stop(n, 700); });
@@ -445,7 +447,7 @@ function renderGame(s) {
     const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: showRace ? p.from : p.pos, score: p.score, jump: showRace ? p.jump : '', fallAt: p.fallAt, fallCause: p.fallCause, shield: p.shield, miss: !p.correct }));
     $('.race-events').replaceChildren(...(showRace ? s.events || [] : []).slice(-5).map((t) => el('li', '', t)));
     const fresh = box.dataset.key !== key;
-    if (fresh || showRace) renderRace(box, lanes, s.total, { animate: fresh && showRace, gallop: !showRace, key, controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
+    if (fresh || showRace) renderRace(box, lanes, s.total, { animate: fresh && showRace, gallop: !showRace, key, controls: $('.race-controls'), onSound: RACE_SOUNDS ? (n) => Sound.play(n) : null });
     if (fresh && showRace) raceEffects(s.collective || []);
     renderBigNear($('.big-near'), s, null);
   }

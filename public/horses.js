@@ -147,7 +147,7 @@ function faceSvg(look, f, { cap = false, mood = 'joie', seed = '' } = {}) {
 }
 
 /* Cheval et jockey vus de profil, tournés vers la droite : un pur-sang en relief.
-   pose 'course' : à cheval, les jambes sont des groupes animés (galop, saut) depuis la feuille de style ;
+   pose 'course' : à cheval, les jambes sont des groupes animés (galop, saut, arrêt, broutage) ;
    pose 'debout' : le jockey debout sur le dos de son cheval (paddock, podium, téléphone) ;
    lite : sans le filtre de lumière (petits chevaux nombreux, pour rester fluide).
    Silhouette affinée (poitrine profonde, ventre qui remonte vers les flancs, encolure et tête longues),
@@ -167,18 +167,10 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   const silk = paint(`${u}s`, L);
   const capId = `${u}c`;
   const standing = pose === 'debout';
-  // « broute » : mauvaise réponse, le cheval s'arrête, baisse l'encolure et broute (la tête pivote au garrot)
-  const GRAZE = { a: 95, x: 92, y: 44 };
-  const grazing = pose === 'broute';
-  const hd = grazing ? ` transform="rotate(${GRAZE.a} ${GRAZE.x} ${GRAZE.y})"` : '';
-  const turn = (x, y) => {
-    if (!grazing) return [x, y];
-    const r = (GRAZE.a * Math.PI) / 180;
-    const dx = x - GRAZE.x;
-    const dy = y - GRAZE.y;
-    return [GRAZE.x + dx * Math.cos(r) - dy * Math.sin(r), GRAZE.y + dx * Math.sin(r) + dy * Math.cos(r)].map((v) => +v.toFixed(1));
-  };
-  const bit = turn(119.2, 22.9);
+  // L'encolure et la tête pivotent au garrot (« .neck ») : la feuille de style les baisse jusqu'à l'herbe quand le cheval broute
+  const GRAZE = { x: 92, y: 44 };
+  const neckAttr = ` style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"`;
+  const bit = [119.2, 22.9];
   // Pelage clair (gris, blanc) : reflets plus discrets, ombres un peu plus marquées
   const pale = parseInt(C.slice(1, 3), 16) > 200;
   const lit = lite ? '' : `filter="url(#${u}lit)"`;
@@ -210,7 +202,8 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
     </filter>
     <clipPath id="${u}fu"><rect x="-60" y="-60" width="300" height="130.6"/></clipPath><clipPath id="${u}fl"><rect x="-60" y="68.4" width="300" height="80"/></clipPath>
     <clipPath id="${u}bu"><rect x="-60" y="-60" width="300" height="126"/></clipPath><clipPath id="${u}bl"><rect x="-60" y="63.8" width="300" height="80"/></clipPath>
-    <clipPath id="${u}clip"><path d="${HORSE_BODY}"/><path d="${HORSE_NECK}"${hd}/><path d="${HORSE_HEAD}"${hd}/></clipPath>`;
+    <clipPath id="${u}clip"><path d="${HORSE_BODY}"/></clipPath>
+    <clipPath id="${u}nclip"><path d="${HORSE_NECK}"/><path d="${HORSE_HEAD}"/></clipPath>`;
 
   // Jambes : formes pleines (avant-bras musclé, genou, canon fin, boulet, paturon) et sabot verni.
   // Chaque jambe est articulée : le haut pivote à l'épaule (ou à la hanche), le bas au genou (ou au jarret, « .knee »).
@@ -251,7 +244,8 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
     <path d="M65.6 23.6 C65.4 15 73.6 9.4 82 10.4 C88.4 11.2 91 15.8 89.2 20 C86.8 25.4 76.8 28.8 70.4 27.8 C67.4 27.4 65.6 25.8 65.6 23.6 Z" fill="url(#${u}fold)" opacity=".7"/>
     <path d="M84 18.6 C89 20.2 94 22.2 98.6 24.2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linecap="round"/>
     <circle cx="100" cy="23.6" r="2.9" fill="#fbfbfb" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>
-    <path d="M100.6 24.6 L${bit[0] - 0.6} ${bit[1] - 0.3}" stroke="#2b1a0e" stroke-width=".9"/>
+    <path class="rein" d="M100.6 24.6 L${bit[0] - 0.6} ${bit[1] - 0.3}" stroke="#2b1a0e" stroke-width=".9"/>
+    <path class="slack" d="M100.6 24.6 C103 34 104 46 105 58" fill="none" stroke="#2b1a0e" stroke-width=".9" opacity="0"/>
     <path d="M97.4 24.6 L88 33.6" stroke="#2b1a0e" stroke-width=".8" opacity=".9"/>
     ${head(90, 15.5, 37)}
   </g>`;
@@ -285,9 +279,9 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   ${leg('near front', 90, 50, FRONT, FRONT_HOOF, 'legN', true, 1.5, 93.2, 69.4, 'f')}
   ${leg('near back', 46, 50, BACK, BACK_HOOF, 'legN', true, 1.5, 41.4, 64.8, 'b')}
   <!-- Corps, encolure et tête : contour d'un seul tenant, puis le pelage éclairé -->
-  <g fill="none" stroke="rgba(20,10,5,.6)" stroke-width="1.4" stroke-linejoin="round"><g${hd}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"><path d="${HORSE_NECK}"/><path d="${HORSE_HEAD}"/></g></g><path d="${HORSE_BODY}"/></g>
+  <g fill="none" stroke="rgba(20,10,5,.6)" stroke-width="1.4" stroke-linejoin="round"><g class="neck"${neckAttr}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"><path d="${HORSE_NECK}"/><path d="${HORSE_HEAD}"/></g></g><path d="${HORSE_BODY}"/></g>
   <g ${lit}>
-    <g${hd}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"><path d="${HORSE_NECK}" fill="url(#${u}coatH)"/><path d="${HORSE_HEAD}" fill="url(#${u}coatH)"/></g></g>
+    <g class="neck"${neckAttr}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"><path d="${HORSE_NECK}" fill="url(#${u}coatH)"/><path d="${HORSE_HEAD}" fill="url(#${u}coatH)"/></g></g>
     <path d="${HORSE_BODY}" fill="url(#${u}coat)"/>
   </g>
   <!-- Muscles : ombres et reflets flous -->
@@ -296,19 +290,24 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
       <path d="M86 31 C89 37 91 44 90.4 52 C88.6 50 87.4 44 86 38 Z"/>
       <path d="M52 31.6 C48 38 47 46 48.6 53.6 C50.6 47 51.4 40 54 33 Z"/>
       <path d="M58 53 C64 56.4 72 57.6 80 56.6 C74 58.8 64 58.6 58 53 Z"/>
-      <path d="M104.6 12 C106 18 109 21.6 114 23.4 C109 23.6 105.4 20 104.6 12 Z"/>
       <ellipse cx="66" cy="58.6" rx="22" ry="3"/>
     </g>
     <g ${soft} fill="#fff" opacity="${pale ? 0.35 : 0.5}">
       <ellipse cx="44" cy="35.6" rx="7.6" ry="4.4" transform="rotate(-12 44 35.6)"/>
       <ellipse cx="91.4" cy="37" rx="4" ry="6.2" transform="rotate(-18 91.4 37)"/>
-      <path d="M86 27.6 C90 19 95.6 11 101.6 6.4 C97 12 92.4 20 88.6 29 Z"/>
-      <ellipse cx="111.6" cy="16" rx="3.2" ry="2.4"/>
-      <ellipse cx="120" cy="14.6" rx="3.4" ry="1.4" transform="rotate(48 120 14.6)"/>
       <path d="M58 32.6 C64 33.6 70 33.4 76 32.4" stroke="#fff" stroke-width="1.6" fill="none"/>
     </g>
   </g>
-  <g${hd}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px">
+  <g class="neck"${neckAttr}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px">
+  <!-- Muscles de l'encolure et de la tête : ils suivent la tête quand elle bouge -->
+  <g clip-path="url(#${u}nclip)">
+    <path d="M104.6 12 C106 18 109 21.6 114 23.4 C109 23.6 105.4 20 104.6 12 Z" fill="${deep}" opacity="${pale ? 0.3 : 0.42}" ${soft}/>
+    <g ${soft} fill="#fff" opacity="${pale ? 0.35 : 0.5}">
+      <path d="M86 27.6 C90 19 95.6 11 101.6 6.4 C97 12 92.4 20 88.6 29 Z"/>
+      <ellipse cx="111.6" cy="16" rx="3.2" ry="2.4"/>
+      <ellipse cx="120" cy="14.6" rx="3.4" ry="1.4" transform="rotate(48 120 14.6)"/>
+    </g>
+  </g>
   <!-- Oreilles, œil, naseau, bouche -->
   <path d="M102.4 5.6 L100.6 -3.4 L105.6 3 Z" fill="${dark}" stroke="rgba(20,10,5,.6)" stroke-width=".6"/>
   <path d="M105.6 4.2 L106.2 -5.4 L110.6 2.6 Z" fill="url(#${u}coatH)" stroke="rgba(20,10,5,.6)" stroke-width=".6"/>
@@ -328,12 +327,14 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   </g>
   <path d="M104.4 5.4 C106.8 4.6 109 5 110.6 6" fill="none" stroke="${L.c2 === '#ffffff' ? L.c1 : L.c2}" stroke-width=".9"/>
   <circle cx="119.2" cy="22.9" r="1.4" fill="#d9d9d9" stroke="#555" stroke-width=".4"/>
+  <g class="mouthgrass" opacity="0" style="transform-origin:121px 29px"><path d="M121 29.2 C124.6 30.4 128 31.4 132 31.8 M121.6 28.6 C125 28.2 128.6 27 132.4 25.6 M121.4 29.8 C124.4 31.8 126.8 34.4 128.6 37.4 M121.2 29 C124 29 127 28.6 130.6 28.8" fill="none" stroke="#3fa64b" stroke-width="1.3" stroke-linecap="round"/><path d="M121 29.2 C124.6 30.4 128 31.4 132 31.8" fill="none" stroke="#7fd77f" stroke-width=".5"/></g>
+  <g class="crumbs" opacity="0"><circle cx="129" cy="29" r=".9" fill="#3fa64b"/><circle cx="130" cy="33" r=".7" fill="#5cbf5c"/><circle cx="127" cy="35" r=".8" fill="#2f8a3e"/></g>
   <!-- Crinière : mèches dans le vent, et le toupet -->
   <path d="M101 4.6 C96.6 8.8 92.6 14.6 88.8 20.6 C86 25 84 28.2 82 31.4 C79 29.4 77 26.2 76.2 22.6 C79.8 22.2 82.8 19.8 85.2 16.2 C82.2 16.8 80.2 15.6 79.4 13.2 C83.4 13.6 86.8 11.6 89.4 8.6 C87.4 8.2 86.2 6.8 86.2 4.8 C90.8 6 96 4.4 101 4.6 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
   <path d="M98.6 6.4 C92.6 9.8 87.6 15.4 83.6 21.8 M95.6 6 C89.6 8.4 85.6 12.2 82.2 16.8 M92 5.6 C88 7 85 9 83 11.6" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".75"/>
   <path d="M103.6 3.2 C106.6 2.4 108.8 3.8 109.6 6.6 C107.4 5.8 105.2 5.8 103.4 7 Z" fill="url(#${u}mane)"/>
   </g></g>
-  ${grazing ? '<path class="tuft" d="M101 88.6 l1.4 -5 l1 4.6 l1.6 -6 l1.2 5.8 l1.8 -5.2 l.8 5.6 l1.8 -4.4 l.6 4.6 Z" fill="#3c9a4e" stroke="#226b31" stroke-width=".5"/>' : ''}
+  ${standing ? '' : `<path class="tuft" d="M108 88.6 l1.4 -5 l1 4.6 l1.6 -6 l1.2 5.8 l1.8 -5.2 l.8 5.6 l1.8 -4.4 l.6 4.6 Z" fill="#3c9a4e" stroke="#226b31" stroke-width=".5" opacity="0"/>`}
   <!-- Tapis de selle numéroté, selle, sangle -->
   <g ${lit}>
     <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="#fbfbf8" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>

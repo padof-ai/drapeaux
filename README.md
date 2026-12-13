@@ -54,12 +54,7 @@ Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coup
 
 ## Musiques
 
-**Sons du Grand Prix** : volontairement sobres, ils sont fabriqués par le navigateur (fichier `public/sons-course.js`), avec une réverbération de plein air et un placement gauche-droite. On entend seulement :
-- la **cloche du départ**, à la première question ;
-- le **galop des chevaux**, pendant le choix du thème et pendant la question ;
-- à la correction, le **galop**, le **saut** de chaque haie, la **chute** (barre qui claque, hennissement, jockey qui tombe), le **plouf** dans la rivière, ou le **cheval qui s'arrête pour brouter**.
-
-Il n'y a ni musique, ni foule, ni fanfare. Sur les téléphones, la version est allégée.
+**Sons du Grand Prix** : pour l'instant, **le Grand Prix est silencieux**, sur le PC comme sur les téléphones : ses sons seront retravaillés. Les sons fabriqués existent toujours dans `public/sons-course.js` (cloche du départ, galop, saut, chute, plouf, broutage) ; pour les réactiver, passer `RACE_SOUNDS` à `true` au début de `public/admin.js`.
 
 Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? », rangées dans `public/sounds`. Dépose bien ce dossier sur GitHub avec le reste.
 
@@ -76,7 +71,7 @@ Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
 | `applaudissements.mp3` | Podium final |
 | `joker-5050.mp3`, `joker-public.mp3` | Sur le téléphone du joueur qui utilise le joker |
 
-Pour la course de chevaux, tu peux remplacer un son fabriqué par un vrai enregistrement, en déposant dans `public/sounds` un fichier portant son nom (vérifie que sa licence te permet de l'utiliser) :
+Quand les sons du Grand Prix seront réactivés, tu pourras remplacer un son fabriqué par un vrai enregistrement, en déposant dans `public/sounds` un fichier portant son nom (vérifie que sa licence te permet de l'utiliser) :
 
 | Fichier | Quand il joue |
 |---|---|
@@ -291,8 +286,8 @@ Le bouton **📸 Image souvenir** (sur le PC et sur chaque téléphone) crée un
 - Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
 - **La course se joue aux points.** Une haie tous les **1 000 points** : le cheval avance avec son score (à 2 500 points, il est entre la 2ᵉ et la 3ᵉ haie). L'arrivée est après la dernière haie (10 haies = 10 000 points).
 - **Chaque question rapporte jusqu'à 1 000 points** : 1 000 pour une bonne réponse immédiate, de moins en moins avec le temps, et au moins 300 pour une bonne réponse lente. Une mauvaise réponse ne rapporte rien.
-- **Mauvaise réponse** (ou pas de réponse) : le cheval s'arrête et **broute**, tête dans l'herbe, et son jockey fait triste mine.
-- **Les chutes** : le cheval chute devant la haie et perd les points de la question au-delà (il ne recule pas). On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus. Un cheval chute dans quatre cas :
+- **Mauvaise réponse** (ou pas de réponse) : le cheval ralentit, s'arrête et **broute**, de l'herbe dans la gueule, et son jockey fait triste mine.
+- **Les chutes** : le cheval chute devant la haie et perd les points de la question au-delà (il ne recule pas). On voit la chute en plusieurs temps : le cheval prend son appel, ses antérieurs accrochent la barre (qui tombe), il pique du nez, tombe sur le poitrail, glisse, puis reste couché, jambes repliées, et secoue la tête, sonné. Le jockey passe par-dessus l'encolure, fait une culbute, roule et finit assis, des étoiles autour de la tête (`fallAnimation` et la table `FALL` dans `common.js`, la pose finale dans la rubrique « La chute » de `style.css`). Un cheval chute dans quatre cas :
   - 💨 **la faute de précipitation** : il franchit une haie avec une bonne réponse, mais trop lente (plus de 15 secondes, ou la plus lente des bonnes réponses quand au moins 3 joueurs ont juste). Pour ne pas bloquer un joueur lent, il ne peut pas chuter ainsi deux fois de suite : il repart tranquille jusqu'à la haie suivante ;
   - 🌊🧱 **les grandes haies** : toutes les 5 haies, une grande haie, la **rivière** (haies 5, 15, 25…) puis le **mur** (haies 10, 20…). Pour la franchir, il faut une bonne réponse **en moins de 8 secondes** (pour une question « juste nombre », une bonne réponse suffit). Sinon : plouf dans la rivière, ou le cheval bute contre le mur. Quand un cheval est à moins de 1 000 points d'une grande haie, un bandeau prévient sur le grand écran et sur son téléphone ;
   - 🪵 la **Haie piégée** et 🐚 la **Carapace bleue** d'un adversaire.
@@ -347,7 +342,11 @@ Tout le jeu est dessiné en volume (fichier `public/relief.css`) : capsules de r
 
 Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire comme une lampe venue d'en haut à gauche (pelage lustré, muscles, quatre jambes visibles, sabots vernis, filet, tapis de selle numéroté). Quand il y a beaucoup de chevaux à l'écran (plus de 14), l'éclairage est simplifié pour que tout reste fluide.
 
-**Le galop** : les jambes sont articulées (épaule et genou devant, hanche et jarret derrière) et suivent le rythme à quatre temps d'un vrai galop, avec un temps de suspension où le cheval vole. Le corps plonge et remonte, l'encolure pompe, la queue flotte, le jockey compense, et les sabots projettent des mottes de terre. Chaque cheval a sa propre cadence. Au-dessus des pistes, le décor (arbres, tribunes, lice) défile sur plusieurs plans avec la caméra ; pendant la question, quand les chevaux galopent sur place, il défile en boucle avec la piste. Tout est en CSS (`public/style.css`, rubrique « Le galop ») ; avec l'option « réduire les animations » du système, les chevaux restent immobiles.
+**Le galop** : les jambes sont articulées (épaule et genou devant, hanche et jarret derrière) et suivent le rythme à quatre temps d'un vrai galop, avec un temps de suspension où le cheval vole. Le corps plonge et remonte, l'encolure pompe, la queue flotte, le jockey compense, et les sabots projettent des mottes de terre. Chaque cheval a sa propre cadence. Le décor est fait de plusieurs plans qui défilent chacun à leur vitesse avec la caméra : au loin le ciel et ses nuages, puis les collines, les tribunes (foule, drapeaux, massifs), la lice au bord des pistes, et une lice au premier plan qui passe plus vite que tout ; la pelouse porte des mottes qui avancent avec les haies. Pendant la question, quand les chevaux galopent sur place, tout défile en boucle. Les plans sont des `<i>` dans `.scenery` (ajoutés par `renderRace`), dessinés en SVG intégré au CSS (rubrique « Le décor du parcours ») : `--k` règle la vitesse de chaque plan, `--w` la largeur de son motif. Tout est en CSS (`public/style.css`, rubrique « Le galop ») ; avec l'option « réduire les animations » du système, les chevaux restent immobiles.
+
+**Le saut** se fait en plusieurs temps à chaque haie franchie : approche (la tête se relève), appel (les postérieurs sous le ventre, le cheval se tasse et pousse), suspension au-dessus de la barre (antérieurs repliés, postérieurs tendus, encolure allongée, jockey couché sur l'encolure, ombre qui rétrécit), réception sur les antérieurs avec un nuage de terre, puis reprise du galop (`jumpAnimation` dans `public/common.js`).
+
+**L'arrêt et le broutage** : après une mauvaise réponse, le cheval ne s'arrête plus d'un coup. Ses foulées s'espacent et raccourcissent jusqu'à l'arrêt, il se redresse un instant (« ho ! »), le jockey part un peu en avant, puis le cheval baisse l'encolure jusqu'à l'herbe. Il broute ensuite jusqu'à la question suivante : il tire sur l'herbe et mâche, des brins pendent de sa gueule, quelques miettes tombent, la queue chasse les mouches, et le jockey, en larmes, laisse pendre les rênes en haussant les épaules (`stopAndGraze` dans `public/common.js`, rubrique « Le broutage » de `public/style.css`).
 
 ### Les bonus de course
 

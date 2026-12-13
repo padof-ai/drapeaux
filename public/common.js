@@ -483,7 +483,6 @@ function hurdleSvg() {
 </g></svg>`;
 }
 
-const FALL_MS = 2800; // durée d'une chute
 
 // Grandes haies (comme sur le serveur) : toutes les 5 haies, la rivière puis le mur
 const bigHurdle = (k) => (k % 5 === 0 ? ((k / 5) % 2 ? 'riviere' : 'mur') : null);
@@ -529,6 +528,138 @@ const hurdlesOf = (score, total) => Math.max(0, Math.min(total, Math.floor((scor
 const racePts = (score) => `${Math.round(score).toLocaleString('fr-FR')} pts`;
 const raceLabel = (score, total) => `${Math.round(score).toLocaleString('fr-FR')} pts · ${hurdlesOf(score, total)} ${hurdlesOf(score, total) > 1 ? 'haies' : 'haie'}`;
 const hashText = (t) => [...String(t || '')].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7);
+/* Le saut en plusieurs temps : approche, appel, suspension au-dessus de la barre, réception, reprise du galop.
+   Les décalages (0 à 1) découpent la fenêtre du saut, qui va de JUMP_HALF haie avant la barre à JUMP_HALF après (0,5 = au-dessus). */
+const JUMP_HALF = 0.3;
+const JUMP = {
+  // le cheval entier : hauteur (en % de sa taille) et bascule
+  body: [[0, '0%', 0], [0.16, '2%', -4], [0.34, '-16%', -18], [0.5, '-38%', -3], [0.68, '-24%', 12], [0.8, '0%', 6], [0.9, '1.5%', -2], [1, '0%', 0]],
+  // antérieurs : épaule, puis genou (replié bien serré au-dessus de la barre)
+  foreUp: [[0, -20], [0.16, -8], [0.34, -76], [0.5, -86], [0.68, -46], [0.8, -24], [0.9, 2], [1, 12]],
+  foreLo: [[0, 0], [0.16, 22], [0.34, 120], [0.5, 128], [0.68, 40], [0.8, -4], [0.9, 0], [1, 20]],
+  // postérieurs : sous le ventre à l'appel, tendus vers l'arrière au-dessus de la barre, ramenés à la réception
+  hindUp: [[0, -10], [0.16, -26], [0.34, 30], [0.5, 56], [0.68, 30], [0.8, -12], [0.9, -28], [1, -10]],
+  hindLo: [[0, 0], [0.16, 10], [0.34, 16], [0.5, -6], [0.68, -60], [0.8, -76], [0.9, 0], [1, 0]],
+  // encolure : la tête se relève à l'approche, s'allonge au-dessus de la barre, se redresse à la réception
+  neck: [[0, 0], [0.16, -9], [0.34, -4], [0.5, 9], [0.68, 5], [0.8, -7], [1, 0]],
+  tail: [[0, 0], [0.34, 8], [0.5, -22], [0.68, -12], [0.8, 12], [1, 0]],
+  // jockey : couché sur l'encolure au-dessus de la barre, en arrière à la réception (x, y, angle)
+  rider: [[0, 0, 0, 0], [0.16, 0, 0, -3], [0.34, 3, -1, -14], [0.5, 4, -1, -18], [0.68, 2, 0, -8], [0.8, -2, 1, 8], [0.9, -1, 0, 3], [1, 0, 0, 0]],
+};
+const jumpRot = (list) => list.map(([offset, a]) => ({ offset, transform: `rotate(${a}deg)` }));
+function jumpAnimation(runner, { duration = 1000 } = {}) {
+  const t = { duration, easing: 'linear' };
+  const each = (sel, frames) => runner.querySelectorAll(sel).forEach((n) => n.animate(frames, t));
+  runner.animate(JUMP.body.map(([offset, y, a]) => ({ offset, translate: `-50% ${y}`, rotate: `${a}deg` })), { ...t, easing: 'ease-in-out' });
+  each('.front', jumpRot(JUMP.foreUp));
+  each('.front .knee', jumpRot(JUMP.foreLo));
+  each('.back', jumpRot(JUMP.hindUp));
+  each('.back .knee', jumpRot(JUMP.hindLo));
+  each('.nibble', jumpRot(JUMP.neck));
+  each('.tail', jumpRot(JUMP.tail));
+  each('.jockey', JUMP.rider.map(([offset, x, y, a]) => ({ offset, transform: `translate(${x}px, ${y}px) rotate(${a}deg)` })));
+}
+
+/* La chute, en plusieurs temps : le cheval prend son appel, les antérieurs accrochent la barre, il pique du nez
+   (l'arrière-main se soulève), tombe sur le poitrail, glisse, puis l'arrière-main retombe ; il finit couché, jambes repliées,
+   et relève la tête, sonné. Le jockey est éjecté par-dessus l'encolure, fait une culbute, roule et se retrouve assis.
+   Chaque ligne : [instant (0 → 1), valeurs…]. L'instant 0,16 est le choc contre la barre (FALL_HIT). */
+const FALL_LEAD = 380; // l'appel commence 0,38 s avant le choc
+const FALL = {
+  // le cheval entier : décalage (en % de sa largeur), hauteur (en % de sa taille), bascule
+  body: [[0, 0, 0, 0], [0.08, 0, -4, -8], [0.16, 1, -7, -2], [0.24, 2, -2, 22], [0.31, 4, 6, 32], [0.37, 6, 12, 26], [0.44, 8, 19, 12], [0.52, 9.2, 22, 2], [0.58, 9.6, 20, 6], [0.66, 9.9, 21.3, 4], [1, 9.9, 21.3, 4]],
+  foreUp: [[0, -20], [0.08, -60], [0.16, -40], [0.24, 10], [0.31, 30], [0.37, 40], [0.52, 30], [1, 30]],
+  foreLo: [[0, 0], [0.08, 100], [0.16, 60], [0.24, 110], [0.37, 130], [1, 125]],
+  hindUp: [[0, -10], [0.08, 25], [0.16, 40], [0.24, 30], [0.31, 10], [0.44, -20], [0.52, -50], [1, -50]],
+  hindLo: [[0, 0], [0.08, 10], [0.16, -10], [0.24, -30], [0.44, -60], [0.52, -110], [1, -110]],
+  neck: [[0, 0], [0.08, -10], [0.16, -4], [0.24, 18], [0.31, 28], [0.37, 20], [0.44, 30], [0.52, 26], [0.66, 10], [0.8, -6], [1, -6]],
+  tail: [[0, 0], [0.16, -10], [0.24, -50], [0.31, -60], [0.44, -20], [0.52, 10], [0.6, -5], [1, 8]],
+  // le jockey (x, y, angle) : éjecté, culbute, roule, s'assoit
+  rider: [[0, 0, 0, 0], [0.08, 0, -1, -10], [0.16, 2, -3, -12], [0.22, 12, -22, 30], [0.3, 30, -36, 110], [0.38, 48, -26, 210], [0.46, 62, 2, 300], [0.52, 68, 24, 350], [0.58, 72, 20, 372], [0.66, 74, 27, 362], [1, 74, 27, 358]],
+};
+const FALL_HIT = 0.16;
+function fallAnimation(runner, { duration = 2400 } = {}) {
+  const t = { duration, easing: 'linear' };
+  const anims = [];
+  const each = (sel, frames) => runner.querySelectorAll(sel).forEach((n) => anims.push(n.animate(frames, t)));
+  anims.push(runner.animate(FALL.body.map(([offset, x, y, a]) => ({ offset, translate: `${-50 + x}% ${y}%`, rotate: `${a}deg` })), t));
+  each('.front', jumpRot(FALL.foreUp));
+  each('.front .knee', jumpRot(FALL.foreLo));
+  each('.back', jumpRot(FALL.hindUp));
+  each('.back .knee', jumpRot(FALL.hindLo));
+  each('.nibble', jumpRot(FALL.neck));
+  each('.tail', jumpRot(FALL.tail));
+  each('.jockey', FALL.rider.map(([offset, x, y, a]) => ({ offset, transform: `translate(${x}px, ${y}px) rotate(${a}deg)` })));
+  return anims;
+}
+
+/* L'arrêt et le broutage : le galop ralentit jusqu'à l'arrêt (les foulées s'espacent et raccourcissent),
+   le cheval se redresse un instant (« ho ! »), puis baisse l'encolure jusqu'à l'herbe ; ensuite il broute
+   en boucle (classe « graze » : il tire sur l'herbe et mâche, la queue chasse les mouches, le jockey boude). */
+const GAIT = {
+  // les courbes du galop (les mêmes que dans la feuille de style), pour les ralentir pas à pas
+  foreUp: [[0, -30], [0.18, -6], [0.34, 22], [0.48, 30], [0.66, 2], [0.84, -40], [1, -30]],
+  foreLo: [[0, -6], [0.18, 0], [0.34, 14], [0.48, 78], [0.66, 92], [0.84, 14], [1, -6]],
+  hindUp: [[0, -30], [0.2, -4], [0.38, 32], [0.52, 38], [0.7, 6], [0.88, -36], [1, -30]],
+  hindLo: [[0, 4], [0.2, 0], [0.38, 10], [0.52, -52], [0.7, -70], [0.88, -10], [1, 4]],
+  torso: [[0, -2], [0.25, 0], [0.45, 4], [0.72, -1.5], [1, -2]],
+};
+const LEG_OFFSET = { 'far back': 0, 'near back': 0.11, 'far front': 0.3, 'near front': 0.41 };
+function gaitAt(curve, f) {
+  const x = ((f % 1) + 1) % 1;
+  for (let i = 1; i < curve.length; i++) {
+    const [a, va] = curve[i - 1];
+    const [b, vb] = curve[i];
+    if (x <= b) return va + ((vb - va) * (x - a)) / (b - a);
+  }
+  return curve[0][1];
+}
+function stopAndGraze(runner, { duration = 1800, period = 460 } = {}) {
+  if (!runner.isConnected) return;
+  // Où en est la foulée au moment où l'on arrête l'animation du galop
+  const torso = runner.querySelector('.torso');
+  const anim = torso && torso.getAnimations()[0];
+  const phase0 = anim ? (anim.currentTime % period) / period : 0;
+  runner.classList.remove('run');
+  const N = 48;
+  const phase = (t) => phase0 + ((duration / period) * (1 - (1 - t) ** 2.4)) / 2.4; // la cadence tombe à zéro
+  const amp = (t) => (t < 0.45 ? 1 : Math.max(0, 1 - ((t - 0.45) / 0.55) ** 1.3)); // les foulées raccourcissent
+  const frames = (curve, off, extra = () => 0) => Array.from({ length: N + 1 }, (_, i) => {
+    const t = i / N;
+    return { offset: t, transform: `rotate(${(gaitAt(curve, phase(t) - off) * amp(t) + extra(t)).toFixed(2)}deg)` };
+  });
+  const opts = { duration, easing: 'linear', fill: 'forwards' };
+  const anims = [];
+  runner.querySelectorAll('.leg').forEach((leg) => {
+    const off = LEG_OFFSET[[...leg.classList].filter((c) => c !== 'leg').join(' ')] ?? 0;
+    const front = leg.classList.contains('front');
+    anims.push(leg.animate(frames(front ? GAIT.foreUp : GAIT.hindUp, off), opts));
+    anims.push(leg.querySelector('.knee').animate(frames(front ? GAIT.foreLo : GAIT.hindLo, off), opts));
+  });
+  // Le corps : le balancement s'éteint, puis le cheval se redresse un peu à l'arrêt
+  const whoa = (t) => (t > 0.7 ? -6 * Math.sin(((t - 0.7) / 0.3) * Math.PI) : 0);
+  if (torso) anims.push(torso.animate(frames(GAIT.torso, 0, whoa), opts));
+  // L'encolure : la tête se relève à l'arrêt, puis descend jusqu'à l'herbe
+  const lower = 900;
+  runner.querySelectorAll('.neck').forEach((n) => anims.push(n.animate([
+    { offset: 0, transform: 'rotate(0deg)' },
+    { offset: 0.62, transform: 'rotate(-8deg)' },
+    { offset: 0.78, transform: 'rotate(-6deg)' },
+    { offset: 1, transform: 'rotate(95deg)' },
+  ], { duration: duration + lower, easing: 'ease-in-out', fill: 'forwards' })));
+  // Le jockey part un peu en avant quand le cheval pile
+  const jockey = runner.querySelector('.jockey');
+  if (jockey) anims.push(jockey.animate([
+    { offset: 0, transform: 'none' }, { offset: 0.72, transform: 'none' },
+    { offset: 0.85, transform: 'translate(3px, -1px) rotate(-8deg)' }, { offset: 1, transform: 'none' },
+  ], { duration, easing: 'ease-out' }));
+  // La tête touche l'herbe : il broute
+  setTimeout(() => {
+    runner.classList.add('graze');
+    anims.forEach((a) => a.cancel());
+  }, duration + lower);
+}
+
 const RACE_SPAN = 2.2; // la vue montre toujours la haie d'avant et celle d'après
 const RACE_MIN_CAM = -1.1; // un peu d'herbe avant le départ
 const RACE_VIEW = { cam: 0, follow: true };
@@ -574,17 +705,22 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     finish.style.setProperty('--j', total);
     world.append(finish);
     const runner = el('div', 'runner');
-    // Mauvaise réponse : le cheval s'arrête et broute, le jockey fait triste mine
+    // Mauvaise réponse : le cheval ralentit, s'arrête et broute, le jockey fait triste mine (voir stopAndGraze)
     const grazing = !gallop && l.jump === 'reste' && l.miss;
-    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14, pose: grazing ? 'broute' : 'course' }); // très nombreux : sans le filtre de lumière
-    if (grazing) {
-      runner.classList.add('graze');
-      grazes++;
-    }
-    if (gallop) runner.classList.add('run');
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14, pose: 'course' }); // très nombreux : sans le filtre de lumière
     // Chaque cheval galope à son rythme (une foulée de 0,42 à 0,5 s), et ses sabots projettent des mottes de terre
-    runner.style.setProperty('--T', `${(0.42 + (hashText(l.name) % 9) / 100).toFixed(2)}s`);
+    const stride = 0.42 + (hashText(l.name) % 9) / 100;
+    runner.style.setProperty('--T', `${stride.toFixed(2)}s`);
+    if (gallop) runner.classList.add('run');
+    if (grazing) {
+      grazes++;
+      if (animate && !reduce) {
+        runner.classList.add('run');
+        setTimeout(() => stopAndGraze(runner, { period: stride * 1000 }), (n * 173) % 520);
+      } else runner.classList.add('graze');
+    }
     runner.insertAdjacentHTML('beforeend', '<div class="clods"><i></i><i></i><i></i><i></i></div>');
+    if (l.jump === 'faute') runner.insertAdjacentHTML('beforeend', '<div class="stars"><i>★</i><i>✦</i><i>★</i></div>'); // le jockey sonné
     if (l.shield) runner.classList.add('shielded');
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
@@ -622,79 +758,60 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     runner.classList.add('run');
     const dist = end - begin;
     const run = Math.min(4200, Math.max(1100, 900 + 1500 * dist));
-    // Les sauts : à chaque haie franchie, élan, appel, les jambes repliées au-dessus de la barre, réception
-    const frames = [{ translate: '-50% 0', rotate: '0deg', offset: 0 }];
-    const arc = [[0.27, '0', '0deg'], [0.34, '-6.9%', '-16deg'], [0.49, '-37.7%', '-3deg'], [0.62, '-23.3%', '11deg'], [0.71, '1.4%', '5deg'], [0.8, '0', '0deg']];
-    let last = 0;
+    // Les sauts en plusieurs temps, à chaque haie franchie (voir jumpAnimation) ; en cas de chute, avant la haie fatale
+    const span = fell ? Math.max(1000, run) : run; // durée du trajet du cheval
     for (let j = 1; j <= total; j++) {
       const h = j - 0.5;
       if (h <= begin || h > end) continue;
-      for (const [o, y, a] of arc) {
-        const f = Math.min(0.999, Math.max(0.001, (h + o - 0.49 - begin) / dist));
-        if (f <= last) continue;
-        frames.push({ translate: `-50% ${y}`, rotate: a, offset: f });
-        last = f;
-      }
-      const up = Math.max(0, (h - 0.19 - begin) / dist);
-      const down = Math.min(1, (h + 0.21 - begin) / dist);
-      later(run * up, () => {
+      const from = Math.max(0, (h - JUMP_HALF - begin) / dist) * span;
+      const to = Math.min(1, (h + JUMP_HALF - begin) / dist) * span;
+      const dur = Math.max(450, to - from);
+      later(from, () => {
         runner.classList.add('air');
+        jumpAnimation(runner, { duration: dur });
         // Le bruit du saut (pas plus d'un tous les 0,2 s, même si plusieurs chevaux sautent ensemble)
         if (onSound && Date.now() - lastJumpSound > 200) {
           lastJumpSound = Date.now();
           onSound('saut');
         }
       });
-      later(run * down, () => { runner.classList.remove('air'); dust.classList.remove('puff'); dust.getBoundingClientRect(); dust.classList.add('puff', 'small'); });
+      later(from + dur * 0.82, () => { dust.classList.remove('puff'); dust.getBoundingClientRect(); dust.classList.add('puff', 'small'); });
+      later(from + dur * 0.9, () => runner.classList.remove('air'));
     }
-    frames.push({ translate: '-50% 0', rotate: '0deg', offset: 1 });
     if (!fell) {
       lane.animate([{ '--p': begin }, { '--p': end }], { duration: run, delay, easing: 'cubic-bezier(.25,.1,.4,1)', fill: 'backwards' });
-      runner.animate(frames, { duration: run, delay, fill: 'backwards' });
       if (l === focus) camAnim = { duration: run, delay, easing: 'cubic-bezier(.25,.1,.4,1)' };
       if (dist > 1.2) runner.classList.add('boost');
       later(run, () => runner.classList.remove('run', 'boost'));
       return lane;
     }
-    // La chute : le cheval arrive sur la haie, bute dans la barre, s'effondre ; le jockey passe par-dessus
-    const hit = Math.max(1000, run);
+    // La chute en plusieurs temps (voir fallAnimation) : l'appel, le choc contre la barre, la culbute, le cheval couché et sonné
+    const hit = span;
     lane.animate([{ '--p': begin }, { '--p': end }], { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' });
     if (l === focus) camAnim = { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)' };
-    const total2 = hit + FALL_MS - 1150;
-    // Les sauts éventuels avant la haie fatale, puis la chute
-    const before = frames.slice(0, -1).map((f) => ({ ...f, offset: (f.offset * hit) / total2 }));
-    runner.animate([
-      ...before,
-      { translate: '-50% 0', rotate: '0deg', offset: hit / total2 },
-      { translate: '-48.4% 4.1%', rotate: '30deg', offset: (hit + 280) / total2 },
-      { translate: '-41.8% 17.8%', rotate: '14deg', offset: (hit + 620) / total2 },
-      { translate: '-40.1% 21.3%', rotate: '6deg', offset: (hit + 900) / total2 },
-      { translate: '-40.1% 20.6%', rotate: '6deg' },
-    ], { duration: total2, delay, fill: 'backwards' });
-    const jockey = runner.querySelector('.jockey');
-    if (jockey) {
-      jockey.animate([
-        { transform: 'none' },
-        { transform: 'none', offset: hit / total2 },
-        { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / total2 },
-        { transform: 'translate(40px, -10px) rotate(190deg)', offset: (hit + 650) / total2 },
-        { transform: 'translate(45px, 40px) rotate(345deg)', offset: (hit + 950) / total2 },
-        { transform: 'translate(45px, 40px) rotate(345deg)' },
-      ], { duration: total2, delay, fill: 'backwards' });
-    }
+    const fallMs = FALL_LEAD / FALL_HIT;
+    later(hit - FALL_LEAD, () => {
+      runner.classList.add('air');
+      fallAnimation(runner, { duration: fallMs });
+    });
     later(hit, () => {
       if (target) target.classList.add('down');
       runner.classList.add('trip');
       if (onSound && falls <= 3) onSound(water ? 'plouf' : 'chute');
     });
-    later(hit + 500, () => {
-      runner.classList.remove('run', 'trip');
+    later(hit + fallMs * (0.37 - FALL_HIT), () => { dust.classList.add(water ? 'splash' : 'puff'); });
+    later(hit + fallMs * (1 - FALL_HIT), () => {
+      runner.classList.remove('run', 'air', 'trip');
       runner.classList.add('fallen');
       if (water) runner.classList.add('wet');
-      dust.classList.add(water ? 'splash' : 'puff');
     });
     return lane;
   }));
+  // Le décor sur plusieurs plans : en haut (ciel, collines, tribunes, lice) et la lice du premier plan
+  const scenery = el('div', 'scenery');
+  scenery.innerHTML = '<i class="sc-sky"></i><i class="sc-hills"></i><i class="sc-stands"></i><i class="sc-rail"></i>';
+  box.prepend(scenery);
+  box.append(el('div', 'frontrail'));
   // Le décor défile avec le cheval suivi, du début à la fin de sa course
   if (animate && !reduce && !gallop && camAnim && RACE_VIEW.follow) {
     const from = camFor(focusFrom, total);

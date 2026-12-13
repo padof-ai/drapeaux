@@ -434,7 +434,7 @@ function render(s, local) {
     const key = `${s.index}-${rev ? 'r' : 'q'}`;
     if (box.dataset.key !== key) {
       const lane = { name: me.name, look: me.look, pos: me.pos, from: rev ? me.from : me.pos, score: me.score, jump: rev ? me.jump : '', fallAt: me.fallAt, fallCause: me.fallCause, shield: me.shield, miss: !me.correct, me: true };
-      renderRace(box, [lane], s.total, { animate: rev, gallop: !rev, key, camera: 'me', onSound: rev && s.settings.phoneSounds ? (n) => Sound.play(n) : null });
+      renderRace(box, [lane], s.total, { animate: rev, gallop: !rev, key, camera: 'me', onSound: null }); // Grand Prix silencieux pour l'instant (sons à retravailler)
     }
   }
   renderBigNear($('#big-near-phone'), s, me.id);
