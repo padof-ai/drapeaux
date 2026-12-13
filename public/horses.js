@@ -208,15 +208,23 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
       <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="${pale ? 0.35 : 0.6}" k4="0" result="all"/>
       <feComposite in="all" in2="SourceAlpha" operator="in"/>
     </filter>
+    <clipPath id="${u}fu"><rect x="-60" y="-60" width="300" height="130.6"/></clipPath><clipPath id="${u}fl"><rect x="-60" y="68.4" width="300" height="80"/></clipPath>
+    <clipPath id="${u}bu"><rect x="-60" y="-60" width="300" height="126"/></clipPath><clipPath id="${u}bl"><rect x="-60" y="63.8" width="300" height="80"/></clipPath>
     <clipPath id="${u}clip"><path d="${HORSE_BODY}"/><path d="${HORSE_NECK}"${hd}/><path d="${HORSE_HEAD}"${hd}/></clipPath>`;
 
-  // Jambes : formes pleines (avant-bras musclé, genou, canon fin, boulet, paturon) et sabot verni
-  const leg = (cls, x, y, d, hoofD, fill, near, dx = 0) => `<g class="leg ${cls}" style="transform-origin:${x}px ${y}px"><g transform="translate(${dx} 0)">
-    <g ${near ? lit : ''}><path d="${d}" fill="url(#${u}${fill})" stroke="rgba(20,10,5,.55)" stroke-width="1"/>
-    ${near ? `<path d="${d}" fill="none" stroke="${light}" stroke-width=".8" opacity=".35" transform="translate(-.6 0)"/>` : ''}</g>
+  // Jambes : formes pleines (avant-bras musclé, genou, canon fin, boulet, paturon) et sabot verni.
+  // Chaque jambe est articulée : le haut pivote à l'épaule (ou à la hanche), le bas au genou (ou au jarret, « .knee »).
+  const leg = (cls, x, y, d, hoofD, fill, near, dx, kx, ky, part) => {
+    const skin = `<path d="${d}" fill="url(#${u}${fill})" stroke="rgba(20,10,5,.55)" stroke-width="1"/>
+    ${near ? `<path d="${d}" fill="none" stroke="${light}" stroke-width=".8" opacity=".35" transform="translate(-.6 0)"/>` : ''}`;
+    return `<g class="leg ${cls}" style="transform-origin:${x}px ${y}px"><g transform="translate(${dx} 0)">
+    <g ${near ? lit : ''}><g clip-path="url(#${u}${part}u)">${skin}</g></g>
+    <g class="knee" style="transform-origin:${kx}px ${ky}px">
+    <g ${near ? lit : ''}><g clip-path="url(#${u}${part}l)">${skin}</g></g>
     <path d="${hoofD}" fill="url(#${u}hoof)" stroke="#000" stroke-width=".5"/>
     ${near ? `<path d="${hoofD.split(' L')[0]} L${hoofD.split(' L')[1]}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".7" transform="translate(0 .9)"/>` : ''}
-  </g></g>`;
+    </g></g></g>`;
+  };
   const FRONT = 'M84.6 44 C84 52 87 60 89.4 66 C90.6 68.4 90.6 70.4 90.4 72.4 C90.2 75.6 90.4 78.4 90.6 80.6 C90.4 82 90.4 83 90.6 84.2 L96.8 84.2 C96.2 82.6 95.6 81.4 95.6 80 C96.2 78.6 96 75.8 95.8 72.6 C95.6 70.4 95.8 68.8 96.6 66.6 C98 59 98.6 51 98 43 Z';
   const FRONT_HOOF = 'M90 83.4 L97 83.4 L99.2 88.6 L88.8 88.6 Z';
   const BACK = 'M35 42 C32.4 51 33 58 36 63.6 C37.4 66 38.6 68.6 39.4 71.4 C40.2 74.8 40.4 78 40.4 80.8 C40.2 82 40.2 83.2 40.4 84.2 L46.6 84.2 C45.8 82.8 45.2 81.6 45 80.2 C44.6 76.6 44 72.6 43.6 69.6 C43.2 67.4 43.6 65.6 44.8 63.6 C48.4 58 51.8 52 52.6 44 Z';
@@ -268,13 +276,14 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   return `<svg class="horse-svg horse3d ${standing ? 'standing' : ''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>${defs}</defs>
   ${standing ? `<ellipse cx="68" cy="89.2" rx="42" ry="3.6" fill="rgba(0,0,0,.35)" ${soft}/>` : ''}
-  ${leg('far front', 92, 50, FRONT, FRONT_HOOF, 'legF', false, -3.5)}
-  ${leg('far back', 44, 50, BACK, BACK_HOOF, 'legF', false, 3.5)}
+  <g class="torso" style="transform-origin:68px 44px">
+  ${leg('far front', 92, 50, FRONT, FRONT_HOOF, 'legF', false, -3.5, 93.2, 69.4, 'f')}
+  ${leg('far back', 44, 50, BACK, BACK_HOOF, 'legF', false, 3.5, 41.4, 64.8, 'b')}
   <!-- Queue : mèches qui flottent, plus fines vers le bout -->
-  <path d="M38 36 C29 36.6 22 44 18 55 C15.6 62 14.4 69 15.4 75 C18.4 69.6 21.4 64.8 25 61 C22.6 67 22 72.6 23.4 78 C26.6 70.6 30.6 62.6 35.6 55 C35 49 36 42 38 36 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
-  <path d="M35.4 40 C28 45 23 53 20 63.4 M36 45.6 C31 52.4 27.6 60 26 68.6 M34.4 50 C30.6 56 28.6 62 27.6 70" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".7"/>
-  ${leg('near front', 90, 50, FRONT, FRONT_HOOF, 'legN', true, 1.5)}
-  ${leg('near back', 46, 50, BACK, BACK_HOOF, 'legN', true, 1.5)}
+  <g class="tail" style="transform-origin:38px 37px"><path d="M38 36 C29 36.6 22 44 18 55 C15.6 62 14.4 69 15.4 75 C18.4 69.6 21.4 64.8 25 61 C22.6 67 22 72.6 23.4 78 C26.6 70.6 30.6 62.6 35.6 55 C35 49 36 42 38 36 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
+  <path d="M35.4 40 C28 45 23 53 20 63.4 M36 45.6 C31 52.4 27.6 60 26 68.6 M34.4 50 C30.6 56 28.6 62 27.6 70" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".7"/></g>
+  ${leg('near front', 90, 50, FRONT, FRONT_HOOF, 'legN', true, 1.5, 93.2, 69.4, 'f')}
+  ${leg('near back', 46, 50, BACK, BACK_HOOF, 'legN', true, 1.5, 41.4, 64.8, 'b')}
   <!-- Corps, encolure et tête : contour d'un seul tenant, puis le pelage éclairé -->
   <g fill="none" stroke="rgba(20,10,5,.6)" stroke-width="1.4" stroke-linejoin="round"><g${hd}><g class="nibble" style="transform-origin:${GRAZE.x}px ${GRAZE.y}px"><path d="${HORSE_NECK}"/><path d="${HORSE_HEAD}"/></g></g><path d="${HORSE_BODY}"/></g>
   <g ${lit}>
@@ -336,6 +345,7 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   <path d="M58 30.4 C62 29.2 66.6 29.2 70 30.2" fill="none" stroke="#fff" stroke-width=".5" opacity=".4"/>
   <path d="M71 33 L73.6 55.4" stroke="#2a170b" stroke-width="2.4" opacity=".85"/>
   ${jockey}
+  </g>
 </svg>`;
 }
 // Pur-sang : poitrine profonde, ventre qui remonte vers les flancs, encolure longue et tête fine

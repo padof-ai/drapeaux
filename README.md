@@ -347,6 +347,8 @@ Tout le jeu est dessiné en volume (fichier `public/relief.css`) : capsules de r
 
 Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire comme une lampe venue d'en haut à gauche (pelage lustré, muscles, quatre jambes visibles, sabots vernis, filet, tapis de selle numéroté). Quand il y a beaucoup de chevaux à l'écran (plus de 14), l'éclairage est simplifié pour que tout reste fluide.
 
+**Le galop** : les jambes sont articulées (épaule et genou devant, hanche et jarret derrière) et suivent le rythme à quatre temps d'un vrai galop, avec un temps de suspension où le cheval vole. Le corps plonge et remonte, l'encolure pompe, la queue flotte, le jockey compense, et les sabots projettent des mottes de terre. Chaque cheval a sa propre cadence. Au-dessus des pistes, le décor (arbres, tribunes, lice) défile sur plusieurs plans avec la caméra ; pendant la question, quand les chevaux galopent sur place, il défile en boucle avec la piste. Tout est en CSS (`public/style.css`, rubrique « Le galop ») ; avec l'option « réduire les animations » du système, les chevaux restent immobiles.
+
 ### Les bonus de course
 
 Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.** Le tirage dépend de l'écart avec le premier, compté en haies :

@@ -528,6 +528,7 @@ function wallSvg() {
 const hurdlesOf = (score, total) => Math.max(0, Math.min(total, Math.floor((score + 500) / 1000)));
 const racePts = (score) => `${Math.round(score).toLocaleString('fr-FR')} pts`;
 const raceLabel = (score, total) => `${Math.round(score).toLocaleString('fr-FR')} pts · ${hurdlesOf(score, total)} ${hurdlesOf(score, total) > 1 ? 'haies' : 'haie'}`;
+const hashText = (t) => [...String(t || '')].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7);
 const RACE_SPAN = 2.2; // la vue montre toujours la haie d'avant et celle d'après
 const RACE_MIN_CAM = -1.1; // un peu d'herbe avant le départ
 const RACE_VIEW = { cam: 0, follow: true };
@@ -540,6 +541,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.style.setProperty('--lanes', lanes.length);
   box.classList.add('fixed');
+  box.classList.toggle('treadmill', gallop && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Le cheval que suit la caméra
   const focus = camera === 'me' ? lanes.find((l) => l.me) || lanes[0] : lanes.reduce((a, l) => (l.pos > a.pos ? l : a), lanes[0]);
   const focusFrom = focus ? (focus.from ?? focus.pos) : 0;
@@ -580,6 +582,9 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
       grazes++;
     }
     if (gallop) runner.classList.add('run');
+    // Chaque cheval galope à son rythme (une foulée de 0,42 à 0,5 s), et ses sabots projettent des mottes de terre
+    runner.style.setProperty('--T', `${(0.42 + (hashText(l.name) % 9) / 100).toFixed(2)}s`);
+    runner.insertAdjacentHTML('beforeend', '<div class="clods"><i></i><i></i><i></i><i></i></div>');
     if (l.shield) runner.classList.add('shielded');
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
