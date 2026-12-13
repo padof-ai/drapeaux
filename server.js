@@ -103,32 +103,45 @@ function publicVote(correct, level, gone) {
    Distribués après chaque correction, au hasard : plus un cheval est loin derrière, plus il en reçoit, et des plus forts.
    Les attaques ne visent qu'un cheval placé devant soi ; les chevaux de tête n'en reçoivent jamais. */
 // Bonus de course : ils ne jouent que sur l'avancée des chevaux, et se cumulent
-const MAX_ITEMS = 4;
+// Course aux points : chaque haie est espacée de 1 000 points, une question rapporte jusqu'à 1 000 points
+const HURDLE_PTS = 1000;
+const RACE_MIN = 300; // une bonne réponse lente rapporte au moins 300 points
+const FALL_CHANCE = 0.07; // même sans bonus, un cheval renverse parfois une haie (comme dans un vrai grand prix)
+const cleared = (score, total) => Math.max(0, Math.min(total, Math.floor((score + HURDLE_PTS / 2) / HURDLE_PTS))); // haie k au point (k - ½) × 1 000
+// Bonus : « self » pour soi, « attack » sur un cheval devant soi, « collective » sur plusieurs joueurs (façon Mario Kart)
 const ITEMS = {
-  carotte: { name: 'Carotte', icon: '🥕', text: 'Ton cheval avance d’une haie en plus, que tu aies juste ou non.', kind: 'self' },
-  sprint: { name: 'Coup de cravache', icon: '⚡', text: 'Si tu as juste, ton cheval saute une haie de plus.', kind: 'self' },
-  trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, ton cheval saute la haie.', kind: 'self' },
-  geante: { name: 'Haie géante', icon: '🧱', text: 'Un cheval devant toi ne pourra pas sauter sa haie, même s’il a juste.', kind: 'attack' },
-  boue: { name: 'Terrain boueux', icon: '🌧️', text: 'Un cheval devant toi glisse : il avance d’une haie de moins (ou recule d’une haie).', kind: 'attack' },
-  chrono: { name: 'Voleur de chrono', icon: '⏱️', text: 'Prends le chrono du plus rapide : tu sautes deux haies à sa place. Pas dans la dernière ligne droite.', kind: 'self' },
-  demitour: { name: 'Demi-tour', icon: '🔄', text: 'Un cheval devant toi se retourne : il recule à chaque bonne réponse, jusqu’à ce qu’il trouve une boussole.', kind: 'attack' },
-  boussole: { name: 'Boussole', icon: '🧭', text: 'Remet ton cheval dans le bon sens.', kind: 'self' },
+  carotte: { name: 'Carotte', icon: '🥕', text: '+300 points tout de suite.', kind: 'self' },
+  cravache: { name: 'Cravache', icon: '🏇', text: 'Tes points de cette question sont doublés (jusqu’à 2 000).', kind: 'self' },
+  trefle: { name: 'Trèfle à quatre feuilles', icon: '🍀', text: 'Même si tu te trompes, tu gagnes 500 points.', kind: 'self' },
+  bouclier: { name: 'Bouclier', icon: '🛡️', text: 'Arrête la prochaine attaque lancée contre toi, même collective.', kind: 'self' },
+  piege: { name: 'Haie piégée', icon: '🪵', text: 'Un cheval devant toi rate sa prochaine haie : il chute devant.', kind: 'attack' },
+  banane: { name: 'Peau de banane', icon: '🍌', text: 'Un cheval devant toi perd 300 points.', kind: 'attack' },
+  boulet: { name: 'Boulet', icon: '⛓️', text: 'Un cheval devant toi : ses points de cette question sont divisés par deux.', kind: 'attack' },
+  demitour: { name: 'Demi-tour', icon: '🔄', text: 'Un cheval devant toi part à l’envers : ses points de cette question comptent en moins.', kind: 'attack' },
+  pickpocket: { name: 'Pickpocket', icon: '👛', text: 'Prends 300 points à un cheval devant toi.', kind: 'attack' },
+  eclair: { name: 'Éclair', icon: '⚡', text: 'Tous les autres joueurs : leurs points de cette question sont divisés par deux.', kind: 'collective' },
+  carapace: { name: 'Carapace bleue', icon: '🐚', text: 'Le premier de la course perd 600 points et renverse sa prochaine haie.', kind: 'collective' },
+  encre: { name: 'Encre', icon: '🐙', text: 'À la question suivante, les réponses des autres apparaissent 3 secondes plus tard.', kind: 'collective' },
+  lourd: { name: 'Terrain lourd', icon: '🌧️', text: 'Tous les chevaux devant toi gagnent 30 % de points en moins à cette question.', kind: 'collective' },
 };
+const MAX_ITEMS = 3;
+// Les derniers reçoivent plus de bonus, et des plus forts ; la tête n'a jamais d'attaque
 const ITEM_TABLE = {
-  tete: { sprint: 3, trefle: 2 },
-  milieu: { sprint: 3, trefle: 3, geante: 2, boue: 2, carotte: 1, chrono: 2 },
-  queue: { geante: 4, carotte: 3, sprint: 3, trefle: 3, boue: 2, demitour: 2, chrono: 3 },
+  tete: { bouclier: 3, cravache: 2, trefle: 2, carotte: 2 },
+  milieu: { cravache: 3, trefle: 2, carotte: 2, bouclier: 2, banane: 2, boulet: 2, piege: 2, pickpocket: 1, lourd: 1 },
+  queue: { cravache: 3, carotte: 3, piege: 3, banane: 2, boulet: 2, demitour: 2, pickpocket: 2, eclair: 2, carapace: 2, encre: 2, lourd: 2 },
 };
-// Bonus « explosifs » : plus d'attaques et de coups de pouce, et la tête de course en reçoit aussi
+// Bonus « explosifs » : plus de malus collectifs, et la tête de course en reçoit aussi
 const ITEM_TABLE_X = {
-  tete: { sprint: 3, trefle: 2, boue: 1, chrono: 1 },
-  milieu: { geante: 4, boue: 3, sprint: 3, carotte: 2, trefle: 2, demitour: 1, chrono: 2 },
-  queue: { geante: 5, carotte: 4, sprint: 3, trefle: 3, boue: 3, demitour: 3, chrono: 3 },
+  tete: { bouclier: 3, cravache: 2, banane: 1, encre: 1 },
+  milieu: { cravache: 3, bouclier: 2, banane: 2, boulet: 2, piege: 2, pickpocket: 2, eclair: 2, encre: 2, lourd: 2, carapace: 1 },
+  queue: { eclair: 4, carapace: 4, encre: 3, lourd: 3, demitour: 3, piege: 3, cravache: 2, carotte: 2, pickpocket: 2, boulet: 2 },
 };
-// Bonus « doux » : jamais d'attaque ni de vol de chrono, seulement des coups de pouce
-const GENTLE = (id) => ITEMS[id].kind !== 'attack' && id !== 'chrono';
+// Bonus « doux » : seulement les coups de pouce et le bouclier
+const GENTLE = (id) => ITEMS[id].kind === 'self';
 function drawItem(group, explosive, soft) {
-  const table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]).filter(([id]) => !soft || GENTLE(id));
+  let table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]).filter(([id]) => !soft || GENTLE(id));
+  if (!table.length) table = Object.entries(ITEM_TABLE.tete);
   let r = Math.random() * table.reduce((a, [, w]) => a + w, 0);
   for (const [id, w] of table) if ((r -= w) < 0) return id;
   return table[0][0];
@@ -244,11 +257,12 @@ function ranking(room) {
   // Duel final terminé : le vainqueur du duel est premier, l'autre finaliste deuxième
   const d = room.duel && room.duel.winner ? room.duel : null;
   const duelRank = (p) => (!d ? 0 : p.id === d.winner ? 0 : d.ids.includes(p.id) ? 1 : 2);
-  const list = [...room.players.values()].sort((a, b) => duelRank(a) - duelRank(b) || (race ? b.pos - a.pos || speed(a, b) : 0) || b.score - a.score || a.joined - b.joined);
+  // Course : la position du cheval, ce sont ses points ; à égalité, le plus rapide à la dernière question passe devant
+  const list = [...room.players.values()].sort((a, b) => duelRank(a) - duelRank(b) || b.score - a.score || (race ? speed(a, b) : 0) || a.joined - b.joined);
   let rank = 0;
   return list.map((p, i) => {
     const prev = list[i - 1];
-    if (i === 0 || p.score !== prev.score || duelRank(p) !== duelRank(prev) || (race && (p.pos !== prev.pos || speed(prev, p)))) rank = i + 1;
+    if (i === 0 || p.score !== prev.score || duelRank(p) !== duelRank(prev) || (race && speed(prev, p))) rank = i + 1;
     return { p, rank };
   });
 }
@@ -338,7 +352,12 @@ function baseState(room) {
   };
   const now = room.pausedAt || Date.now();
   if (room.phase === 'reveal' && room.then) s.next = { left: Math.max(0, room.due - now), total: room.settings.nextDelay * 1000 };
-  if (room.phase === 'rules') s.rules = { left: Math.max(0, room.due - now), total: RULES_MS, items: rulesFor(room) };
+  if (room.phase === 'rules') {
+    const guide = bonusGuide(room);
+    s.rules = room.rulesPage === 2
+      ? { page: 2, pages: 2, left: Math.max(0, room.due - now), total: BONUS_RULES_MS, bonuses: guide }
+      : { page: 1, pages: guide.length ? 2 : 1, left: Math.max(0, room.due - now), total: RULES_MS, items: rulesFor(room) };
+  }
   if (room.duel) {
     const d = room.duel;
     const two = d.ids.map((id) => room.players.get(id)).filter(Boolean);
@@ -390,7 +409,8 @@ function baseState(room) {
   if (isRace(room) || room.duel) s.events = room.events.slice(-8);
   s.faces = faceList(room);
   if (room.phase !== 'lobby') s.asked = Object.fromEntries([...room.asked].map(([id, set]) => [id, [...set]]));
-  if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ name: p.name, look: p.look, pos: p.pos, reversed: p.reversed }));
+  if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ name: p.name, look: p.look, pos: p.pos, score: p.score }));
+  if (isRace(room) && room.phase === 'reveal') s.collective = room.collective || [];
   s.drawnTaken = Object.fromEntries([...room.players.values()].filter((p) => p.look && DRAWN_IDS.has(p.look.face)).map((p) => [p.look.face, p.id]));
   s.horseNames = [...room.players.values()].map((p) => p.look && p.look.horse);
   if (isRace(room) && room.phase === 'end') s.photoFinish = room.photoFinish || null;
@@ -409,7 +429,7 @@ function teamRanking(room) {
   }
   const race = isRace(room);
   const list = [...teams.values()].map((t) => {
-    const sum = t.members.reduce((a, p) => a + (race ? p.pos : p.score), 0);
+    const sum = t.members.reduce((a, p) => a + p.score, 0); // course comme « millions » : les points
     const value = Math.round((sum / t.members.length) * 10) / 10;
     return { name: t.name, size: t.members.length, value, ids: t.members.map((p) => p.id), names: t.members.map((p) => p.name) };
   }).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name, 'fr'));
@@ -428,7 +448,7 @@ function snapshot(room) {
     finished: room.finished, photoFinish: room.photoFinish, duel: room.duel, trophies: room.trophies,
     players: [...room.players.values()].map((p) => ({
       id: p.id, secret: p.secret, name: p.name, avatar: p.avatar, look: p.look, joined: p.joined, team: p.team || '',
-      score: p.score, streak: p.streak, used: p.used, pos: p.pos, items: p.items, reversed: p.reversed, stats: p.stats,
+      score: p.score, streak: p.streak, used: p.used, pos: p.pos, items: p.items, shield: p.shield, trap: p.trap, stats: p.stats,
     })),
   };
 }
@@ -462,7 +482,8 @@ function restoreRoom(ws, m) {
     p.pos = num(x.pos, 0, 1000);
     p.used = x.used && typeof x.used === 'object' ? { fifty: !!x.used.fifty, public: !!x.used.public } : {};
     p.items = Array.isArray(x.items) ? x.items.filter((id) => ITEMS[id]).slice(0, MAX_ITEMS) : [];
-    p.reversed = !!x.reversed;
+    p.shield = !!x.shield;
+    p.trap = !!x.trap;
     if (x.stats && typeof x.stats === 'object') for (const k of Object.keys(p.stats)) p.stats[k] = num(x.stats[k], 0, 1e6);
     room.players.set(p.id, p);
   }
@@ -500,7 +521,8 @@ function pushHost(room) {
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
     team: p.team || '', guess: room.phase === 'reveal' && p.answer !== null && room.questions[room.index]?.estimate ? p.answer : null,
-    look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, reversed: p.reversed, choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone,
+    look: p.look, pos: p.pos, from: p.from, fallAt: p.fallAt, jump: p.jump, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, shield: p.shield, ink: !!p.ink,
+    choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone,
   }));
   if (room.phase === 'reveal' && !s.q.estimate) {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
@@ -547,19 +569,20 @@ function pushPlayer(room, p, list) {
   // Course : son bonus, les cibles possibles (les chevaux devant), ce qu'on lui a lancé
   if (bonusOn(room)) {
     s.me.items = p.items.map((id, k) => ({ ...itemInfo(id), k }));
-    s.me.active = Object.keys(p.fx).filter((id) => ITEMS[id] && ITEMS[id].kind === 'self').map(itemInfo);
+    s.me.active = [...Object.keys(p.fx).filter((id) => ITEMS[id] && ITEMS[id].kind === 'self'), ...(p.shield ? ['bouclier'] : [])].map(itemInfo);
+    s.me.shield = p.shield;
+    s.me.ink = room.phase === 'question' || room.phase === 'countdown' ? p.ink : null;
+    s.me.inkLeft = s.me.ink ? Math.max(0, INK_MS - (Date.now() - room.startedAt)) : 0;
     s.me.newItems = room.phase === 'reveal' ? p.newItems.map(itemInfo) : [];
-    s.me.reversed = p.reversed;
     s.me.hits = p.hits;
     s.me.sent = p.sent;
-    s.me.lastStretch = lastStretch(room);
     s.me.hurry = room.phase === 'question' && !!room.bonusWait;
     if (p.items.some((id) => ITEMS[id].kind === 'attack')) {
-      s.me.targets = list.filter((r) => r.p !== p && r.p.pos >= p.pos).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos }));
+      s.me.targets = list.filter((r) => r.p !== p && r.p.score >= p.score).map((r) => ({ id: r.p.id, name: r.p.name, avatar: r.p.avatar, look: r.p.look, pos: r.p.pos, score: r.p.score }));
     }
   }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { closest: p.closest, gain: p.gain, correct: p.correct, jump: p.jump, adv: p.adv, fastest: p.fastest, stole: p.stole, robbed: p.robbed, refund: p.refund });
+  if (room.phase === 'reveal') Object.assign(s.me, { closest: p.closest, gain: p.gain, correct: p.correct, jump: p.jump, from: p.from, fallAt: p.fallAt, fallCause: p.fallCause, fastest: p.fastest, fx: Object.keys(p.fx) });
   send(p.ws, s);
 }
 
@@ -573,10 +596,11 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 
 /* ---------- Déroulé de la partie ---------- */
 const freshAnswer = () => ({
-  answer: null, at: 0, base: 0, gain: 0, correct: false, closest: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], bonusDone: false, fastest: false, stole: null, robbed: null, refund: false,
+  answer: null, at: 0, base: 0, gain: 0, correct: false, closest: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], bonusDone: false, fastest: false,
+  from: 0, fallAt: 0, fallCause: '', ink: null, effects: [],
 });
 const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0 });
-const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], reversed: false, stats: freshStats() });
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, trap: false, stats: freshStats() });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
 const remaining = (room, id) => getQuiz(room, id).size - (room.asked.get(id)?.size || 0);
@@ -595,8 +619,24 @@ function startGame(room) {
   if (!room.settings.rules) return nextQuestion(room);
   // « Comment on joue ? » : les règles essentielles, 30 secondes (l'animateur peut passer)
   room.phase = 'rules';
-  schedule(room, RULES_MS, () => nextQuestion(room));
+  room.rulesPage = 1;
+  schedule(room, RULES_MS, () => rulesNext(room));
   pushAll(room);
+}
+
+// Deuxième écran du mode d'emploi (course avec bonus) : chaque bonus expliqué
+const BONUS_RULES_MS = 45000;
+const bonusGuide = (room) => (bonusOn(room) ? Object.entries(ITEMS)
+  .filter(([id]) => room.settings.bonus !== 'doux' || GENTLE(id))
+  .map(([id, it]) => ({ id, icon: it.icon, name: it.name, text: it.text, kind: it.kind })) : []);
+function rulesNext(room) {
+  if (room.phase !== 'rules') return;
+  if (room.rulesPage === 1 && bonusGuide(room).length) {
+    room.rulesPage = 2;
+    schedule(room, BONUS_RULES_MS, () => rulesNext(room));
+    return pushAll(room);
+  }
+  nextQuestion(room);
 }
 
 function nextQuestion(room) {
@@ -607,6 +647,7 @@ function nextQuestion(room) {
   room.pausedAt = 0;
   room.vote = null;
   room.events = [];
+  room.collective = [];
   for (const p of room.players.values()) Object.assign(p, freshAnswer());
   room.index++;
   const themes = room.settings.themes.filter((id) => hasQuiz(room, id) && remaining(room, id) > 0);
@@ -689,6 +730,10 @@ function ask(room, themeId) {
   room.questions[room.index] = q;
   questionTokens.set(q.token, q);
   room.vote = null;
+  // Encre lancée à la question précédente : les réponses de ces joueurs apparaissent 3 s plus tard
+  const ink = room.inkNext;
+  room.inkNext = null;
+  for (const p of room.players.values()) p.ink = ink && ink.ids.includes(p.id) ? ink.from : null;
   saveSnapshot(room);
   // Pas de temps limite : la question attend que tout le monde ait répondu, ou le clic de l'animateur
   const go = () => {
@@ -736,77 +781,37 @@ function reveal(room) {
     });
   }
   if (room.duel) return revealDuel(room, q);
-  // Le plus rapide à répondre juste saute une haie de plus… sauf si un « voleur de chrono » lui prend sa place
   const all = [...room.players.values()];
   // (estimation : le plus proche plutôt que le plus rapide)
   const speedOrder = (a, b) => (q.estimate ? Math.abs(a.answer - q.estimate.value) - Math.abs(b.answer - q.estimate.value) : 0) || a.at - b.at;
-  let fastest = race ? all.filter((p) => p.correct && !p.reversed && !p.fx.geante && !p.fx.chrono).sort(speedOrder)[0] : null;
-  let thief = null;
-  const thieves = race ? all.filter((p) => p.fx.chrono).sort((a, b) => a.fx.chrono - b.fx.chrono) : [];
-  thieves.forEach((p, k) => {
-    if (fastest && k === 0) {
-      thief = p;
-      p.stole = fastest.name;
-      fastest.robbed = p.name;
-      room.events.push(`⏱️ ${p.name} vole le chrono de ${fastest.name} et saute deux haies à sa place !`);
-    } else {
-      // Personne à voler (ou un autre voleur a été plus rapide) : le bonus est rendu
-      p.items.push('chrono');
-      p.refund = true;
-    }
-  });
-  if (thief) fastest = null;
-  if (fastest) {
-    fastest.fastest = true;
-    room.events.push(q.estimate ? `🎯 ${fastest.name}, le plus proche, saute une haie de plus` : `⏱️ ${fastest.name}, le plus rapide, saute une haie de plus`);
-  }
   // Pour les trophées de fin de soirée : le plus rapide à répondre juste (dans les deux jeux)
   const quickest = all.filter((p) => p.correct).sort(speedOrder)[0];
-  if (quickest) quickest.stats.fast++;
-  for (const p of room.players.values()) {
-    if (p.correct) {
-      p.streak++;
-      const bonus = Math.min(p.streak - 1, 3) * 50; // série de bonnes réponses : +50, +100, puis +150
-      // Chaque joker utilisé sur la question divise les points par deux
-      p.gain = Math.round((p.base + bonus) / 2 ** (race ? 0 : usedHere(p).length));
-    } else {
-      p.streak = 0;
-      p.gain = 0;
-    }
-    if (race) {
-      // Bonne réponse : le cheval saute la haie ; sinon il la renverse et reste derrière. Les bonus se cumulent.
-      let adv = p.correct || p.fx.trefle ? 1 : 0;
-      if (p.correct && p.fx.sprint) adv++;
-      if (p === fastest) adv++;
-      if (p === thief) adv = Math.max(adv, 2); // le voleur de chrono saute deux haies, juste ou non
-      if (p.fx.carotte) adv++;
-      if (p.fx.boue) adv--; // le terrain boueux fait avancer d'une haie de moins, voire reculer
-      if (p.fx.geante) adv = Math.min(adv, 0); // la haie géante l'arrête, même avec une bonne réponse
-      adv = Math.min(adv, room.total - p.pos);
-      if (p.reversed) {
-        // Cheval à l'envers (attaque « demi-tour ») : une bonne réponse le fait reculer d'une haie
-        const back = p.correct && p.pos > 0;
-        p.adv = 0;
-        p.jump = back ? 'recul' : 'demi';
-        if (back) p.pos--;
-      } else if (adv < 0 && p.pos > 0) {
-        // Glissade dans la boue : il recule d'une haie
-        p.adv = 0;
-        p.jump = 'glisse';
-        p.pos--;
+  if (quickest) {
+    quickest.stats.fast++;
+    if (race) quickest.fastest = true;
+  }
+  if (race) {
+    raceMoves(room, all);
+  } else {
+    for (const p of all) {
+      if (p.correct) {
+        p.streak++;
+        const bonus = Math.min(p.streak - 1, 3) * 50; // série de bonnes réponses : +50, +100, puis +150
+        // Chaque joker utilisé sur la question divise les points par deux
+        p.gain = Math.round((p.base + bonus) / 2 ** usedHere(p).length);
       } else {
-        adv = Math.max(0, adv);
-        p.adv = adv;
-        p.jump = adv ? 'saut' : p.fx.geante ? 'geante' : 'faute';
-        p.pos += adv;
+        p.streak = 0;
+        p.gain = 0;
       }
+      p.score += p.gain;
     }
-    p.score += p.gain;
+  }
+  for (const p of all) {
     const st = p.stats;
     if (p.correct) st.rights++;
     else if (p.answer !== null) st.misses++;
     st.bestStreak = Math.max(st.bestStreak, p.streak);
-    if (race && ['faute', 'geante', 'glisse', 'recul'].includes(p.jump)) st.falls++;
+    if (race && p.jump === 'faute') st.falls++;
   }
   // Places gagnées ou perdues (sans objet à la première question, où tout le monde part de zéro)
   const list = ranking(room);
@@ -814,10 +819,10 @@ function reveal(room) {
     p.move = room.index ? before.get(p) - rank : 0;
     if (room.index >= 2) p.stats.worst = Math.max(p.stats.worst, rank); // pour la « plus belle remontée »
   });
-  if (race && list.some(({ p }) => p.pos >= room.total)) {
+  if (race && list.some(({ p }) => p.score >= room.total * HURDLE_PTS)) {
     room.finished = true;
-    // Plusieurs chevaux franchissent la ligne ensemble : photo finish sur cette dernière question
-    const arrived = list.filter(({ p }) => p.pos >= room.total);
+    // Plusieurs chevaux franchissent la ligne ensemble : le plus de points l'emporte
+    const arrived = list.filter(({ p }) => p.score >= room.total * HURDLE_PTS);
     if (arrived.length > 1) room.photoFinish = { winner: arrived[0].p.name, others: arrived.slice(1).map(({ p }) => p.name) };
   }
   if (bonusOn(room) && !room.finished) giveItems(room, list);
@@ -828,23 +833,71 @@ function reveal(room) {
   pushAll(room);
 }
 
+/* Course : les points de la question, les bonus, puis le mouvement du cheval (saut, chute, recul) */
+function raceMoves(room, all) {
+  const finish = room.total * HURDLE_PTS;
+  const gains = new Map();
+  for (const p of all) {
+    if (p.correct) p.streak++;
+    else p.streak = 0;
+    let base = p.correct ? p.base : 0;
+    const fx = p.fx;
+    if (!p.correct && fx.trefle) base = 500;
+    if (fx.cravache) base *= 2;
+    if (fx.boulet) base /= 2;
+    if (fx.eclair) base /= 2;
+    if (fx.lourd) base *= 0.7;
+    let gain = Math.round(base);
+    if (fx.demitour) gain = -Math.max(gain, RACE_MIN);
+    if (fx.carotte) gain += 300;
+    if (fx.banane) gain -= 300;
+    if (fx.carapace) gain -= 600;
+    gains.set(p, gain);
+  }
+  // Pickpocket : 300 points passent de la victime au voleur
+  for (const p of all) {
+    if (!p.fx.pickpocket) continue;
+    const thief = all.find((o) => o.name === p.fx.pickpocket);
+    const take = Math.min(300, Math.max(0, p.score + gains.get(p)));
+    gains.set(p, gains.get(p) - take);
+    if (thief) gains.set(thief, gains.get(thief) + take);
+  }
+  for (const p of all) {
+    const from = p.score;
+    let to = Math.max(0, from + gains.get(p));
+    p.from = from / HURDLE_PTS;
+    p.jump = to > from ? 'course' : to < from ? (p.fx.demitour ? 'demi' : 'recul') : 'reste';
+    if (to > from) {
+      // Chaque haie franchie : piège ou carapace (la haie tombe à coup sûr), sinon une petite malchance
+      for (let k = cleared(from, room.total) + 1; k <= cleared(to, room.total); k++) {
+        const trap = p.trap;
+        if (trap || Math.random() < FALL_CHANCE) {
+          to = Math.max(from, (k - 0.5) * HURDLE_PTS - 100); // il chute devant la haie (sans reculer)
+          p.jump = 'faute';
+          p.fallAt = k;
+          p.fallCause = trap ? 'piege' : 'hasard';
+          p.trap = false;
+          room.events.push(trap ? `🪵 ${p.name} tombe dans la haie piégée n° ${k} !` : `💥 ${p.name} renverse la haie n° ${k} et chute !`);
+          break;
+        }
+        p.jump = 'saut';
+      }
+    }
+    p.gain = to - from;
+    p.score = to;
+    p.pos = Math.min(to, finish + 300) / HURDLE_PTS;
+  }
+}
+
 // Distribution des bonus, selon la place : la tête en reçoit peu (et jamais d'attaque), la queue beaucoup
 function giveItems(room, list) {
   const n = list.length;
   list.forEach(({ p }, i) => {
     if (p.items.length >= MAX_ITEMS || n < 2) return;
-    // Un cheval à l'envers a une chance sur deux de recevoir la boussole qui le remet dans le bon sens
-    if (p.reversed && !p.items.includes('boussole')) {
-      if (Math.random() < 0.5) {
-        p.items.push('boussole');
-        p.newItems = ['boussole'];
-      }
-      return;
-    }
     const r = i / (n - 1); // 0 = en tête, 1 = dernier
     const explosive = room.settings.bonus === 'explosif';
     if (Math.random() > (explosive ? 0.3 + 0.6 * r : 0.12 + 0.55 * r)) return;
-    const leader = list[0].p.pos === p.pos;
+    const leader = list[0].p.score === p.score;
     const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
     const id = drawItem(group, explosive, room.settings.bonus === 'doux');
     p.items.push(id);
@@ -852,41 +905,75 @@ function giveItems(room, list) {
   });
 }
 
+// Une attaque sur un joueur : son bouclier l'arrête, sinon elle porte
+function strike(room, from, target, id) {
+  const item = ITEMS[id];
+  if (target.shield) {
+    target.shield = false;
+    target.hits.push({ icon: item.icon, name: item.name, from: from.name, blocked: true });
+    room.events.push(`🛡️ Le bouclier de ${target.name} arrête ${item.name.toLowerCase()} de ${from.name}`);
+    return false;
+  }
+  target.fx[id] = from.name;
+  if (id === 'piege' || id === 'carapace') target.trap = true;
+  target.hits.push({ icon: item.icon, name: item.name, from: from.name, blocked: false });
+  return true;
+}
+
 function useItem(room, p, k, targetId) {
   if (!bonusOn(room) || room.phase !== 'question' || room.pausedAt) return;
   const id = p.items[k];
   if (!id) return;
   const item = ITEMS[id];
-  const note = (text) => room.events.push(text);
+  const others = [...room.players.values()].filter((o) => o !== p);
   if (item.kind === 'attack') {
     // On ne vise qu'un cheval devant soi ou à égalité
     const target = room.players.get(targetId);
-    const ahead = target && target !== p && target.pos >= p.pos;
-    if (!ahead || target.fx[id] || (id === 'demitour' && target.reversed)) return;
-    {
-      target.fx[id] = p.name;
-      if (id === 'demitour') target.reversed = true;
-      const what = { geante: 'une haie géante', boue: 'un terrain boueux', demitour: 'un demi-tour' }[id];
-      note(`${item.icon} ${p.name} lance ${what} sur ${target.name}${id === 'demitour' ? ' : son cheval part à l’envers !' : ''}`);
-      target.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: false });
-      p.sent.push({ icon: item.icon, name: item.name, to: target.name });
-      p.stats.attacks++;
+    if (!target || target === p || target.score < p.score || target.fx[id]) return;
+    strike(room, p, target, id);
+    room.events.push(`${item.icon} ${p.name} lance ${item.name.toLowerCase()} sur ${target.name}`);
+    p.sent.push({ icon: item.icon, name: item.name, to: target.name });
+    p.stats.attacks++;
+  } else if (item.kind === 'collective') {
+    let hit = [];
+    if (id === 'eclair') hit = others;
+    if (id === 'lourd') hit = others.filter((o) => o.score > p.score);
+    if (id === 'carapace') {
+      const leader = ranking(room).map((r) => r.p).find((o) => o !== p);
+      hit = leader ? [leader] : [];
     }
+    if (id === 'encre') {
+      // L'encre agit à la question suivante (les boucliers l'arrêtent tout de suite)
+      const ids = others.filter((o) => {
+        if (!o.shield) return true;
+        o.shield = false;
+        o.hits.push({ icon: item.icon, name: item.name, from: p.name, blocked: true });
+        return false;
+      }).map((o) => o.id);
+      room.inkNext = { from: p.name, ids: [...new Set([...(room.inkNext ? room.inkNext.ids : []), ...ids])] };
+      hit = [];
+    }
+    if (id !== 'encre' && !hit.length) return; // personne à toucher : il garde son bonus
+    hit.forEach((o) => strike(room, p, o, id));
+    room.events.push(`${item.icon} ${p.name} déclenche ${item.name.toLowerCase()} !`);
+    room.collective = [...(room.collective || []), id];
+    p.sent.push({ icon: item.icon, name: item.name, to: id === 'carapace' ? hit[0].name : id === 'lourd' ? 'les chevaux devant' : 'tous les autres' });
+    p.stats.attacks++;
   } else {
-    if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
-    if (id === 'boussole' && !p.reversed) return; // garde-la pour plus tard
-    if (id === 'chrono' && lastStretch(room)) return; // pas dans la dernière ligne droite
-    if (id === 'boussole') p.reversed = false;
-    p.fx[id] = id === 'chrono' ? Date.now() : true;
-    note(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);
+    if (id === 'bouclier') {
+      if (p.shield) return;
+      p.shield = true;
+    } else {
+      if (p.fx[id]) return; // le même bonus ne sert qu'une fois par question ; des bonus différents se cumulent
+      p.fx[id] = true;
+    }
+    room.events.push(`${item.icon} ${p.name} utilise ${item.name.toLowerCase()}`);
   }
   p.items.splice(k, 1);
   pushAll(room);
   checkAllAnswered(room); // plus de bonus en poche : inutile de l'attendre
 }
 
-// Dernière ligne droite : un cheval peut franchir la ligne sur cette question
-const lastStretch = (room) => [...room.players.values()].some((o) => o.pos >= room.total - 2);
 
 // Questions posées lors des parties précédentes, gardées sur le PC de l'animateur : { quiz: [clés, de la plus ancienne à la plus récente] }
 function readHistory(room, h) {
@@ -916,11 +1003,11 @@ function rulesFor(room) {
   const themes = st.themes.map((id) => getQuiz(room, id)).filter(Boolean);
   const out = [];
   if (isRace(room)) {
-    out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse : ton cheval saute une haie. Une mauvaise : il la renverse et reste derrière.']);
-    out.push(['⏱️', 'Le plus rapide à répondre juste saute une haie de plus. Pas de chrono : la réponse s’affiche quand tout le monde a répondu.']);
-    out.push(['🏁', `Le premier cheval qui franchit les ${room.total} haies gagne la course. À égalité : photo finish, le plus rapide à la dernière question.`]);
-    if (st.bonus === 'doux') out.push(['🎁', 'Les derniers reçoivent des bonus (carotte, trèfle, cravache…) : on les choisit juste après avoir répondu. Pas d’attaque dans cette course.']);
-    else if (st.bonus !== 'aucun') out.push(['🎁', 'Les derniers reçoivent des bonus : on les choisit juste après avoir répondu. Certains sont des attaques contre les chevaux de devant !']);
+    out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse rapporte de 300 à 1 000 points : plus tu es rapide, plus tu en gagnes.']);
+    out.push(['🏇', 'Ton cheval avance avec tes points : une haie tous les 1 000 points. Attention, il arrive qu’un cheval renverse une haie et chute !']);
+    out.push(['🏁', `Le premier qui passe la ligne d’arrivée, après ${room.total} haies (${(room.total * HURDLE_PTS).toLocaleString('fr-FR')} points), gagne la course.`]);
+    if (st.bonus === 'doux') out.push(['🎁', 'Les derniers reçoivent des bonus (carotte, cravache, trèfle, bouclier) : on les choisit juste après avoir répondu.']);
+    else if (st.bonus !== 'aucun') out.push(['🎁', 'Les derniers reçoivent des bonus, à choisir juste après avoir répondu : coups de pouce, attaques et malus pour tout le monde. Le bouclier protège de tout !']);
   } else {
     out.push(['📱', 'Réponds sur ton téléphone en touchant A, B, C ou D. Une seule réponse, pas de retour en arrière.']);
     out.push(['⚡', 'Une bonne réponse rapporte de 500 à 1 000 points : plus tu es rapide, plus tu gagnes. Les séries rapportent un bonus.']);
@@ -995,6 +1082,7 @@ function answer(room, player, choice) {
   if (room.phase !== 'question' || room.pausedAt || player.answer !== null || !inDuel(room, player)) return;
   const q = room.questions[room.index];
   const elapsed = Date.now() - room.startedAt;
+  if (player.ink && elapsed < INK_MS - 300) return; // encre : les réponses n'apparaissent qu'au bout de 3 s
   if (q.estimate) {
     // Estimation : un nombre ; qui est juste (le tiers le plus proche) se décide à la correction
     const value = Number(String(choice).replace(/\s/g, '').replace(',', '.'));
@@ -1009,7 +1097,9 @@ function answer(room, player, choice) {
   player.answer = choice;
   player.at = elapsed;
   player.correct = choice === q.answer;
-  player.base = player.correct ? 500 + Math.round(500 * Math.max(0, 1 - elapsed / SPEED_MS)) : 0;
+  const quick = Math.max(0, 1 - elapsed / SPEED_MS);
+  // Course : de 1 000 points (réponse immédiate) à 300 points ; « millions » : de 1 000 à 500
+  player.base = !player.correct ? 0 : isRace(room) ? RACE_MIN + Math.round((1000 - RACE_MIN) * quick) : 500 + Math.round(500 * quick);
   pushHost(room);
   // Le résultat n'est pas envoyé au joueur avant la correction.
   send(player.ws, { t: 'answered', choice });
@@ -1045,6 +1135,7 @@ function checkAllAnswered(room) {
   }
 }
 const BONUS_WAIT_MS = 8000;
+const INK_MS = 3000;
 function bonusDone(room, p) {
   if (room.phase !== 'question' || p.answer === null) return;
   p.bonusDone = true;
@@ -1110,7 +1201,8 @@ function hostMessage(ws, m) {
     case 'pause':
       return setPause(room, !!m.on);
     case 'next':
-      if (['reveal', 'rules', 'duel', 'restored'].includes(room.phase) && !room.pausedAt) nextQuestion(room);
+      if (room.phase === 'rules' && !room.pausedAt) return rulesNext(room);
+      if (['reveal', 'duel', 'restored'].includes(room.phase) && !room.pausedAt) nextQuestion(room);
       return;
     case 'skip':
       if (room.phase === 'question' && !room.pausedAt) lock(room);

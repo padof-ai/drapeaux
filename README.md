@@ -268,13 +268,18 @@ L'accueil se fait en trois étapes :
   - sa **casaque** : unie, à rayures, à pois ou multicolore, en deux couleurs ;
   - la **robe** (la couleur) de son cheval.
 - Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
-- Le **nombre de haies** se règle à l'accueil. La course ne s'arrête que lorsqu'un cheval a franchi **toutes les haies** : le jeu pose des questions en plus s'il le faut (jusqu'à 4 fois le nombre de haies, ou tant qu'il reste des questions).
-- **Pendant la question**, l'écran du PC montre le peloton au galop, chaque cheval à sa place, mais sans aucune haie : la haie suivante n'apparaît qu'à la correction. Les téléphones montrent eux aussi tous les chevaux sur le champ de course.
-- **Bonne réponse : le cheval saute une haie.** Mauvaise réponse ou pas de réponse : il renverse la haie, reste derrière, et son jockey prend sa mine triste.
-- **Le plus rapide** à répondre juste saute **une haie de plus**.
-- Le classement se fait au nombre de haies franchies. Les points ne servent plus en course.
-- **Photo finish** : si plusieurs chevaux franchissent la ligne sur la même question, le plus rapide à avoir répondu juste à cette dernière question gagne.
+- **La course se joue aux points.** Une haie tous les **1 000 points** : le cheval avance avec son score (à 2 500 points, il est entre la 2ᵉ et la 3ᵉ haie). L'arrivée est après la dernière haie (10 haies = 10 000 points).
+- **Chaque question rapporte jusqu'à 1 000 points** : 1 000 pour une bonne réponse immédiate, de moins en moins avec le temps, et au moins 300 pour une bonne réponse lente. Une mauvaise réponse ne rapporte rien.
+- **Les chutes** : à chaque haie, un cheval a une petite malchance (7 %) de la renverser, même sans bonus, comme dans un vrai grand prix. Il chute devant la haie et perd les points de la question au-delà. On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus.
+- Le **nombre de haies** se règle à l'accueil (**10 par défaut**, de 5 à 50). Le jeu pose des questions tant qu'aucun cheval n'a passé la ligne.
+- **Pendant la question**, l'écran du PC montre le peloton au galop, chaque cheval à sa place, sans les haies. Les téléphones montrent eux aussi tout le peloton.
+- **À la correction**, toutes les pistes montrent le même morceau du parcours, avec les haies numérotées. Sous les pistes : **Zoomer / Dézoomer** (de 3 haies à tout le parcours), un **ascenseur** pour se déplacer, et **Suivre la tête** (la caméra suit le premier ; elle s'arrête dès qu'on déplace la vue). On peut aussi faire glisser la piste à la souris ou au doigt.
+- Le classement se fait aux points. Si plusieurs chevaux passent la ligne sur la même question, celui qui a le plus de points gagne.
 - Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
+
+### Animer depuis un téléphone
+
+La page `/admin` s'adapte aussi à un téléphone : une seule colonne, de grandes cases pour cocher les thèmes (deux par ligne), le bouton pour continuer toujours visible en bas, les Paramètres et l'éditeur de quiz des invités en plein écran. Pendant la partie, l'écran de jeu vient d'abord, puis le classement et les boutons de l'animateur en dessous. Pour une soirée, le mieux reste le PC branché à la télévision : le téléphone de l'animateur ne montre pas le jeu à toute la salle.
 
 ### Le relief
 
@@ -288,33 +293,41 @@ Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire c
 
 Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.**
 
-- Les bonus ne jouent que sur l'**avancée** des chevaux.
-- Un joueur peut en garder jusqu'à **4**, et il les voit tous sur son téléphone, au-dessus des réponses.
-- Il les choisit **après avoir répondu**, dans une fenêtre qui s'ouvre sur son téléphone. Pour une attaque, il touche ensuite le cheval visé.
+- Les bonus jouent sur les **points**, donc sur l'avancée des chevaux.
+- Un joueur peut en garder jusqu'à **3**, et il les voit tous sur son téléphone.
+- Il les choisit **après avoir répondu**, dans une fenêtre qui s'ouvre sur son téléphone. Pour une attaque, il touche ensuite le cheval visé. Ils agissent sur la question en cours (sauf l'encre, à la question suivante).
 - Les réponses ne sont verrouillées que quand chacun a fermé sa fenêtre de bonus, ou au bout de 8 secondes au plus. Sur le PC, « 🎁 choisit ses bonus… » s'affiche à côté des joueurs concernés.
 - Des bonus différents **se cumulent** sur la même question.
 
-| Bonus | Effet |
-|---|---|
-| 🥕 Carotte | Le cheval avance d'une haie en plus, juste ou non |
-| ⚡ Coup de cravache | Si la réponse est juste, une haie de plus |
-| 🍀 Trèfle | Même avec une mauvaise réponse, le cheval saute la haie |
-| 🧱 Haie géante | Attaque : le cheval visé ne peut pas sauter sa haie, même s'il a juste |
-| 🌧️ Terrain boueux | Attaque : le cheval visé glisse. Il avance d'une haie de moins que prévu, et recule d'une haie s'il ne devait pas avancer |
-| ⏱️ Voleur de chrono | Prend le chrono du plus rapide à avoir répondu juste : on saute deux haies à sa place, et lui ne gagne pas sa haie en plus. S'il n'y a personne à voler, le bonus est rendu. Pas utilisable dans la dernière ligne droite (quand un cheval est à deux haies ou moins de l'arrivée) |
-| 🔄 Demi-tour | Attaque : le cheval visé se retourne et part à l'envers. Tant qu'il est à l'envers, chaque bonne réponse le fait **reculer** d'une haie |
-| 🧭 Boussole | Remet le cheval dans le bon sens. Seul un cheval à l'envers peut la recevoir : à chaque question, il a une chance sur deux de l'obtenir |
+| Bonus | Type | Effet |
+|---|---|---|
+| 🥕 Carotte | pour soi | +300 points tout de suite |
+| 🏇 Cravache | pour soi | Les points de la question sont doublés (jusqu'à 2 000) |
+| 🍀 Trèfle | pour soi | Même avec une mauvaise réponse, 500 points |
+| 🛡️ Bouclier | pour soi | Reste actif jusqu'à la prochaine attaque, ciblée ou collective, et l'annule |
+| 🪵 Haie piégée | attaque | Le cheval visé rate sa prochaine haie : il chute devant |
+| 🍌 Peau de banane | attaque | −300 points |
+| ⛓️ Boulet | attaque | Les points de la question sont divisés par deux |
+| 🔄 Demi-tour | attaque | Les points de la question comptent en moins (300 au minimum) : le cheval repart à l'envers |
+| 👛 Pickpocket | attaque | On lui prend 300 points |
+| ⚡ Éclair | pour tous | Tous les autres joueurs : points de la question divisés par deux |
+| 🐚 Carapace bleue | pour tous | Le premier de la course perd 600 points et renverse sa prochaine haie |
+| 🐙 Encre | pour tous | À la question suivante, les réponses des autres n'apparaissent qu'au bout de 3 secondes : ils gagnent moins de points |
+| 🌧️ Terrain lourd | pour tous | Les chevaux devant gagnent 30 % de points en moins à cette question |
 
-- Les attaques ne visent que des chevaux **devant ou à égalité**. Après le lancer, le téléphone confirme « lancé sur … », et le joueur visé voit à la correction qui l'a attaqué. Les chevaux de tête ne reçoivent pas d'attaque en mode Classique.
-- **Explosif** : plus de bonus, plus d'attaques, et même la tête de course peut en recevoir.
-- **Doux** : seulement des coups de pouce (carotte, cravache, trèfle), **jamais d'attaque ni de vol de chrono**. Idéal avec des enfants ou pour une première course.
+- Les attaques ne visent que des chevaux **devant ou à égalité**. Le Bouclier protège de tout, malus collectifs compris. Le joueur visé voit à la correction qui l'a attaqué.
+- Les malus collectifs se voient sur la piste à la correction : éclair, pluie, carapace bleue qui file vers le premier, taches d'encre.
+- **Classique** : les chevaux de tête ne reçoivent que des coups de pouce et des boucliers.
+- **Explosif** : plus de bonus, beaucoup plus de malus collectifs, et même la tête de course peut en recevoir.
+- **Doux** : seulement carotte, cravache, trèfle et bouclier. Idéal avec des enfants ou pour une première course.
 - À chaque nouveau bonus, le téléphone explique ce qu'il fait.
-- **Sans bonus** : une course pure, où seules les bonnes réponses comptent.
+- **Sans bonus** : une course pure, où seules les bonnes réponses (et leur rapidité) comptent.
 - Le niveau des bonus se choisit à l'étape des réglages, ou dans les Paramètres.
 
 ## Les règles
 
 - **« Comment on joue ? »** : avant la première question, un écran de 30 secondes présente les 3 à 6 règles utiles, selon le jeu et les réglages (sur le PC et sur les téléphones). « C'est parti ! » ou Entrée pour passer plus tôt. Se coupe dans les réglages.
+- **Mode d'emploi des bonus** (Grand Prix avec bonus) : juste après, un 2ᵉ écran de 45 secondes explique chaque bonus, rangé en trois familles (pour toi, attaques, pour tous). En bonus « Doux », seuls les 4 coups de pouce sont présentés. « Suite : les bonus → » puis « C'est parti ! » pour avancer plus vite.
 - **Pas de chrono** : la bonne réponse s'affiche dès que tous les joueurs connectés ont répondu, ou quand l'animateur clique sur « Montrer la réponse ».
 - Bonne réponse : de 1 000 points (réponse immédiate) à 500 points (après 20 secondes ou plus), plus un bonus pour les séries (+50, +100, puis +150).
 - **Jokers**, sur le téléphone de chaque joueur, avant de répondre :
@@ -349,7 +362,7 @@ Pendant la partie, **🚩 Signaler cette question** (sous les boutons de l'anima
 | Réglage | Par défaut |
 |---|---|
 | Mode de jeu (à l'accueil) : Classique ou Course de chevaux | Classique |
-| Nombre de questions (ou de haies : la course continue jusqu'à ce qu'un cheval les ait toutes franchies) | 20 |
+| Nombre de questions (« millions ») ou de haies (course, une haie = 1 000 points) | 20 questions · 10 haies |
 | Photo ou image à deviner : petit à petit, ou d'un coup | Petit à petit |
 | Jokers 50:50 et vote du public (mode classique) | Oui |
 | Bonus de course (mode course) : classiques, explosifs, doux (sans attaque) ou sans bonus | Classiques |

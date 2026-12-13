@@ -164,7 +164,12 @@ function legacySettings() {
   return rest;
 }
 function savedFor(mode) {
-  return local.get(`carre-reglages-${mode}`) || legacySettings();
+  const saved = local.get(`carre-reglages-${mode}`);
+  if (saved) return saved;
+  // Première fois : le Grand Prix se court en 10 haies par défaut
+  const legacy = legacySettings();
+  if (mode === 'course') return { ...legacy, count: 10 };
+  return legacy;
 }
 function currentMode() {
   return (state && state.settings.mode) || local.get('carre-mode') || (local.get('carre-reglages') || {}).mode || 'classique';
@@ -344,7 +349,7 @@ function renderVote(s, fresh) {
   const v = s.vote;
   if (!v) return;
   const race = isRace(s);
-  $('#progress').textContent = race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#progress').textContent = race ? `Question ${s.index + 1} · arrivée après ${s.total} haies` : `Question ${s.index + 1} sur ${s.total}`;
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
   $('#vote-step').textContent = `Avant la question ${s.index + 1}`;
   const winner = v.options.find((o) => o.id === v.winner);
@@ -384,7 +389,7 @@ function rankLine(p, mark) {
   li.append(el('span', 'rank', ranked ? p.rank : ''), face(p, isRace(state), fell ? 'triste' : 'joie'), el('span', 'name', p.name));
   if (p.choosing) li.append(el('span', 'choosing', '🎁 choisit ses bonus…'));
   // Course : les bonus en poche et le demi-tour, visibles de tous comme dans un jeu de course
-  if (isRace(state) && ((p.items && p.items.length) || p.reversed)) li.append(el('span', 'items', `${p.reversed ? '🔄' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
+  if (isRace(state) && ((p.items && p.items.length) || p.shield)) li.append(el('span', 'items', `${p.shield ? '🛡️' : ''}${(p.items || []).map((i) => ITEM_ICONS[i] || '').join('')}`));
   li.append(mark);
   return li;
 }
@@ -392,7 +397,7 @@ function rankLine(p, mark) {
 function renderGame(s) {
   const { q, phase, players } = s;
   const race = isRace(s);
-  $('#progress').textContent = s.duel ? `Duel final · manche ${s.duel.round + (phase === 'reveal' ? 0 : 1)}` : race ? `Question ${s.index + 1} · arrivée à la haie ${s.total}` : `Question ${s.index + 1} sur ${s.total}`;
+  $('#progress').textContent = s.duel ? `Duel final · manche ${s.duel.round + (phase === 'reveal' ? 0 : 1)}` : race ? `Question ${s.index + 1} · arrivée après ${s.total} haies (${(s.total * 1000).toLocaleString('fr-FR')} pts)` : `Question ${s.index + 1} sur ${s.total}`;
   renderDuelBar(s);
   renderTeams($('#team-board'), s, phase === 'reveal');
   $('#report').textContent = reported.has(q.token) ? '🚩 Question signalée' : '🚩 Signaler cette question';
@@ -404,15 +409,17 @@ function renderGame(s) {
   if (showRace) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, jump: p.jump, adv: p.adv, reversed: p.reversed || p.jump === 'recul' || p.jump === 'demi' }));
-    $('.race-events').replaceChildren(...(s.events || []).slice(-4).map((t) => el('li', '', t)));
-    renderRace(box, lanes, s.total, { animate: box.dataset.key !== key, key, map: $('.game .race-map'), onSound: (n) => Sound.play(n) });
+    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: p.from, score: p.score, jump: p.jump, fallAt: p.fallAt, shield: p.shield }));
+    $('.race-events').replaceChildren(...(s.events || []).slice(-5).map((t) => el('li', '', t)));
+    const fresh = box.dataset.key !== key;
+    renderRace(box, lanes, s.total, { animate: fresh, key, map: $('.game .race-map'), controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
+    if (fresh) raceEffects(s.collective || []);
   }
   // Pendant la question : le peloton galope, sans haies
   const pel = $('.game .peloton');
   pel.hidden = !race || showRace;
   document.body.classList.toggle('pel-on', !pel.hidden);
-  if (!pel.hidden) renderPeloton(pel, players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, reversed: p.reversed })), s.total);
+  if (!pel.hidden) renderPeloton(pel, players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, score: p.score })), s.total);
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 
   // Estimation : pas de A, B, C, D, chacun écrit un nombre sur son téléphone
@@ -448,8 +455,9 @@ function renderGame(s) {
     $('#facts').hidden = !q.details;
     $('#book-title').textContent = 'Classement';
     slideList($('#book'), players.map((p) => {
-      const mark = el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR'));
-      mark.prepend(race ? (p.adv ? el('em', '', `${p.fastest ? (q.estimate ? '🎯 ' : '⏱️ ') : ''}+${p.adv}`) : '') : p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
+      const mark = el('span', 'score', race ? racePts(p.score) : p.score.toLocaleString('fr-FR'));
+      const gainText = p.gain > 0 ? `+${p.gain}` : p.gain < 0 ? `${p.gain}` : '';
+      mark.prepend(race ? (gainText ? el('em', p.gain < 0 ? 'neg' : '', `${p.fastest ? (q.estimate ? '🎯 ' : '⏱️ ') : ''}${p.jump === 'faute' ? '💥 ' : ''}${gainText}`) : '') : p.gain ? el('em', '', `+${p.gain}`) : '', moveMark(p.move));
       return rankLine(p, mark);
     }));
   } else {
@@ -473,7 +481,7 @@ function renderEnd(s, fresh) {
   $('#podium').replaceChildren(...s.players.slice(0, 3).map((p, i) => {
     const li = el('li', `pod p${i + 1}`);
     const st = el('div', 'st', p.rank);
-    const detail = race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : points(p.score);
+    const detail = race ? raceLabel(p.score, s.total) : points(p.score);
     li.append(race ? standingJockey(p) : face(p, false), el('span', 'tn', race ? `${p.name} · ${p.look.horse}` : p.name), el('span', 'tp', detail), st);
     if (race) li.classList.add('horse-pod');
     return li;
@@ -481,7 +489,7 @@ function renderEnd(s, fresh) {
   const pf = $('#photo-finish');
   pf.hidden = !(race && s.photoFinish);
   if (race && s.photoFinish) pf.textContent = `📸 Photo finish ! ${s.photoFinish.winner} a franchi la ligne en même temps que ${s.photoFinish.others.join(', ')}, mais a répondu plus vite à la dernière question.`;
-  $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? `${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : p.score.toLocaleString('fr-FR')))));
+  $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? raceLabel(p.score, s.total) : p.score.toLocaleString('fr-FR')))));
   if (s.duel && s.duel.winner) {
     const w = s.duel.players.find((p) => p.id === s.duel.winner);
     pf.hidden = false;
@@ -495,6 +503,28 @@ function renderEnd(s, fresh) {
   }));
   renderTeams($('#final-teams'), s, true);
   if (fresh) confetti(4500);
+}
+
+/* ---------- Course : les malus collectifs se voient sur la piste ---------- */
+function raceEffects(list) {
+  const fx = $('.race-fx');
+  fx.className = 'race-fx';
+  fx.replaceChildren();
+  const ids = [...new Set(list)];
+  if (!ids.length) return;
+  setTimeout(() => {
+    if (ids.includes('eclair')) fx.classList.add('eclair');
+    if (ids.includes('lourd')) fx.classList.add('lourd');
+    if (ids.includes('carapace')) fx.append(el('span', 'shell', '🐚'));
+    if (ids.includes('encre')) {
+      for (let i = 0; i < 4; i++) {
+        const b = el('span', 'ink', '🐙');
+        Object.assign(b.style, { left: `${10 + i * 22}%`, top: `${20 + (i % 2) * 35}%`, animationDelay: `${i * 0.2}s` });
+        fx.append(b);
+      }
+    }
+  }, 300);
+  setTimeout(() => { fx.className = 'race-fx'; fx.replaceChildren(); }, 6000);
 }
 
 /* ---------- « Comment on joue ? », duel final, partie récupérée ---------- */
@@ -512,7 +542,14 @@ function timeBar(bar, key, left, total, running) {
 function renderRules(s) {
   const r = s.rules;
   if (!r) return;
-  $('#rules-title').textContent = isRace(s) ? 'Comment on court ?' : 'Comment on joue ?';
+  const two = r.page === 2;
+  $('#rules-title').textContent = two ? 'Les bonus de la course' : isRace(s) ? 'Comment on court ?' : 'Comment on joue ?';
+  $('#rules-page').textContent = r.pages > 1 ? `Mode d’emploi · ${r.page} / ${r.pages}` : '';
+  $('#rules-go').textContent = r.page < r.pages ? 'Suite : les bonus →' : 'C’est parti !';
+  $('#rules-list').hidden = two;
+  $('#rules-bonus').hidden = !two;
+  timeBar($('.rules-screen .vote-time i'), `rules-${r.page}-${s.paused}`, r.left, r.total, !s.paused);
+  if (two) return bonusGuide($('#rules-bonus'), r.bonuses);
   const key = JSON.stringify(r.items);
   if ($('#rules-list').dataset.key !== key) {
     $('#rules-list').dataset.key = key;
@@ -524,7 +561,6 @@ function renderRules(s) {
       return li;
     }));
   }
-  timeBar($('.rules-screen .vote-time i'), `rules-${s.paused}`, r.left, r.total, !s.paused);
 }
 $('#rules-go').onclick = () => send({ t: 'next' });
 
@@ -601,7 +637,7 @@ function renderTeams(box, s, visible) {
   const race = isRace(s);
   $('ol', box).replaceChildren(...teams.map((t) => {
     const li = el('li', 'team');
-    const v = race ? `${String(t.value).replace('.', ',')} haie${t.value > 1 ? 's' : ''} en moyenne` : `${Math.round(t.value).toLocaleString('fr-FR')} pts en moyenne`;
+    const v = `${Math.round(t.value).toLocaleString('fr-FR')} pts en moyenne`;
     li.append(el('span', 'rank', t.rank), el('b', '', t.name), el('small', '', `${t.size} joueur${t.size > 1 ? 's' : ''}`), el('span', 'score', v));
     return li;
   }));
@@ -1069,7 +1105,7 @@ async function downloadPhoto(s) {
       const base = H - 80;
       art += `<rect x="${cx - 150}" y="${base - hh}" width="300" height="${hh}" rx="10" fill="${colors[k + 1]}"/>`;
       art += `<text x="${cx}" y="${base - hh + 70}" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#0d3b22">${k + 1}</text>`;
-      const label = race ? `${p.look.horse} · ${p.pos} ${p.pos > 1 ? 'haies' : 'haie'}` : points(p.score);
+      const label = race ? `${p.look.horse} · ${raceLabel(p.score, s.total)}` : points(p.score);
       art += `<text x="${cx}" y="${base - hh + 112}" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#0d3b22">${esc(p.name)}</text>`;
             art += `<text x="${cx}" y="${base - hh + 146}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#2f4f3c">${esc(label)}</text>`;
       const f = faceOf(p.look);

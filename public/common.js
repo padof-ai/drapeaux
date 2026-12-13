@@ -553,51 +553,59 @@ function hurdleSvg() {
 const RUN_MS = 2400; // durée d'un saut à l'écran
 const FALL_MS = 2800; // durée d'une chute
 
-/* Course : une piste par jockey. La caméra suit chaque cheval : la pelouse et les haies défilent,
-   le cheval reste au même endroit de l'écran. --p = position du cheval sur le parcours (1 = une haie). */
-function renderRace(box, lanes, total, { animate = false, key = '', onSound, map } = {}) {
+/* Course aux points : une haie tous les 1 000 points (la haie n° k est au point (k − ½) × 1 000), l'arrivée après la dernière.
+   Deux caméras : « fixe » (grand écran : toutes les pistes montrent le même morceau du parcours, avec zoom et ascenseur)
+   et « suivi » (téléphone : la caméra suit le cheval). --p = position du cheval, en haies (1 = 1 000 points). */
+const hurdlesOf = (score, total) => Math.max(0, Math.min(total, Math.floor((score + 500) / 1000)));
+const racePts = (score) => `${Math.round(score).toLocaleString('fr-FR')} pts`;
+const raceLabel = (score, total) => `${Math.round(score).toLocaleString('fr-FR')} pts · ${hurdlesOf(score, total)} ${hurdlesOf(score, total) > 1 ? 'haies' : 'haie'}`;
+const RACE_VIEW = { span: 0, cam: 0, follow: true, total: 0 };
+
+function renderRace(box, lanes, total, { animate = false, key = '', onSound, map, follow = false, controls = null } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.style.setProperty('--lanes', lanes.length);
+  box.classList.toggle('fixed', !follow);
   if (map) renderRaceMap(map, lanes, total);
+  if (!follow) raceCamera(box, lanes, total, controls);
   let falls = 0;
   let jumps = 0;
   box.replaceChildren(...lanes.map((l, n) => {
     const lane = el('div', `lane ${l.me ? 'me' : ''}`);
     const world = el('div', 'world');
     const start = el('i', 'start');
-    start.style.setProperty('--j', -0.55);
+    start.style.setProperty('--j', 0);
     world.append(start);
+    const end = l.pos;
+    let begin = l.from === undefined || l.from === null ? end : l.from;
+    // Chute alors qu'il était déjà collé à la haie : on le voit quand même arriver dessus
+    if (l.jump === 'faute' && end - begin < 0.35) begin = Math.max(0, end - 0.35);
     const hurdles = [];
     for (let j = 1; j <= total; j++) {
-      const hd = el('i', `hurdle ${j <= l.pos ? 'passed' : ''}`);
+      const hd = el('i', `hurdle ${end >= j - 0.5 ? 'passed' : ''}`);
       hd.style.setProperty('--j', j - 0.5);
       hd.innerHTML = hurdleSvg();
-      const num = el('b', 'num', j);
-      hd.append(num);
+      hd.append(el('b', 'num', j));
       hurdles.push(hd);
       world.append(hd);
     }
     const finish = el('i', 'finish');
-    finish.style.setProperty('--j', total + 0.42);
+    finish.style.setProperty('--j', total);
     world.append(finish);
     const runner = el('div', 'runner');
     runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14 }); // très nombreux : sans le filtre de lumière
+    if (l.shield) runner.classList.add('shielded');
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
-    tag.append(el('b', '', l.name), el('span', '', ` ${l.look ? l.look.horse : ''} · ${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
-    if (l.reversed) runner.classList.add('reverse');
+    tag.append(el('b', '', l.name), el('span', '', ` ${l.look ? l.look.horse : ''} · ${raceLabel(l.score ?? end * 1000, total)}`));
     lane.append(world, dust, runner, tag);
 
-    const fall = l.jump === 'faute' || l.jump === 'geante';
-    const adv = l.adv || (l.jump === 'saut' ? 1 : 0);
-    const target = hurdles[fall ? l.pos : l.pos - 1];
-    // Haie géante : un bonus adverse a doublé sa hauteur
-    if (l.jump === 'geante' && target) target.classList.add('giant');
-    lane.style.setProperty('--p', fall ? l.pos + 0.17 : l.pos);
-    if (fall) falls++;
-    if (l.jump === 'saut') jumps++;
-    if (!animate || reduce || !l.jump) {
-      if (fall) {
+    const fell = l.jump === 'faute';
+    const target = fell ? hurdles[l.fallAt - 1] : null;
+    lane.style.setProperty('--p', end);
+    if (fell) falls++;
+    if (l.jump === 'saut' || l.jump === 'course') jumps++;
+    if (!animate || reduce || !l.jump || l.jump === 'reste' || begin === end) {
+      if (fell) {
         if (target) target.classList.add('down');
         runner.classList.add('fallen');
       }
@@ -606,73 +614,159 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
 
     const delay = (n * 173) % 520;
     const later = (ms, fn) => setTimeout(fn, delay + ms);
-    // Cheval à l'envers : il recule d'une haie au trot, ou reste sur place
-    if (l.jump === 'recul' || l.jump === 'glisse') {
+    // Recul (peau de banane, pickpocket…) ou demi-tour : le cheval repart vers l'arrière
+    if (end < begin) {
       runner.classList.add('run');
-      lane.animate([{ '--p': l.pos + 1 }, { '--p': l.pos }], { duration: 1600, delay, easing: 'ease-in-out', fill: 'backwards' });
-      later(1600, () => runner.classList.remove('run'));
+      if (l.jump === 'demi') runner.classList.add('reverse');
+      const dur = Math.min(2600, 900 + 1400 * (begin - end));
+      lane.animate([{ '--p': begin }, { '--p': end }], { duration: dur, delay, easing: 'ease-in-out', fill: 'backwards' });
+      later(dur, () => runner.classList.remove('run', 'reverse'));
       return lane;
     }
-    if (l.jump === 'demi') return lane;
     runner.classList.add('run');
-    if (l.jump === 'saut') {
-      // Élan, appel, les jambes se replient au-dessus de la barre, réception (deux fois avec le coup de cravache)
-      const total = RUN_MS * (adv > 1 ? 1.7 : 1);
-      const arc = [[0.27, '0', '0deg'], [0.34, '-6.9%', '-16deg'], [0.49, '-37.7%', '-3deg'], [0.62, '-23.3%', '11deg'], [0.71, '1.4%', '5deg'], [0.8, '0', '0deg']];
-      const frames = [{ translate: '-50% 0', rotate: '0deg', offset: 0 }];
-      for (let k = 0; k < adv; k++) {
-        for (const [o, y, a] of arc) frames.push({ translate: `-50% ${y}`, rotate: a, offset: (k + o) / adv });
-        later(total * ((k + 0.3) / adv), () => runner.classList.add('air'));
-        later(total * ((k + 0.7) / adv), () => runner.classList.remove('air'));
-        later(total * ((k + 0.71) / adv), () => { dust.classList.remove('puff'); dust.getBoundingClientRect(); dust.classList.add('puff', 'small'); });
+    const dist = end - begin;
+    const run = Math.min(4200, Math.max(1100, 900 + 1500 * dist));
+    // Les sauts : à chaque haie franchie, élan, appel, les jambes repliées au-dessus de la barre, réception
+    const frames = [{ translate: '-50% 0', rotate: '0deg', offset: 0 }];
+    const arc = [[0.27, '0', '0deg'], [0.34, '-6.9%', '-16deg'], [0.49, '-37.7%', '-3deg'], [0.62, '-23.3%', '11deg'], [0.71, '1.4%', '5deg'], [0.8, '0', '0deg']];
+    let last = 0;
+    for (let j = 1; j <= total; j++) {
+      const h = j - 0.5;
+      if (h <= begin || h > end) continue;
+      for (const [o, y, a] of arc) {
+        const f = Math.min(0.999, Math.max(0.001, (h + o - 0.49 - begin) / dist));
+        if (f <= last) continue;
+        frames.push({ translate: `-50% ${y}`, rotate: a, offset: f });
+        last = f;
       }
-      frames.push({ translate: '-50% 0', rotate: '0deg', offset: 1 });
-      lane.animate([{ '--p': l.pos - adv }, { '--p': l.pos }], { duration: total, delay, easing: 'linear', fill: 'backwards' });
-      runner.animate(frames, { duration: total, delay, fill: 'backwards' });
-      if (adv > 1) runner.classList.add('boost');
-      later(total, () => runner.classList.remove('run', 'boost'));
-    } else {
-      // Le cheval arrive sur la haie, bute dans la barre, s'effondre ; le jockey passe par-dessus
-      const hit = 1150;
-      lane.animate([{ '--p': l.pos - 0.55 }, { '--p': l.pos + 0.17 }], { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' });
-      runner.animate([
-        { translate: '-50% 0', rotate: '0deg' },
-        { translate: '-50% 0', rotate: '0deg', offset: hit / FALL_MS },
-        { translate: '-48.4% 4.1%', rotate: '30deg', offset: (hit + 280) / FALL_MS },
-        { translate: '-41.8% 17.8%', rotate: '14deg', offset: (hit + 620) / FALL_MS },
-        { translate: '-40.1% 21.3%', rotate: '6deg', offset: (hit + 900) / FALL_MS },
-        { translate: '-40.1% 20.6%', rotate: '6deg' },
-      ], { duration: FALL_MS, delay, fill: 'backwards' });
-      const jockey = runner.querySelector('.jockey');
-      if (jockey) {
-        jockey.animate([
-          { transform: 'none' },
-          { transform: 'none', offset: hit / FALL_MS },
-          { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / FALL_MS },
-          { transform: 'translate(40px, -10px) rotate(190deg)', offset: (hit + 650) / FALL_MS },
-          { transform: 'translate(45px, 40px) rotate(345deg)', offset: (hit + 950) / FALL_MS },
-          { transform: 'translate(45px, 40px) rotate(345deg)' },
-        ], { duration: FALL_MS, delay, fill: 'backwards' });
-      }
-      later(hit, () => {
-        if (target) target.classList.add('down');
-        runner.classList.add('trip');
-        if (onSound && falls <= 3) onSound('chute');
-      });
-      later(hit + 500, () => {
-        runner.classList.remove('run', 'trip');
-        runner.classList.add('fallen');
-        dust.classList.add('puff');
-      });
+      const up = Math.max(0, (h - 0.19 - begin) / dist);
+      const down = Math.min(1, (h + 0.21 - begin) / dist);
+      later(run * up, () => runner.classList.add('air'));
+      later(run * down, () => { runner.classList.remove('air'); dust.classList.remove('puff'); dust.getBoundingClientRect(); dust.classList.add('puff', 'small'); });
     }
+    frames.push({ translate: '-50% 0', rotate: '0deg', offset: 1 });
+    if (!fell) {
+      lane.animate([{ '--p': begin }, { '--p': end }], { duration: run, delay, easing: 'cubic-bezier(.25,.1,.4,1)', fill: 'backwards' });
+      runner.animate(frames, { duration: run, delay, fill: 'backwards' });
+      if (dist > 1.2) runner.classList.add('boost');
+      later(run, () => runner.classList.remove('run', 'boost'));
+      return lane;
+    }
+    // La chute : le cheval arrive sur la haie, bute dans la barre, s'effondre ; le jockey passe par-dessus
+    const hit = Math.max(1000, run);
+    lane.animate([{ '--p': begin }, { '--p': end }], { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' });
+    const total2 = hit + FALL_MS - 1150;
+    // Les sauts éventuels avant la haie fatale, puis la chute
+    const before = frames.slice(0, -1).map((f) => ({ ...f, offset: (f.offset * hit) / total2 }));
+    runner.animate([
+      ...before,
+      { translate: '-50% 0', rotate: '0deg', offset: hit / total2 },
+      { translate: '-48.4% 4.1%', rotate: '30deg', offset: (hit + 280) / total2 },
+      { translate: '-41.8% 17.8%', rotate: '14deg', offset: (hit + 620) / total2 },
+      { translate: '-40.1% 21.3%', rotate: '6deg', offset: (hit + 900) / total2 },
+      { translate: '-40.1% 20.6%', rotate: '6deg' },
+    ], { duration: total2, delay, fill: 'backwards' });
+    const jockey = runner.querySelector('.jockey');
+    if (jockey) {
+      jockey.animate([
+        { transform: 'none' },
+        { transform: 'none', offset: hit / total2 },
+        { transform: 'translate(22px, -26px) rotate(70deg)', offset: (hit + 300) / total2 },
+        { transform: 'translate(40px, -10px) rotate(190deg)', offset: (hit + 650) / total2 },
+        { transform: 'translate(45px, 40px) rotate(345deg)', offset: (hit + 950) / total2 },
+        { transform: 'translate(45px, 40px) rotate(345deg)' },
+      ], { duration: total2, delay, fill: 'backwards' });
+    }
+    later(hit, () => {
+      if (target) target.classList.add('down');
+      runner.classList.add('trip');
+      if (onSound && falls <= 3) onSound('chute');
+    });
+    later(hit + 500, () => {
+      runner.classList.remove('run', 'trip');
+      runner.classList.add('fallen');
+      dust.classList.add('puff');
+    });
     return lane;
   }));
   if (animate && onSound && !reduce && (jumps || falls)) {
     onSound('galop');
-    if (falls) setTimeout(() => onSound('hennissement'), 1500);
-    if (jumps) setTimeout(() => onSound('foule'), 1700);
+    if (falls) setTimeout(() => onSound('hennissement'), 1900);
+    if (jumps) setTimeout(() => onSound('foule'), 2100);
   }
   box.dataset.key = key;
+}
+
+/* Caméra du grand écran : combien de haies on voit (zoom), où l'on regarde (ascenseur, glisser),
+   et par défaut elle suit la tête de la course. */
+function raceCamera(box, lanes, total, controls) {
+  const V = RACE_VIEW;
+  if (V.total !== total) Object.assign(V, { total, span: Math.min(total + 1.3, 10.8), follow: true });
+  const maxCam = () => Math.max(-0.4, total + 0.9 - V.span);
+  const clampCam = (c) => Math.min(maxCam(), Math.max(-0.4, c));
+  const apply = () => {
+    box.style.setProperty('--V', V.span);
+    box.style.setProperty('--cam', V.cam);
+    if (controls) {
+      const range = controls.querySelector('input[type=range]');
+      range.max = Math.max(0, maxCam() + 0.4);
+      range.value = V.cam + 0.4;
+      range.disabled = maxCam() <= -0.4;
+      controls.querySelector('[data-follow]').setAttribute('aria-pressed', V.follow);
+      controls.querySelector('.zoom-val').textContent = `${Math.min(total, Math.round(V.span - 0.8))} haies`;
+    }
+  };
+  if (V.follow) {
+    const lead = Math.max(0, ...lanes.map((l) => l.pos));
+    V.cam = clampCam(lead - V.span * 0.72);
+  } else V.cam = clampCam(V.cam);
+  apply();
+  if (!controls || controls.dataset.ready) return;
+  controls.dataset.ready = '1';
+  const zoom = (k) => {
+    V.span = Math.min(total + 1.3, Math.max(3, V.span * k));
+    V.cam = clampCam(V.cam);
+    apply();
+  };
+  controls.querySelector('[data-zoom-in]').onclick = () => zoom(1 / 1.35);
+  controls.querySelector('[data-zoom-out]').onclick = () => zoom(1.35);
+  controls.querySelector('[data-follow]').onclick = () => {
+    V.follow = !V.follow;
+    if (V.follow) V.cam = clampCam(Math.max(0, ...[...box.querySelectorAll('.lane')].map((ln) => parseFloat(ln.style.getPropertyValue('--p')) || 0)) - V.span * 0.72);
+    apply();
+  };
+  controls.querySelector('input[type=range]').oninput = (e) => {
+    V.follow = false;
+    V.cam = clampCam(Number(e.target.value) - 0.4);
+    box.classList.add('dragging');
+    apply();
+    box.classList.remove('dragging');
+  };
+  // Glisser la piste à la souris ou au doigt
+  let drag = null;
+  box.onpointerdown = (e) => {
+    drag = { x: e.clientX, cam: V.cam, w: box.clientWidth };
+    box.classList.add('dragging');
+  };
+  box.onpointermove = (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) < 3) return;
+    V.follow = false;
+    V.cam = clampCam(drag.cam - (dx / drag.w) * V.span);
+    apply();
+  };
+  box.onpointerup = box.onpointercancel = box.onpointerleave = () => {
+    drag = null;
+    box.classList.remove('dragging');
+  };
+  box.onwheel = (e) => {
+    if (!e.deltaX && !e.shiftKey) return;
+    e.preventDefault();
+    V.follow = false;
+    V.cam = clampCam(V.cam + ((e.deltaX || e.deltaY) / box.clientWidth) * V.span);
+    apply();
+  };
 }
 
 // Petite carte de tout le parcours, au-dessus des pistes : où en est chaque cheval
@@ -688,10 +782,11 @@ function renderRaceMap(map, lanes, total) {
   // Les chevaux au même endroit sont un peu décalés pour rester visibles
   const seen = new Map();
   for (const l of [...lanes].reverse()) {
-    const k = seen.get(l.pos) || 0;
-    seen.set(l.pos, k + 1);
+    const near = Math.round(l.pos * 4);
+    const k = seen.get(near) || 0;
+    seen.set(near, k + 1);
     const dot = el('i', `map-dot ${l.me ? 'me' : ''}`);
-    dot.style.left = `${(l.pos / total) * 100}%`;
+    dot.style.left = `${(Math.min(l.pos, total) / total) * 100}%`;
     dot.style.setProperty('--k', k % 4);
     dot.style.background = l.look ? l.look.c1 : '#fff';
     dot.style.borderColor = l.look ? l.look.c2 : '#fff';
@@ -699,6 +794,31 @@ function renderRaceMap(map, lanes, total) {
     line.append(dot);
   }
   map.replaceChildren(el('span', 'map-start', 'Départ'), line, el('span', 'map-end', 'Arrivée'));
+}
+
+/* Mode d'emploi des bonus (2ᵉ écran avant la course) : pour soi, attaques, pour tous */
+function bonusGuide(box, bonuses) {
+  const key = JSON.stringify(bonuses.map((b) => b.id));
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const groups = [
+    ['self', '🎁 Pour toi', 'À utiliser sur ton propre cheval.'],
+    ['attack', '🎯 Attaques', 'Sur un cheval devant toi : tu le choisis sur ton téléphone.'],
+    ['collective', '🌍 Pour tous', 'Sur plusieurs joueurs d’un coup, comme dans Mario Kart.'],
+  ];
+  box.replaceChildren(...groups.filter(([k]) => bonuses.some((b) => b.kind === k)).map(([k, title, sub]) => {
+    const g = el('section', `bg-group ${k}`);
+    g.append(el('h2', '', title), el('p', 'bg-sub', sub));
+    const list = el('ul', 'bg-list');
+    list.append(...bonuses.filter((b) => b.kind === k).map((b, i) => {
+      const li = el('li', 'bg-item');
+      li.style.animationDelay = `${i * 0.12}s`;
+      li.append(el('span', 'bg-icon', b.icon), el('b', '', b.name), el('span', 'bg-text', b.text));
+      return li;
+    }));
+    g.append(list);
+    return g;
+  }));
 }
 
 /* Vignette de la mascotte */
@@ -723,7 +843,7 @@ function slideList(list, rows) {
   }
 }
 
-const ITEM_ICONS = { chrono: '⏱️', carotte: '🥕', trefle: '🍀', sprint: '⚡', geante: '🧱', boue: '🌧️', demitour: '🔄', boussole: '🧭' };
+const ITEM_ICONS = { carotte: '🥕', cravache: '🏇', trefle: '🍀', bouclier: '🛡️', piege: '🪵', banane: '🍌', boulet: '⛓️', demitour: '🔄', pickpocket: '👛', eclair: '⚡', carapace: '🐚', encre: '🐙', lourd: '🌧️' };
 const LEVEL_NAMES = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
 const ordinal = (n) => (n === 1 ? '1re' : `${n}e`);
 const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'}`;
@@ -733,7 +853,7 @@ const points = (n) => `${n.toLocaleString('fr-FR')} ${n > 1 ? 'points' : 'point'
    sans aucune haie (la suivante n'apparaît qu'à la correction). */
 const PELOTON_LITE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
-  const key = JSON.stringify([total, lanes.map((l) => [l.name, l.look, l.pos, l.reversed]), [...FACES.keys()]]);
+  const key = JSON.stringify([total, lanes.map((l) => [l.name, l.look, l.pos]), [...FACES.keys()]]);
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   const order = lanes.slice().sort((a, b) => a.pos - b.pos);
@@ -756,12 +876,12 @@ function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
     wrap.style.setProperty('--x', `${mid + (k - (tied - 1) / 2) * gap}%`);
     wrap.style.setProperty('--row', k % 3);
     wrap.style.zIndex = 10 + (k % 3);
-    const runner = el('div', `runner run ${l.reversed ? 'reverse' : ''}`);
+    const runner = el('div', 'runner run');
     // Peloton : sans le filtre de lumière quand il y a beaucoup de chevaux ou sur téléphone, pour rester fluide
     runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, mood: 'joie', lite: PELOTON_LITE || lanes.length > 10 });
     runner.style.animationDelay = `${-(i * 0.07)}s`;
     const tag = el('span', 'pel-tag');
-    tag.append(el('b', '', l.name), el('small', '', `${l.pos} ${l.pos > 1 ? 'haies' : 'haie'}`));
+    tag.append(el('b', '', l.name), el('small', '', raceLabel(l.score ?? l.pos * 1000, total)));
     wrap.append(tag, runner);
     return wrap;
   }));

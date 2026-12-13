@@ -5,6 +5,8 @@ let state = null;
 let lastKey = '';
 const PHONE_SOUNDS = ['mauvaise-reponse', 'joker-5050', 'joker-public'];
 let voteKey = '';
+let inkToken = '';
+let inkUntil = 0;
 let lostAt = 0; // depuis quand la partie est introuvable (redémarrage du serveur)
 let voteReadyAt = 0;
 const board = createBoard($('.play'));
@@ -235,7 +237,7 @@ function fillStandings(list, rows) {
   list.replaceChildren(...rows.flatMap((r, k) => {
     const li = el('li', `rk ${r.me ? 'me' : ''}`);
     li.append(el('span', 'rank', r.rank), face(r, isRace(state)), el('span', 'name', r.me ? `${r.name} (toi)` : r.name),
-      moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', isRace(state) ? `${r.pos} ${r.pos > 1 ? 'haies' : 'haie'}` : r.score.toLocaleString('fr-FR')));
+      moveMark(state.phase === 'reveal' ? r.move : 0), el('span', 'score', isRace(state) ? raceLabel(r.score, state.total) : r.score.toLocaleString('fr-FR')));
     // Pointillés quand on saute des places entre la tête et le joueur
     const gap = k && r.i - rows[k - 1].i > 1 ? [el('li', 'gap')] : [];
     return [...gap, li];
@@ -290,7 +292,7 @@ function renderVote(s) {
   if (!v) return;
   const mine = s.me.ballot;
   const winner = v.options.find((o) => o.id === v.winner);
-  $('#pvote-step').textContent = isRace(s) ? `Avant la question ${s.index + 1} · arrivée à la haie ${s.total}` : `Avant la question ${s.index + 1} sur ${s.total}`;
+  $('#pvote-step').textContent = isRace(s) ? `Avant la question ${s.index + 1} · arrivée après ${s.total} haies` : `Avant la question ${s.index + 1} sur ${s.total}`;
   $('#pvote-title').textContent = winner ? `Thème choisi : ${winner.name}` : 'Choisis le thème de la prochaine question';
   $('#pvote-buttons').replaceChildren(...v.options.map((o, i) => {
     const b = el('button', `ans pvote ${i === mine ? 'sel' : ''} ${winner ? (o.id === v.winner ? 'good' : 'gone') : ''}`);
@@ -328,7 +330,7 @@ function renderBonus(s) {
   if (!teaser.hidden) teaser.textContent = waiting ? `🎁 ${items.length} bonus à utiliser juste après ta réponse` : '🎁 Rouvrir mes bonus';
   teaser.onclick = () => { bonusClosed.delete(token); render(state, true); };
   const open = race && s.phase === 'question' && !s.paused && me.answer !== null && !bonusClosed.has(token)
-    && (items.length || active.length || sent.length || me.reversed);
+    && (items.length || active.length || sent.length);
   document.body.classList.toggle('bonus-step', !!open);
   if (!open) {
     box.hidden = true;
@@ -338,16 +340,16 @@ function renderBonus(s) {
   box.hidden = false;
   const parts = [el('p', 'bonus-ok', me.hurry ? '⏳ Tout le monde a répondu : vite, quelques secondes pour tes bonus !' : 'Réponse enregistrée ✓'), el('h2', 'bonus-title', items.length ? 'Tu veux utiliser un bonus ?' : 'Tes bonus')];
   parts[1].id = 'bonus-title';
-  if (me.reversed) parts.push(el('p', 'reversed-note', '🔄 Ton cheval est à l’envers : chaque bonne réponse le fait reculer. Il te faut une boussole 🧭 !'));
+  if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier est actif : il arrêtera la prochaine attaque.'));
   if (items.length) {
     parts.push(el('p', 'hint', 'Tu peux en utiliser plusieurs différents : ils se cumulent.'));
     const grid = el('div', 'bonus-grid');
     for (const it of items) {
       const b = el('button', `bonus-btn ${it.kind} ${aiming === it.k ? 'aim' : ''}`);
       b.type = 'button';
-      const blocked = it.id === 'chrono' && me.lastStretch;
+      const blocked = it.id === 'bouclier' && me.shield;
       b.disabled = blocked;
-      b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', blocked ? 'Pas utilisable dans la dernière ligne droite.' : it.text));
+      b.append(el('span', 'bonus-icon', it.icon), el('b', '', it.name), el('small', '', blocked ? 'Ton bouclier est déjà actif : garde celui-ci pour plus tard.' : it.text));
       b.onclick = () => {
         if (it.kind === 'attack') {
           aiming = aiming === it.k ? -1 : it.k;
@@ -364,7 +366,7 @@ function renderBonus(s) {
       for (const t of me.targets || []) {
         const b = el('button', 'target');
         b.type = 'button';
-        b.append(face(t, true), el('span', '', t.name), el('small', '', `${t.pos} ${t.pos > 1 ? 'haies' : 'haie'}`));
+        b.append(face(t, true), el('span', '', t.name), el('small', '', raceLabel(t.score, s.total)));
         b.onclick = () => { const k = aiming; aiming = -1; send({ t: 'item', k, target: t.id, token }); };
         list.append(b);
       }
@@ -422,10 +424,17 @@ function render(s, local) {
   $('#my-name').textContent = me.name;
   $('#my-rank').hidden = s.phase === 'lobby' || (s.index === 0 && s.phase !== 'reveal');
   $('#my-rank').textContent = `${ordinal(me.rank)} sur ${s.playerCount}`;
-  $('#my-score').textContent = race ? `${me.pos} ${me.pos > 1 ? 'haies' : 'haie'}` : points(me.score);
+  $('#my-score').textContent = race ? raceLabel(me.score, s.total) : points(me.score);
 
   if (s.phase === 'rules' && s.rules) {
-    $('#prules-title').textContent = race ? 'Comment on court ?' : 'Comment on joue ?';
+    const two = s.rules.page === 2;
+    $('#prules-title').textContent = two ? 'Les bonus de la course' : race ? 'Comment on court ?' : 'Comment on joue ?';
+    $('#prules-page').textContent = s.rules.pages > 1 ? `Mode d’emploi · ${s.rules.page} / ${s.rules.pages}` : '';
+    $('#prules').hidden = two;
+    $('#pbonus').hidden = !two;
+    if (two) bonusGuide($('#pbonus'), s.rules.bonuses);
+  }
+  if (s.phase === 'rules' && s.rules && s.rules.items) {
     const key = JSON.stringify(s.rules.items);
     if ($('#prules').dataset.key !== key) {
       $('#prules').dataset.key = key;
@@ -456,12 +465,21 @@ function render(s, local) {
   }
   if (q) $('#prompt').textContent = q.prompt;
 
+  // Encre lancée par un adversaire : les réponses n'apparaissent qu'au bout de 3 secondes
+  if (s.phase === 'question' && me.ink && q && inkToken !== q.token) {
+    inkToken = q.token;
+    inkUntil = Date.now() + (me.inkLeft || 0);
+    setTimeout(() => render(state, true), (me.inkLeft || 0) + 60);
+  }
+  const inked = s.phase === 'question' && !!me.ink && me.answer === null && Date.now() < inkUntil;
   if (s.phase === 'countdown' || s.phase === 'question' || s.phase === 'locked') {
-    $('#slates').replaceChildren(...[0, 1, 2, 3].map((i) => {
+    const cover = el('div', 'ink-cover', `🐙 Encre de ${me.ink} ! Les réponses arrivent dans un instant…`);
+    cover.hidden = !inked;
+    $('#slates').replaceChildren(cover, ...[0, 1, 2, 3].map((i) => {
       const b = el('button', 'ans');
       b.type = 'button';
       const removed = me.jokers.gone.includes(i); // retirée par le joker 50:50
-      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked' || removed || spectator;
+      b.disabled = !q.choices || answered || s.paused || s.phase === 'locked' || removed || spectator || inked;
       if (me.answer !== null) b.classList.add(i === me.answer ? 'sel' : 'gone');
       else if (removed) b.classList.add('gone');
       b.append(el('b', 'L', 'ABCD'[i]), el('span', 'text', q.choices ? q.choices[i] : ''));
@@ -500,21 +518,22 @@ function render(s, local) {
     const jokers = me.correct && me.jokers.used && !isRace(s) ? `Points divisés par ${2 ** me.jokers.used} (joker). ` : '';
     // Course : ce qui est arrivé au cheval
     if (isRace(s)) {
-      const haies = `${me.adv} ${me.adv > 1 ? 'haies' : 'haie'}`;
-      const raceTitle = me.jump === 'glisse' ? '🌧️ Glissade dans la boue : tu recules !' : me.stole ? `⏱️ Chrono volé ! +${me.adv} haies` : me.jump === 'recul' ? '🔄 Juste… mais ton cheval recule !' : me.jump === 'demi' ? '🔄 Ton cheval est à l’envers' : me.jump === 'geante' ? '🧱 Bloqué par une haie géante !'
-        : me.adv && me.correct ? `Juste ! +${haies}`
-          : me.adv ? `Raté… mais tu avances de ${haies} !`
-            : null;
+      const g = me.gain || 0;
+      const pts = `${g > 0 ? '+' : ''}${g.toLocaleString('fr-FR')} pts`;
+      const raceTitle = me.jump === 'faute' ? (me.fallCause === 'piege' ? `🪵 Haie piégée : tu chutes ! ${pts}` : `💥 Ton cheval renverse la haie et chute ! ${pts}`)
+        : me.jump === 'demi' ? `🔄 Demi-tour : ${pts}`
+          : g < 0 ? `Aïe : ${pts}`
+            : me.correct ? `Juste ! ${pts}`
+              : g > 0 ? `Raté… mais ${pts}`
+                : null;
       if (raceTitle) $('#result-title').textContent = raceTitle;
-      if (me.adv && !me.correct) $('#result').className = 'result good';
+      if (g > 0 && !me.correct) $('#result').className = 'result good';
+      if (g < 0 || me.jump === 'faute') $('#result').className = 'result bad';
     }
     // Course : ce qui s'est passé avec les bonus
     const notes = [];
-    if (race && me.fastest) notes.push('⏱️ Le plus rapide : une haie de plus !');
-    if (race && me.stole) notes.push(`⏱️ Tu as volé le chrono de ${me.stole}.`);
-    if (race && me.robbed) notes.push(`⏱️ ${me.robbed} t’a volé ton chrono de plus rapide !`);
-    if (race && me.refund) notes.push('⏱️ Pas de chrono à voler cette fois : ton bonus t’est rendu.');
-    if (race) for (const h of me.hits || []) notes.push(`${h.icon} ${h.from} t’a lancé : ${h.name}.`);
+    if (race && me.fastest) notes.push('⏱️ Le plus rapide à répondre juste !');
+    if (race) for (const h of me.hits || []) notes.push(h.blocked ? `🛡️ Ton bouclier a arrêté ${h.name.toLowerCase()} de ${h.from}.` : `${h.icon} ${h.from} t’a lancé : ${h.name}.`);
     const fast = notes.length ? `${notes.join(' ')} ` : '';
     $('#result-text').textContent = s.duel ? `Duel : ${s.duel.players[0].name} ${s.duel.wins[0]} – ${s.duel.wins[1]} ${s.duel.players[1].name}${s.duel.winner ? ` · ${s.duel.players.find((p) => p.id === s.duel.winner).name} remporte le duel !` : ''}`
       : `${fast}${race ? '' : streak}${jokers}${wrong}` || `${ordinal(me.rank)} place sur ${s.playerCount}.`;
@@ -529,8 +548,8 @@ function render(s, local) {
     if (race) {
       const box = $('#my-race .lanes');
       const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, jump: me.jump, adv: me.adv, reversed: me.reversed || me.jump === 'recul' || me.jump === 'demi', me: true }], s.total, {
-        animate: box.dataset.key !== key, key, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
+      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, from: me.from, score: me.score, jump: me.jump, fallAt: me.fallAt, shield: me.shield, me: true }], s.total, {
+        animate: box.dataset.key !== key, key, follow: true, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
       });
     }
     $('.standings-card .next-bar').classList.toggle('off', !s.next);
@@ -550,7 +569,7 @@ function render(s, local) {
     }));
     teamLine($('#end-team'), s);
     $('#end-text').textContent = race
-      ? `${me.look.horse} a sauté ${me.pos} ${me.pos > 1 ? 'haies' : 'haie'} sur ${s.total}.${s.photoFinish && me.rank <= 2 ? ' Photo finish : départagé par la vitesse de réponse à la dernière question.' : ''} Reste là pour la prochaine course.`
+      ? `${me.look.horse} finit avec ${raceLabel(me.score, s.total)} sur ${s.total}.${s.photoFinish && me.rank <= 2 ? ' Arrivée groupée : départagés aux points.' : ''} Reste là pour la prochaine course.`
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
   }
