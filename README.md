@@ -54,7 +54,12 @@ Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coup
 
 ## Musiques
 
-**Sons du Grand Prix** : ils sont fabriqués par le navigateur (fichier `public/sons-course.js`), avec une réverbération d'hippodrome en plein air, un placement gauche-droite et un compresseur. On y entend des cors de chasse à deux voix, des timbales, une cymbale, la sonnerie du starter, l'ouverture des stalles, le peloton au galop qui passe devant les tribunes, une foule qui murmure, crie et applaudit, un hennissement et les barres de haies qui tombent. Sur les téléphones, la version est allégée. Comme pour les autres sons, un fichier MP3 du même nom dans `public/sounds` (par exemple `galop.mp3` ou `course-fanfare.mp3`) remplace le son fabriqué.
+**Sons du Grand Prix** : volontairement sobres, ils sont fabriqués par le navigateur (fichier `public/sons-course.js`), avec une réverbération de plein air et un placement gauche-droite. On entend seulement :
+- la **cloche du départ**, à la première question ;
+- le **galop des chevaux**, pendant le choix du thème et pendant la question ;
+- à la correction, le **galop**, le **saut** de chaque haie, la **chute** (barre qui claque, hennissement, jockey qui tombe), le **plouf** dans la rivière, ou le **cheval qui s'arrête pour brouter**.
+
+Il n'y a ni musique, ni foule, ni fanfare. Sur les téléphones, la version est allégée.
 
 Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? », rangées dans `public/sounds`. Dépose bien ce dossier sur GitHub avec le reste.
 
@@ -71,20 +76,18 @@ Ces musiques semblent venir de l'émission : garde le dépôt GitHub **privé**.
 | `applaudissements.mp3` | Podium final |
 | `joker-5050.mp3`, `joker-public.mp3` | Sur le téléphone du joueur qui utilise le joker |
 
-Pour la course de chevaux, le jeu fabrique ses propres sons. Tu peux les remplacer par de vrais enregistrements en déposant dans `public/sounds` des fichiers portant ces noms (vérifie que leur licence te permet de les utiliser) :
+Pour la course de chevaux, tu peux remplacer un son fabriqué par un vrai enregistrement, en déposant dans `public/sounds` un fichier portant son nom (vérifie que sa licence te permet de l'utiliser) :
 
 | Fichier | Quand il joue |
 |---|---|
-| `depart.mp3` | Sonnerie de départ, avant la première haie |
-| `galop.mp3` | Sabots au galop, à chaque correction |
-| `chute.mp3` | Quand un cheval renverse une haie |
-| `hennissement.mp3` | Après une chute, et au podium |
-| `foule.mp3` | La foule, après un saut réussi et au podium |
-| `course-generique.mp3` | Accueil et vote du thème, en mode course |
-| `course-question.mp3` | Pendant la question, en mode course (en boucle) |
-| `course-suspense.mp3` | Réponses verrouillées, en mode course |
-| `course-transition.mp3` | Thème choisi, juste avant la question |
-| `course-fanfare.mp3` | Arrivée de la course |
+| `depart.mp3` | Cloche du départ, à la première question |
+| `course-vote.mp3` | Galop pendant le choix du thème (en boucle) |
+| `course-question.mp3` | Galop pendant la question (en boucle) |
+| `galop.mp3` | Le peloton qui galope, à chaque correction |
+| `saut.mp3` | Un cheval qui saute une haie |
+| `chute.mp3` | Une chute, avec le hennissement et le jockey qui tombe |
+| `plouf.mp3` | Une chute dans la rivière |
+| `broute.mp3` | Un cheval qui s'arrête pour brouter |
 
 S'il manque un fichier, le jeu le remplace par un son fabriqué par le navigateur. La pause interrompt la musique, qui reprend là où elle en était.
 
@@ -260,7 +263,7 @@ L'accueil se fait en trois étapes :
 
 ### L'image souvenir et le récap de la soirée
 
-À la fin de la partie, le panneau de droite alterne toutes les 12 secondes entre le **classement final** et **les chiffres de la soirée** (onglets cliquables) :
+À la fin de la partie, le panneau de droite alterne toutes les 12 secondes entre le **classement final**, **les chiffres de la soirée** et, au Grand Prix, **la photo finish** (onglets cliquables) :
 - le nombre de questions posées et le taux de bonnes réponses ;
 - la réponse la plus rapide ;
 - la question la plus difficile et la plus facile ;
@@ -268,6 +271,11 @@ L'accueil se fait en trois étapes :
 - en course avec bonus, le nombre d'attaques lancées.
 
 Sur chaque téléphone, **« Ta soirée »** résume les chiffres du joueur : bonnes réponses, meilleure série, réponse la plus rapide, attaques lancées et reçues, arrêts pour brouter.
+
+**La photo finish** (Grand Prix) : à chaque fin de course, le jeu prend la photo de l'arrivée, comme la caméra des hippodromes. C'est une image en sépia, avec la ligne d'arrivée, les chevaux de tête au moment où le vainqueur la touche, leur numéro d'arrivée et l'écart avec le vainqueur (« nez à nez », « à une courte tête », « à une encolure », « à 2 longueurs »…). Si la course est arrêtée avant l'arrivée, la ligne est placée au nez du cheval de tête.
+- Elle s'affiche en grand sur la TV pendant 8 secondes dès l'arrivée (un clic la ferme).
+- Elle reste ensuite dans la synthèse finale : une phrase sous le titre (« Coline gagne d'une encolure devant Léa »), et un troisième onglet **📸 Photo finish** dans le panneau de droite, avec l'écart de chaque cheval. Un clic sur la photo l'agrandit.
+- Elle apparaît aussi sur chaque téléphone, avec l'écart du joueur, et en vignette dans l'image souvenir.
 
 Le bouton **📸 Image souvenir** (sur le PC et sur chaque téléphone) crée une image PNG avec le podium, les trophées, les chiffres de la soirée et la date. Celle d'un joueur porte en plus sa place. Sur un téléphone, la feuille de partage s'ouvre pour l'enregistrer dans les photos ou l'envoyer.
 
@@ -284,11 +292,15 @@ Le bouton **📸 Image souvenir** (sur le PC et sur chaque téléphone) crée un
 - **La course se joue aux points.** Une haie tous les **1 000 points** : le cheval avance avec son score (à 2 500 points, il est entre la 2ᵉ et la 3ᵉ haie). L'arrivée est après la dernière haie (10 haies = 10 000 points).
 - **Chaque question rapporte jusqu'à 1 000 points** : 1 000 pour une bonne réponse immédiate, de moins en moins avec le temps, et au moins 300 pour une bonne réponse lente. Une mauvaise réponse ne rapporte rien.
 - **Mauvaise réponse** (ou pas de réponse) : le cheval s'arrête et **broute**, tête dans l'herbe, et son jockey fait triste mine.
-- **Les chutes** : un cheval ne tombe que sur un bonus adverse (🪵 Haie piégée, 🐚 Carapace bleue). Il chute devant la haie et perd les points de la question au-delà. On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus.
+- **Les chutes** : le cheval chute devant la haie et perd les points de la question au-delà (il ne recule pas). On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus. Un cheval chute dans quatre cas :
+  - 💨 **la faute de précipitation** : il franchit une haie avec une bonne réponse, mais trop lente (plus de 15 secondes, ou la plus lente des bonnes réponses quand au moins 3 joueurs ont juste). Pour ne pas bloquer un joueur lent, il ne peut pas chuter ainsi deux fois de suite : il repart tranquille jusqu'à la haie suivante ;
+  - 🌊🧱 **les grandes haies** : toutes les 5 haies, une grande haie, la **rivière** (haies 5, 15, 25…) puis le **mur** (haies 10, 20…). Pour la franchir, il faut une bonne réponse **en moins de 8 secondes** (pour une question « juste nombre », une bonne réponse suffit). Sinon : plouf dans la rivière, ou le cheval bute contre le mur. Quand un cheval est à moins de 1 000 points d'une grande haie, un bandeau prévient sur le grand écran et sur son téléphone ;
+  - 🪵 la **Haie piégée** et 🐚 la **Carapace bleue** d'un adversaire.
 - Le **nombre de haies** se règle à l'accueil (**10 par défaut**, de 5 à 50). Le jeu pose des questions tant qu'aucun cheval n'a passé la ligne.
-- **Pendant la question**, l'écran du PC montre le peloton au galop, chaque cheval à sa place, sans les haies. Les téléphones montrent eux aussi tout le peloton.
+- **Le parcours, toujours la même vue** : pendant la question comme à la correction, le grand écran montre les pistes cadrées sur le **cheval de tête**, avec la haie d'avant et celle d'après. Pendant la question, les chevaux galopent sur place ; à la correction, ils courent, sautent, broutent ou chutent, et **le décor défile** avec le cheval de tête : ceux qui ont mal répondu restent en arrière. Un cheval hors de la vue garde son nom au bord gauche, avec une flèche ◀.
 - **L'hippodrome** : sur le PC (en haut du classement) et sur chaque téléphone, une piste ovale vue de haut montre en permanence, pendant la question comme à la correction, où se trouve chaque joueur, avec son visage comme repère. Les haies sont numérotées le long de la piste, le premier porte une couronne 👑, et quand des visages se chevauchent, le plus avancé passe devant. Sur son téléphone, chacun voit son visage entouré d'or. À la correction, les visages glissent jusqu'à leur nouvelle place.
-- **À la correction**, toutes les pistes montrent le même morceau du parcours, avec les haies numérotées. Sous les pistes : **Zoomer / Dézoomer** (de 3 haies à tout le parcours), un **ascenseur** pour se déplacer, et **Suivre la tête** (la caméra suit le premier ; elle s'arrête dès qu'on déplace la vue). On peut aussi faire glisser la piste à la souris ou au doigt.
+- **Reculer** : à la correction, l'**ascenseur** sous les pistes (ou la piste glissée à la souris) permet de reculer pour voir où sont les autres ; **Suivre la tête** revient sur le premier.
+- **Sur chaque téléphone**, la même vue montre la piste du joueur, cadrée sur son propre cheval.
 - Le classement se fait aux points. Si plusieurs chevaux passent la ligne sur la même question, celui qui a le plus de points gagne.
 - Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
 
@@ -333,7 +345,7 @@ Tout le jeu est dessiné en volume (fichier `public/relief.css`) : capsules de r
 
 ### Les chevaux
 
-Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire comme une lampe venue d'en haut à gauche (pelage lustré, muscles, quatre jambes visibles, sabots vernis, filet, tapis de selle numéroté). Quand il y a beaucoup de chevaux à l'écran (plus de 10 dans le peloton, plus de 14 en course) et sur les téléphones pour le peloton, l'éclairage est simplifié pour que tout reste fluide.
+Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire comme une lampe venue d'en haut à gauche (pelage lustré, muscles, quatre jambes visibles, sabots vernis, filet, tapis de selle numéroté). Quand il y a beaucoup de chevaux à l'écran (plus de 14), l'éclairage est simplifié pour que tout reste fluide.
 
 ### Les bonus de course
 
@@ -404,7 +416,7 @@ Avec **Duel final** coché (3 joueurs ou plus), les deux premiers s'affrontent a
 
 ### Les trophées de fin de soirée
 
-À la fin, sous le podium et sur les téléphones : ⚡ **L'éclair** (le plus souvent le plus rapide à répondre juste), 🎯 **Sans faute** (la plus longue série), 💣 **Roi des attaques** (course), 🍀 **Pas de chance** (le plus de chutes ou de mauvaises réponses), 🚀 **Plus belle remontée**, et en course 🎯 **Le plus visé** (attaques reçues) et 🌿 **Le gourmand** (arrêts pour brouter). Un trophée n'est décerné que s'il est mérité (par exemple, une série d'au moins 3).
+À la fin, sous le podium et sur les téléphones : ⚡ **L'éclair** (le plus souvent le plus rapide à répondre juste), 🎯 **Sans faute** (la plus longue série), 💣 **Roi des attaques** (course), 🍀 **Pas de chance** (le plus de mauvaises réponses, en millions), 🤕 **Le cascadeur** (le plus de chutes, en course), 🚀 **Plus belle remontée**, et en course 🎯 **Le plus visé** (attaques reçues) et 🌿 **Le gourmand** (arrêts pour brouter). Un trophée n'est décerné que s'il est mérité (par exemple, une série d'au moins 3).
 
 ### Signaler une question
 

@@ -374,13 +374,6 @@ button.ans:hover:not(:disabled)::before { filter: brightness(1.25); }
 .racing .game .flag-chart, .racing .game .subject-card { display: none !important; }
 
 /* Carte du parcours */
-.race-map { display: flex; align-items: center; gap: .8rem; padding: .5rem 1rem; background: rgba(4, 5, 46, .75); border: 1px solid var(--line); font-family: var(--display); font-weight: 700; color: var(--ice-dim); font-size: .95rem; }
-.map-line { position: relative; flex: 1; height: 1.6rem; }
-.map-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 2px; background: linear-gradient(90deg, #2f8a4c, #3fa64b); }
-.map-line .tick { position: absolute; top: 50%; width: 3px; height: 12px; transform: translate(-50%, -50%); background: #fff; border-radius: 1px; }
-.map-finish { position: absolute; right: -4px; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(#fff 0 4px, #111 4px 8px); }
-.map-dot { position: absolute; top: 50%; width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 3px solid; transform: translate(-50%, calc(-50% - var(--k, 0) * 5px)); box-shadow: 0 1px 3px rgba(0, 0, 0, .6); transition: left .8s; }
-.map-dot.me { width: 1.35rem; height: 1.35rem; outline: 3px solid var(--gold); z-index: 2; }
 
 /* Pistes : la caméra suit chaque cheval */
 /* une rangée vide en haut laisse la place au saut du premier cheval */
@@ -531,7 +524,7 @@ body.player.course { background: repeating-linear-gradient(100deg, rgba(255, 255
 .course .pod .st { background: linear-gradient(180deg, #1f7a47, #0c3b21); border-color: var(--edge); color: var(--gold); }
 .course .vote-card { border-color: var(--edge); }
 .course .lanes { border-color: var(--edge); }
-.course .race-map { background: var(--panel); border-color: var(--edge); }
+
 .course .result::before { background: linear-gradient(180deg, #1d7444, #0c3b21); }
 .course .result.good::before { background: linear-gradient(180deg, #ffffff, #dfe9d6); }
 .course .result.good { color: #0c3b21; }
@@ -789,33 +782,12 @@ body.bonus-step .play > :not(#bonus):not(#hit) { display: none !important; }
 .bonus-teaser:disabled { cursor: default; opacity: 1; }
 .rk .choosing { font-size: .75rem; color: var(--gold); white-space: nowrap; }
 
-/* Le peloton : piste qui défile, chevaux au galop, sans haies */
-.peloton { position: relative; width: 100%; height: clamp(8rem, 24vh, 13rem); border-radius: 1rem; overflow: hidden; flex: none;
-  background: repeating-linear-gradient(90deg, #2f8a4a 0 80px, #2a7e43 80px 160px); background-size: 160px 100%;
-  border: 2px solid rgba(255, 255, 255, .5); box-shadow: inset 0 -.6rem 0 rgba(0, 0, 0, .12); }
-.peloton[hidden] { display: none; }
-.pel-rail { position: absolute; left: 0; right: 0; top: 8%; height: 7%; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 70px), linear-gradient(#fff, #fff) 0 0 / 100% 30% no-repeat; background-size: 70px 100%, 100% 30%; z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .peloton { animation: pel-ground .45s linear infinite; }
-  .pel-rail { animation: pel-rail .3s linear infinite; }
-}
-@keyframes pel-ground { to { background-position-x: -160px; } }
-@keyframes pel-rail { to { background-position-x: -70px, 0; } }
-.pel-horse { position: absolute; left: var(--x); bottom: calc(18% - var(--row) * 7%); height: 62%; aspect-ratio: 170 / 140; translate: -50% 0; transition: left .8s ease; }
-.peloton .runner { position: absolute; left: 50%; bottom: 0; top: auto; height: 100%; width: auto; aspect-ratio: 170 / 140; translate: -50% 0; }
-.pel-tag { position: absolute; left: 62%; top: 12%; translate: -50% -100%; display: flex; flex-direction: column; align-items: center; padding: .1rem .5rem; border-radius: .5rem; background: rgba(12, 52, 32, .88); color: #fff; line-height: 1.1; white-space: nowrap; z-index: 3; font-size: .8rem; }
-.pel-tag small { color: #f3dc8f; font-size: .7rem; }
-.pel-horse.me .pel-tag { background: var(--gold); color: #1d2a12; }
-.pel-horse.me .pel-tag small { color: #1d2a12; }
-.peloton.phone { height: 10rem; margin-top: .6rem; }
-/* PC, question en course : image plus petite pour laisser la place au peloton */
-.admin.pel-on .stage { gap: .8rem; }
-.admin.pel-on .flag-chart { width: min(100% - 4rem, (100dvh - 27rem - 24vh) * 4 / 3); }
-.admin.pel-on .flag-chart:has(.subject-caption:not([hidden])) { width: min(100% - 4rem, (100dvh - 31rem - 24vh) * 4 / 3); }
-.admin .peloton { height: 24vh; }
-.peloton.phone .pel-tag { font-size: .62rem; padding: 0 .3rem; }
-.peloton.phone .pel-tag small { font-size: .56rem; }
-.peloton.phone .pel-horse { height: 56%; }
+/* PC, question en course : image plus petite pour laisser la place au parcours */
+.admin.race-q .stage { gap: .8rem; }
+.admin.race-q .flag-chart { width: min(100% - 4rem, (100dvh - 27rem - 28vh) * 4 / 3); }
+.admin.race-q .flag-chart:has(.subject-caption:not([hidden])) { width: min(100% - 4rem, (100dvh - 31rem - 28vh) * 4 / 3); }
+.admin.race-q .game .race { flex: 1 1 0; min-height: 24vh; max-height: 50vh; }
+.admin.race-q .race-controls, .admin.race-q .race-events { display: none; }
 
 /* Écran d'arrivée : prénom et jockey sur le même écran */
 #join-form .look { margin-top: .2rem; }
@@ -1022,7 +994,7 @@ body.player.course { background-color: #0c3b21; }
   .admin .side { padding: .8rem; }
   .admin .side .btn { min-height: 2.8rem; }
   .admin .lanes { max-height: none; min-height: calc((var(--lanes, 1) + 1.25) * 3.6rem); }
-  .admin .peloton { min-height: 9rem; }
+  .admin.race-q .game .race { min-height: 11rem; }
 
   .vote-screen, .rules-screen, .duel-screen { padding: .8rem .8rem 2rem; gap: .9rem; }
   .vote-screen h1, .rules-screen h1, .duel-screen h1 { font-size: 1.7rem; }
@@ -1058,13 +1030,12 @@ body.player.course { background-color: #0c3b21; }
 .lanes.fixed .runner { left: calc((var(--p) - var(--cam)) * var(--S)); height: calc(118cqh * 140 / 96); }
 .lanes.fixed .dust { left: calc((var(--p) - var(--cam)) * var(--S) + 24cqh); }
 .lanes.fixed .dust.small { left: calc((var(--p) - var(--cam)) * var(--S)); }
-.lanes.fixed .tag { left: .4rem; }
 .lanes.fixed .hurdle .num { font-size: max(.6rem, 13cqh); }
 .race { position: relative; }
 .race-controls { display: flex; align-items: center; gap: .5rem; padding: .35rem .6rem; background: rgba(4, 5, 46, .78); border: 1px solid var(--line); border-top: 0; }
 .course .race-controls { background: rgba(8, 38, 21, .9); border-color: var(--edge); }
 .race-controls input[type=range] { flex: 1; min-width: 4rem; accent-color: var(--gold); }
-.race-controls .zoom-val { font: 700 .85rem var(--display); color: var(--gold); min-width: 4.2rem; text-align: center; }
+
 .race-controls [aria-pressed="true"] { background: linear-gradient(180deg, #ffd979, var(--gold-2)); color: #1a1240; }
 .race.mini .race-controls { display: none; }
 
@@ -1093,7 +1064,12 @@ body.player.course { background-color: #0c3b21; }
 .rk .score em.neg, .score em.neg { color: #ff8a8f; }
 
 /* L'étiquette du cheval le suit, juste devant lui : elle ne le cache plus */
-.lanes.fixed .tag { left: calc((var(--p) - var(--cam)) * var(--S) + 92cqh); top: 4%; max-width: 46cqw; opacity: .92; }
+.lanes.fixed .tag { left: clamp(.4rem, calc((var(--p) - var(--cam)) * var(--S) + 92cqh), calc(100cqw - 16rem)); top: 4%; max-width: 46cqw; opacity: .92; }
+/* Cheval hors de la vue (loin derrière) : son étiquette reste au bord, avec une flèche */
+.lane.behind .tag { left: .4rem; opacity: 1; }
+.lane.behind .tag::before { content: "◀"; margin-right: .3rem; color: var(--gold); }
+/* PC, question en course : moins de ciel au-dessus des pistes */
+.admin.race-q .lanes { grid-template-rows: minmax(0, .45fr) repeat(var(--lanes, 1), minmax(0, 1fr)); }
 
 /* ================= Mode d'emploi des bonus (2ᵉ écran avant la course) ================= */
 .bonus-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; width: min(96rem, 100%); text-align: left; }
@@ -1232,3 +1208,46 @@ body.remote .alerts { top: auto; bottom: 9.5rem; }
 .my-recap li b { color: #fff; }
 #souvenir { width: 100%; margin-bottom: .8rem; }
 body.remote .remote-bar[hidden] { display: none; }
+
+/* ================= Grandes haies : la rivière et le mur ================= */
+.hurdle.big .num { color: #ffe27a; }
+.hurdle.riviere { aspect-ratio: 100 / 50; transform: translateX(-22%); }
+.hurdle.mur { aspect-ratio: 52 / 50; height: 74cqh; }
+.hurdle.riviere .bar { transform: none; }
+.hurdle.riviere .splash { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.hurdle.riviere.down .splash { animation: splash 1s ease-out; }
+@keyframes splash { 0% { opacity: 1; transform: scale(.4) translateY(30%); } 60% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6) translateY(-40%); } }
+.hurdle.riviere .ripple { animation: ripple 1.6s ease-in-out infinite alternate; }
+@keyframes ripple { to { transform: translateX(3px); opacity: .45; } }
+.hurdle.mur .bar rect { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.5, 0, .6, 1.4); }
+.hurdle.mur.down .bar rect:nth-child(1) { transform: translate(-30%, 380%) rotate(-40deg); }
+.hurdle.mur.down .bar rect:nth-child(2) { transform: translate(40%, 420%) rotate(25deg); }
+.hurdle.mur.down .bar rect:nth-child(3) { transform: translate(90%, 360%) rotate(70deg); }
+.dust.splash { animation: puff 1.2s ease-out forwards;
+  background: radial-gradient(circle at 30% 70%, #bfe6ff 0 18%, transparent 19%), radial-gradient(circle at 55% 55%, #7cc4f5 0 22%, transparent 23%), radial-gradient(circle at 75% 75%, #e3f5ff 0 16%, transparent 17%), radial-gradient(circle at 45% 85%, #5aa9e6 0 20%, transparent 21%); }
+.runner.wet .horse-svg { filter: saturate(.8) brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .hurdle.riviere .ripple, .hurdle.riviere.down .splash { animation: none; } }
+
+/* Annonce d'une grande haie à portée */
+.big-near { margin: 0; padding: .35rem .9rem; border-radius: 999px; background: linear-gradient(180deg, #1d6fb8, #0d3d73); border: 1px solid #8fd3ff; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+.big-near.mur { background: linear-gradient(180deg, #a2482c, #5d2414); border-color: #f0a58b; }
+.race .big-near { align-self: center; font-size: 1.05rem; }
+.race-controls .rc-hint { font: 700 .85rem var(--display); color: var(--ice-dim); }
+
+/* ================= Photo finish ================= */
+.pf-ov { z-index: 70; background: rgba(0, 0, 0, .78); }
+.pf-big { width: min(94vw, 1200px, (100dvh - 9rem) * 1200 / 640); display: flex; flex-direction: column; align-items: center; gap: .8rem; animation: pf-in .6s cubic-bezier(.2, .9, .3, 1.2); }
+.pf-big #pf-big-img { width: 100%; border: 6px solid #f6f1e6; border-radius: 6px; box-shadow: 0 20px 50px rgba(0, 0, 0, .6); background: #f6f1e6; cursor: zoom-out; }
+.pf-big svg, .pf-thumb svg, #my-photo-img svg { display: block; width: 100%; height: auto; }
+.pf-text { margin: 0; font: 800 clamp(1.1rem, 2.4vw, 1.8rem) "Playfair Display", Georgia, serif; color: #fff; text-align: center; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+@keyframes pf-in { from { transform: scale(.6) rotate(-4deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pf-big { animation: none; } }
+.pf-thumb { display: block; width: 100%; padding: 4px; margin: 0 0 .6rem; border: 0; border-radius: 6px; background: #f6f1e6; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); cursor: zoom-in; }
+.pf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.pf-list li { display: flex; justify-content: space-between; gap: .6rem; padding: .35rem .7rem; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.pf-list li.win { background: linear-gradient(180deg, rgba(255, 217, 121, .35), rgba(201, 150, 42, .25)); }
+.pf-list li span { color: var(--gold); font-weight: 700; text-align: right; }
+.my-photo { margin: .8rem 0; padding: .7rem; border-radius: 14px; background: rgba(255, 255, 255, .07); }
+.my-photo h2 { margin: 0 0 .5rem; font: 800 1.15rem "Playfair Display", Georgia, serif; color: var(--gold); text-align: center; }
+#my-photo-img { border: 4px solid #f6f1e6; border-radius: 6px; background: #f6f1e6; }
+#my-photo-text { margin: .5rem 0 0; text-align: center; font-weight: 700; }

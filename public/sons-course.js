@@ -5,7 +5,6 @@
 (() => {
   if (typeof Sound === 'undefined' || !Sound.define) return;
   const R = (a, b) => a + Math.random() * (b - a);
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // Téléphones : moins de voix et de chevaux, pour ne pas saturer le processeur
   const light = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -206,7 +205,7 @@
     }
   }
 
-  // Voix humaines (cris de la foule) : une voix rauque passée dans les « formants » d'une voyelle
+  // Voix humaine (le « ouf » du jockey) : une voix rauque passée dans les « formants » d'une voyelle
   const VOWELS = { a: [800, 1200, 2500], o: [480, 820, 2600], e: [420, 1900, 2550], u: [330, 780, 2300], i: [300, 2200, 3000] };
   function voice(t, { pitch = 220, dur = 1, vol = 0.2, pan = 0, vowel = 'a', glide = 1.1, rev = 0.4 }) {
     const o = osc('sawtooth', pitch, t, t + dur + 0.1);
@@ -224,110 +223,9 @@
     amp.connect(shared(pan, rev));
   }
 
-  // Clameur : un « aaah » de toute la foule, et des voix qui crient par-dessus
-  function cheer(t, dur, vol = 1, vowel = 'a') {
-    const amp = gain(0);
-    env(amp.gain, t, { a: dur * 0.25, peak: 0.9 * vol, hold: dur * 0.3, d: dur * 0.45 });
-    const src = noise('pink', t, dur + 0.2);
-    VOWELS[vowel].forEach((f, i) => src.connect(filter('bandpass', f, [2.5, 3, 4][i])).connect(gain([1, 0.6, 0.3][i])).connect(amp));
-    route(amp, { rev: 0.45, level: 1.4 });
-    const n = light ? 5 : 14;
-    for (let i = 0; i < n; i++) {
-      voice(t + R(0, dur * 0.35), { pitch: R(150, 360), dur: R(dur * 0.4, dur * 0.8), vol: R(0.03, 0.07) * vol, pan: R(-0.9, 0.9), vowel: pick(vowel === 'a' ? ['a', 'a', 'e', 'o'] : [vowel, vowel, 'o']), glide: vowel === 'a' ? R(1.05, 1.3) : R(0.75, 0.9) });
-    }
-  }
 
-  // Applaudissements : une multitude de claquements de mains, chacun à sa place dans les tribunes
-  function applause(t, dur, vol = 1, density = 45) {
-    const bed = gain(0);
-    env(bed.gain, t, { a: 0.3, peak: 0.35 * vol, hold: dur * 0.5, d: dur * 0.5 });
-    noise('white', t, dur + 0.2).connect(filter('bandpass', 2200, 0.6)).connect(bed);
-    route(bed, { rev: 0.4 });
-    const count = Math.round(dur * (light ? density * 0.4 : density));
-    for (let i = 0; i < count; i++) {
-      const at = t + (i / count) * dur + R(-0.02, 0.02);
-      const fadeOut = 1 - Math.max(0, (at - t) / dur - 0.6) / 0.4;
-      const g = gain(0);
-      env(g.gain, Math.max(t, at), { a: 0.001, peak: R(0.25, 0.9) * vol * fadeOut, d: R(0.012, 0.035) });
-      noise('white', Math.max(t, at), 0.06).connect(filter('bandpass', R(900, 2800), R(0.7, 1.6))).connect(g).connect(shared(R(-0.9, 0.9), 0.3));
-    }
-  }
 
-  // Cuivre : trois dents de scie légèrement désaccordées, filtre qui s'ouvre à l'attaque, vibrato et souffle
-  function brass(freq, t, dur, { vol = 0.5, pan = 0, bright = 1, rev = 0.4 } = {}) {
-    const amp = gain(0);
-    amp.gain.setValueAtTime(0.0001, t);
-    amp.gain.exponentialRampToValueAtTime(vol, t + 0.035);
-    amp.gain.exponentialRampToValueAtTime(vol * 0.8, t + 0.15);
-    amp.gain.setValueAtTime(vol * 0.8, t + Math.max(0.16, dur));
-    amp.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.16, dur) + 0.16);
-    const end = t + Math.max(0.16, dur) + 0.2;
-    const lp = filter('lowpass', freq * 1.2, 1.3);
-    lp.frequency.setValueAtTime(freq * 1.2, t);
-    lp.frequency.exponentialRampToValueAtTime(Math.min(10000, freq * 7 * bright), t + 0.05);
-    lp.frequency.exponentialRampToValueAtTime(Math.min(8000, freq * 4.2 * bright), t + 0.3);
-    const vib = osc('sine', 5.3, t, end);
-    const vg = gain(0);
-    vg.gain.setValueAtTime(0, t);
-    vg.gain.linearRampToValueAtTime(0, t + 0.22);
-    vg.gain.linearRampToValueAtTime(freq * 0.005, t + 0.5);
-    vib.connect(vg);
-    [-7, 0, 6].forEach((cents) => {
-      const o = osc('sawtooth', freq * 2 ** ((cents - 40) / 1200), t, end);
-      o.frequency.exponentialRampToValueAtTime(freq * 2 ** (cents / 1200), t + 0.045);
-      vg.connect(o.frequency);
-      o.connect(gain(0.3)).connect(lp);
-    });
-    const body = osc('triangle', freq / 2, t, end);
-    body.connect(gain(0.25)).connect(lp);
-    lp.connect(amp);
-    // Petite bosse de formant : la couleur « cuivrée »
-    const peak = filter('peaking', 1300, 1.2);
-    peak.gain.value = 5;
-    amp.connect(peak);
-    route(peak, { pan, rev });
-    const br = gain(0);
-    env(br.gain, t, { a: 0.008, peak: vol * 0.12, d: 0.08 });
-    noise('white', t, 0.12).connect(filter('bandpass', freq * 3, 0.9)).connect(br).connect(shared(pan, rev));
-  }
 
-  // Timbale : fondamentale qui se pose, partiels, et le maillet
-  function timpani(freq, t, vol = 1, { pan = 0, partials = 4 } = {}) {
-    [[1, 1, 1.9], [1.5, 0.45, 1], [1.99, 0.3, 0.7], [2.44, 0.15, 0.5]].slice(0, partials).forEach(([m, a, d]) => {
-      const o = osc('sine', freq * m * 1.02, t, t + d + 0.1);
-      o.frequency.exponentialRampToValueAtTime(freq * m, t + 0.09);
-      const g = gain(0);
-      env(g.gain, t, { a: 0.004, peak: a * vol, d });
-      o.connect(g).connect(shared(pan, 0.35));
-    });
-    const m = gain(0);
-    env(m.gain, t, { a: 0.001, peak: 0.5 * vol, d: 0.05 });
-    noise('white', t, 0.08).connect(filter('lowpass', 600, 0.7)).connect(m).connect(shared(pan, 0.3));
-  }
-  function timpaniRoll(freq, t, dur, v0, v1) {
-    const step = 1 / 15;
-    for (let x = 0; x < dur; x += step) timpani(freq, t + x + R(0, 0.01), (v0 + (v1 - v0) * (x / dur)) * R(0.75, 1), { partials: 2 });
-  }
-  // Cymbale : bruit aigu et métal (six ondes carrées inharmoniques)
-  function cymbal(t, vol = 1, dur = 2.6) {
-    const g = gain(0);
-    env(g.gain, t, { a: 0.002, peak: 0.5 * vol, d: dur });
-    noise('white', t, dur + 0.1).connect(filter('highpass', 4500, 0.5)).connect(g);
-    const metal = gain(0);
-    env(metal.gain, t, { a: 0.002, peak: 0.12 * vol, d: dur * 0.6 });
-    const hp = filter('highpass', 6500, 0.7);
-    [205.3, 304.4, 369.6, 522.7, 540, 800].forEach((f) => osc('square', f, t, t + dur).connect(hp));
-    hp.connect(metal).connect(g);
-    route(g, { pan: 0.3, rev: 0.45 });
-  }
-  // Cloche frappée (un coup) : partiels inharmoniques qui s'éteignent à des vitesses différentes
-  function bell(t, base = 1320, vol = 0.4, pan = 0.3) {
-    [[1, 1, 1.6], [2, 0.5, 1.1], [2.76, 0.4, 0.8], [3.94, 0.2, 0.5], [5.4, 0.12, 0.35]].forEach(([m, a, d]) => {
-      const g = gain(0);
-      env(g.gain, t, { a: 0.002, peak: a * vol, d });
-      osc('sine', base * m, t, t + d + 0.05).connect(g).connect(shared(pan, 0.4));
-    });
-  }
   // Sonnerie électrique du starter : le marteau frappe la cloche une vingtaine de fois par seconde
   function ringBell(t, dur, base = 1250, vol = 0.35) {
     const hammer = gain(0);
@@ -339,39 +237,6 @@
     hammer.gain.setTargetAtTime(0, t + dur, 0.25);
     [[1, 1], [2, 0.5], [2.76, 0.45], [3.94, 0.25], [5.4, 0.15]].forEach(([m, a]) => osc('sine', base * m, t, t + dur + 1.5).connect(gain(a)).connect(hammer));
     route(hammer, { pan: 0.35, rev: 0.45, level: vol });
-  }
-  // Les stalles qui s'ouvrent : claquement métallique et loquets
-  function gates(t, vol = 1) {
-    const src = noise('white', t, 0.6);
-    const g = gain(0);
-    env(g.gain, t, { a: 0.001, peak: vol, d: 0.45 });
-    [[420, 18, 1], [980, 22, 0.6], [1760, 25, 0.4], [2650, 30, 0.25]].forEach(([f, q, a]) => src.connect(filter('bandpass', f, q)).connect(gain(a * 3)).connect(g));
-    route(g, { pan: -0.2, rev: 0.35 });
-    for (let i = 0; i < 6; i++) {
-      const at = t + R(0, 0.09);
-      const k = gain(0);
-      env(k.gain, at, { a: 0.001, peak: 0.25 * vol, d: 0.02 });
-      noise('white', at, 0.04).connect(filter('bandpass', R(2500, 4500), 2)).connect(k).connect(shared(R(-0.8, 0.8), 0.2));
-    }
-    const th = osc('sine', 90, t, t + 0.3);
-    th.frequency.exponentialRampToValueAtTime(45, t + 0.2);
-    const tg = gain(0);
-    env(tg.gain, t, { a: 0.002, peak: 0.6 * vol, d: 0.25 });
-    th.connect(tg).connect(shared(0, 0.2));
-  }
-  // Roulement de caisse claire (en crescendo)
-  function snareRoll(t, dur, v0, v1) {
-    const amp = gain(0);
-    amp.gain.setValueAtTime(Math.max(0.0001, v0), t);
-    amp.gain.exponentialRampToValueAtTime(Math.max(0.0001, v1), t + dur);
-    amp.gain.setTargetAtTime(0.0001, t + dur, 0.05);
-    const strokes = gain(0.55);
-    const lfo = osc('sawtooth', 26, t, t + dur + 0.4);
-    lfo.connect(gain(-0.45)).connect(strokes.gain);
-    noise('white', t, dur + 0.4).connect(filter('bandpass', 3300, 0.6)).connect(filter('highpass', 900, 0.7)).connect(strokes);
-    osc('triangle', 185, t, t + dur + 0.4).connect(gain(0.25)).connect(strokes);
-    strokes.connect(amp);
-    route(amp, { pan: -0.15, rev: 0.3 });
   }
   // Hennissement : voix nasale qui grimpe puis tremble en redescendant, puis l'ébrouement
   function whinny(t, vol = 1, pan = 0, len = 1.4) {
@@ -442,51 +307,16 @@
     },
   });
 
-  // Rumeur des tribunes : un brouhaha qui respire, et de temps en temps un cri ou un sifflet au loin
-  function crowdBed(ins, level) {
-    const { t, master, stops } = ins;
-    const bed = gain(level);
-    bed.connect(master);
-    const sources = [];
-    [[450, 1.3, 0.55], [1050, 1.6, 0.4], [2300, 2.2, 0.16]].forEach(([f, q, a]) => {
-      const src = noise('pink', t);
-      const g = gain(a);
-      // Le brouhaha monte et descend au rythme des conversations
-      const lfo = noise('white', t);
-      lfo.connect(filter('lowpass', 4, 0.5)).connect(gain(a * 40)).connect(g.gain);
-      src.connect(filter('bandpass', f, q)).connect(g).connect(bed);
-      sources.push(src, lfo);
-    });
-    const rumble = noise('brown', t);
-    rumble.connect(filter('lowpass', 220, 0.7)).connect(gain(0.25)).connect(bed);
-    sources.push(rumble);
-    let timer = 0;
-    const shout = () => ins.into(() => {
-      const now = c.currentTime;
-      if (Math.random() < 0.8) voice(now + 0.05, { pitch: R(160, 340), dur: R(0.3, 0.7), vol: R(0.015, 0.035) * level * 3, pan: R(-1, 1), vowel: pick(['a', 'e', 'o', 'i']), glide: R(0.9, 1.25), rev: 0.7 });
-      else {
-        // Sifflet de supporter
-        const o = osc('sine', R(1800, 2600), now + 0.05, now + 0.7);
-        o.frequency.linearRampToValueAtTime(o.frequency.value * R(1.1, 1.3), now + 0.35);
-        const g = gain(0);
-        env(g.gain, now + 0.05, { a: 0.03, peak: 0.03 * level * 3, hold: 0.25, d: 0.25 });
-        o.connect(g).connect(shared(R(-1, 1), 0.7));
-      }
-      timer = setTimeout(shout, R(600, 1800));
-    });
-    timer = setTimeout(shout, R(300, 900));
-    stops.push((at) => { clearTimeout(timer); sources.forEach((s) => { try { s.stop(at); } catch { /* déjà arrêté */ } }); });
-  }
-  // Chevaux qui galopent au loin (pendant la question)
-  function distantGallop(ins, level) {
+  // Le galop des chevaux, en continu : quelques chevaux tout près, chacun à son rythme
+  function gallopBed(ins, level) {
     const { stops } = ins;
-    const horses = (light ? [0] : [0, 1, 2]).map(() => ({ next: c.currentTime + R(0.1, 0.4), period: R(0.4, 0.46), pan: R(-0.7, 0.7) }));
+    const horses = (light ? [0, 1] : [0, 1, 2, 3]).map((i) => ({ next: c.currentTime + R(0.05, 0.4), period: R(0.39, 0.45), pan: (i % 2 ? 1 : -1) * R(0.15, 0.7), far: R(0.1, 0.45) }));
     let timer = 0;
     const tick = () => ins.into(() => {
       const horizon = c.currentTime + 0.6;
       horses.forEach((h) => {
         while (h.next < horizon) {
-          stride(h.next, { pan: h.pan, vol: 0.3 * level, far: 0.75, period: h.period });
+          stride(h.next, { pan: h.pan, vol: 0.55 * level, far: h.far, period: h.period });
           h.next += h.period * R(0.98, 1.02);
         }
       });
@@ -495,108 +325,98 @@
     tick();
     stops.push(() => clearTimeout(timer));
   }
+  // Un choc sourd (cheval ou jockey qui tombe), avec la terre qui vole
+  function thud(t, vol, low = 95) {
+    const th = osc('sine', low, t, t + 0.6);
+    th.frequency.exponentialRampToValueAtTime(38, t + 0.4);
+    const tg = gain(0);
+    env(tg.gain, t, { a: 0.003, peak: 0.9 * vol, d: 0.4 });
+    th.connect(tg).connect(shared(0, 0.15));
+    const dg = gain(0);
+    env(dg.gain, t, { a: 0.003, peak: 0.8 * vol, d: 0.45 });
+    noise('brown', t, 0.55).connect(filter('lowpass', 380, 0.7)).connect(dg).connect(shared(0, 0.15));
+  }
+  function clods(t, n, vol) {
+    for (let i = 0; i < n; i++) {
+      const at = t + R(0.02, 0.7);
+      const g = gain(0);
+      env(g.gain, at, { a: 0.001, peak: R(0.08, 0.22) * vol * (1 - (at - t)), d: R(0.01, 0.03) });
+      noise('white', at, 0.05).connect(filter('bandpass', R(1500, 4000), 1)).connect(g).connect(shared(R(-0.6, 0.6), 0.15));
+    }
+  }
+  // Le « ouf » du jockey qui tombe : une voix grave et brève
+  const oof = (t, vol) => voice(t, { pitch: R(120, 150), dur: 0.22, vol: 0.12 * vol, vowel: 'u', glide: 0.75, rev: 0.15 });
+  // L'ébrouement : souffle grave qui fait vibrer les naseaux
+  function snort(t, vol, pan = 0) {
+    const g = gain(0);
+    env(g.gain, t, { a: 0.02, peak: 0.5 * vol, d: 0.35 });
+    const flutter = gain(0.5);
+    osc('square', 26, t, t + 0.45).connect(gain(0.45)).connect(flutter.gain);
+    noise('pink', t, 0.45).connect(filter('lowpass', 750, 0.8)).connect(flutter).connect(g);
+    route(g, { pan, rev: 0.15, level: 2.2 });
+  }
 
   const SOUNDS = {
-    // Accueil : deux cors de chasse en tierces, les timbales, et la foule qui applaudit
-    'course-generique': once((t, v) => {
-      const tune = [[587, 0, 0.22], [440, 0.25, 0.22], [587, 0.5, 0.22], [740, 0.75, 0.35], [880, 1.15, 0.22], [740, 1.4, 0.22], [880, 1.65, 0.22], [1175, 1.9, 1.1]];
-      const second = [440, 370, 440, 587, 740, 587, 740, 880];
-      tune.forEach(([f, d, l], i) => {
-        brass(f, t + d, l, { vol: 0.32 * v, pan: -0.25, bright: 0.75, rev: 0.5 });
-        brass(second[i], t + d, l, { vol: 0.22 * v, pan: 0.25, bright: 0.65, rev: 0.5 });
-      });
-      brass(294, t + 1.9, 1.1, { vol: 0.2 * v, bright: 0.6, rev: 0.5 });
-      [0, 0.5, 1.15, 1.65].forEach((d) => timpani(73.4, t + d, 0.5 * v));
-      timpaniRoll(73.4, t + 2.2, 0.9, 0.15 * v, 0.55 * v);
-      timpani(73.4, t + 3.1, 0.9 * v);
-      cymbal(t + 3.1, 0.5 * v);
-      applause(t + 2.9, 2.5, 0.5 * v);
+    // Départ : la cloche du starter, rien d'autre
+    depart: once((t, v) => ringBell(t, 1.5, 1250, 0.32 * v)),
+    // Pendant la question, et pendant le choix du thème : le galop des chevaux
+    'course-question': continuous((ins) => gallopBed(ins, 1)),
+    'course-vote': continuous((ins) => gallopBed(ins, 0.7)),
+    // Correction : le peloton qui galope
+    galop: once((t, v) => pack(t, 3, light ? 2 : 4, { vol: 1.0 * v })),
+    // Un saut de haie : l'appel des deux postérieurs, le souffle au-dessus de la barre, la réception lourde
+    saut: once((t, v) => {
+      const pan = R(-0.3, 0.3);
+      hoof(t, { pan, vol: 1.1 * v });
+      hoof(t + 0.06, { pan, vol: 1.2 * v });
+      const g = gain(0);
+      env(g.gain, t + 0.1, { a: 0.12, peak: 0.22 * v, d: 0.3 });
+      noise('pink', t + 0.1, 0.5).connect(filter('bandpass', 900, 0.9)).connect(g).connect(shared(pan, 0.2));
+      [0.48, 0.55, 0.62].forEach((d, i) => hoof(t + d, { pan, vol: (1.3 - i * 0.2) * v }));
+      clods(t + 0.5, light ? 4 : 8, 0.6 * v);
     }),
-    // Pendant la question : les tribunes, et le galop au loin
-    'course-question': continuous((ins) => {
-      crowdBed(ins, 0.55);
-      distantGallop(ins, 1);
-    }),
-    // Vote du thème : seulement la rumeur des tribunes
-    'course-vote': continuous((ins) => crowdBed(ins, 0.65)),
-    // Réponses verrouillées : la foule retient son souffle, roulement de caisse claire et timbale
-    'course-suspense': continuous((ins) => {
-      crowdBed(ins, 0.25);
-      const { t, stops } = ins;
-      let timer = 0;
-      let k = 0;
-      const tick = () => ins.into(() => {
-        const at = c.currentTime + 0.05;
-        snareRoll(at, 1.6, k ? 0.5 : 0.12, k ? 0.6 : 0.5);
-        timpaniRoll(82.4, at, 1.6, 0.08 + Math.min(k, 3) * 0.04, 0.12 + Math.min(k, 3) * 0.04);
-        k++;
-        timer = setTimeout(tick, 1550);
-      });
-      timer = setTimeout(tick, Math.max(0, (t - c.currentTime) * 1000));
-      stops.push(() => clearTimeout(timer));
-    }),
-    // Entre deux étapes : deux notes de clairon et la cloche
-    'course-transition': once((t, v) => {
-      brass(440, t, 0.16, { vol: 0.4 * v, bright: 1.2, rev: 0.5 });
-      brass(587, t + 0.18, 0.42, { vol: 0.45 * v, bright: 1.2, rev: 0.5 });
-      bell(t + 0.7, 1320, 0.3 * v);
-    }),
-    // Podium : grande fanfare à trois voix, timbales, cymbale, la foule en délire
-    'course-fanfare': once((t, v) => {
-      const tune = [[523, 0, 0.18], [523, 0.2, 0.18], [523, 0.4, 0.18], [659, 0.6, 0.5], [587, 1.15, 0.18], [659, 1.35, 0.18], [784, 1.55, 1.6]];
-      const third = [392, 392, 392, 523, 494, 523, 659];
-      const bass = [262, 262, 262, 262, 196, 262, 262];
-      tune.forEach(([f, d, l], i) => {
-        brass(f, t + d, l, { vol: 0.32 * v, pan: -0.2, bright: 1.1 });
-        brass(third[i], t + d, l, { vol: 0.24 * v, pan: 0.2 });
-        brass(bass[i] / 2, t + d, l, { vol: 0.22 * v, bright: 0.6 });
-      });
-      [0, 0.6, 1.15, 1.55].forEach((d, i) => timpani(i === 2 ? 98 : 65.4, t + d, 0.7 * v));
-      timpaniRoll(65.4, t + 2.3, 0.9, 0.2 * v, 0.7 * v);
-      timpani(65.4, t + 3.2, 1 * v);
-      cymbal(t + 1.55, 0.6 * v);
-      cymbal(t + 3.2, 0.8 * v, 3.2);
-      cheer(t + 0.2, 3.5, 0.9 * v);
-      applause(t + 1, 4.5, 0.8 * v);
-    }),
-    // Départ : appel de clairon, sonnerie du starter, ouverture des stalles, la foule et le galop qui s'élance
-    depart: once((t, v) => {
-      [[392, 0, 0.16], [523, 0.18, 0.16], [659, 0.36, 0.16], [784, 0.54, 0.34], [659, 0.92, 0.14], [784, 1.08, 0.6]]
-        .forEach(([f, d, l]) => brass(f, t + d, l, { vol: 0.45 * v, bright: 1.25, rev: 0.55 }));
-      ringBell(t + 1.9, 1.1, 1250, 0.28 * v);
-      gates(t + 2.05, 0.9 * v);
-      cheer(t + 2.1, 2.2, 0.8 * v);
-      pack(t + 2.15, 2.6, light ? 2 : 4, { from: -0.2, to: 0.9, vol: 0.9 * v });
-    }),
-    // Correction : le peloton passe devant les tribunes
-    galop: once((t, v) => {
-      pack(t, 3, light ? 2 : 4, { vol: 1.0 * v });
-      cheer(t + 0.6, 2.2, 0.35 * v);
-    }),
-    hennissement: once((t, v) => whinny(t, v, R(-0.5, 0.5), R(1.2, 1.5))),
-    // Chute : la barre qui claque et rebondit, le choc, la terre qui vole, et le « ooh » des tribunes
+    // Chute : la barre qui claque, le cheval qui s'effondre en hennissant, le jockey qui tombe
     chute: once((t, v) => {
       [[0, 620, 0.9], [0.09, 880, 0.55], [0.21, 540, 0.45], [0.34, 760, 0.25]].forEach(([d, f, a]) => wood(t + d, f, a * v));
-      const th = osc('sine', 95, t + 0.18, t + 0.7);
-      th.frequency.exponentialRampToValueAtTime(38, t + 0.55);
-      const tg = gain(0);
-      env(tg.gain, t + 0.18, { a: 0.003, peak: 0.9 * v, d: 0.45 });
-      th.connect(tg).connect(shared(0, 0.15));
-      const dg = gain(0);
-      env(dg.gain, t + 0.18, { a: 0.003, peak: 0.8 * v, d: 0.5 });
-      noise('brown', t + 0.18, 0.6).connect(filter('lowpass', 380, 0.7)).connect(dg).connect(shared(0, 0.15));
-      for (let i = 0; i < (light ? 10 : 25); i++) {
-        const at = t + R(0.2, 0.9);
-        const g = gain(0);
-        env(g.gain, at, { a: 0.001, peak: R(0.08, 0.25) * v * (1.1 - (at - t)), d: R(0.01, 0.03) });
-        noise('white', at, 0.05).connect(filter('bandpass', R(1500, 4000), 1)).connect(g).connect(shared(R(-0.6, 0.6), 0.15));
-      }
-      cheer(t + 0.25, 1.4, 0.45 * v, 'o');
+      thud(t + 0.18, v);
+      clods(t + 0.2, light ? 10 : 22, v);
+      whinny(t + 0.35, 0.8 * v, R(-0.4, 0.4), 1.1);
+      thud(t + 0.75, 0.55 * v, 140);
+      oof(t + 0.74, v);
     }),
-    // La foule qui exulte
-    foule: once((t, v) => {
-      cheer(t, 2.4, v);
-      applause(t + 0.3, 2.6, 0.8 * v);
+    // Chute dans la rivière : la gerbe d'eau, les gouttes qui retombent, le hennissement et le jockey trempé
+    plouf: once((t, v) => {
+      const g = gain(0);
+      env(g.gain, t, { a: 0.005, peak: 0.9 * v, d: 0.7 });
+      const bp = filter('bandpass', 1800, 0.8);
+      bp.frequency.exponentialRampToValueAtTime(380, t + 0.6);
+      noise('white', t, 0.8).connect(bp).connect(g).connect(shared(0, 0.3));
+      thud(t + 0.02, 0.6 * v, 70);
+      for (let i = 0; i < (light ? 8 : 18); i++) {
+        const at = t + R(0.25, 1.3);
+        const d = gain(0);
+        env(d.gain, at, { a: 0.001, peak: R(0.05, 0.14) * v, d: R(0.03, 0.08) });
+        const o = osc('sine', R(900, 2200), at, at + 0.1);
+        o.frequency.exponentialRampToValueAtTime(o.frequency.value * 1.6, at + 0.06);
+        o.connect(d).connect(shared(R(-0.6, 0.6), 0.3));
+      }
+      whinny(t + 0.4, 0.8 * v, R(-0.4, 0.4), 1.1);
+      oof(t + 0.8, v);
+    }),
+    // Le cheval qui s'arrête pour brouter : il ralentit, s'ébroue, puis mâche l'herbe
+    broute: once((t, v) => {
+      const pan = R(-0.3, 0.3);
+      [0, 0.32, 0.7, 1.15].forEach((d, i) => hoof(t + d, { pan, vol: (0.9 - i * 0.15) * v }));
+      snort(t + 1.35, v, pan);
+      for (let i = 0; i < 6; i++) {
+        const at = t + 1.95 + i * R(0.3, 0.38);
+        const g = gain(0);
+        env(g.gain, at, { a: 0.004, peak: 0.28 * v, d: 0.09 });
+        noise('white', at, 0.12).connect(filter('bandpass', R(2200, 3600), 1.4)).connect(g).connect(shared(pan, 0.1));
+        const g2 = gain(0);
+        env(g2.gain, at, { a: 0.004, peak: 0.25 * v, d: 0.08 });
+        noise('brown', at, 0.1).connect(filter('lowpass', 300, 0.7)).connect(g2).connect(shared(pan, 0.1));
+      }
     }),
   };
   Object.entries(SOUNDS).forEach(([name, def]) => Sound.define(name, def));

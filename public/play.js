@@ -423,10 +423,21 @@ function render(s, local) {
   document.body.classList.toggle('paused', s.paused);
   if (!local) board.update(s);
   const race = isRace(s);
-  // Course : tous les chevaux sur le champ de course (pas de haies pendant la question)
-  const pp = $('#pel-phone');
-  if (!race || !s.field) pp.hidden = true;
-  else if (['countdown', 'question', 'locked', 'reveal'].includes(s.phase)) renderPeloton(pp, s.field, s.total, { me: me.name, spread: 56 });
+  // Course : sa propre piste, la même vue pendant la question (il galope sur place) et à la correction
+  // (il court, saute, broute ou chute, et le décor défile avec lui)
+  const mr = $('#my-race');
+  if (!race || !['countdown', 'question', 'locked', 'reveal'].includes(s.phase)) mr.hidden = true;
+  else {
+    mr.hidden = false;
+    const rev = s.phase === 'reveal';
+    const box = $('#my-race .lanes');
+    const key = `${s.index}-${rev ? 'r' : 'q'}`;
+    if (box.dataset.key !== key) {
+      const lane = { name: me.name, look: me.look, pos: me.pos, from: rev ? me.from : me.pos, score: me.score, jump: rev ? me.jump : '', fallAt: me.fallAt, fallCause: me.fallCause, shield: me.shield, miss: !me.correct, me: true };
+      renderRace(box, [lane], s.total, { animate: rev, gallop: !rev, key, camera: 'me', onSound: rev && s.settings.phoneSounds ? (n) => Sound.play(n) : null });
+    }
+  }
+  renderBigNear($('#big-near-phone'), s, me.id);
   // L'hippodrome vu de haut, avec le visage de chacun
   const hp = $('#hippo-phone');
   if (!race || !s.field) hp.hidden = true;
@@ -538,7 +549,13 @@ function render(s, local) {
     if (isRace(s)) {
       const g = me.gain || 0;
       const pts = `${g > 0 ? '+' : ''}${g.toLocaleString('fr-FR')} pts`;
-      const raceTitle = me.jump === 'faute' ? (me.fallCause === 'piege' ? `🪵 Haie piégée : tu chutes ! ${pts}` : `💥 Ton cheval renverse la haie et chute ! ${pts}`)
+      const falls = {
+        piege: `🪵 Haie piégée : tu chutes ! ${pts}`,
+        precipitation: `💨 Trop lent : ton cheval accroche la haie et chute ! ${pts}`,
+        riviere: `🌊 Plouf, dans la rivière ! ${pts}`,
+        mur: `🧱 Ton cheval bute contre le mur ! ${pts}`,
+      };
+      const raceTitle = me.jump === 'faute' ? falls[me.fallCause] || `💥 Ton cheval chute ! ${pts}`
         : me.jump === 'demi' ? `🔄 Demi-tour : ${pts}`
           : g < 0 ? `Aïe : ${pts}`
             : me.correct ? `Juste ! ${pts}`
@@ -562,15 +579,6 @@ function render(s, local) {
     const fresh = s.me.newItems || [];
     $('#new-item').hidden = !fresh.length;
     if (fresh.length) $('#new-item').textContent = `🎁 ${s.me.catchUp ? 'Bonus de rattrapage' : 'Nouveau bonus'} : ${fresh.map((n) => `${n.icon} ${n.name}`).join(', ')} ! ${fresh[0].text}`;
-    // Course : sa propre piste, avec le saut ou la haie renversée
-    $('#my-race').hidden = !race;
-    if (race) {
-      const box = $('#my-race .lanes');
-      const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, from: me.from, score: me.score, jump: me.jump, fallAt: me.fallAt, shield: me.shield, miss: !me.correct, me: true }], s.total, {
-        animate: box.dataset.key !== key, key, follow: true, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
-      });
-    }
     $('.standings-card .next-bar').classList.toggle('off', !s.next);
   }
 
@@ -583,7 +591,7 @@ function render(s, local) {
     const all = (s.trophies || []).slice().sort((a, b) => b.ids.includes(me.id) - a.ids.includes(me.id));
     $('#my-trophies').replaceChildren(...all.map((t) => {
       const card = el('div', `trophy ${t.ids.includes(me.id) ? 'mine' : ''}`);
-      card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', t.ids.includes(me.id) ? 'Toi !' : t.names.join(' et ')), el('small', '', t.detail));
+      card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', t.ids.includes(me.id) ? 'Toi !' : andList(t.names)), el('small', '', t.detail));
       return card;
     }));
     teamLine($('#end-team'), s);
@@ -592,7 +600,23 @@ function render(s, local) {
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
     renderMyRecap(s);
+    renderMyPhoto(s);
   }
+}
+
+// Grand Prix : la photo finish, et l'écart du joueur avec le vainqueur
+function renderMyPhoto(s) {
+  const box = $('#my-photo');
+  box.hidden = !(isRace(s) && s.photo && s.photo.lanes.length);
+  if (box.hidden) return;
+  const key = s.photo.lanes.map((l) => `${l.id}${l.d}`).join();
+  if (box.dataset.key !== key) {
+    box.dataset.key = key;
+    $('#my-photo-img').innerHTML = photoFinishSvg(s.photo, { date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) });
+  }
+  const mine = s.photo.lanes.find((l) => l.id === s.me.id);
+  const gap = mine ? gapText(mine.d - s.photo.lanes[0].d, mine.rank) : '';
+  $('#my-photo-text').textContent = `${photoSentence(s.photo)}${mine && mine.rank > 1 ? ` Toi : ${gap}.` : ''}`;
 }
 
 /* ---------- Fin de partie : « Ta soirée » et l'image souvenir ---------- */
@@ -624,7 +648,7 @@ $('#souvenir').onclick = async () => {
   btn.textContent = 'Préparation de l’image…';
   try {
     const top = (s.board || []).filter((r) => r.rank <= 3).slice(0, 3);
-    const blob = await souvenirBlob(s, { top, trophies: s.trophies || [], recap: s.recap || [], me: { name: s.me.name, rank: s.me.rank, count: s.playerCount } });
+    const blob = await souvenirBlob(s, { top, trophies: s.trophies || [], recap: s.recap || [], photo: s.photo, me: { name: s.me.name, rank: s.me.rank, count: s.playerCount } });
     await saveSouvenir(blob, isRace(s) ? 'souvenir-grand-prix.png' : 'souvenir-quiz.png');
     btn.textContent = '📸 Mon image souvenir';
   } catch {

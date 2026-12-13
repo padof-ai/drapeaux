@@ -10,35 +10,38 @@ let lastIndex = -1;
 let woke = false;
 function wake() {
   Sound.unlock();
-  if (!woke && state && state.phase === 'lobby') music(state, 'generique', { volume: 0.8 });
+  if (!woke && state && state.phase === 'lobby' && !isRace(state)) music(state, 'generique', { volume: 0.8 });
   woke = true;
 }
 document.addEventListener('pointerdown', wake, { capture: true });
 document.addEventListener('keydown', wake, { capture: true });
 
-// En mode course, l'ambiance sonore est celle d'un hippodrome (sons « course-… »)
-const RACE_SOUNDS = {
-  generique: 'course-generique', question: 'course-question', suspense: 'course-suspense',
-  transition: 'course-transition', fanfare: 'course-fanfare', vote: 'course-vote',
-};
-const sfx = (s, name) => (isRace(s) && RACE_SOUNDS[name]) || name;
-const music = (s, name, opts) => Sound.play(sfx(s, name), opts);
+const music = (s, name, opts) => Sound.play(name, opts);
+
+/* Le Grand Prix, sobre : la cloche au départ, le galop des chevaux pendant le vote et la question,
+   puis à la correction les sons de la piste (galop, sauts, chutes, broutage), joués par renderRace */
+const GALLOP_PHASES = ['vote', 'voted', 'countdown', 'question', 'locked'];
+function raceSoundtrack(s, changed) {
+  if (!changed) return;
+  if (!GALLOP_PHASES.includes(s.phase)) return Sound.stopAll(s.phase === 'reveal' ? 150 : 400);
+  if (s.phase === 'question' && s.index === 0) Sound.play('depart');
+  const loop = s.phase === 'vote' || s.phase === 'voted' ? 'course-vote' : 'course-question';
+  ['course-vote', 'course-question'].forEach((n) => { if (n !== loop && Sound.isPlaying(n)) Sound.stop(n, 700); });
+  if (!Sound.isPlaying(loop)) Sound.play(loop, { loop: true, volume: loop === 'course-vote' ? 0.6 : 0.85 });
+}
 
 function soundtrack(s, changed) {
+  if (isRace(s)) return raceSoundtrack(s, changed);
   if (!changed) return;
   Sound.stopAll(changed === 'reveal' ? 150 : 400);
-  const loopQuestion = () => music(s, 'question', { loop: true, volume: isRace(s) ? 0.8 : 0.55 });
+  const loopQuestion = () => music(s, 'question', { loop: true, volume: 0.55 });
   if (s.phase === 'vote') {
     music(s, 'transition');
-    setTimeout(() => { if (state.phase === 'vote') music(s, isRace(s) ? 'vote' : 'question', { loop: true, volume: 0.35 }); }, 900);
+    setTimeout(() => { if (state.phase === 'vote') music(s, 'question', { loop: true, volume: 0.35 }); }, 900);
   }
   if (s.phase === 'voted') music(s, 'transition');
   if (s.phase === 'countdown') music(s, 'transition');
-  if (s.phase === 'question' && isRace(s) && s.index === 0) {
-    // Course : sonnerie de départ avant la première haie
-    Sound.play('depart');
-    setTimeout(() => { if (state.phase === 'question' && state.index === 0) loopQuestion(); }, 3200);
-  } else if (s.phase === 'question') {
+  if (s.phase === 'question') {
     if (lastPhase === 'countdown' || lastPhase === 'voted') loopQuestion();
     else {
       // Sans compte à rebours : petite transition, puis la musique de la question
@@ -49,12 +52,9 @@ function soundtrack(s, changed) {
   }
   if (s.phase === 'locked') music(s, 'suspense', { loop: true, volume: 0.9 });
   // En course, ce sont les sabots, la foule et les chevaux qu'on entend à la correction
-  if (s.phase === 'reveal' && !isRace(s)) Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
+  if (s.phase === 'reveal') Sound.play(s.q.anyRight || !s.players.some((p) => p.answered) ? 'revelation' : 'mauvaise-reponse');
   if (s.phase === 'end') {
-    if (isRace(s)) {
-      Sound.play('foule');
-      setTimeout(() => Sound.play('hennissement'), 1400);
-    } else Sound.play('applaudissements');
+    Sound.play('applaudissements');
     music(s, 'fanfare');
   }
   if (s.phase === 'lobby' && woke) music(s, 'generique', { volume: 0.8 });
@@ -129,6 +129,7 @@ function render(s) {
   document.body.classList.toggle('course', isRace(s));
   renderQrMenu();
   applyTv();
+  if (s.phase !== 'end' && !$('#pf-ov').hidden) closePhotoFinish();
   watchPlayers(s);
   renderCheat(s);
   setTimeout(() => renderRemoteBar(s)); // après le rendu de l'écran (libellé du bouton « suivant »)
@@ -431,24 +432,23 @@ function renderGame(s) {
   renderTeams($('#team-board'), s, phase === 'reveal');
   $('#report').textContent = reported.has(q.token) ? '🚩 Question signalée' : '🚩 Signaler cette question';
   $('#report').disabled = reported.has(q.token);
-  // Course : à la correction, la piste prend la place de l'image
+  // Course : le parcours, toujours vu de la même façon (cadré sur le cheval de tête) ; pendant la question
+  // les chevaux galopent sur place, à la correction ils courent, sautent, broutent ou chutent, et le décor défile.
+  // À la correction, la piste prend toute la place de l'image et des réponses.
   const showRace = race && phase === 'reveal';
-  $('.game .race').hidden = !showRace;
+  $('.game .race').hidden = !race;
   document.body.classList.toggle('racing', showRace);
-  if (showRace) {
-    const key = `${s.index}`;
+  document.body.classList.toggle('race-q', race && !showRace);
+  if (race) {
+    const key = `${s.index}-${showRace ? 'r' : 'q'}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: p.from, score: p.score, jump: p.jump, fallAt: p.fallAt, shield: p.shield, miss: !p.correct }));
-    $('.race-events').replaceChildren(...(s.events || []).slice(-5).map((t) => el('li', '', t)));
+    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: showRace ? p.from : p.pos, score: p.score, jump: showRace ? p.jump : '', fallAt: p.fallAt, fallCause: p.fallCause, shield: p.shield, miss: !p.correct }));
+    $('.race-events').replaceChildren(...(showRace ? s.events || [] : []).slice(-5).map((t) => el('li', '', t)));
     const fresh = box.dataset.key !== key;
-    renderRace(box, lanes, s.total, { animate: fresh, key, controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
-    if (fresh) raceEffects(s.collective || []);
+    if (fresh || showRace) renderRace(box, lanes, s.total, { animate: fresh && showRace, gallop: !showRace, key, controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
+    if (fresh && showRace) raceEffects(s.collective || []);
+    renderBigNear($('.big-near'), s, null);
   }
-  // Pendant la question : le peloton galope, sans haies
-  const pel = $('.game .peloton');
-  pel.hidden = !race || showRace;
-  document.body.classList.toggle('pel-on', !pel.hidden);
-  if (!pel.hidden) renderPeloton(pel, players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, score: p.score })), s.total);
   $('#level-tag').textContent = LEVEL_NAMES[s.settings.level];
 
   // Estimation : pas de A, B, C, D, chacun écrit un nombre sur son téléphone
@@ -516,8 +516,9 @@ function renderEnd(s, fresh) {
     return li;
   }));
   const pf = $('#photo-finish');
-  pf.hidden = !(race && s.photoFinish);
-  if (race && s.photoFinish) pf.textContent = `📸 Photo finish ! ${s.photoFinish.winner} a franchi la ligne en même temps que ${s.photoFinish.others.join(', ')}, mais a répondu plus vite à la dernière question.`;
+  pf.hidden = !(race && s.photo);
+  if (race && s.photo) pf.textContent = photoSentence(s.photo);
+  renderPhotoFinish(s, fresh);
   $('#final-book').replaceChildren(...s.players.map((p) => rankLine(p, el('span', 'score', race ? raceLabel(p.score, s.total) : p.score.toLocaleString('fr-FR')))));
   if (s.duel && s.duel.winner) {
     const w = s.duel.players.find((p) => p.id === s.duel.winner);
@@ -527,7 +528,7 @@ function renderEnd(s, fresh) {
   // Trophées de fin de soirée
   $('#trophies').replaceChildren(...(s.trophies || []).map((t) => {
     const card = el('div', 'trophy');
-    card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', t.names.join(' et ')), el('small', '', t.detail));
+    card.append(el('span', 'tr-icon', t.icon), el('b', '', t.title), el('span', 'tr-name', andList(t.names)), el('small', '', t.detail));
     return card;
   }));
   renderTeams($('#final-teams'), s, true);
@@ -538,24 +539,62 @@ function renderEnd(s, fresh) {
     return card;
   }));
   $('#tab-recap').hidden = !(s.recap || []).length;
+  $('#tab-photo').hidden = !(race && s.photo);
   if (fresh) {
     confetti(4500);
     endTab('book');
   }
 }
-// Fin de partie : le classement et les chiffres de la soirée alternent toutes les 12 secondes (ou au clic)
+// Fin de partie : le classement, les chiffres de la soirée et la photo finish alternent toutes les 12 secondes (ou au clic)
+const END_TABS = ['book', 'recap', 'photo'];
 let endTimer = null;
 function endTab(which, manual) {
   clearTimeout(endTimer);
-  const recap = which === 'recap' && !$('#tab-recap').hidden;
-  $('#pane-book').hidden = recap;
-  $('#pane-recap').hidden = !recap;
-  $('#tab-book').setAttribute('aria-selected', !recap);
-  $('#tab-recap').setAttribute('aria-selected', recap);
-  if (!manual) endTimer = setTimeout(() => { if (state && state.phase === 'end') endTab(recap ? 'book' : 'recap'); }, 12000);
+  const open = END_TABS.filter((t) => t === 'book' || !$(`#tab-${t}`).hidden);
+  const cur = open.includes(which) ? which : 'book';
+  END_TABS.forEach((t) => {
+    $(`#pane-${t}`).hidden = t !== cur;
+    $(`#tab-${t}`).setAttribute('aria-selected', t === cur);
+  });
+  const next = open[(open.indexOf(cur) + 1) % open.length];
+  if (!manual && open.length > 1) endTimer = setTimeout(() => { if (state && state.phase === 'end') endTab(next); }, 12000);
 }
-$('#tab-book').onclick = () => endTab('book', true);
-$('#tab-recap').onclick = () => endTab('recap', true);
+END_TABS.forEach((t) => { $(`#tab-${t}`).onclick = () => endTab(t, true); });
+
+/* ---------- La photo finish : en grand dès l'arrivée, puis dans la synthèse finale ---------- */
+let pfTimer = null;
+const pfDate = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+function renderPhotoFinish(s, fresh) {
+  const ok = isRace(s) && s.photo && s.photo.lanes.length;
+  if (!ok) return;
+  const key = `${s.code}-${s.photo.lanes.map((l) => `${l.id}${l.d}`).join()}`;
+  if ($('#pf-thumb').dataset.key !== key) {
+    $('#pf-thumb').dataset.key = key;
+    $('#pf-thumb').innerHTML = photoFinishSvg(s.photo, { date: pfDate() });
+    $('#pf-big-img').innerHTML = photoFinishSvg(s.photo, { date: pfDate() });
+    $('#pf-big-text').textContent = photoSentence(s.photo);
+    $('#pf-list').replaceChildren(...s.photo.lanes.slice(0, 8).map((l) => {
+      const li = el('li', l.rank === 1 ? 'win' : '');
+      li.append(el('b', '', `${l.rank}. ${l.name}`), el('span', '', gapText(l.d - s.photo.lanes[0].d, l.rank)));
+      return li;
+    }));
+  }
+  // À l'arrivée : la photo finish en grand pendant 8 secondes (un clic la ferme)
+  if (fresh) openPhotoFinish(8000);
+}
+function openPhotoFinish(ms) {
+  $('#pf-ov').hidden = false;
+  clearTimeout(pfTimer);
+  if (ms) pfTimer = setTimeout(closePhotoFinish, ms);
+}
+function closePhotoFinish() {
+  clearTimeout(pfTimer);
+  $('#pf-ov').hidden = true;
+}
+$('#pf-thumb').onclick = () => openPhotoFinish(0);
+$('#pf-close').onclick = closePhotoFinish;
+$('#pf-ov').onclick = (e) => { if (e.target === $('#pf-ov') || e.target.closest('#pf-big-img')) closePhotoFinish(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#pf-ov').hidden) closePhotoFinish(); });
 
 /* ---------- Course : les malus collectifs se voient sur la piste ---------- */
 function raceEffects(list) {
@@ -1189,7 +1228,7 @@ async function downloadPhoto(s) {
   const btn = $('#photo');
   btn.disabled = true;
   try {
-    const blob = await souvenirBlob(s, { top: s.players.slice(0, 3), trophies: s.trophies || [], recap: s.recap || [] });
+    const blob = await souvenirBlob(s, { top: s.players.slice(0, 3), trophies: s.trophies || [], recap: s.recap || [], photo: s.photo });
     await saveSouvenir(blob, isRace(s) ? 'souvenir-grand-prix.png' : 'souvenir-quiz.png');
     btn.textContent = '📸 Image souvenir';
   } catch {

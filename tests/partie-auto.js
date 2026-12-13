@@ -80,8 +80,9 @@ async function game(mode) {
   for (let t = 0; t < 2400 && !seen.end; t++) await wait(100); // 4 minutes au plus
   [host, ...bots].forEach((ws) => ws.close());
   if (!seen.end) throw new Error(`${mode} : la partie n'est pas arrivée au podium (écrans vus : ${[...seen.phases].join(', ')})`);
+  if (mode === 'course' && !(seen.end.photo && seen.end.photo.lanes.length === ROBOTS.length)) throw new Error('course : la photo finish manque');
   const top = seen.end.players.slice(0, 3).map((p) => `${p.rank}. ${p.name} ${p.score}`).join(' · ');
-  console.log(`✔ ${mode} : ${seen.questions} questions, podium ${top}, ${seen.end.trophies.length} trophées, ${seen.end.recap.length} chiffres de la soirée`);
+  console.log(`✔ ${mode} : ${seen.questions} questions, podium ${top}, ${seen.end.trophies.length} trophées, ${seen.end.recap.length} chiffres de la soirée${seen.end.photo ? ', photo finish' : ''}`);
 }
 
 (async () => {

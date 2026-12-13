@@ -151,6 +151,15 @@ const TIERS = [
   { id: 'queue', upTo: 3, chance: 0.32, chanceX: 0.5 },
   { id: 'loin', upTo: Infinity, chance: 0.45, chanceX: 0.65 },
 ];
+// Grandes haies : toutes les 5 haies, une rivière puis un mur, en alternance. Pour les franchir,
+// il faut une bonne réponse, et rapide (moins de 8 secondes, sauf pour une question « juste nombre »).
+const BIG_EVERY = 5;
+const BIG_MS = 8000;
+const bigHurdle = (k) => (k % BIG_EVERY === 0 ? ((k / BIG_EVERY) % 2 ? 'riviere' : 'mur') : null);
+// Faute de précipitation : on franchit une haie avec une bonne réponse, mais trop lente
+// (plus de 15 secondes, ou la plus lente de 3 bonnes réponses au moins) : le cheval accroche la barre et tombe.
+const RUSH_MS = 15000;
+const RUSH_MIN_RIGHT = 3;
 const SERIES_FROM = 3; // série de bonnes réponses en course : à partir de la 3e d'affilée…
 const SERIES_PTS = 200; // … +200 points à chaque bonne réponse
 // Bonus « doux » : seulement les coups de pouce et le bouclier
@@ -429,9 +438,18 @@ function baseState(room) {
   if (room.phase !== 'lobby') s.asked = Object.fromEntries([...room.asked].map(([id, set]) => [id, [...set]]));
   if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, look: p.look, pos: p.pos, from: room.phase === 'reveal' ? p.from : p.pos, score: p.score }));
   if (isRace(room) && room.phase === 'reveal') s.collective = room.collective || [];
+  // Une grande haie à portée (moins de 1 000 points devant) : on prévient avant et pendant la question
+  if (isRace(room) && ['vote', 'voted', 'countdown', 'question', 'locked'].includes(room.phase)) {
+    const near = [...room.players.values()].map((p) => ({ p, k: cleared(p.score, room.total) + 1 }))
+      .filter(({ p, k }) => k <= room.total && bigHurdle(k) && (k - 0.5) * HURDLE_PTS - p.score <= HURDLE_PTS);
+    if (near.length) s.bigNear = { type: bigHurdle(near[0].k), names: near.map(({ p }) => p.name), ids: near.map(({ p }) => p.id), seconds: BIG_MS / 1000 };
+  }
   s.drawnTaken = Object.fromEntries([...room.players.values()].filter((p) => p.look && DRAWN_IDS.has(p.look.face)).map((p) => [p.look.face, p.id]));
   s.horseNames = [...room.players.values()].map((p) => p.look && p.look.horse);
-  if (isRace(room) && room.phase === 'end') s.photoFinish = room.photoFinish || null;
+  if (isRace(room) && room.phase === 'end') {
+    s.photoFinish = room.photoFinish || null;
+    s.photo = room.photo || null;
+  }
   return s;
 }
 
@@ -539,7 +557,7 @@ function pushHost(room) {
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, rank,
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
     team: p.team || '', guess: room.phase === 'reveal' && p.answer !== null && room.questions[room.index]?.estimate ? p.answer : null,
-    look: p.look, pos: p.pos, from: p.from, fallAt: p.fallAt, jump: p.jump, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, shield: p.shield, ink: !!p.ink,
+    look: p.look, pos: p.pos, from: p.from, fallAt: p.fallAt, fallCause: p.fallCause, jump: p.jump, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, shield: p.shield, ink: !!p.ink,
     choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone, series: p.series,
   }));
   s.remotes = room.remotes ? room.remotes.size : 0;
@@ -628,7 +646,7 @@ const freshAnswer = () => ({
 });
 // Statistiques de la soirée (trophées et récap) ; fastMs = 0 : pas encore de bonne réponse
 const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0, hits: 0, grazes: 0, answered: 0, fastMs: 0 });
-const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, trap: false, stats: freshStats() });
+const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, trap: false, rushSafe: false, stats: freshStats() });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
 const remaining = (room, id) => getQuiz(room, id).size - (room.asked.get(id)?.size || 0);
@@ -641,7 +659,7 @@ function startGame(room) {
   Object.assign(room, {
     questions: [], asked: new Map(), history: [], vote: null, events: [], index: -1,
     total: isRace(room) ? room.settings.count : Math.min(room.settings.count, available),
-    finished: false, photoFinish: null, duel: null, trophies: null, recap: null, log: [], fastest: null,
+    finished: false, photoFinish: null, photo: null, duel: null, trophies: null, recap: null, log: [], fastest: null,
   });
   for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
   if (!room.settings.rules) return nextQuestion(room);
@@ -876,6 +894,11 @@ function reveal(room) {
 /* Course : les points de la question, les bonus, puis le mouvement du cheval (saut, chute, recul) */
 function raceMoves(room, all) {
   const finish = room.total * HURDLE_PTS;
+  const q = room.questions[room.index];
+  const estimate = !!(q && q.estimate);
+  // Le plus lent des joueurs qui ont juste (s'ils sont au moins 3), pour la faute de précipitation
+  const right = all.filter((p) => p.correct && p.answer !== null).sort((a, b) => b.at - a.at);
+  const slowest = !estimate && right.length >= RUSH_MIN_RIGHT && right[0].at > right[1].at ? right[0] : null;
   const gains = new Map();
   for (const p of all) {
     if (p.correct) p.streak++;
@@ -914,20 +937,36 @@ function raceMoves(room, all) {
     p.from = from / HURDLE_PTS;
     p.jump = to > from ? 'course' : to < from ? (p.fx.demitour ? 'demi' : 'recul') : 'reste';
     if (to > from) {
-      // Une haie franchie : le cheval saute ; une haie piégée (ou la carapace bleue) le fait chuter devant.
-      // Pas de chute au hasard : un cheval ne tombe que sur un bonus adverse.
+      // Les haies franchies : le cheval saute. Il chute devant une haie (sans reculer) sur une haie piégée
+      // ou la carapace bleue d'un adversaire, sur une faute de précipitation, ou sur une grande haie mal abordée.
       const first = cleared(from, room.total) + 1;
-      if (first <= cleared(to, room.total)) {
-        p.jump = 'saut';
-        if (p.trap) {
-          to = Math.max(from, (first - 0.5) * HURDLE_PTS - 100); // il chute devant la haie (sans reculer)
-          p.jump = 'faute';
-          p.fallAt = first;
-          p.fallCause = 'piege';
-          p.trap = false;
-          room.events.push(`🪵 ${p.name} tombe dans la haie piégée n° ${first} !`);
-        }
+      const last = cleared(to, room.total);
+      if (first <= last) p.jump = 'saut';
+      // (un cheval qui vient de chuter par précipitation repart tranquille : pas deux fois de suite)
+      const rushed = p.correct && !estimate && !p.rushSafe && (p.at > RUSH_MS || p === slowest);
+      for (let k = first; k <= last; k++) {
+        const big = bigHurdle(k);
+        let cause = '';
+        if (k === first && p.trap) cause = 'piege';
+        else if (big && !(p.correct && (estimate || p.at < BIG_MS))) cause = big;
+        else if (k === first && rushed) cause = big || 'precipitation';
+        if (!cause) continue;
+        if (k === first && rushed && !p.trap) p.rushSafe = true;
+        to = Math.max(from, (k - 0.5) * HURDLE_PTS - 100);
+        p.jump = 'faute';
+        p.fallAt = k;
+        p.fallCause = cause;
+        if (cause === 'piege') p.trap = false;
+        const hurry = p.rushSafe && k === first && rushed ? 'se précipite et ' : '';
+        room.events.push({
+          piege: `🪵 ${p.name} tombe dans la haie piégée n° ${k} !`,
+          precipitation: `💨 ${p.name} se précipite et accroche la haie n° ${k} !`,
+          riviere: `🌊 ${p.name} ${hurry}tombe dans la rivière !`,
+          mur: `🧱 ${p.name} ${hurry}bute contre le mur !`,
+        }[cause]);
+        break;
       }
+      if (p.jump === 'saut') p.rushSafe = false; // une haie franchie : la précipitation peut de nouveau le faire tomber
     }
     p.gain = to - from;
     p.score = to;
@@ -1042,6 +1081,7 @@ function endGame(room) {
   room.phase = 'end';
   room.trophies = trophies(room);
   room.recap = recap(room);
+  room.photo = isRace(room) ? photoFinish(room) : null;
   saveSnapshot(room);
   pushAll(room);
 }
@@ -1055,6 +1095,8 @@ function rulesFor(room) {
     out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse rapporte de 300 à 1 000 points : plus tu es rapide, plus tu en gagnes.']);
     out.push(['🏇', 'Ton cheval avance avec tes points : une haie tous les 1 000 points. Une mauvaise réponse ? Il s’arrête pour brouter…']);
     out.push(['🏁', `Le premier qui passe la ligne d’arrivée, après ${room.total} haies (${(room.total * HURDLE_PTS).toLocaleString('fr-FR')} points), gagne la course.`]);
+    out.push(['💨', `Attention à la précipitation : franchir une haie avec la plus lente des bonnes réponses (ou après ${RUSH_MS / 1000} s), c’est accrocher la barre et tomber.`]);
+    out.push(['🌊', `Toutes les ${BIG_EVERY} haies, une grande haie (la rivière, puis le mur) : pour la franchir, il faut une bonne réponse en moins de ${BIG_MS / 1000} secondes.`]);
     out.push(['🔥', `Série : à partir de ${SERIES_FROM} bonnes réponses d’affilée, chaque bonne réponse rapporte ${SERIES_PTS} points de plus.`]);
     if (st.bonus === 'doux') out.push(['🎁', 'Plus tu es loin du premier, plus tu reçois de bonus (carotte, cravache, trèfle, bouclier) : on les choisit juste après avoir répondu.']);
     else if (st.bonus !== 'aucun') out.push(['🎁', 'Plus tu es loin du premier, plus tu reçois de bonus, et des plus puissants (comme dans Mario Kart). On les choisit juste après avoir répondu. Le bouclier protège de tout !']);
@@ -1086,13 +1128,37 @@ function trophies(room) {
   best((p) => p.stats.fast, 2, '⚡', 'L’éclair', (n) => `le plus rapide à répondre juste ${plural(n, 'fois', 'fois')}`);
   best((p) => p.stats.bestStreak, 3, '🎯', 'Sans faute', (n) => `${n} bonnes réponses d’affilée`);
   if (bonusOn(room)) best((p) => p.stats.attacks, 1, '💣', 'Roi des attaques', (n) => plural(n, 'attaque lancée', 'attaques lancées'));
-  if (race) best((p) => p.stats.falls, 2, '🍀', 'Pas de chance', (n) => `${plural(n, 'haie renversée', 'haies renversées')} ou glissades`);
+  if (race) best((p) => p.stats.falls, 2, '🤕', 'Le cascadeur', (n) => plural(n, 'chute', 'chutes'));
   else best((p) => p.stats.misses, 3, '🍀', 'Pas de chance', (n) => plural(n, 'réponse fausse', 'réponses fausses'));
   if (bonusOn(room)) best((p) => p.stats.hits, 2, '🎯', 'Le plus visé', (n) => plural(n, 'attaque reçue', 'attaques reçues'));
   if (race) best((p) => p.stats.grazes, 3, '🌿', 'Le gourmand', (n) => `${plural(n, 'arrêt', 'arrêts')} pour brouter`);
   const final = new Map(list.map(({ p, rank }) => [p, rank]));
   best((p) => (p.stats.worst ? p.stats.worst - final.get(p) : 0), 2, '🚀', 'Plus belle remontée', (n) => `${plural(n, 'place gagnée', 'places gagnées')} depuis son plus mauvais classement`);
   return out;
+}
+
+/* ---------- La photo finish (Grand Prix) : l'instant où le premier passe la ligne ----------
+   Pendant la dernière correction, chaque cheval va de « from » à son score ; on cherche la fraction de cette course
+   où le vainqueur touche la ligne, et l'on place les autres au même instant. Course arrêtée avant l'arrivée :
+   la « ligne » est le nez du cheval de tête. d = écart avec la ligne, en haies (0 pour le vainqueur, négatif derrière). */
+function photoFinish(room) {
+  const list = ranking(room);
+  if (!list.length) return null;
+  const finish = room.total;
+  const first = list[0].p;
+  const end = (p) => p.score / HURDLE_PTS;
+  const start = (p) => (room.questions[room.index] && room.questions[room.index].revealed && Number.isFinite(p.from) ? Math.min(p.from, end(p)) : end(p));
+  const finished = !!room.finished;
+  const line = finished ? finish : end(first);
+  const s0 = start(first);
+  const frac = finished && end(first) > s0 ? Math.min(1, Math.max(0, (finish - s0) / (end(first) - s0))) : 1;
+  return {
+    finished,
+    lanes: list.map(({ p, rank }) => {
+      const at = start(p) + frac * (end(p) - start(p));
+      return { id: p.id, name: p.name, look: p.look, rank, d: Math.round((at - line) * 1000) / 1000 };
+    }),
+  };
 }
 
 /* ---------- Le récap de la soirée : les chiffres à retenir ---------- */
