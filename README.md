@@ -5,6 +5,10 @@ Un jeu de quiz multijoueur en ligne, façon plateau télé : l'animateur projett
 - **Animateur (PC)** : `https://ton-adresse/admin`
 - **Joueurs (téléphone)** : en scannant le QR code affiché à l'écran
 
+Deux modes opératoires complets sont dans le dossier `docs` :
+- `Mode operatoire utilisateur.docx`, pour l'animateur et les joueurs ;
+- `Mode operatoire concepteur.docx`, pour comprendre le code et le faire évoluer.
+
 ## 1. Mettre le projet sur GitHub
 
 1. Sur github.com, crée un dépôt vide, par exemple `carre-drapeau`.
@@ -43,7 +47,7 @@ Dix minutes avec deux ou trois vrais téléphones, dont **au moins un iPhone** e
 3. Joue trois questions dans chaque jeu : une question à image, une question « juste nombre », un vote de thème. En course, utilise un bonus et une attaque.
 4. Sur un téléphone, verrouille l'écran 30 secondes en pleine question, puis rouvre-le : il doit se reconnecter tout seul.
 5. Coupe le Wi-Fi d'un téléphone (passe en 4G) : même chose.
-6. Termine la partie, télécharge la photo du podium, regarde les trophées.
+6. Termine la partie, télécharge l'image souvenir, regarde les trophées et les chiffres de la soirée.
 7. Vérifie dans les Paramètres que la liste des questions signalées est vide (ou corrige les questions concernées).
 
 Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coupe la connexion plus vite), un Wi-Fi d'hôtel qui bloque les connexions en continu (passer en 4G), et le son du PC coupé par Windows.
@@ -254,9 +258,18 @@ L'accueil se fait en trois étapes :
 - Les listes de noms de chevaux et de visages dessinés sont dans `public/horses.js` (`HORSE_NAMES` et `DRAWN_FACES`) : tu peux en ajouter.
 - Le visage apparaît dans le classement, sur les réponses en direct, sur la piste et au podium.
 
-### La photo du podium
+### L'image souvenir et le récap de la soirée
 
-À la fin de la partie, le bouton **Télécharger la photo** enregistre une image (PNG) du podium avec les visages, le nom des chevaux et la date.
+À la fin de la partie, le panneau de droite alterne toutes les 12 secondes entre le **classement final** et **les chiffres de la soirée** (onglets cliquables) :
+- le nombre de questions posées et le taux de bonnes réponses ;
+- la réponse la plus rapide ;
+- la question la plus difficile et la plus facile ;
+- le thème préféré ;
+- en course avec bonus, le nombre d'attaques lancées.
+
+Sur chaque téléphone, **« Ta soirée »** résume les chiffres du joueur : bonnes réponses, meilleure série, réponse la plus rapide, attaques lancées et reçues, arrêts pour brouter.
+
+Le bouton **📸 Image souvenir** (sur le PC et sur chaque téléphone) crée une image PNG avec le podium, les trophées, les chiffres de la soirée et la date. Celle d'un joueur porte en plus sa place. Sur un téléphone, la feuille de partage s'ouvre pour l'enregistrer dans les photos ou l'envoyer.
 
 ## Le mode « Course de chevaux »
 
@@ -287,9 +300,28 @@ Pendant la partie, le bouton **📱 QR code** (en haut de l'écran) réaffiche l
 
 De nouveaux joueurs peuvent aussi arriver en cours de partie, avec 0 point.
 
+**Moins de déconnexions** :
+- les téléphones des joueurs **ne se mettent plus en veille** pendant la partie (sur les navigateurs récents ; sur un très vieux téléphone, il faut toujours toucher l'écran de temps en temps) ;
+- quand un joueur revient sur la page (après un SMS, l'écran rallumé, le Wi-Fi retrouvé), il est **reconnecté tout de suite**.
+
+**L'animateur est prévenu** : si un joueur reste déconnecté plus de 5 secondes, un bandeau 🔴 s'affiche en haut à droite, avec un bouton **QR perso**. Quand il revient, le bandeau passe au vert 🟢 puis disparaît.
+
 ### Où en est la partie pendant le vote
 
 Pendant le choix du thème (à partir de la 2ᵉ question), le grand écran montre à côté des thèmes l'hippodrome et les cinq premiers en course, ou les huit premiers du classement dans « Qui veut gagner des millions ». Sur les téléphones, l'hippodrome reste affiché sous les boutons de vote.
+
+### Écran TV et télécommande
+
+Dans les **Paramètres** du PC, rubrique « Écran TV et télécommande » :
+- **Mode écran TV** : pendant la partie, le PC n'affiche que le jeu, sans aucun bouton (le code de la partie reste visible). Bouger la souris fait réapparaître les boutons pendant 4 secondes. L'accueil, avant la partie, reste complet.
+- **Télécommande** : l'animateur scanne le QR code affiché avec **son** téléphone. La télécommande ne doit pas être montrée aux joueurs, car elle donne la main sur la partie.
+
+Sur le téléphone de l'animateur, une barre fixe en bas de l'écran donne :
+- **⏸ Pause** ;
+- **le bouton du moment** : « C'est parti », « Clore le vote », « Montrer la réponse », « Question suivante »… ;
+- **📱**, pour le QR code des joueurs.
+
+La télécommande affiche aussi **la bonne réponse en avant-première** 🤫, avant tout le monde. Elle reste silencieuse : le son est sur la TV. Dans son menu QR code, « 📺 Afficher sur la TV » montre le QR code de la partie sur le grand écran, et « Fermer sur la TV » le referme. On peut aussi lancer la partie et la terminer depuis la télécommande.
 
 ### Animer depuis un téléphone
 
@@ -305,7 +337,16 @@ Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire c
 
 ### Les bonus de course
 
-Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.**
+Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.** Le tirage dépend de l'écart avec le premier, compté en haies :
+
+| Écart avec le premier | Chance d'avoir un bonus (« explosif ») | Bonus possibles |
+|---|---|---|
+| moins d'une demi-haie (la tête) | 5 % (20 %) | coups de pouce et bouclier, jamais d'attaque |
+| ½ à 1 haie ½ | 18 % (35 %) | coups de pouce, quelques attaques |
+| 1 haie ½ à 3 haies | 32 % (50 %) | attaques et malus collectifs |
+| plus de 3 haies | 45 % (65 %) | **bonus de rattrapage** : éclair, carapace bleue, cravache, terrain lourd… |
+
+**Série** : en course, à partir de **3 bonnes réponses d'affilée**, chaque bonne réponse rapporte **+200 points**. Le téléphone affiche « 🔥 Série de 3 bonnes réponses : +200 points ! ».
 
 - Les bonus jouent sur les **points**, donc sur l'avancée des chevaux.
 - Un joueur ne peut garder qu'**un seul bonus** à la fois (il le voit sur son téléphone) : tant qu'il ne l'a pas utilisé, il n'en reçoit pas d'autre. Les bonus sont distribués assez rarement, surtout aux derniers.
@@ -363,7 +404,7 @@ Avec **Duel final** coché (3 joueurs ou plus), les deux premiers s'affrontent a
 
 ### Les trophées de fin de soirée
 
-À la fin, sous le podium et sur les téléphones : ⚡ **L'éclair** (le plus souvent le plus rapide à répondre juste), 🎯 **Sans faute** (la plus longue série), 💣 **Roi des attaques** (course), 🍀 **Pas de chance** (le plus de chutes ou de mauvaises réponses) et 🚀 **Plus belle remontée**. Un trophée n'est décerné que s'il est mérité (par exemple, une série d'au moins 3).
+À la fin, sous le podium et sur les téléphones : ⚡ **L'éclair** (le plus souvent le plus rapide à répondre juste), 🎯 **Sans faute** (la plus longue série), 💣 **Roi des attaques** (course), 🍀 **Pas de chance** (le plus de chutes ou de mauvaises réponses), 🚀 **Plus belle remontée**, et en course 🎯 **Le plus visé** (attaques reçues) et 🌿 **Le gourmand** (arrêts pour brouter). Un trophée n'est décerné que s'il est mérité (par exemple, une série d'au moins 3).
 
 ### Signaler une question
 

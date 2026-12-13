@@ -64,6 +64,7 @@ const send = connect({
       backToJoin('Cette partie est terminée. Demande le nouveau code.');
     }
     if (m.t === 'joined') {
+      keepAwake(true); // le téléphone ne se met plus en veille pendant la partie
       lostAt = 0;
       $('#offline').textContent = 'Connexion perdue, on se reconnecte…';
     }
@@ -549,6 +550,7 @@ function render(s, local) {
     }
     // Course : ce qui s'est passé avec les bonus
     const notes = [];
+    if (race && me.series) notes.push(`🔥 Série de ${me.series} bonnes réponses : +200 points !`);
     if (race && me.fastest) notes.push('⏱️ Le plus rapide à répondre juste !');
     if (race) for (const h of me.hits || []) notes.push(h.blocked ? `🛡️ Ton bouclier a arrêté ${h.name.toLowerCase()} de ${h.from}.` : `${h.icon} ${h.from} t’a lancé : ${h.name}.`);
     const fast = notes.length ? `${notes.join(' ')} ` : '';
@@ -559,7 +561,7 @@ function render(s, local) {
     // Un nouveau bonus gagné à cette correction
     const fresh = s.me.newItems || [];
     $('#new-item').hidden = !fresh.length;
-    if (fresh.length) $('#new-item').textContent = `🎁 Nouveau bonus : ${fresh.map((n) => `${n.icon} ${n.name}`).join(', ')} ! ${fresh[0].text}`;
+    if (fresh.length) $('#new-item').textContent = `🎁 ${s.me.catchUp ? 'Bonus de rattrapage' : 'Nouveau bonus'} : ${fresh.map((n) => `${n.icon} ${n.name}`).join(', ')} ! ${fresh[0].text}`;
     // Course : sa propre piste, avec le saut ou la haie renversée
     $('#my-race').hidden = !race;
     if (race) {
@@ -589,8 +591,48 @@ function render(s, local) {
       ? `${me.look.horse} finit avec ${raceLabel(me.score, s.total)} sur ${s.total}.${s.photoFinish && me.rank <= 2 ? ' Arrivée groupée : départagés aux points.' : ''} Reste là pour la prochaine course.`
       : `Tu termines avec ${points(me.score)}. Reste là pour la prochaine partie.`;
     fillStandings($('#end-standings'), s.board);
+    renderMyRecap(s);
   }
 }
+
+/* ---------- Fin de partie : « Ta soirée » et l'image souvenir ---------- */
+function renderMyRecap(s) {
+  const r = s.me.recap;
+  const box = $('#my-recap');
+  box.hidden = !r;
+  if (!r) return;
+  const race = isRace(s);
+  const rows = [
+    ['✅', 'Bonnes réponses', `${r.rights} sur ${r.answered}`],
+    ['🔥', 'Meilleure série', `${r.bestStreak}`],
+  ];
+  if (r.fastMs) rows.push(['⏱️', 'Ta réponse la plus rapide', `${(r.fastMs / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`]);
+  if (r.fast) rows.push(['⚡', 'Le plus rapide de tous', `${r.fast} fois`]);
+  if (race && s.settings.bonus !== 'aucun') rows.push(['💣', 'Attaques lancées · reçues', `${r.attacks} · ${r.hits}`]);
+  if (race && r.grazes) rows.push(['🌿', 'Arrêts pour brouter', `${r.grazes}`]);
+  $('#my-recap-list').replaceChildren(...rows.map(([icon, label, value]) => {
+    const li = el('li');
+    li.append(el('span', 'ic', icon), el('span', 'lb', label), el('b', '', value));
+    return li;
+  }));
+}
+$('#souvenir').onclick = async () => {
+  const btn = $('#souvenir');
+  const s = state;
+  if (!s || s.phase !== 'end') return;
+  btn.disabled = true;
+  btn.textContent = 'Préparation de l’image…';
+  try {
+    const top = (s.board || []).filter((r) => r.rank <= 3).slice(0, 3);
+    const blob = await souvenirBlob(s, { top, trophies: s.trophies || [], recap: s.recap || [], me: { name: s.me.name, rank: s.me.rank, count: s.playerCount } });
+    await saveSouvenir(blob, isRace(s) ? 'souvenir-grand-prix.png' : 'souvenir-quiz.png');
+    btn.textContent = '📸 Mon image souvenir';
+  } catch {
+    btn.textContent = 'Image impossible, réessaie';
+  } finally {
+    btn.disabled = false;
+  }
+};
 
 function teamLine(node, s) {
   const t = (s.teams || []).find((x) => x.ids.includes(s.me.id));

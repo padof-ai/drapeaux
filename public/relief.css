@@ -41,7 +41,7 @@ h1, .podium-wrap h1 { text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 6px 18px rgba(0
 
 /* ---------- Avatars : petites tuiles bombées ---------- */
 .av { box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -3px 4px rgba(0, 0, 0, .35); }
-.av.horse-av, .pod .horse-av, .av.face-av.capped, .pod .av.face-av { box-shadow: none; }
+ .av.face-av.capped, .pod .av.face-av { box-shadow: none; }
 .av.face-av.capped { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .45)); }
 .avatars span { box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -3px 4px rgba(0, 0, 0, .35); }
 

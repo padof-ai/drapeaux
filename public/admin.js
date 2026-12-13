@@ -1,4 +1,6 @@
-/* Écran de l'animateur (PC, vidéoprojecteur) */
+/* Écran de l'animateur (PC, vidéoprojecteur) ; ou, avec ?tel=CODE, la télécommande sur le téléphone de l'animateur */
+const REMOTE = (new URLSearchParams(location.search).get('tel') || '').toUpperCase().slice(0, 4);
+if (REMOTE) document.body.classList.add('remote');
 let state = null;
 let lastPhase = '';
 let lastIndex = -1;
@@ -71,6 +73,7 @@ const board = createBoard($('.game'), {
 /* Sauvegarde de la partie sur ce PC : si le serveur redémarre (Render gratuit), la partie reprend où elle en était */
 const SNAP_KEY = 'carre-sauvegarde';
 function hostHello(extra) {
+  if (REMOTE) return send({ t: 'remote', code: REMOTE, key: decodeURIComponent(location.hash.slice(1)) });
   const snap = local.get(SNAP_KEY);
   const fresh = snap && Date.now() - snap.at < 6 * 3600 * 1000;
   // Onglet rouvert : la sauvegarde donne le code de la salle, si elle est récente et toujours en cours
@@ -81,9 +84,14 @@ function hostHello(extra) {
 const send = connect({
   onOpen: () => hostHello(),
   onMessage(m) {
-    if (m.t === 'snapshot') local.set(SNAP_KEY, m.data);
+    if (m.t === 'snapshot' && !REMOTE) local.set(SNAP_KEY, m.data);
     if (m.t === 'reconnect') showPersonalQr(m);
-    if (m.t === 'hosting') {
+    if (m.t === 'remoteQr') $('#remote-qr').src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(m.svg)}`;
+    if (m.t === 'screen') tvScreen(m.what);
+    if (m.t === 'hosting' && m.remote) keepAwake(true);
+    if (m.t === 'hosting' && !m.remote) {
+      send({ t: 'history', history: local.get(HISTORY_KEY) || {} });
+      remoteAsked = false;
       store.set('host', { code: m.code, key: m.key });
       sentFaces.clear(); // nouvelle salle ou serveur redémarré : les visages sont renvoyés
       if (typeof sendCustomQuizzes === 'function') sendCustomQuizzes();
@@ -120,9 +128,14 @@ function render(s) {
   renderSettings(s);
   document.body.classList.toggle('course', isRace(s));
   renderQrMenu();
+  applyTv();
+  watchPlayers(s);
+  renderCheat(s);
+  setTimeout(() => renderRemoteBar(s)); // après le rendu de l'écran (libellé du bouton « suivant »)
+  if (fresh && s.phase === 'lobby' && !REMOTE) send({ t: 'history', history: local.get(HISTORY_KEY) || {} });
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, fresh);
-  else if (s.phase === 'vote' || s.phase === 'voted') renderVote(s, fresh);
+  else if (s.phase === 'vote' || s.phase === 'voted') renderVote(s);
   else if (s.phase === 'rules') renderRules(s);
   else if (s.phase === 'duel') renderDuel(s);
   else if (s.phase === 'restored') renderRestored(s);
@@ -161,7 +174,8 @@ document.querySelectorAll('[data-settings-mode]').forEach((b) => {
 
 /* Réglages gardés sur ce PC, séparément pour « Qui veut gagner des millions » et pour le Grand Prix */
 function legacySettings() {
-  const { mode, theme, ...rest } = local.get('carre-reglages') || {}; // réglages des versions précédentes (communs aux deux jeux)
+  const { theme, ...rest } = local.get('carre-reglages') || {}; // réglages des versions précédentes (communs aux deux jeux)
+  delete rest.mode;
   if (theme && !rest.themes) rest.themes = [theme];
   return rest;
 }
@@ -347,7 +361,7 @@ function nextLabel() {
 }
 
 /* ---------- Vote du thème ---------- */
-function renderVote(s, fresh) {
+function renderVote(s) {
   const v = s.vote;
   if (!v) return;
   const race = isRace(s);
@@ -517,8 +531,31 @@ function renderEnd(s, fresh) {
     return card;
   }));
   renderTeams($('#final-teams'), s, true);
-  if (fresh) confetti(4500);
+  // Les chiffres de la soirée
+  $('#recap').replaceChildren(...(s.recap || []).map((r) => {
+    const card = el('div', 'rc');
+    card.append(el('span', 'rc-icon', r.icon), el('b', 'rc-value', r.value), el('span', 'rc-label', r.label), el('small', '', r.detail));
+    return card;
+  }));
+  $('#tab-recap').hidden = !(s.recap || []).length;
+  if (fresh) {
+    confetti(4500);
+    endTab('book');
+  }
 }
+// Fin de partie : le classement et les chiffres de la soirée alternent toutes les 12 secondes (ou au clic)
+let endTimer = null;
+function endTab(which, manual) {
+  clearTimeout(endTimer);
+  const recap = which === 'recap' && !$('#tab-recap').hidden;
+  $('#pane-book').hidden = recap;
+  $('#pane-recap').hidden = !recap;
+  $('#tab-book').setAttribute('aria-selected', !recap);
+  $('#tab-recap').setAttribute('aria-selected', recap);
+  if (!manual) endTimer = setTimeout(() => { if (state && state.phase === 'end') endTab(recap ? 'book' : 'recap'); }, 12000);
+}
+$('#tab-book').onclick = () => endTab('book', true);
+$('#tab-recap').onclick = () => endTab('recap', true);
 
 /* ---------- Course : les malus collectifs se voient sur la piste ---------- */
 function raceEffects(list) {
@@ -649,7 +686,6 @@ function renderTeams(box, s, visible) {
   const teams = s.teams || [];
   box.hidden = !visible || !teams.length;
   if (box.hidden) return;
-  const race = isRace(s);
   $('ol', box).replaceChildren(...teams.map((t) => {
     const li = el('li', 'team');
     const v = `${Math.round(t.value).toLocaleString('fr-FR')} pts en moyenne`;
@@ -796,6 +832,10 @@ qrOv.onclick = (e) => { if (e.target === qrOv) closeQr(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !qrOv.hidden) closeQr(); });
 
 function openSettings(e) {
+  if (!REMOTE && !remoteAsked) {
+    remoteAsked = true;
+    send({ t: 'remoteQr' });
+  }
   opener = e.currentTarget;
   overlay.hidden = false;
   $('#close-settings').focus();
@@ -832,7 +872,7 @@ if (local.get('carre-volume') !== null) {
 const HISTORY_KEY = 'carre-historique';
 const notedThisGame = new Set();
 function rememberAsked(asked) {
-  if (!asked) return;
+  if (!asked || REMOTE) return;
   const h = local.get(HISTORY_KEY) || {};
   let changed = false;
   for (const [id, keys] of Object.entries(asked)) {
@@ -921,6 +961,7 @@ faceDB.all().then(async (list) => {
 const facePayload = (f) => ({ t: 'face', id: f.id, name: f.name, joie: f.joie, triste: f.triste || null, fit: f.fit, fitT: f.fitT || null });
 // Le serveur n'a pas encore ce visage (nouvelle salle, redémarrage) : on le lui renvoie
 function syncFaces(s) {
+  if (REMOTE) return; // les visages sont envoyés par le PC
   const there = new Set((s.faces || []).map((f) => f.id));
   for (const f of localFaces) {
     if (there.has(f.id) || sentFaces.has(f.id)) continue;
@@ -1143,65 +1184,147 @@ function renderFacePanel(s) {
   if (!localFaces.length) grid.append(el('li', 'face-empty', 'Aucun visage pour l’instant.'));
 }
 
-/* ---------- La photo du podium, à télécharger ---------- */
-async function asDataUrl(url) {
-  const blob = await (await fetch(url)).blob();
-  return new Promise((ok) => {
-    const rd = new FileReader();
-    rd.onload = () => ok(rd.result);
-    rd.readAsDataURL(blob);
-  });
-}
-const sized = (svg, x, y, w, h) => svg.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
-
+/* ---------- L'image souvenir : le podium, les trophées et les chiffres de la soirée ---------- */
 async function downloadPhoto(s) {
   const btn = $('#photo');
   btn.disabled = true;
   try {
-    const race = isRace(s);
-    const W = 1600;
-    const H = 1000;
-    const top = s.players.slice(0, 3);
-    const slots = [[1, 470, 195], [0, 800, 245], [2, 1130, 160]]; // [place, centre, hauteur de la marche]
-    const colors = ['linear', '#f6e3a3', '#e9eef2', '#efc29a'];
-    let art = '';
-    for (const [k, cx, hh] of slots) {
-      const p = top[k];
-      if (!p) continue;
-      const base = H - 80;
-      art += `<rect x="${cx - 150}" y="${base - hh}" width="300" height="${hh}" rx="10" fill="${colors[k + 1]}"/>`;
-      art += `<text x="${cx}" y="${base - hh + 70}" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#0d3b22">${k + 1}</text>`;
-      const label = race ? `${p.look.horse} · ${raceLabel(p.score, s.total)}` : points(p.score);
-      art += `<text x="${cx}" y="${base - hh + 112}" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#0d3b22">${esc(p.name)}</text>`;
-            art += `<text x="${cx}" y="${base - hh + 146}" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#2f4f3c">${esc(label)}</text>`;
-      const f = faceOf(p.look);
-      if (race) art += sized(horseSvg(p.look, { pose: 'debout', face: f, seed: p.name, mood: 'joie' }), cx - 215, base - hh - 474, 430, 480);
-      else if (f) art += sized(faceSvg(p.look, f, { seed: p.name }), cx - 160, base - hh - 360, 320, 360);
-      else art += `<text x="${cx}" y="${base - hh - 40}" text-anchor="middle" font-size="200">${esc(p.avatar)}</text>`;
-    }
-    const bg = race
-      ? '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f0"/><stop offset="1" stop-color="#e4f3fa"/></linearGradient></defs><rect width="1600" height="330" fill="url(#sky)"/><rect y="260" width="1600" height="70" fill="#cfcfcf"/><rect y="330" width="1600" height="670" fill="#2f8a4a"/><rect y="372" width="1600" height="12" fill="#fff"/><rect y="404" width="1600" height="6" fill="#fff"/>'
-      : '<defs><radialGradient id="tv" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#3448c8"/><stop offset="1" stop-color="#0a1250"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#tv)"/>';
-    const title = race ? 'Photo d’arrivée' : 'Les grands gagnants';
-    const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}`
-      + `<text x="800" y="105" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="84" fill="${race ? '#0d3b22' : '#ffd86b'}">${title}</text>${art}`
-      + `<rect y="${H - 80}" width="${W}" height="80" fill="#fbf7ec"/><text x="40" y="${H - 30}" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#333">${race ? 'Le Grand Prix' : 'Qui veut gagner des millions'} · Carré Drapeau</text><text x="${W - 40}" y="${H - 30}" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#333">${date}</text></svg>`;
-    // Les visages doivent être intégrés à l'image
-    const urls = [...new Set([...svg.matchAll(/href="(\/visage\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
-    for (const u of urls) svg = svg.split(esc(u)).join(await asDataUrl(u));
-    const img = await loadImage(new Blob([svg], { type: 'image/svg+xml' }));
-    const c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
-    c.getContext('2d').drawImage(img, 0, 0);
-    const a = el('a');
-    a.download = race ? 'photo-arrivee-grand-prix.png' : 'photo-podium.png';
-    a.href = c.toDataURL('image/png');
-    a.click();
+    const blob = await souvenirBlob(s, { top: s.players.slice(0, 3), trophies: s.trophies || [], recap: s.recap || [] });
+    await saveSouvenir(blob, isRace(s) ? 'souvenir-grand-prix.png' : 'souvenir-quiz.png');
+    btn.textContent = '📸 Image souvenir';
   } catch {
-    btn.textContent = 'Photo impossible, réessaie';
+    btn.textContent = 'Image impossible, réessaie';
   } finally {
     btn.disabled = false;
+  }
+}
+
+/* ---------- Mode écran TV : pendant la partie, le PC n'affiche que le jeu ; on pilote depuis la télécommande ---------- */
+const TV_KEY = 'carre-tv';
+let remoteAsked = false;
+let peekTimer = null;
+function applyTv() {
+  const on = !REMOTE && !!local.get(TV_KEY);
+  $('#tv-mode').checked = on;
+  document.body.classList.toggle('tv', on && !!state && state.phase !== 'lobby');
+  if (state && !REMOTE) {
+    $('#remote-status').textContent = state.remotes ? `✅ Télécommande connectée${state.remotes > 1 ? ` (${state.remotes})` : ''}` : 'Aucune télécommande connectée pour l’instant.';
+  }
+}
+$('#tv-mode').onchange = (e) => {
+  local.set(TV_KEY, e.target.checked);
+  applyTv();
+};
+// Bouger la souris fait réapparaître les boutons quelques secondes
+document.addEventListener('mousemove', () => {
+  if (!document.body.classList.contains('tv')) return;
+  document.body.classList.add('tv-peek');
+  clearTimeout(peekTimer);
+  peekTimer = setTimeout(() => document.body.classList.remove('tv-peek'), 4000);
+});
+// La télécommande affiche ou ferme le QR code sur le grand écran
+function tvScreen(what) {
+  if (REMOTE) return;
+  if (what === 'close') return qrOv.hidden || closeQr();
+  qrPersonal = null;
+  qrOv.hidden = false;
+  renderQrMenu();
+}
+$('#qr-tv').onclick = () => send({ t: 'screen', what: 'qr' });
+$('#qr-tv-close').onclick = () => send({ t: 'screen', what: 'close' });
+
+/* ---------- Télécommande : la bonne réponse en avant-première (seulement sur le téléphone de l'animateur) ---------- */
+const LETTERS = ['A', 'B', 'C', 'D'];
+function renderCheat(s) {
+  const box = $('#cheat');
+  box.hidden = !s.cheat;
+  if (!s.cheat) return;
+  box.textContent = s.cheat.value !== undefined
+    ? `🤫 Réponse : ${Number(s.cheat.value).toLocaleString('fr-FR')} ${s.cheat.unit}`.trim()
+    : `🤫 Réponse : ${LETTERS[s.cheat.answer]} · ${s.cheat.text}${s.cheat.title && s.cheat.title !== s.cheat.text ? ` (${s.cheat.title})` : ''}`;
+}
+if (REMOTE) {
+  Sound.setMuted(true); // la télécommande reste silencieuse : le son est sur le grand écran
+} else keepAwake(true); // le PC branché sur la TV ne se met pas en veille
+
+// Barre de la télécommande, toujours en bas de l'écran : pause, l'action du moment, le QR code
+const MAIN_ACTION = { rules: '#rules-go', vote: '#close-vote', question: '#next', locked: '#next', reveal: '#next', duel: '#duel-go', restored: '#restored-go' };
+function renderRemoteBar(s) {
+  if (!REMOTE) return;
+  const target = MAIN_ACTION[s.phase] && $(MAIN_ACTION[s.phase]);
+  const main = $('#rb-main');
+  main.hidden = !target;
+  if (target) {
+    main.textContent = target.textContent;
+    main.disabled = target.disabled || s.phase === 'locked';
+  }
+  const playing = !['lobby', 'end', 'restored'].includes(s.phase);
+  $('#remote-bar').hidden = !playing;
+  document.body.classList.toggle('rb-on', playing);
+  $('#rb-pause').textContent = s.paused ? '▶ Reprendre' : '⏸ Pause';
+}
+$('#rb-main').onclick = () => {
+  const target = state && MAIN_ACTION[state.phase] && $(MAIN_ACTION[state.phase]);
+  if (target && !target.disabled) target.click();
+};
+$('#rb-pause').onclick = () => togglePause();
+$('#rb-qr').onclick = () => $('#open-qr').click();
+
+/* ---------- Prévenir l'animateur : un joueur vient de se déconnecter (ou revient) ---------- */
+const seenOnline = new Map();
+const lostTimers = new Map();
+function dropAlert(id) {
+  const old = $(`#alerts [data-id="${id}"]`);
+  if (old) old.remove();
+}
+function showAlert(p, back) {
+  dropAlert(p.id);
+  const box = el('div', `alert ${back ? 'back' : 'lost'}`);
+  box.dataset.id = p.id;
+  const text = el('p', '');
+  text.append(el('b', '', back ? `🟢 ${p.name} est de retour` : `🔴 ${p.name} : téléphone déconnecté`));
+  if (!back) text.append(el('small', '', 'Il rescanne le QR code et retape le même prénom, ou utilise son QR perso.'));
+  box.append(text);
+  if (!back) {
+    const qr = el('button', 'pill', 'QR perso');
+    qr.type = 'button';
+    qr.onclick = () => {
+      qrOpener = $('#open-qr');
+      qrOv.hidden = false;
+      send({ t: 'reconnect', id: p.id });
+    };
+    const x = el('button', 'pill x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Fermer');
+    x.onclick = () => box.remove();
+    box.append(qr, x);
+  } else setTimeout(() => box.remove(), 4000);
+  $('#alerts').append(box);
+}
+function watchPlayers(s) {
+  const playing = !['lobby', 'end'].includes(s.phase);
+  const ids = new Set(s.players.map((p) => p.id));
+  for (const id of [...seenOnline.keys()]) {
+    if (!ids.has(id)) {
+      seenOnline.delete(id);
+      dropAlert(id);
+    }
+  }
+  if (!playing) $('#alerts').replaceChildren();
+  for (const p of s.players) {
+    const was = seenOnline.get(p.id);
+    seenOnline.set(p.id, p.online);
+    if (!playing || was === undefined || was === p.online) continue;
+    if (!p.online) {
+      // Une coupure de quelques secondes (changement de Wi-Fi…) ne mérite pas d'alerte
+      lostTimers.set(p.id, setTimeout(() => {
+        lostTimers.delete(p.id);
+        const now = state.players.find((x) => x.id === p.id);
+        if (now && !now.online && !['lobby', 'end'].includes(state.phase)) showAlert(now, false);
+      }, 5000));
+    } else if (lostTimers.has(p.id)) {
+      clearTimeout(lostTimers.get(p.id));
+      lostTimers.delete(p.id);
+    } else if ($(`#alerts [data-id="${p.id}"]`)) showAlert(p, true);
   }
 }

@@ -15,6 +15,15 @@
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="beam l" aria-hidden="true"></div><div class="beam r" aria-hidden="true"></div>
 <div id="offline" class="offline" role="status" hidden>Connexion au serveur perdue… reconnexion en cours</div>
+<div id="alerts" class="alerts" role="status" aria-live="polite"></div>
+<nav id="remote-bar" class="remote-bar remote-only" aria-label="Télécommande">
+  <p id="cheat" class="cheat" hidden></p>
+  <div class="rb-row">
+    <button id="rb-pause" class="btn" type="button">⏸ Pause</button>
+    <button id="rb-main" class="btn gold" type="button"></button>
+    <button id="rb-qr" class="btn" type="button" aria-label="QR code des joueurs">📱</button>
+  </div>
+</nav>
 
 <header class="topbar">
   <p class="brand">Carré Drapeau</p>
@@ -255,10 +264,18 @@
       <div id="trophies" class="trophies"></div>
     </div>
     <aside class="panel side">
-      <h2>Classement final</h2>
-      <ol id="final-book" class="ranking"></ol>
-      <div id="final-teams" class="team-board" hidden><h3>Les équipes</h3><ol></ol></div>
-      <button id="photo" class="btn gold" type="button">Télécharger la photo</button>
+      <div class="end-tabs" role="tablist">
+        <button id="tab-book" class="pill" type="button" role="tab" aria-selected="true">Classement final</button>
+        <button id="tab-recap" class="pill" type="button" role="tab" aria-selected="false">Les chiffres de la soirée</button>
+      </div>
+      <div id="pane-book" class="end-pane" role="tabpanel">
+        <ol id="final-book" class="ranking"></ol>
+        <div id="final-teams" class="team-board" hidden><h3>Les équipes</h3><ol></ol></div>
+      </div>
+      <div id="pane-recap" class="end-pane" role="tabpanel" hidden>
+        <div id="recap" class="recap" aria-label="Les chiffres de la soirée"></div>
+      </div>
+      <button id="photo" class="btn gold" type="button">📸 Image souvenir</button>
       <button id="again" class="btn" type="button">Préparer une nouvelle partie</button>
     </aside>
   </section>
@@ -267,6 +284,18 @@
   <form id="settings" class="panel ovp" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="ov-head"><h2 id="settings-title">Paramètres</h2><button id="close-settings" class="pill" type="button">Fermer</button></div>
     <p class="note">Chaque jeu garde ses propres réglages sur ce PC. <button id="settings-other" class="linkbtn" type="button"></button></p>
+    <section id="tv-section" class="tv-section">
+      <h3>Écran TV et télécommande</h3>
+      <label class="switch"><input type="checkbox" id="tv-mode"><span></span>Mode écran TV : pendant la partie, ce PC n’affiche que le jeu, sans les boutons</label>
+      <div class="remote-box">
+        <img id="remote-qr" alt="QR code de la télécommande">
+        <div>
+          <p><b>📱 Télécommande</b> : scanne ce QR code avec <b>ton</b> téléphone pour piloter la partie (lancer, montrer la réponse, question suivante, pause, QR code des joueurs…). Tu y verras aussi la bonne réponse en avant-première.</p>
+          <p class="note">⚠️ Réservé à l’animateur : ne le montre pas aux joueurs. En mode écran TV, bouger la souris du PC fait réapparaître les boutons quelques secondes.</p>
+          <p id="remote-status" class="remote-status"></p>
+        </div>
+      </div>
+    </section>
     <section>
       <h3>La partie</h3>
       <p id="between-note" class="note" hidden>Partie en cours : le nombre de questions et les jokers changeront à la prochaine partie.</p>
@@ -414,6 +443,7 @@
         <p class="qrtxt"><b id="qr-name">Scanne pour jouer</b><span>ou va sur <span id="qr-host" class="url"></span> · code <b id="qr-code"></b></span></p>
         <p id="qr-hint" class="note"></p>
         <button id="qr-back" class="btn small" type="button" hidden>← Revenir au QR code de la partie</button>
+        <p class="remote-only qr-tv"><button id="qr-tv" class="btn small gold" type="button">📺 Afficher sur la TV</button> <button id="qr-tv-close" class="btn small" type="button">Fermer sur la TV</button></p>
       </div>
       <div class="qr-players">
         <h3>Les joueurs</h3>

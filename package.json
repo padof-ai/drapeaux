@@ -5,7 +5,8 @@
   "description": "Jeu de quiz multijoueur façon plateau télé : drapeaux, formes de pays, capitales, personnages célèbres…",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node tests/partie-auto.js"
   },
   "engines": {
     "node": ">=20"

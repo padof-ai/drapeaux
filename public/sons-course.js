@@ -193,7 +193,7 @@
   }
   // Un cheval qui passe devant les tribunes : il approche, passe, s'éloigne
   function horse(t0, dur, { from = -0.9, to = 0.9, vol = 1, period = R(0.39, 0.45), pass = true, farBase = 0 } = {}) {
-    for (let k = 0, t = t0 + R(0, 0.15); t < t0 + dur; k++, t += period * R(0.98, 1.02)) {
+    for (let t = t0 + R(0, 0.15); t < t0 + dur; t += period * R(0.98, 1.02)) {
       const f = (t - t0) / dur;
       const near = pass ? Math.sin(Math.PI * clamp(f, 0, 1)) ** 1.4 : 1;
       stride(t, { pan: from + (to - from) * f, vol: vol * (0.15 + 0.85 * near), far: clamp(farBase + (1 - near) * 0.8, 0, 1), period });
@@ -513,7 +513,7 @@
       applause(t + 2.9, 2.5, 0.5 * v);
     }),
     // Pendant la question : les tribunes, et le galop au loin
-    'course-question': continuous((ins, v) => {
+    'course-question': continuous((ins) => {
       crowdBed(ins, 0.55);
       distantGallop(ins, 1);
     }),

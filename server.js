@@ -1,4 +1,10 @@
 'use strict';
+/* Carré Drapeau : le serveur du jeu (Node.js).
+   - Sert les pages : /admin (écran de l'animateur, ou télécommande avec ?tel=CODE) et / (téléphone des joueurs).
+   - Tient les salles de jeu en mémoire et parle aux écrans par WebSocket (messages JSON { t: 'type', … }).
+   - Deux jeux : « Qui veut gagner des millions » (mode « classique ») et « Le Grand Prix » (mode « course »).
+   Plan du fichier : quiz et réglages, jokers, bonus de course, salles, état envoyé aux écrans, sauvegarde,
+   déroulé (vote, question, correction, course), règles, trophées et récap, duel, messages, serveur web. */
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
@@ -20,9 +26,9 @@ const MAX_PLAYERS = 60;
 const MAX_ROOMS = 200;
 const COUNTDOWN_MS = 3500; // « 3, 2, 1, Top ! », si l'option est activée
 const SPEED_MS = 20000; // une bonne réponse vaut de 1 000 points (immédiate) à 500 points (après 20 s ou plus)
-const VOTED_MS = 2200;
+const VOTED_MS = 2200; // le thème gagnant reste affiché un instant avant la question
 const RULES_MS = 30000; // écran « Comment on joue ? » avant la première question
-const DUEL_INTRO_MS = 7000; // présentation du duel final // le thème gagnant reste affiché un instant avant la question
+const DUEL_INTRO_MS = 7000; // présentation du duel final
 const AVATARS = ['🦊', '🐼', '🦁', '🐨', '🐧', '🦜', '🐫', '🦒', '🐯', '🐢', '🦘', '🐙'];
 
 // Dévoilement progressif de l'image selon le niveau : grille, et temps pour que l'image soit complète
@@ -106,7 +112,6 @@ function publicVote(correct, level, gone) {
 // Course aux points : chaque haie est espacée de 1 000 points, une question rapporte jusqu'à 1 000 points
 const HURDLE_PTS = 1000;
 const RACE_MIN = 300; // une bonne réponse lente rapporte au moins 300 points
-const FALL_CHANCE = 0; // pas de chute au hasard : un cheval ne tombe que sur un bonus adverse (haie piégée, carapace bleue)
 const cleared = (score, total) => Math.max(0, Math.min(total, Math.floor((score + HURDLE_PTS / 2) / HURDLE_PTS))); // haie k au point (k - ½) × 1 000
 // Bonus : « self » pour soi, « attack » sur un cheval devant soi, « collective » sur plusieurs joueurs (façon Mario Kart)
 const ITEMS = {
@@ -125,22 +130,34 @@ const ITEMS = {
   lourd: { name: 'Terrain lourd', icon: '🌧️', text: 'Tous les chevaux devant toi gagnent 30 % de points en moins à cette question.', kind: 'collective' },
 };
 const MAX_ITEMS = 1; // un seul bonus en poche (essai grandeur nature : il y en avait trop)
-// Les derniers reçoivent plus de bonus, et des plus forts ; la tête n'a jamais d'attaque
+// Tirage par groupe (voir TIERS) : la tête n'a jamais d'attaque, les plus loin ont les bonus de rattrapage
 const ITEM_TABLE = {
   tete: { bouclier: 3, cravache: 2, trefle: 2, carotte: 2 },
   milieu: { cravache: 3, trefle: 2, carotte: 2, bouclier: 2, banane: 2, boulet: 2, piege: 2, pickpocket: 1, lourd: 1 },
   queue: { cravache: 3, carotte: 3, piege: 3, banane: 2, boulet: 2, demitour: 2, pickpocket: 2, eclair: 2, carapace: 2, encre: 2, lourd: 2 },
+  loin: { eclair: 3, carapace: 3, cravache: 3, carotte: 2, lourd: 2, pickpocket: 2, piege: 1 }, // très loin derrière : les bonus de rattrapage
 };
 // Bonus « explosifs » : plus de malus collectifs, et la tête de course en reçoit aussi
 const ITEM_TABLE_X = {
   tete: { bouclier: 3, cravache: 2, banane: 1, encre: 1 },
   milieu: { cravache: 3, bouclier: 2, banane: 2, boulet: 2, piege: 2, pickpocket: 2, eclair: 2, encre: 2, lourd: 2, carapace: 1 },
   queue: { eclair: 4, carapace: 4, encre: 3, lourd: 3, demitour: 3, piege: 3, cravache: 2, carotte: 2, pickpocket: 2, boulet: 2 },
+  loin: { eclair: 4, carapace: 4, lourd: 3, cravache: 3, demitour: 2, pickpocket: 2 },
 };
+// Bonus selon le rang, façon Mario Kart : plus on est loin du premier (en haies), plus on reçoit de bonus, et des plus puissants
+const TIERS = [
+  { id: 'tete', upTo: 0.5, chance: 0.05, chanceX: 0.2 },
+  { id: 'milieu', upTo: 1.5, chance: 0.18, chanceX: 0.35 },
+  { id: 'queue', upTo: 3, chance: 0.32, chanceX: 0.5 },
+  { id: 'loin', upTo: Infinity, chance: 0.45, chanceX: 0.65 },
+];
+const SERIES_FROM = 3; // série de bonnes réponses en course : à partir de la 3e d'affilée…
+const SERIES_PTS = 200; // … +200 points à chaque bonne réponse
 // Bonus « doux » : seulement les coups de pouce et le bouclier
 const GENTLE = (id) => ITEMS[id].kind === 'self';
 function drawItem(group, explosive, soft) {
   let table = Object.entries((explosive ? ITEM_TABLE_X : ITEM_TABLE)[group]).filter(([id]) => !soft || GENTLE(id));
+  if (!table.length && soft) table = Object.entries(ITEM_TABLE[group]).filter(([id]) => GENTLE(id));
   if (!table.length) table = Object.entries(ITEM_TABLE.tete);
   let r = Math.random() * table.reduce((a, [, w]) => a + w, 0);
   for (const [id, w] of table) if ((r -= w) < 0) return id;
@@ -368,6 +385,7 @@ function baseState(room) {
   }
   if (room.settings.teams) s.teams = teamRanking(room);
   if (room.phase === 'end' && room.trophies) s.trophies = room.trophies;
+  if (room.phase === 'end' && room.recap) s.recap = room.recap;
   if ((room.phase === 'vote' || room.phase === 'voted') && room.vote) {
     const v = room.vote;
     s.vote = {
@@ -427,7 +445,6 @@ function teamRanking(room) {
     if (!teams.has(k)) teams.set(k, { name: p.team, members: [] });
     teams.get(k).members.push(p);
   }
-  const race = isRace(room);
   const list = [...teams.values()].map((t) => {
     const sum = t.members.reduce((a, p) => a + p.score, 0); // course comme « millions » : les points
     const value = Math.round((sum / t.members.length) * 10) / 10;
@@ -511,6 +528,7 @@ function restoreRoom(ws, m) {
   return room;
 }
 
+/* ---------- Envoi de l'état : à l'animateur (et à sa télécommande), puis à chaque téléphone ---------- */
 function pushHost(room) {
   if (!room.host) return;
   const s = baseState(room);
@@ -522,14 +540,22 @@ function pushHost(room) {
     online: !!p.ws, answered: p.answer !== null, gain: p.gain, correct: p.correct, move: p.move, jokers: usedHere(p),
     team: p.team || '', guess: room.phase === 'reveal' && p.answer !== null && room.questions[room.index]?.estimate ? p.answer : null,
     look: p.look, pos: p.pos, from: p.from, fallAt: p.fallAt, jump: p.jump, items: p.items, fx: Object.keys(p.fx), fastest: p.fastest, shield: p.shield, ink: !!p.ink,
-    choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone,
+    choosing: room.phase === 'question' && p.answer !== null && p.items.length > 0 && !p.bonusDone, series: p.series,
   }));
+  s.remotes = room.remotes ? room.remotes.size : 0;
   if (room.phase === 'reveal' && !s.q.estimate) {
     s.q.votes = [0, 1, 2, 3].map((i) => [...room.players.values()].filter((p) => p.answer === i).length);
   }
   if (room.phase === 'reveal' && s.q.estimate) s.q.votes = [0, 0, 0, 0];
   if (s.vote) s.vote.votes = room.vote.options.map((_, i) => [...room.vote.ballots.values()].filter((b) => b === i).length);
   send(room.host, s);
+  if (!room.remotes || !room.remotes.size) return;
+  // Télécommande (téléphone de l'animateur) : la bonne réponse en avant-première, pour lui seul
+  const q = room.questions[room.index];
+  if (q && ['countdown', 'question', 'locked'].includes(room.phase)) {
+    s.cheat = q.estimate ? { value: q.estimate.value, unit: q.estimate.unit || '' } : { answer: q.answer, text: q.choices[q.answer], title: q.reveal.title };
+  }
+  for (const r of room.remotes) send(r, s);
 }
 
 // Extrait du classement pour un téléphone : la tête, plus le joueur et ses voisins.
@@ -582,7 +608,8 @@ function pushPlayer(room, p, list) {
     }
   }
   // Juste ou faux ? Secret jusqu'à la correction.
-  if (room.phase === 'reveal') Object.assign(s.me, { closest: p.closest, gain: p.gain, correct: p.correct, jump: p.jump, from: p.from, fallAt: p.fallAt, fallCause: p.fallCause, fastest: p.fastest, fx: Object.keys(p.fx) });
+  if (room.phase === 'reveal') Object.assign(s.me, { closest: p.closest, gain: p.gain, correct: p.correct, jump: p.jump, from: p.from, fallAt: p.fallAt, fallCause: p.fallCause, fastest: p.fastest, fx: Object.keys(p.fx), series: p.series, catchUp: p.catchUp });
+  if (room.phase === 'end') s.me.recap = myRecap(p);
   send(p.ws, s);
 }
 
@@ -597,9 +624,10 @@ const pushOne = (room, player) => pushPlayer(room, player, ranking(room));
 /* ---------- Déroulé de la partie ---------- */
 const freshAnswer = () => ({
   answer: null, at: 0, base: 0, gain: 0, correct: false, closest: false, jk: {}, jump: '', adv: 0, fx: {}, hits: [], sent: [], newItems: [], bonusDone: false, fastest: false,
-  from: 0, fallAt: 0, fallCause: '', ink: null, effects: [],
+  from: 0, fallAt: 0, fallCause: '', ink: null, effects: [], series: 0, catchUp: false,
 });
-const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0 });
+// Statistiques de la soirée (trophées et récap) ; fastMs = 0 : pas encore de bonne réponse
+const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0, hits: 0, grazes: 0, answered: 0, fastMs: 0 });
 const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, trap: false, stats: freshStats() });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
@@ -613,7 +641,7 @@ function startGame(room) {
   Object.assign(room, {
     questions: [], asked: new Map(), history: [], vote: null, events: [], index: -1,
     total: isRace(room) ? room.settings.count : Math.min(room.settings.count, available),
-    finished: false, photoFinish: null, duel: null, trophies: null,
+    finished: false, photoFinish: null, duel: null, trophies: null, recap: null, log: [], fastest: null,
   });
   for (const p of room.players.values()) Object.assign(p, freshGame(), freshAnswer());
   if (!room.settings.rules) return nextQuestion(room);
@@ -780,6 +808,18 @@ function reveal(room) {
       p.base = p.correct ? (dist(p) === dist(guessed[0]) ? 1000 : 700) : 0;
     });
   }
+  // Journal de la soirée (récap de fin) : réussite de chaque question, réponse juste la plus rapide
+  const takers = [...room.players.values()].filter((p) => p.answer !== null);
+  if (!room.log) room.log = []; // partie reprise après un redémarrage du serveur
+  room.log.push({ title: q.reveal.title, quiz: q.quizName, rights: takers.filter((p) => p.correct).length, answered: takers.length });
+  for (const p of takers) {
+    p.stats.answered++;
+    if (p.correct && !q.estimate) {
+      p.stats.fastMs = p.stats.fastMs ? Math.min(p.stats.fastMs, p.at) : p.at;
+      if (!room.fastest || p.at < room.fastest.ms) room.fastest = { name: p.name, id: p.id, ms: p.at, title: q.reveal.title };
+    }
+    if (isRace(room) && !p.correct) p.stats.grazes++;
+  }
   if (room.duel) return revealDuel(room, q);
   const all = [...room.players.values()];
   // (estimation : le plus proche plutôt que le plus rapide)
@@ -852,6 +892,12 @@ function raceMoves(room, all) {
     if (fx.carotte) gain += 300;
     if (fx.banane) gain -= 300;
     if (fx.carapace) gain -= 600;
+    // Série : à partir de la 3e bonne réponse d'affilée, +200 points
+    if (p.correct && p.streak >= SERIES_FROM) {
+      gain += SERIES_PTS;
+      p.series = p.streak;
+      room.events.push(`🔥 ${p.name} : ${p.streak} bonnes réponses d’affilée, +${SERIES_PTS} points`);
+    }
     gains.set(p, gain);
   }
   // Pickpocket : 300 points passent de la victime au voleur
@@ -868,19 +914,19 @@ function raceMoves(room, all) {
     p.from = from / HURDLE_PTS;
     p.jump = to > from ? 'course' : to < from ? (p.fx.demitour ? 'demi' : 'recul') : 'reste';
     if (to > from) {
-      // Chaque haie franchie : piège ou carapace (la haie tombe à coup sûr), sinon une petite malchance
-      for (let k = cleared(from, room.total) + 1; k <= cleared(to, room.total); k++) {
-        const trap = p.trap;
-        if (trap || Math.random() < FALL_CHANCE) {
-          to = Math.max(from, (k - 0.5) * HURDLE_PTS - 100); // il chute devant la haie (sans reculer)
-          p.jump = 'faute';
-          p.fallAt = k;
-          p.fallCause = trap ? 'piege' : 'hasard';
-          p.trap = false;
-          room.events.push(trap ? `🪵 ${p.name} tombe dans la haie piégée n° ${k} !` : `💥 ${p.name} renverse la haie n° ${k} et chute !`);
-          break;
-        }
+      // Une haie franchie : le cheval saute ; une haie piégée (ou la carapace bleue) le fait chuter devant.
+      // Pas de chute au hasard : un cheval ne tombe que sur un bonus adverse.
+      const first = cleared(from, room.total) + 1;
+      if (first <= cleared(to, room.total)) {
         p.jump = 'saut';
+        if (p.trap) {
+          to = Math.max(from, (first - 0.5) * HURDLE_PTS - 100); // il chute devant la haie (sans reculer)
+          p.jump = 'faute';
+          p.fallAt = first;
+          p.fallCause = 'piege';
+          p.trap = false;
+          room.events.push(`🪵 ${p.name} tombe dans la haie piégée n° ${first} !`);
+        }
       }
     }
     p.gain = to - from;
@@ -891,17 +937,18 @@ function raceMoves(room, all) {
 
 // Distribution des bonus, selon la place : la tête en reçoit peu (et jamais d'attaque), la queue beaucoup
 function giveItems(room, list) {
-  const n = list.length;
-  list.forEach(({ p }, i) => {
-    if (p.items.length >= MAX_ITEMS || n < 2) return;
-    const r = i / (n - 1); // 0 = en tête, 1 = dernier
-    const explosive = room.settings.bonus === 'explosif';
-    if (Math.random() > (explosive ? 0.2 + 0.45 * r : 0.06 + 0.34 * r)) return; // un peu moins souvent qu'avant
-    const leader = list[0].p.score === p.score;
-    const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
-    const id = drawItem(group, explosive, room.settings.bonus === 'doux');
+  if (list.length < 2) return;
+  const lead = list[0].p.score;
+  const explosive = room.settings.bonus === 'explosif';
+  list.forEach(({ p }) => {
+    if (p.items.length >= MAX_ITEMS) return;
+    const gap = (lead - p.score) / HURDLE_PTS; // retard sur le premier, en haies
+    const tier = TIERS.find((t) => gap < t.upTo);
+    if (Math.random() > (explosive ? tier.chanceX : tier.chance)) return;
+    const id = drawItem(tier.id, explosive, room.settings.bonus === 'doux');
     p.items.push(id);
     p.newItems = [id];
+    p.catchUp = tier.id === 'loin';
   });
 }
 
@@ -915,6 +962,7 @@ function strike(room, from, target, id) {
     return false;
   }
   target.fx[id] = from.name;
+  target.stats.hits++;
   if (id === 'piege' || id === 'carapace') target.trap = true;
   target.hits.push({ icon: item.icon, name: item.name, from: from.name, blocked: false });
   return true;
@@ -993,6 +1041,7 @@ function endGame(room) {
   room.vote = null;
   room.phase = 'end';
   room.trophies = trophies(room);
+  room.recap = recap(room);
   saveSnapshot(room);
   pushAll(room);
 }
@@ -1006,8 +1055,9 @@ function rulesFor(room) {
     out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse rapporte de 300 à 1 000 points : plus tu es rapide, plus tu en gagnes.']);
     out.push(['🏇', 'Ton cheval avance avec tes points : une haie tous les 1 000 points. Une mauvaise réponse ? Il s’arrête pour brouter…']);
     out.push(['🏁', `Le premier qui passe la ligne d’arrivée, après ${room.total} haies (${(room.total * HURDLE_PTS).toLocaleString('fr-FR')} points), gagne la course.`]);
-    if (st.bonus === 'doux') out.push(['🎁', 'Les derniers reçoivent des bonus (carotte, cravache, trèfle, bouclier) : on les choisit juste après avoir répondu.']);
-    else if (st.bonus !== 'aucun') out.push(['🎁', 'Les derniers reçoivent des bonus, à choisir juste après avoir répondu : coups de pouce, attaques et malus pour tout le monde. Le bouclier protège de tout !']);
+    out.push(['🔥', `Série : à partir de ${SERIES_FROM} bonnes réponses d’affilée, chaque bonne réponse rapporte ${SERIES_PTS} points de plus.`]);
+    if (st.bonus === 'doux') out.push(['🎁', 'Plus tu es loin du premier, plus tu reçois de bonus (carotte, cravache, trèfle, bouclier) : on les choisit juste après avoir répondu.']);
+    else if (st.bonus !== 'aucun') out.push(['🎁', 'Plus tu es loin du premier, plus tu reçois de bonus, et des plus puissants (comme dans Mario Kart). On les choisit juste après avoir répondu. Le bouclier protège de tout !']);
   } else {
     out.push(['📱', 'Réponds sur ton téléphone en touchant A, B, C ou D. Une seule réponse, pas de retour en arrière.']);
     out.push(['⚡', 'Une bonne réponse rapporte de 500 à 1 000 points : plus tu es rapide, plus tu gagnes. Les séries rapportent un bonus.']);
@@ -1038,10 +1088,45 @@ function trophies(room) {
   if (bonusOn(room)) best((p) => p.stats.attacks, 1, '💣', 'Roi des attaques', (n) => plural(n, 'attaque lancée', 'attaques lancées'));
   if (race) best((p) => p.stats.falls, 2, '🍀', 'Pas de chance', (n) => `${plural(n, 'haie renversée', 'haies renversées')} ou glissades`);
   else best((p) => p.stats.misses, 3, '🍀', 'Pas de chance', (n) => plural(n, 'réponse fausse', 'réponses fausses'));
+  if (bonusOn(room)) best((p) => p.stats.hits, 2, '🎯', 'Le plus visé', (n) => plural(n, 'attaque reçue', 'attaques reçues'));
+  if (race) best((p) => p.stats.grazes, 3, '🌿', 'Le gourmand', (n) => `${plural(n, 'arrêt', 'arrêts')} pour brouter`);
   const final = new Map(list.map(({ p, rank }) => [p, rank]));
   best((p) => (p.stats.worst ? p.stats.worst - final.get(p) : 0), 2, '🚀', 'Plus belle remontée', (n) => `${plural(n, 'place gagnée', 'places gagnées')} depuis son plus mauvais classement`);
   return out;
 }
+
+/* ---------- Le récap de la soirée : les chiffres à retenir ---------- */
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const secs = (ms) => `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} s`;
+function recap(room) {
+  const log = room.log || [];
+  if (!log.length) return [];
+  const out = [];
+  const rights = log.reduce((a, l) => a + l.rights, 0);
+  const answered = log.reduce((a, l) => a + l.answered, 0);
+  out.push({ icon: '❓', label: 'Questions posées', value: String(log.length), detail: `${pct(rights, answered)} % de bonnes réponses` });
+  if (room.fastest) out.push({ icon: '⏱️', label: 'Réponse la plus rapide', value: secs(room.fastest.ms), detail: `${room.fastest.name} · ${room.fastest.title}` });
+  const rated = log.filter((l) => l.answered >= 2);
+  if (rated.length >= 2) {
+    const sorted = rated.slice().sort((a, b) => a.rights / a.answered - b.rights / b.answered);
+    const hard = sorted[0];
+    const easy = sorted[sorted.length - 1];
+    out.push({ icon: '🧠', label: 'La plus difficile', value: `${pct(hard.rights, hard.answered)} %`, detail: `${hard.title} (${hard.quiz})` });
+    if (easy !== hard && easy.rights / easy.answered > hard.rights / hard.answered) out.push({ icon: '😎', label: 'La plus facile', value: `${pct(easy.rights, easy.answered)} %`, detail: `${easy.title} (${easy.quiz})` });
+  }
+  const themes = new Map();
+  log.forEach((l) => themes.set(l.quiz, (themes.get(l.quiz) || 0) + 1));
+  if (themes.size > 1) {
+    const [name, n] = [...themes].sort((a, b) => b[1] - a[1])[0];
+    out.push({ icon: '🗳️', label: 'Thème préféré', value: name, detail: `${n} question${n > 1 ? 's' : ''}` });
+  }
+  if (bonusOn(room)) {
+    const used = [...room.players.values()].reduce((a, p) => a + p.stats.attacks, 0);
+    out.push({ icon: '🎁', label: 'Attaques lancées', value: String(used), detail: 'bonus contre les autres chevaux' });
+  }
+  return out;
+}
+const myRecap = (p) => ({ ...p.stats, fastMs: p.stats.fastMs || 0 });
 
 /* ---------- Duel final (« Qui veut gagner des millions ») : les deux premiers, en trois manches ---------- */
 function startDuel(room) {
@@ -1175,6 +1260,15 @@ function hostMessage(ws, m) {
     }
     case 'face':
       return addFace(room, m);
+    case 'remoteQr': {
+      // QR code de la télécommande : réservé à l'animateur (il contient la clé de la partie)
+      if (ws.isRemote) return;
+      const url = `${room.joinBase}/admin?tel=${room.code}#${room.key}`;
+      return send(ws, { t: 'remoteQr', url, svg: qrSvg(url) });
+    }
+    case 'screen':
+      // La télécommande demande au grand écran d'afficher (ou de fermer) le QR code
+      return send(room.host, { t: 'screen', what: m.what === 'close' ? 'close' : 'qr' });
     case 'reconnect': {
       // QR code personnel : il ramène ce joueur dans la partie, avec ses points (contient son code secret : seul l'animateur le reçoit)
       const p = room.players.get(m.id);
@@ -1199,9 +1293,13 @@ function hostMessage(ws, m) {
     }
     case 'faceDel':
       return removeFace(room, String(m.id || ''));
+    case 'history':
+      // Questions déjà posées les soirs précédents (gardées sur le PC) : pour un lancement depuis la télécommande
+      if (!ws.isRemote) room.hostHistory = m.history;
+      return;
     case 'start':
       if (room.phase === 'lobby' && room.players.size) {
-        room.past = readHistory(room, m.history);
+        room.past = readHistory(room, ws.isRemote ? room.hostHistory : m.history);
         startGame(room);
       }
       return;
@@ -1251,6 +1349,17 @@ function attachHost(ws, room, restored) {
   pushHost(room);
 }
 
+// La télécommande : le téléphone de l'animateur pilote la partie, sans remplacer le grand écran
+function attachRemote(ws, room) {
+  ws.room = room;
+  ws.isHost = true;
+  ws.isRemote = true;
+  if (!room.remotes) room.remotes = new Set();
+  room.remotes.add(ws);
+  send(ws, { t: 'hosting', code: room.code, key: room.key, remote: true });
+  pushHost(room);
+}
+
 function attachPlayer(ws, room, player) {
   if (player.ws && player.ws !== ws) player.ws.player = player.ws.room = null;
   ws.room = room;
@@ -1278,6 +1387,13 @@ function onMessage(ws, m) {
     const restored = m.restore ? restoreRoom(ws, m) : null;
     if (restored) return attachHost(ws, restored, true);
     return attachHost(ws, createRoom(ws.joinBase));
+  }
+
+  if (m.t === 'remote') {
+    if (ws.room) return;
+    const room = rooms.get(String(m.code || '').toUpperCase().trim());
+    if (!room || typeof m.key !== 'string' || room.key !== m.key) return send(ws, { t: 'error', text: 'Cette télécommande ne correspond à aucune partie en cours. Rescanne le QR code dans les Paramètres du grand écran.' });
+    return attachRemote(ws, room);
   }
 
   // Avant de rejoindre : ce qu'il faut pour préparer son jockey sur le même écran que son prénom
@@ -1341,7 +1457,6 @@ function onMessage(ws, m) {
   if (m.t === 'bonusDone') bonusDone(ws.room, ws.player);
 }
 
-/* ---------- Serveur web ---------- */
 /* ---------- Serveur web ---------- */
 function lanAddress() {
   for (const list of Object.values(os.networkInterfaces())) {
@@ -1535,7 +1650,10 @@ wss.on('connection', (ws, req) => {
   ws.on('close', () => {
     const { room, player } = ws;
     if (!room) return;
-    if (room.host === ws) {
+    if (ws.isRemote) {
+      if (room.remotes) room.remotes.delete(ws);
+      pushHost(room);
+    } else if (room.host === ws) {
       room.host = null;
       room.hostSeen = Date.now();
     } else if (player && player.ws === ws) {

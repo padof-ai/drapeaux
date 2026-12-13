@@ -25,25 +25,81 @@ const store = {
 function connect({ onOpen, onMessage }) {
   let ws;
   let tries = 0;
+  let retry = null;
+  let heard = Date.now(); // dernier message reçu du serveur
   const banner = $('#offline');
   function open() {
+    clearTimeout(retry);
+    retry = null;
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
+    const me = ws;
     ws.onopen = () => {
       tries = 0;
+      heard = Date.now();
       banner.hidden = true;
       onOpen();
     };
-    ws.onmessage = (e) => onMessage(JSON.parse(e.data));
+    ws.onmessage = (e) => {
+      heard = Date.now();
+      onMessage(JSON.parse(e.data));
+    };
     ws.onclose = () => {
+      if (me !== ws) return; // ancienne connexion, déjà remplacée
       banner.hidden = false;
-      setTimeout(open, Math.min(500 * 2 ** tries++, 5000));
+      retry = setTimeout(open, Math.min(500 * 2 ** tries++, 5000));
     };
   }
+  // Reconnexion instantanée : au retour sur l'onglet (après un SMS, l'écran rallumé…) ou quand le réseau revient.
+  // Une connexion « fantôme » (morte pendant la veille sans que le navigateur s'en aperçoive) est remplacée aussitôt.
+  function revive() {
+    if (document.visibilityState === 'hidden') return;
+    if (!ws || ws.readyState === 2 || ws.readyState === 3) {
+      tries = 0;
+      return open();
+    }
+    if (ws.readyState !== 1) return; // connexion en cours
+    const asked = Date.now();
+    send({ t: 'ping' });
+    setTimeout(() => {
+      if (heard >= asked || ws.readyState !== 1) return;
+      const dead = ws;
+      dead.onclose = null;
+      try { dead.close(); } catch { /* déjà fermée */ }
+      banner.hidden = false;
+      tries = 0;
+      open();
+    }, 2500);
+  }
+  document.addEventListener('visibilitychange', revive);
+  window.addEventListener('online', revive);
+  window.addEventListener('pageshow', revive);
+  window.addEventListener('focus', revive);
   open();
   const send = (msg) => { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); };
   setInterval(() => send({ t: 'ping' }), 25000); // garde la connexion (et Render) éveillée
   return send;
 }
+
+/* Écran toujours allumé pendant la partie (téléphones, et PC branché sur la TV) : le téléphone ne se met plus en veille */
+const keepAwake = (() => {
+  let lock = null;
+  let wanted = false;
+  async function grab() {
+    if (!wanted || lock || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+    } catch { /* refusé (économiseur de batterie…) : on réessaiera au prochain toucher */ }
+  }
+  document.addEventListener('visibilitychange', grab);
+  // Certains navigateurs ne l'accordent qu'après un toucher de l'écran
+  document.addEventListener('pointerdown', grab, { capture: true });
+  return (on = true) => {
+    wanted = on;
+    if (on) grab();
+    else if (lock) lock.release().catch(() => {});
+  };
+})();
 
 /* L'image à deviner, cachée sous des carrés qui s'ouvrent peu à peu ; ou, sans image, le sujet de la question écrit en grand */
 function createBoard(root, { onNext } = {}) {
@@ -550,7 +606,6 @@ function hurdleSvg() {
 </g></svg>`;
 }
 
-const RUN_MS = 2400; // durée d'un saut à l'écran
 const FALL_MS = 2800; // durée d'une chute
 
 /* Course aux points : une haie tous les 1 000 points (la haie n° k est au point (k − ½) × 1 000), l'arrivée après la dernière.
@@ -982,4 +1037,106 @@ function renderPeloton(box, lanes, total, { me = null, spread = 40 } = {}) {
     wrap.append(tag, runner);
     return wrap;
   }));
+}
+
+/* ---------- L'image souvenir de la soirée : le podium, les trophées et les chiffres de la soirée (PC et téléphones) ---------- */
+const svgSized = (svg, x, y, w, h) => svg.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+const cut = (t, n) => { const a = [...String(t || '')]; return a.length > n ? `${a.slice(0, n - 1).join('')}…` : a.join(''); };
+async function urlAsData(url) {
+  const blob = await (await fetch(url)).blob();
+  return new Promise((ok) => {
+    const rd = new FileReader();
+    rd.onload = () => ok(rd.result);
+    rd.readAsDataURL(blob);
+  });
+}
+// top : les trois premiers (name, score, look, avatar) ; me : { name, rank, count } pour l'image d'un joueur
+async function souvenirBlob(s, { top, trophies = [], recap = [], me = null }) {
+  const race = isRace(s);
+  const W = 1600;
+  const H = 1300;
+  const base = 900;
+  const slots = [[1, 470, 195], [0, 800, 245], [2, 1130, 160]]; // [place, centre, hauteur de la marche]
+  const colors = ['#f6e3a3', '#e9eef2', '#efc29a'];
+  const font = 'font-family="Arial,Helvetica,sans-serif"';
+  const serif = 'font-family="Georgia,serif"';
+  let art = '';
+  for (const [k, cx, hh] of slots) {
+    const p = top[k];
+    if (!p) continue;
+    art += `<rect x="${cx - 150}" y="${base - hh}" width="300" height="${hh}" rx="10" fill="${colors[k]}"/>`;
+    art += `<text x="${cx}" y="${base - hh + 70}" text-anchor="middle" ${serif} font-size="64" font-weight="700" fill="#0d3b22">${k + 1}</text>`;
+    const label = race ? `${cut(p.look.horse, 18)} · ${raceLabel(p.score, s.total)}` : points(p.score);
+    art += `<text x="${cx}" y="${base - hh + 112}" text-anchor="middle" ${font} font-size="26" font-weight="700" fill="#0d3b22">${esc(cut(p.name, 18))}</text>`;
+    art += `<text x="${cx}" y="${base - hh + 146}" text-anchor="middle" ${font} font-size="20" fill="#2f4f3c">${esc(label)}</text>`;
+    const f = faceOf(p.look);
+    if (race) art += svgSized(horseSvg(p.look, { pose: 'debout', face: f, seed: p.name, mood: 'joie' }), cx - 215, base - hh - 474, 430, 480);
+    else if (f) art += svgSized(faceSvg(p.look, f, { seed: p.name }), cx - 160, base - hh - 360, 320, 360);
+    else art += `<text x="${cx}" y="${base - hh - 40}" text-anchor="middle" font-size="200">${esc(p.avatar)}</text>`;
+  }
+  const bg = race
+    ? '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f0"/><stop offset="1" stop-color="#e4f3fa"/></linearGradient></defs><rect width="1600" height="330" fill="url(#sky)"/><rect y="260" width="1600" height="70" fill="#cfcfcf"/><rect y="330" width="1600" height="970" fill="#2f8a4a"/><rect y="372" width="1600" height="12" fill="#fff"/><rect y="404" width="1600" height="6" fill="#fff"/>'
+    : '<defs><radialGradient id="tv" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#3448c8"/><stop offset="1" stop-color="#0a1250"/></radialGradient></defs><rect width="1600" height="1300" fill="url(#tv)"/>';
+  // Bandeau du bas : les trophées, puis les chiffres de la soirée
+  let band = `<rect x="24" y="${base + 20}" width="${W - 48}" height="${H - base - 120}" rx="22" fill="#06231a" fill-opacity=".82"/>`;
+  const tr = trophies.slice(0, 4);
+  const tw = (W - 48 - 40 - 20 * Math.max(0, tr.length - 1)) / Math.max(1, tr.length);
+  tr.forEach((t, i) => {
+    const x = 44 + i * (tw + 20);
+    const y = base + 40;
+    band += `<rect x="${x}" y="${y}" width="${tw}" height="120" rx="14" fill="#ffffff" fill-opacity=".08" stroke="#f2c14e" stroke-opacity=".55"/>`;
+    band += `<text x="${x + 22}" y="${y + 72}" font-size="50">${t.icon}</text>`;
+    const room = (px) => Math.max(12, Math.floor((tw - 110) / px)); // caractères qui tiennent dans la carte
+    band += `<text x="${x + 92}" y="${y + 40}" ${serif} font-size="26" font-weight="700" fill="#f2c14e">${esc(cut(t.title, room(14)))}</text>`;
+    band += `<text x="${x + 92}" y="${y + 74}" ${font} font-size="23" font-weight="700" fill="#ffffff">${esc(cut(t.names.join(' et '), room(13)))}</text>`;
+    band += `<text x="${x + 92}" y="${y + 104}" ${font} font-size="18" fill="#cfe3d6">${esc(cut(t.detail, room(9.5)))}</text>`;
+  });
+  const rc = recap.slice(0, 4);
+  const ry = tr.length ? base + 185 : base + 60;
+  const rw = (W - 48 - 40) / Math.max(1, rc.length);
+  rc.forEach((r, i) => {
+    const x = 44 + i * rw;
+    band += `<text x="${x + 10}" y="${ry + 30}" font-size="30">${r.icon}</text>`;
+    band += `<text x="${x + 58}" y="${ry + 30}" ${serif} font-size="30" font-weight="700" fill="#ffffff">${esc(cut(r.value, 16))}</text>`;
+    band += `<text x="${x + 58}" y="${ry + 60}" ${font} font-size="19" font-weight="700" fill="#f2c14e">${esc(cut(r.label, 26))}</text>`;
+    band += `<text x="${x + 58}" y="${ry + 86}" ${font} font-size="17" fill="#cfe3d6">${esc(cut(r.detail, 34))}</text>`;
+  });
+  const title = race ? 'Photo d’arrivée' : 'Les grands gagnants';
+  const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const mine = me ? `<text x="${W / 2}" y="${H - 30}" text-anchor="middle" ${serif} font-weight="700" font-size="30" fill="#0d3b22">${esc(cut(me.name, 16))} · ${me.rank === 1 ? 'vainqueur !' : `${ordinal(me.rank)} sur ${me.count}`}</text>` : '';
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}`
+    + `<text x="800" y="105" text-anchor="middle" ${serif} font-style="italic" font-weight="700" font-size="84" fill="${race ? '#0d3b22' : '#ffd86b'}">${title}</text>${art}${band}`
+    + `<rect y="${H - 80}" width="${W}" height="80" fill="#fbf7ec"/><text x="40" y="${H - 30}" ${serif} font-style="italic" font-size="30" fill="#333">${race ? 'Le Grand Prix' : 'Qui veut gagner des millions'} · Carré Drapeau</text>${mine}<text x="${W - 40}" y="${H - 30}" text-anchor="end" ${serif} font-style="italic" font-size="30" fill="#333">${date}</text></svg>`;
+  // Les visages (photos ajoutées par l'animateur) doivent être intégrés à l'image
+  const urls = [...new Set([...svg.matchAll(/href="(\/visage\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
+  for (const u of urls) svg = svg.split(esc(u)).join(await urlAsData(u));
+  const img = await new Promise((ok, ko) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = ko;
+    i.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  });
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  c.getContext('2d').drawImage(img, 0, 0);
+  return new Promise((ok) => c.toBlob(ok, 'image/png'));
+}
+// Téléphone : la feuille de partage (« Enregistrer l'image ») ; sinon un simple téléchargement
+async function saveSouvenir(blob, name) {
+  const file = new File([blob], name, { type: 'image/png' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'Carré Drapeau' });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const a = el('a');
+  a.download = name;
+  a.href = URL.createObjectURL(blob);
+  document.body.append(a);
+  a.click();
+  a.remove();
 }
