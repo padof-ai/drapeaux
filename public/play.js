@@ -342,7 +342,7 @@ function renderBonus(s) {
   parts[1].id = 'bonus-title';
   if (me.shield) parts.push(el('p', 'bonus-used', '🛡️ Ton bouclier est actif : il arrêtera la prochaine attaque.'));
   if (items.length) {
-    parts.push(el('p', 'hint', 'Tu peux en utiliser plusieurs différents : ils se cumulent.'));
+    parts.push(el('p', 'hint', 'Utilise-le maintenant, ou garde-le pour plus tard : tu ne peux en avoir qu’un à la fois.'));
     const grid = el('div', 'bonus-grid');
     for (const it of items) {
       const b = el('button', `bonus-btn ${it.kind} ${aiming === it.k ? 'aim' : ''}`);
@@ -413,6 +413,10 @@ function render(s, local) {
   const pp = $('#pel-phone');
   if (!race || !s.field) pp.hidden = true;
   else if (['countdown', 'question', 'locked', 'reveal'].includes(s.phase)) renderPeloton(pp, s.field, s.total, { me: me.name, spread: 56 });
+  // L'hippodrome vu de haut, avec le visage de chacun
+  const hp = $('#hippo-phone');
+  if (!race || !s.field) hp.hidden = true;
+  else if (['countdown', 'question', 'locked', 'reveal'].includes(s.phase)) renderHippodrome(hp, s.field, s.total, { me: me.id, animate: s.phase === 'reveal', key: `${s.index}-${s.phase}` });
   document.body.classList.toggle('course', race);
   if (s.phase === 'vote' || s.phase === 'voted') renderVote(s);
   if (q) {
@@ -548,7 +552,7 @@ function render(s, local) {
     if (race) {
       const box = $('#my-race .lanes');
       const key = `${s.index}`;
-      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, from: me.from, score: me.score, jump: me.jump, fallAt: me.fallAt, shield: me.shield, me: true }], s.total, {
+      renderRace(box, [{ name: me.name, look: me.look, pos: me.pos, from: me.from, score: me.score, jump: me.jump, fallAt: me.fallAt, shield: me.shield, miss: !me.correct, me: true }], s.total, {
         animate: box.dataset.key !== key, key, follow: true, onSound: s.settings.phoneSounds ? (n) => Sound.play(n) : null,
       });
     }

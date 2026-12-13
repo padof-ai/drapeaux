@@ -270,9 +270,11 @@ L'accueil se fait en trois étapes :
 - Au paddock, tous les jockeys sont affichés **debout sur leur cheval**. Pendant la course, on les voit à cheval, le visage tourné vers nous.
 - **La course se joue aux points.** Une haie tous les **1 000 points** : le cheval avance avec son score (à 2 500 points, il est entre la 2ᵉ et la 3ᵉ haie). L'arrivée est après la dernière haie (10 haies = 10 000 points).
 - **Chaque question rapporte jusqu'à 1 000 points** : 1 000 pour une bonne réponse immédiate, de moins en moins avec le temps, et au moins 300 pour une bonne réponse lente. Une mauvaise réponse ne rapporte rien.
-- **Les chutes** : à chaque haie, un cheval a une petite malchance (7 %) de la renverser, même sans bonus, comme dans un vrai grand prix. Il chute devant la haie et perd les points de la question au-delà. On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus.
+- **Mauvaise réponse** (ou pas de réponse) : le cheval s'arrête et **broute**, tête dans l'herbe, et son jockey fait triste mine.
+- **Les chutes** : un cheval ne tombe que sur un bonus adverse (🪵 Haie piégée, 🐚 Carapace bleue). Il chute devant la haie et perd les points de la question au-delà. On voit la chute : la barre tombe, le cheval s'effondre, le jockey passe par-dessus.
 - Le **nombre de haies** se règle à l'accueil (**10 par défaut**, de 5 à 50). Le jeu pose des questions tant qu'aucun cheval n'a passé la ligne.
 - **Pendant la question**, l'écran du PC montre le peloton au galop, chaque cheval à sa place, sans les haies. Les téléphones montrent eux aussi tout le peloton.
+- **L'hippodrome** : sur le PC (en haut du classement) et sur chaque téléphone, une piste ovale vue de haut montre en permanence, pendant la question comme à la correction, où se trouve chaque joueur, avec son visage comme repère. Les haies sont numérotées le long de la piste, le premier porte une couronne 👑, et quand des visages se chevauchent, le plus avancé passe devant. Sur son téléphone, chacun voit son visage entouré d'or. À la correction, les visages glissent jusqu'à leur nouvelle place.
 - **À la correction**, toutes les pistes montrent le même morceau du parcours, avec les haies numérotées. Sous les pistes : **Zoomer / Dézoomer** (de 3 haies à tout le parcours), un **ascenseur** pour se déplacer, et **Suivre la tête** (la caméra suit le premier ; elle s'arrête dès qu'on déplace la vue). On peut aussi faire glisser la piste à la souris ou au doigt.
 - Le classement se fait aux points. Si plusieurs chevaux passent la ligne sur la même question, celui qui a le plus de points gagne.
 - Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
@@ -294,7 +296,7 @@ Les chevaux sont des pur-sang dessinés en relief : le navigateur les éclaire c
 Au fil de la course, des chevaux reçoivent des bonus sur leur téléphone, un peu comme dans Mario Kart, mais pas tous en même temps. **Plus un cheval est loin derrière, plus il a de chances d'en recevoir, et des bonus plus forts.**
 
 - Les bonus jouent sur les **points**, donc sur l'avancée des chevaux.
-- Un joueur peut en garder jusqu'à **3**, et il les voit tous sur son téléphone.
+- Un joueur ne peut garder qu'**un seul bonus** à la fois (il le voit sur son téléphone) : tant qu'il ne l'a pas utilisé, il n'en reçoit pas d'autre. Les bonus sont distribués assez rarement, surtout aux derniers.
 - Il les choisit **après avoir répondu**, dans une fenêtre qui s'ouvre sur son téléphone. Pour une attaque, il touche ensuite le cheval visé. Ils agissent sur la question en cours (sauf l'encre, à la question suivante).
 - Les réponses ne sont verrouillées que quand chacun a fermé sa fenêtre de bonus, ou au bout de 8 secondes au plus. Sur le PC, « 🎁 choisit ses bonus… » s'affiche à côté des joueurs concernés.
 - Des bonus différents **se cumulent** sur la même question.

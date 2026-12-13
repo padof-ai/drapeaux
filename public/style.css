@@ -1148,3 +1148,27 @@ body.player.course { background-color: #0c3b21; }
 .bonus-guide.small .bg-item b { font-size: .95rem; }
 .bonus-guide.small .bg-text { font-size: .85rem; }
 @media (max-width: 760px) { .bonus-guide { grid-template-columns: minmax(0, 1fr); } }
+
+/* ================= Hippodrome vu de haut (PC et téléphones) ================= */
+.hippo { position: relative; width: 100%; aspect-ratio: 412 / 212; margin: 0 0 .6rem; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 255, 255, .25); container-type: inline-size; }
+.hippo-track { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.h-hurdle { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .5)); }
+.h-num { font: 700 9px Arial, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 2px; }
+.h-label { font: 800 9px Arial, sans-serif; fill: rgba(255, 255, 255, .75); text-anchor: middle; letter-spacing: .12em; }
+.hmark { position: absolute; width: 11cqw; height: 11cqw; translate: -50% -60%; transition: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .55)); }
+.hmark .av { width: 100%; height: 100%; font-size: 6cqw; }
+.hmark::after { content: ""; position: absolute; left: 50%; bottom: -12%; width: 26%; height: 14%; translate: -50% 0; border-radius: 50%; background: rgba(0, 0, 0, .4); z-index: -1; }
+.hmark.lead::before { content: "👑"; position: absolute; top: -42%; left: 50%; translate: -50% 0; font-size: 4.5cqw; }
+.hmark.me .av { outline: 3px solid var(--gold); outline-offset: 1px; border-radius: 50%; }
+.side .hippo { margin-bottom: .8rem; }
+.hippo.phone { margin: .6rem 0; }
+.hippo.phone .hmark { width: 12cqw; height: 12cqw; }
+
+/* Mauvaise réponse : le cheval broute (il mâchonne l'herbe), le jockey est triste */
+.runner.graze .ft { display: inline; }
+.runner.graze .fj { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .runner.graze .nibble { animation: nibble 1.3s ease-in-out infinite; }
+  @keyframes nibble { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-7deg); } 55% { transform: rotate(-3deg); } 70% { transform: rotate(-8deg); } }
+}

@@ -106,7 +106,7 @@ function publicVote(correct, level, gone) {
 // Course aux points : chaque haie est espacée de 1 000 points, une question rapporte jusqu'à 1 000 points
 const HURDLE_PTS = 1000;
 const RACE_MIN = 300; // une bonne réponse lente rapporte au moins 300 points
-const FALL_CHANCE = 0.07; // même sans bonus, un cheval renverse parfois une haie (comme dans un vrai grand prix)
+const FALL_CHANCE = 0; // pas de chute au hasard : un cheval ne tombe que sur un bonus adverse (haie piégée, carapace bleue)
 const cleared = (score, total) => Math.max(0, Math.min(total, Math.floor((score + HURDLE_PTS / 2) / HURDLE_PTS))); // haie k au point (k - ½) × 1 000
 // Bonus : « self » pour soi, « attack » sur un cheval devant soi, « collective » sur plusieurs joueurs (façon Mario Kart)
 const ITEMS = {
@@ -124,7 +124,7 @@ const ITEMS = {
   encre: { name: 'Encre', icon: '🐙', text: 'À la question suivante, les réponses des autres apparaissent 3 secondes plus tard.', kind: 'collective' },
   lourd: { name: 'Terrain lourd', icon: '🌧️', text: 'Tous les chevaux devant toi gagnent 30 % de points en moins à cette question.', kind: 'collective' },
 };
-const MAX_ITEMS = 3;
+const MAX_ITEMS = 1; // un seul bonus en poche (essai grandeur nature : il y en avait trop)
 // Les derniers reçoivent plus de bonus, et des plus forts ; la tête n'a jamais d'attaque
 const ITEM_TABLE = {
   tete: { bouclier: 3, cravache: 2, trefle: 2, carotte: 2 },
@@ -409,7 +409,7 @@ function baseState(room) {
   if (isRace(room) || room.duel) s.events = room.events.slice(-8);
   s.faces = faceList(room);
   if (room.phase !== 'lobby') s.asked = Object.fromEntries([...room.asked].map(([id, set]) => [id, [...set]]));
-  if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ name: p.name, look: p.look, pos: p.pos, score: p.score }));
+  if (isRace(room) && room.phase !== 'lobby') s.field = [...room.players.values()].map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, look: p.look, pos: p.pos, from: room.phase === 'reveal' ? p.from : p.pos, score: p.score }));
   if (isRace(room) && room.phase === 'reveal') s.collective = room.collective || [];
   s.drawnTaken = Object.fromEntries([...room.players.values()].filter((p) => p.look && DRAWN_IDS.has(p.look.face)).map((p) => [p.look.face, p.id]));
   s.horseNames = [...room.players.values()].map((p) => p.look && p.look.horse);
@@ -896,7 +896,7 @@ function giveItems(room, list) {
     if (p.items.length >= MAX_ITEMS || n < 2) return;
     const r = i / (n - 1); // 0 = en tête, 1 = dernier
     const explosive = room.settings.bonus === 'explosif';
-    if (Math.random() > (explosive ? 0.3 + 0.6 * r : 0.12 + 0.55 * r)) return;
+    if (Math.random() > (explosive ? 0.2 + 0.45 * r : 0.06 + 0.34 * r)) return; // un peu moins souvent qu'avant
     const leader = list[0].p.score === p.score;
     const group = r < 0.34 || leader ? 'tete' : r < 0.67 ? 'milieu' : 'queue';
     const id = drawItem(group, explosive, room.settings.bonus === 'doux');
@@ -1004,7 +1004,7 @@ function rulesFor(room) {
   const out = [];
   if (isRace(room)) {
     out.push(['📱', 'Réponds sur ton téléphone. Une bonne réponse rapporte de 300 à 1 000 points : plus tu es rapide, plus tu en gagnes.']);
-    out.push(['🏇', 'Ton cheval avance avec tes points : une haie tous les 1 000 points. Attention, il arrive qu’un cheval renverse une haie et chute !']);
+    out.push(['🏇', 'Ton cheval avance avec tes points : une haie tous les 1 000 points. Une mauvaise réponse ? Il s’arrête pour brouter…']);
     out.push(['🏁', `Le premier qui passe la ligne d’arrivée, après ${room.total} haies (${(room.total * HURDLE_PTS).toLocaleString('fr-FR')} points), gagne la course.`]);
     if (st.bonus === 'doux') out.push(['🎁', 'Les derniers reçoivent des bonus (carotte, cravache, trèfle, bouclier) : on les choisit juste après avoir répondu.']);
     else if (st.bonus !== 'aucun') out.push(['🎁', 'Les derniers reçoivent des bonus, à choisir juste après avoir répondu : coups de pouce, attaques et malus pour tout le monde. Le bouclier protège de tout !']);

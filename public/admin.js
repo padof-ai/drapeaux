@@ -399,6 +399,10 @@ function renderGame(s) {
   const race = isRace(s);
   $('#progress').textContent = s.duel ? `Duel final · manche ${s.duel.round + (phase === 'reveal' ? 0 : 1)}` : race ? `Question ${s.index + 1} · arrivée après ${s.total} haies (${(s.total * 1000).toLocaleString('fr-FR')} pts)` : `Question ${s.index + 1} sur ${s.total}`;
   renderDuelBar(s);
+  // Course : l'hippodrome vu de haut, à tout moment (question et correction)
+  const hippo = $('#hippo');
+  if (!race || !s.field) hippo.hidden = true;
+  else renderHippodrome(hippo, s.field, s.total, { animate: phase === 'reveal', key: `${s.index}-${phase}` });
   renderTeams($('#team-board'), s, phase === 'reveal');
   $('#report').textContent = reported.has(q.token) ? '🚩 Question signalée' : '🚩 Signaler cette question';
   $('#report').disabled = reported.has(q.token);
@@ -409,10 +413,10 @@ function renderGame(s) {
   if (showRace) {
     const key = `${s.index}`;
     const box = $('.game .lanes');
-    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: p.from, score: p.score, jump: p.jump, fallAt: p.fallAt, shield: p.shield }));
+    const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: p.from, score: p.score, jump: p.jump, fallAt: p.fallAt, shield: p.shield, miss: !p.correct }));
     $('.race-events').replaceChildren(...(s.events || []).slice(-5).map((t) => el('li', '', t)));
     const fresh = box.dataset.key !== key;
-    renderRace(box, lanes, s.total, { animate: fresh, key, map: $('.game .race-map'), controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
+    renderRace(box, lanes, s.total, { animate: fresh, key, controls: $('.race-controls'), onSound: (n) => Sound.play(n) });
     if (fresh) raceEffects(s.collective || []);
   }
   // Pendant la question : le peloton galope, sans haies

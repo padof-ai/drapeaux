@@ -592,7 +592,10 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
     finish.style.setProperty('--j', total);
     world.append(finish);
     const runner = el('div', 'runner');
-    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14 }); // très nombreux : sans le filtre de lumière
+    // Mauvaise réponse : le cheval s'arrête et broute, le jockey fait triste mine
+    const grazing = l.jump === 'reste' && l.miss;
+    runner.innerHTML = horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: lanes.length > 14, pose: grazing ? 'broute' : 'course' }); // très nombreux : sans le filtre de lumière
+    if (grazing) runner.classList.add('graze');
     if (l.shield) runner.classList.add('shielded');
     const dust = el('i', 'dust');
     const tag = el('div', 'tag');
@@ -701,19 +704,20 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, map
    et par défaut elle suit la tête de la course. */
 function raceCamera(box, lanes, total, controls) {
   const V = RACE_VIEW;
-  if (V.total !== total) Object.assign(V, { total, span: Math.min(total + 1.3, 10.8), follow: true });
-  const maxCam = () => Math.max(-0.4, total + 0.9 - V.span);
-  const clampCam = (c) => Math.min(maxCam(), Math.max(-0.4, c));
+  if (V.total !== total) Object.assign(V, { total, span: Math.min(total + 2, 11.4), follow: true });
+  const MIN_CAM = -1.1; // un peu d'herbe avant le départ : les chevaux restés au départ se voient en entier
+  const maxCam = () => Math.max(MIN_CAM, total + 0.9 - V.span);
+  const clampCam = (c) => Math.min(maxCam(), Math.max(MIN_CAM, c));
   const apply = () => {
     box.style.setProperty('--V', V.span);
     box.style.setProperty('--cam', V.cam);
     if (controls) {
       const range = controls.querySelector('input[type=range]');
-      range.max = Math.max(0, maxCam() + 0.4);
-      range.value = V.cam + 0.4;
-      range.disabled = maxCam() <= -0.4;
+      range.max = Math.max(0, maxCam() - MIN_CAM);
+      range.value = V.cam - MIN_CAM;
+      range.disabled = maxCam() <= MIN_CAM;
       controls.querySelector('[data-follow]').setAttribute('aria-pressed', V.follow);
-      controls.querySelector('.zoom-val').textContent = `${Math.min(total, Math.round(V.span - 0.8))} haies`;
+      controls.querySelector('.zoom-val').textContent = `${Math.min(total, Math.round(V.span - 1.4))} haies`;
     }
   };
   if (V.follow) {
@@ -724,7 +728,7 @@ function raceCamera(box, lanes, total, controls) {
   if (!controls || controls.dataset.ready) return;
   controls.dataset.ready = '1';
   const zoom = (k) => {
-    V.span = Math.min(total + 1.3, Math.max(3, V.span * k));
+    V.span = Math.min(total + 2, Math.max(3, V.span * k));
     V.cam = clampCam(V.cam);
     apply();
   };
@@ -737,7 +741,7 @@ function raceCamera(box, lanes, total, controls) {
   };
   controls.querySelector('input[type=range]').oninput = (e) => {
     V.follow = false;
-    V.cam = clampCam(Number(e.target.value) - 0.4);
+    V.cam = clampCam(Number(e.target.value) + MIN_CAM);
     box.classList.add('dragging');
     apply();
     box.classList.remove('dragging');
@@ -794,6 +798,99 @@ function renderRaceMap(map, lanes, total) {
     line.append(dot);
   }
   map.replaceChildren(el('span', 'map-start', 'Départ'), line, el('span', 'map-end', 'Arrivée'));
+}
+
+/* Hippodrome vu de haut : une piste ovale, une haie tous les 1 000 points, le visage de chaque joueur comme repère.
+   Le plus avancé passe au premier plan. À la correction, les visages glissent de leur ancienne place à la nouvelle. */
+const HIPPO_PATH = 'M200 172 L300 172 A72 72 0 0 0 300 28 L100 28 A72 72 0 0 0 100 172 Z';
+let hippoPathEl = null;
+function hippoPoint(f, offset) {
+  if (!hippoPathEl) {
+    hippoPathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hippoPathEl.setAttribute('d', HIPPO_PATH);
+  }
+  const len = hippoPathEl.getTotalLength();
+  const at = ((f % 1) + 1) % 1 * len;
+  const p = hippoPathEl.getPointAtLength(at);
+  const q = hippoPathEl.getPointAtLength(Math.min(len, at + 0.5));
+  const dx = q.x - p.x || 0.0001;
+  const dy = q.y - p.y;
+  const n = Math.hypot(dx, dy) || 1;
+  // Décalage vers l'intérieur ou l'extérieur de la piste (chaque joueur a son couloir)
+  return { x: p.x - (dy / n) * offset, y: p.y + (dx / n) * offset };
+}
+function renderHippodrome(box, players, total, { me = null, animate = false, key = '' } = {}) {
+  box.hidden = !players.length;
+  if (!players.length) return;
+  const shape = JSON.stringify([total, players.map((p) => [p.id || p.name, p.look, p.avatar])]);
+  if (box.dataset.shape !== shape) {
+    box.dataset.shape = shape;
+    const ticks = [];
+    for (let k = 1; k <= total; k++) {
+      const f = (k - 0.5) / total;
+      const a = hippoPoint(f, -17);
+      const b = hippoPoint(f, 17);
+      const t = hippoPoint(f, total > 20 ? -26 : -27);
+      ticks.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" class="h-hurdle"/>`);
+      if (total <= 20 || k % 5 === 0) ticks.push(`<text x="${t.x.toFixed(1)}" y="${(t.y + 3).toFixed(1)}" class="h-num">${k}</text>`);
+    }
+    box.innerHTML = `<svg class="hippo-track" viewBox="-6 -6 412 212" aria-hidden="true">
+      <defs><linearGradient id="hgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae5f"/><stop offset="1" stop-color="#23783d"/></linearGradient>
+      <linearGradient id="hturf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset="1" stop-color="#9a6d3c"/></linearGradient></defs>
+      <rect x="-6" y="-6" width="412" height="212" rx="40" fill="url(#hgrass)"/>
+      <path d="${HIPPO_PATH}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="40" transform="translate(0 4)"/>
+      <path d="${HIPPO_PATH}" fill="none" stroke="url(#hturf)" stroke-width="38"/>
+      <path d="${HIPPO_PATH}" fill="none" stroke="#fff" stroke-width="40" stroke-opacity=".9" class="h-rail"/>
+      <path d="${HIPPO_PATH}" fill="none" stroke="url(#hturf)" stroke-width="36"/>
+      <path d="${HIPPO_PATH}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-dasharray="4 5"/>
+      <path d="M128 70 h144 a30 30 0 0 1 0 60 h-144 a30 30 0 0 1 0 -60 z" fill="rgba(255,255,255,.08)"/>
+      ${ticks.join('')}
+      <g class="h-finish"><rect x="196" y="152" width="8" height="40" fill="#fff"/><path d="M196 152h4v5h-4zM200 157h4v5h-4zM196 162h4v5h-4zM200 167h4v5h-4zM196 172h4v5h-4zM200 177h4v5h-4zM196 182h4v5h-4zM200 187h4v5h-4z" fill="#111"/></g>
+      <text x="200" y="104" class="h-label">ARRIVÉE APRÈS ${total} HAIES</text>
+    </svg>`;
+    box.markers = new Map();
+    players.forEach((p, i) => {
+      const m = el('div', 'hmark');
+      m.append(face(p, true));
+      m.title = p.name;
+      m.lane = ((i % 4) - 1.5) * 7.5; // son couloir sur la piste
+      box.append(m);
+      box.markers.set(p.id || p.name, m);
+    });
+  }
+  const place = (m, pos) => {
+    const f = Math.min(Math.max(pos, 0), total) / total;
+    const pt = hippoPoint(f * 0.999, m.lane);
+    m.style.left = `${((pt.x + 6) / 412) * 100}%`;
+    m.style.top = `${((pt.y + 6) / 212) * 100}%`;
+    m.style.zIndex = String(10 + Math.round(pos * 100)); // le plus avancé au premier plan
+    m.dataset.pos = pos;
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = animate && !reduce && box.dataset.key !== key;
+  box.dataset.key = key;
+  cancelAnimationFrame(box.raf || 0);
+  players.forEach((p) => {
+    const m = box.markers.get(p.id || p.name);
+    if (!m) return;
+    m.classList.toggle('me', !!me && (p.id === me || p.name === me));
+    m.classList.toggle('lead', p.pos === Math.max(...players.map((o) => o.pos)) && p.pos > 0);
+  });
+  if (!run) return players.forEach((p) => place(box.markers.get(p.id || p.name), p.pos));
+  // Les visages glissent de leur ancienne place à la nouvelle, au rythme du galop des pistes
+  const t0 = performance.now() + 250;
+  const dur = 2600;
+  const step = (now) => {
+    const k = Math.min(1, Math.max(0, (now - t0) / dur));
+    const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    players.forEach((p) => {
+      const from = p.from ?? p.pos;
+      place(box.markers.get(p.id || p.name), from + (p.pos - from) * e);
+    });
+    if (k < 1) box.raf = requestAnimationFrame(step);
+  };
+  players.forEach((p) => place(box.markers.get(p.id || p.name), p.from ?? p.pos));
+  box.raf = requestAnimationFrame(step);
 }
 
 /* Mode d'emploi des bonus (2ᵉ écran avant la course) : pour soi, attaques, pour tous */
