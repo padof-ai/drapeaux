@@ -22,6 +22,7 @@
   <div class="tools">
     <span class="pill" data-view="rules duel restored vote voted countdown question locked reveal end" hidden>Code <b class="code-text"></b></span>
     <button id="sound" class="pill" type="button" aria-pressed="true">Son activé</button>
+    <button id="open-qr" class="pill" type="button" data-view="rules duel restored vote voted countdown question locked reveal end" hidden title="Afficher le QR code pour rejoindre ou revenir dans la partie">📱 QR code</button>
     <button id="open-settings" class="pill" type="button" data-view="lobby rules duel restored vote voted countdown question locked reveal end" hidden>Paramètres</button>
     <button id="stop" class="pill" type="button" data-view="rules duel restored vote voted countdown question locked reveal" hidden>Terminer</button>
   </div>
@@ -228,11 +229,20 @@
   <section class="vote-screen" data-view="vote voted" hidden>
     <p class="vote-step" id="vote-step"></p>
     <h1 id="vote-title">Votez pour le thème de la prochaine question</h1>
-    <ol id="vote-options" class="vote-options"></ol>
-    <div class="vote-foot" data-view="vote">
-      <div class="vote-time"><i></i></div>
-      <p id="vote-count"></p>
-      <button id="close-vote" class="btn gold" type="button">Clore le vote</button>
+    <div class="vote-layout">
+      <div class="vote-main">
+        <ol id="vote-options" class="vote-options"></ol>
+        <div class="vote-foot" data-view="vote">
+          <div class="vote-time"><i></i></div>
+          <p id="vote-count"></p>
+          <button id="close-vote" class="btn gold" type="button">Clore le vote</button>
+        </div>
+      </div>
+      <aside id="vote-side" class="panel vote-side" hidden>
+        <h2 id="vote-side-title">Où en est la course ?</h2>
+        <div id="vote-hippo" class="hippo" hidden></div>
+        <ol id="vote-rank" class="ranking"></ol>
+      </aside>
     </div>
   </section>
 
@@ -394,6 +404,24 @@
       <p class="note"><a href="/apercu" target="_blank" rel="noopener">Vérifier les quiz chargés</a> · <a href="/formes" target="_blank" rel="noopener">Voir toutes les formes de pays</a></p>
     </section>
   </form>
+</div>
+<div id="qr-ov" class="ov" hidden>
+  <div class="panel ovp qr-panel" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="ov-head"><h2 id="qr-title">Rejoindre la partie</h2><button id="close-qr" class="pill" type="button">Fermer</button></div>
+    <div class="qr-cols">
+      <div class="qr-big">
+        <img id="qr-ingame" alt="QR code pour rejoindre la partie">
+        <p class="qrtxt"><b id="qr-name">Scanne pour jouer</b><span>ou va sur <span id="qr-host" class="url"></span> · code <b id="qr-code"></b></span></p>
+        <p id="qr-hint" class="note"></p>
+        <button id="qr-back" class="btn small" type="button" hidden>← Revenir au QR code de la partie</button>
+      </div>
+      <div class="qr-players">
+        <h3>Les joueurs</h3>
+        <p class="note">Un joueur déconnecté rescanne le QR code et retape <b>le même prénom</b> : il retrouve sa place et ses points. Ou touche « QR perso » : son QR code personnel le ramène directement.</p>
+        <ul id="qr-list"></ul>
+      </div>
+    </div>
+  </div>
 </div>
 <div id="custom-ov" class="ov" hidden>
   <div class="panel ovp custom-editor" role="dialog" aria-modal="true" aria-labelledby="custom-title">

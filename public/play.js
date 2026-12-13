@@ -21,6 +21,15 @@ $('#avatars').append(...AVATARS.map((a, i) => {
   return label;
 }));
 $('#code').value = (new URLSearchParams(location.search).get('c') || '').toUpperCase().slice(0, 4);
+// QR code personnel de reconnexion (donné par l'animateur) : on reprend la place du joueur, puis on nettoie l'adresse
+{
+  const params = new URLSearchParams(location.search);
+  const r = (params.get('r') || '').split('.');
+  if (r.length === 2 && /^[a-f0-9]{24}$/.test(r[0]) && /^[a-f0-9]{24}$/.test(r[1]) && $('#code').value) {
+    store.set('player', { code: $('#code').value, id: r[0], secret: r[1] });
+    history.replaceState(null, '', `${location.pathname}?c=${$('#code').value}`);
+  }
+}
 
 function backToJoin(text) {
   store.del('player');
@@ -288,6 +297,10 @@ $('#joker-public').onclick = () => useJoker('public');
 
 /* ---------- Vote du thème ---------- */
 function renderVote(s) {
+  // Course : l'hippodrome reste visible pendant le choix du thème
+  const hp = $('#pvote-hippo');
+  if (isRace(s) && s.field && s.index) renderHippodrome(hp, s.field, s.total, { me: s.me.id, key: `${s.index}-vote` });
+  else hp.hidden = true;
   const v = s.vote;
   if (!v) return;
   const mine = s.me.ballot;

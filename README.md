@@ -279,6 +279,18 @@ L'accueil se fait en trois étapes :
 - Le classement se fait aux points. Si plusieurs chevaux passent la ligne sur la même question, celui qui a le plus de points gagne.
 - Il n'y a pas de jokers 50:50 ni de vote du public en course : ils sont remplacés par les bonus.
 
+### Un joueur déconnecté
+
+Pendant la partie, le bouton **📱 QR code** (en haut de l'écran) réaffiche le QR code de la partie et la liste des joueurs, connectés 🟢 ou déconnectés 🔴. Un joueur déconnecté (téléphone éteint, page fermée, autre téléphone) a deux façons de revenir, **avec sa place et ses points** :
+- il rescanne le QR code de la partie et retape **le même prénom** ;
+- ou l'animateur touche **« QR perso »** à côté de son nom : ce QR code personnel le ramène directement dans la partie (à ne montrer qu'à lui).
+
+De nouveaux joueurs peuvent aussi arriver en cours de partie, avec 0 point.
+
+### Où en est la partie pendant le vote
+
+Pendant le choix du thème (à partir de la 2ᵉ question), le grand écran montre à côté des thèmes l'hippodrome et les cinq premiers en course, ou les huit premiers du classement dans « Qui veut gagner des millions ». Sur les téléphones, l'hippodrome reste affiché sous les boutons de vote.
+
 ### Animer depuis un téléphone
 
 La page `/admin` s'adapte aussi à un téléphone : une seule colonne, de grandes cases pour cocher les thèmes (deux par ligne), le bouton pour continuer toujours visible en bas, les Paramètres et l'éditeur de quiz des invités en plein écran. Pendant la partie, l'écran de jeu vient d'abord, puis le classement et les boutons de l'animateur en dessous. Pour une soirée, le mieux reste le PC branché à la télévision : le téléphone de l'animateur ne montre pas le jeu à toute la salle.

@@ -1175,6 +1175,13 @@ function hostMessage(ws, m) {
     }
     case 'face':
       return addFace(room, m);
+    case 'reconnect': {
+      // QR code personnel : il ramène ce joueur dans la partie, avec ses points (contient son code secret : seul l'animateur le reçoit)
+      const p = room.players.get(m.id);
+      if (!p) return;
+      const url = `${room.joinBase}/?c=${room.code}&r=${p.id}.${p.secret}`;
+      return send(ws, { t: 'reconnect', id: p.id, name: p.name, url, svg: qrSvg(url) });
+    }
     case 'custom': {
       // Les quiz « Spécial invités » de l'animateur (remplacent les précédents) : seulement entre deux parties
       if (room.phase !== 'lobby' && room.phase !== 'end' && room.phase !== 'restored') return;
@@ -1299,6 +1306,9 @@ function onMessage(ws, m) {
     if (!base) return send(ws, { t: 'error', text: 'Écris ton prénom.' });
     const team = cleanTeam(m.team);
     if (room.settings.teams && !team) return send(ws, { t: 'error', text: 'Écris le nom de ton équipe (ta table, ta famille…).' });
+    // Un joueur déconnecté (téléphone changé, page fermée) qui revient avec le même prénom retrouve sa place et ses points
+    const away = [...room.players.values()].find((p) => !p.ws && p.name.toLowerCase() === base.toLowerCase());
+    if (away && room.phase !== 'lobby') return attachPlayer(ws, room, away);
     const taken = new Set([...room.players.values()].map((p) => p.name.toLowerCase()));
     let name = base;
     for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${base} ${n}`;

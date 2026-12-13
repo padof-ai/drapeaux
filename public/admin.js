@@ -82,6 +82,7 @@ const send = connect({
   onOpen: () => hostHello(),
   onMessage(m) {
     if (m.t === 'snapshot') local.set(SNAP_KEY, m.data);
+    if (m.t === 'reconnect') showPersonalQr(m);
     if (m.t === 'hosting') {
       store.set('host', { code: m.code, key: m.key });
       sentFaces.clear(); // nouvelle salle ou serveur redémarré : les visages sont renvoyés
@@ -118,6 +119,7 @@ function render(s) {
   board.update(s);
   renderSettings(s);
   document.body.classList.toggle('course', isRace(s));
+  renderQrMenu();
   if (s.phase === 'lobby') renderLobby(s);
   else if (s.phase === 'end') renderEnd(s, fresh);
   else if (s.phase === 'vote' || s.phase === 'voted') renderVote(s, fresh);
@@ -363,6 +365,15 @@ function renderVote(s, fresh) {
     return li;
   }));
   $('#vote-count').textContent = `${v.count} ${v.count > 1 ? 'votes' : 'vote'} sur ${s.playerCount}`;
+  // Pendant le vote : où en est la partie (l'hippodrome en course, et les premiers du classement)
+  const side = $('#vote-side');
+  side.hidden = !s.index;
+  if (s.index) {
+    $('#vote-side-title').textContent = race ? 'Où en est la course ?' : 'Le classement';
+    if (race && s.field) renderHippodrome($('#vote-hippo'), s.field, s.total, { key: `${s.index}-vote` });
+    else $('#vote-hippo').hidden = true;
+    $('#vote-rank').replaceChildren(...s.players.slice(0, race ? 5 : 8).map((p) => rankLine(p, el('span', 'score', race ? racePts(p.score) : p.score.toLocaleString('fr-FR')))));
+  }
   // Barre du temps restant : elle se vide toute seule, et s'arrête pendant la pause
   const bar = $('.vote-time i');
   const key = `${s.index}-${s.phase}-${s.paused}`;
@@ -733,6 +744,57 @@ document.querySelectorAll('[data-try]').forEach((b) => {
 
 const overlay = $('#settings-ov');
 let opener = null;
+/* ---------- En cours de partie : le QR code, et un QR code personnel pour faire revenir un joueur déconnecté ---------- */
+const qrOv = $('#qr-ov');
+let qrOpener = null;
+let qrPersonal = null; // joueur dont le QR personnel est affiché
+function renderQrMenu() {
+  if (qrOv.hidden || !state) return;
+  $('#qr-host').textContent = new URL(state.joinUrl).host;
+  $('#qr-code').textContent = state.code;
+  if (!qrPersonal) {
+    const src = `/qr/${state.code}`;
+    if ($('#qr-ingame').getAttribute('src') !== src) $('#qr-ingame').src = src;
+    $('#qr-name').textContent = 'Scanne pour jouer';
+    $('#qr-hint').textContent = 'Les nouveaux joueurs peuvent aussi arriver en cours de partie : ils partent avec 0 point.';
+  }
+  $('#qr-back').hidden = !qrPersonal;
+  const list = [...state.players].sort((a, b) => a.online - b.online || a.name.localeCompare(b.name, 'fr'));
+  $('#qr-list').replaceChildren(...list.map((p) => {
+    const li = el('li', p.online ? 'on' : 'off');
+    li.append(face(p, isRace(state)), el('b', '', p.name), el('small', '', p.online ? '🟢 connecté' : '🔴 déconnecté'));
+    const b = el('button', 'pill', 'QR perso');
+    b.type = 'button';
+    b.title = `Un QR code qui ramène ${p.name} dans la partie, avec ses points`;
+    b.onclick = () => send({ t: 'reconnect', id: p.id });
+    li.append(b);
+    return li;
+  }));
+}
+function showPersonalQr(m) {
+  qrPersonal = m.id;
+  $('#qr-ingame').src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(m.svg)}`;
+  $('#qr-name').textContent = `QR code de ${m.name}`;
+  $('#qr-hint').textContent = `${m.name} le scanne avec son téléphone : il revient dans la partie à sa place, avec ses points. Ce QR code est personnel, ne le montre qu’à lui.`;
+  renderQrMenu();
+}
+$('#open-qr').onclick = (e) => {
+  qrOpener = e.currentTarget;
+  qrPersonal = null;
+  qrOv.hidden = false;
+  renderQrMenu();
+  $('#close-qr').focus();
+};
+const closeQr = () => {
+  qrOv.hidden = true;
+  qrPersonal = null;
+  if (qrOpener) qrOpener.focus();
+};
+$('#close-qr').onclick = closeQr;
+$('#qr-back').onclick = () => { qrPersonal = null; renderQrMenu(); };
+qrOv.onclick = (e) => { if (e.target === qrOv) closeQr(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !qrOv.hidden) closeQr(); });
+
 function openSettings(e) {
   opener = e.currentTarget;
   overlay.hidden = false;
