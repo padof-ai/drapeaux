@@ -10,6 +10,7 @@ let lastIndex = -1;
 let woke = false;
 function wake() {
   Sound.unlock();
+  if (RaceSound && !REMOTE) RaceSound.load();
   if (!woke && state && state.phase === 'lobby' && !isRace(state)) music(state, 'generique', { volume: 0.8 });
   woke = true;
 }
@@ -18,18 +19,53 @@ document.addEventListener('keydown', wake, { capture: true });
 
 const music = (s, name, opts) => Sound.play(name, opts);
 
-/* Le Grand Prix est pour l'instant silencieux (les sons de course seront retravaillés) : on coupe ce qui jouait.
-   Pour les réactiver : RACE_SOUNDS = true (la cloche au départ, le galop pendant le vote et la question,
-   et à la correction les sons de la piste, joués par renderRace). */
-const RACE_SOUNDS = false;
+/* Les sons du Grand Prix (sons-course.js), sur le PC seulement :
+   - la trompette de départ à l'ouverture des stalles (on quitte l'accueil) ;
+   - le coup de pistolet du starter au « C'est parti ! » (on quitte les règles) ; sans écran des règles,
+     il part juste après la trompette ;
+   - le galop en boucle pendant le vote des thèmes et la question ; à la correction, il continue tant que
+     des chevaux courent (bonnes réponses), puis s'éteint ; sinon il s'arrête ;
+   - à la correction (annoncés par renderRace) : le saut de chaque cheval qui décolle, la chute au choc
+     (haie, rivière ou mur, avec le hennissement), l'arrêt et le broutage quand le premier cheval ralentit. */
 const GALLOP_PHASES = ['vote', 'voted', 'countdown', 'question', 'locked'];
+let raceStarting = false; // entre la trompette et le coup de pistolet (sans écran des règles)
+let gallopUntil = 0; // à la correction : fin de la course des chevaux
+function raceStart() {
+  raceStarting = false;
+  if (!state || !isRace(state) || !GALLOP_PHASES.includes(state.phase)) return;
+  RaceSound.play('starter');
+  RaceSound.gallopOn(0.15);
+}
 function raceSoundtrack(s, changed) {
-  if (!changed) return;
-  if (!RACE_SOUNDS || !GALLOP_PHASES.includes(s.phase)) return Sound.stopAll(s.phase === 'reveal' ? 150 : 400);
-  if (s.phase === 'question' && s.index === 0) Sound.play('depart');
-  const loop = s.phase === 'vote' || s.phase === 'voted' ? 'course-vote' : 'course-question';
-  ['course-vote', 'course-question'].forEach((n) => { if (n !== loop && Sound.isPlaying(n)) Sound.stop(n, 700); });
-  if (!Sound.isPlaying(loop)) Sound.play(loop, { loop: true, volume: loop === 'course-vote' ? 0.6 : 0.85 });
+  if (!changed || !RaceSound) return;
+  Sound.stopAll(150);
+  if (lastPhase === 'lobby' && s.phase !== 'lobby') {
+    // Ouverture des stalles : la trompette ; sans écran des règles, le départ suit la trompette
+    raceStarting = s.phase !== 'rules';
+    RaceSound.play('depart', { then: raceStarting ? () => setTimeout(raceStart, 500) : null });
+    if (raceStarting) return;
+  }
+  if (lastPhase === 'rules' && s.phase !== 'rules') return raceStart();
+  if (GALLOP_PHASES.includes(s.phase)) {
+    if (!raceStarting) RaceSound.gallopOn();
+  } else if (s.phase === 'reveal') {
+    // renderRace a déjà annoncé la course (raceOnSound) : sans chevaux qui courent, le galop s'arrête
+    if (Date.now() > gallopUntil) RaceSound.gallopOff(0.5);
+  } else {
+    raceStarting = false;
+    RaceSound.gallopOff(0.4);
+  }
+}
+// Les sons annoncés par renderRace à la correction
+function raceOnSound(name, ms) {
+  if (name === 'saut') RaceSound.play('saut', { rate: 0.94 + Math.random() * 0.12, volume: 0.85 + Math.random() * 0.3 });
+  if (['chute', 'plouf', 'mur', 'broute'].includes(name)) RaceSound.play(name, { rate: 0.97 + Math.random() * 0.06 });
+  if (name === 'galop') {
+    const at = state.index;
+    gallopUntil = Date.now() + ms;
+    RaceSound.gallopOn(0.1);
+    setTimeout(() => { if (state.phase === 'reveal' && state.index === at) RaceSound.gallopOff(1); }, Math.max(0, ms - 400));
+  }
 }
 
 function soundtrack(s, changed) {
@@ -447,7 +483,7 @@ function renderGame(s) {
     const lanes = players.map((p) => ({ name: p.name, look: p.look, pos: p.pos, from: showRace ? p.from : p.pos, score: p.score, jump: showRace ? p.jump : '', fallAt: p.fallAt, fallCause: p.fallCause, shield: p.shield, miss: !p.correct }));
     $('.race-events').replaceChildren(...(showRace ? s.events || [] : []).slice(-5).map((t) => el('li', '', t)));
     const fresh = box.dataset.key !== key;
-    if (fresh || showRace) renderRace(box, lanes, s.total, { animate: fresh && showRace, gallop: !showRace, key, controls: $('.race-controls'), onSound: RACE_SOUNDS ? (n) => Sound.play(n) : null });
+    if (fresh || showRace) renderRace(box, lanes, s.total, { animate: fresh && showRace, gallop: !showRace, key, controls: $('.race-controls'), onSound: RaceSound && !REMOTE ? raceOnSound : null });
     if (fresh && showRace) raceEffects(s.collective || []);
     renderBigNear($('.big-near'), s, null);
   }

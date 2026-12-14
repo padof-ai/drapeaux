@@ -54,7 +54,15 @@ Ce qui peut gêner le jour J : le mode économie d'énergie de l'iPhone (il coup
 
 ## Musiques
 
-**Sons du Grand Prix** : pour l'instant, **le Grand Prix est silencieux**, sur le PC comme sur les téléphones : ses sons seront retravaillés. Les sons fabriqués existent toujours dans `public/sons-course.js` (cloche du départ, galop, saut, chute, plouf, broutage) ; pour les réactiver, passer `RACE_SOUNDS` à `true` au début de `public/admin.js`.
+**Sons du Grand Prix** (sur le PC seulement ; les téléphones restent silencieux en course) :
+- 🎺 **la trompette de départ** quand on clique sur « Ouvrir les stalles de départ » ;
+- 🔫 **le coup de pistolet du starter** au « C'est parti ! » de l'écran des règles (sans écran des règles, il part juste après la trompette) ;
+- 🐎 **le galop**, en boucle sans couture, pendant le vote des thèmes et la question ; à la correction, il continue tant que des chevaux courent (bonnes réponses), puis s'éteint ;
+- **le saut de haie** (version steeple : la haie de branches traversée, réception lourde) pour chaque cheval qui franchit une haie à la correction ;
+- **la chute**, au choc contre l'obstacle : la barre qui claque, le cheval qui s'écrase et glisse, le jockey qui roule, un hennissement d'alarme, puis le cheval sonné qui s'ébroue ; dans la rivière, un gros plouf ; contre le mur, des briques qui dégringolent ;
+- **l'arrêt et le broutage**, quand le premier cheval ralentit : les foulées qui s'éteignent, l'herbe arrachée et mâchée, le mors, la queue, un petit hennissement content (6,5 s, puis il broute en silence).
+
+Ces sons ont été fabriqués pour le jeu (pas de droits d'auteur) : ils sont dans `public/sons-course/` et sont joués par `public/sons-course.js` (WebAudio, seul moyen d'enchaîner les tours du galop sans blanc ; c'est pourquoi le galop est en WAV). Les scripts Python de `outils-sons/` les refont (`./fabriquer.sh`, avec numpy, scipy et ffmpeg). Le bouton « Son activé », le volume et la pause s'appliquent aussi à ces sons.
 
 Le jeu reprend les musiques de « Qui veut gagner des applaudissements ? », rangées dans `public/sounds`. Dépose bien ce dossier sur GitHub avec le reste.
 

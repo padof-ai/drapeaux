@@ -680,7 +680,9 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
   let falls = 0;
   let moves = 0;
   let grazes = 0;
+  let grazeAt = Infinity; // le premier cheval qui s'arrête pour brouter (ms)
   let camAnim = null; // durée et départ du mouvement du cheval suivi, pour faire défiler le décor avec lui
+  let runEnd = 0; // fin de la dernière course (ms) : le galop s'éteint à ce moment-là
   box.replaceChildren(...lanes.map((l, n) => {
     const lane = el('div', `lane ${l.me ? 'me' : ''}`);
     const world = el('div', 'world');
@@ -716,6 +718,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
       grazes++;
       if (animate && !reduce) {
         runner.classList.add('run');
+        grazeAt = Math.min(grazeAt, (n * 173) % 520);
         setTimeout(() => stopAndGraze(runner, { period: stride * 1000 }), (n * 173) % 520);
       } else runner.classList.add('graze');
     }
@@ -752,6 +755,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
       const dur = Math.min(2600, 900 + 1400 * (begin - end));
       lane.animate([{ '--p': begin }, { '--p': end }], { duration: dur, delay, easing: 'ease-in-out', fill: 'backwards' });
       if (l === focus) camAnim = { duration: dur, delay, easing: 'ease-in-out' };
+      runEnd = Math.max(runEnd, delay + dur);
       later(dur, () => runner.classList.remove('run', 'reverse'));
       return lane;
     }
@@ -781,6 +785,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     if (!fell) {
       lane.animate([{ '--p': begin }, { '--p': end }], { duration: run, delay, easing: 'cubic-bezier(.25,.1,.4,1)', fill: 'backwards' });
       if (l === focus) camAnim = { duration: run, delay, easing: 'cubic-bezier(.25,.1,.4,1)' };
+      runEnd = Math.max(runEnd, delay + run);
       if (dist > 1.2) runner.classList.add('boost');
       later(run, () => runner.classList.remove('run', 'boost'));
       return lane;
@@ -789,6 +794,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     const hit = span;
     lane.animate([{ '--p': begin }, { '--p': end }], { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' });
     if (l === focus) camAnim = { duration: hit, delay, easing: 'cubic-bezier(.3,.1,.7,1)' };
+    runEnd = Math.max(runEnd, delay + hit);
     const fallMs = FALL_LEAD / FALL_HIT;
     later(hit - FALL_LEAD, () => {
       runner.classList.add('air');
@@ -797,7 +803,7 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     later(hit, () => {
       if (target) target.classList.add('down');
       runner.classList.add('trip');
-      if (onSound && falls <= 3) onSound(water ? 'plouf' : 'chute');
+      if (onSound && falls <= 3) onSound(water ? 'plouf' : l.fallCause === 'mur' ? 'mur' : 'chute');
     });
     later(hit + fallMs * (0.37 - FALL_HIT), () => { dust.classList.add(water ? 'splash' : 'puff'); });
     later(hit + fallMs * (1 - FALL_HIT), () => {
@@ -818,8 +824,8 @@ function renderRace(box, lanes, total, { animate = false, key = '', onSound, cam
     if (Math.abs(from - cam) > 0.01) box.animate([{ '--cam': from }, { '--cam': cam }], { ...camAnim, fill: 'backwards' });
   }
   if (animate && onSound && !reduce && !gallop) {
-    if (moves || falls) onSound('galop');
-    if (grazes) setTimeout(() => onSound('broute'), 900);
+    if (moves || falls) onSound('galop', runEnd); // le galop, jusqu'à la fin de la dernière course
+    if (grazes && grazeAt < Infinity) setTimeout(() => onSound('broute'), grazeAt); // quand le premier commence à ralentir
   }
   box.dataset.key = key;
 }
