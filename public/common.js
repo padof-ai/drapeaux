@@ -1187,6 +1187,24 @@ function photoSentence(photo) {
   if (g === 'nez à nez') return `📸 Photo finish : ${a.name} et ${b.name} nez à nez ! ${a.name} l’emporte aux points.`;
   return `📸 Photo finish : ${a.name} gagne ${byGap(g)} devant ${b.name}.`;
 }
+// La pose d'un cheval sur la photo : en pleine foulée (bonne réponse à la dernière question) ou la tête dans l'herbe (mauvaise réponse)
+function photoPose(l) {
+  if (l.gait === 'broute') return { graze: true, neck: 95, legs: { 'near back': [-4, -10] } };
+  // La foulée « en extension », celle qu'on retient d'un cheval lancé : antérieurs projetés loin devant,
+  // postérieurs tendus loin derrière, tête et encolure allongées, queue au vent ; un peu différente pour chaque cheval
+  const v = (k) => ((hashText(l.name + k) % 13) - 6); // -6 à +6 degrés
+  return {
+    legs: {
+      'far front': [-62 + v('a'), 8],
+      'near front': [-44 + v('b'), 34 + v('c')],
+      'far back': [48 + v('d'), -8],
+      'near back': [34 + v('e'), -30 + v('f')],
+    },
+    torso: -3,
+    neck: -6,
+    tail: 34 + v('g'),
+  };
+}
 function photoFinishSvg(photo, { date = '' } = {}) {
   const W = 1200;
   const H = 640;
@@ -1213,7 +1231,19 @@ function photoFinishSvg(photo, { date = '' } = {}) {
     const ground = 575 - k * 30;
     const y = ground - h * 0.93;
     horses += `<ellipse cx="${x + w * 0.5}" cy="${ground}" rx="${w * 0.42}" ry="${6 * sc}" fill="rgba(0,0,0,.25)"/>`;
-    horses += svgSized(horseSvg(l.look, { face: faceOf(l.look), seed: l.name, lite: true, pose: 'course', mood: l.rank === 1 ? 'joie' : 'deux' }), x, y, w, h);
+    const grazes = l.gait === 'broute';
+    const opts = { face: faceOf(l.look), seed: l.name, lite: true, pose: 'course', mood: grazes ? 'triste' : 'joie', still: photoPose(l) };
+    if (grazes) horses += svgSized(horseSvg(l.look, opts), x, y, w, h);
+    else {
+      // Au galop : le cheval est en l'air (temps de suspension), avec un flou de bougé derrière lui,
+      // des traits de vitesse, un nuage de poussière et des mottes de terre projetées par les postérieurs
+      const air = y - 16 * sc;
+      horses += `<ellipse cx="${x + w * 0.12}" cy="${ground - 8 * sc}" rx="${w * 0.2}" ry="${14 * sc}" fill="#b8a888" opacity=".45"/><ellipse cx="${x - w * 0.02}" cy="${ground - 18 * sc}" rx="${w * 0.14}" ry="${16 * sc}" fill="#c8b998" opacity=".3"/>`;
+      horses += [0.18, 0.3, 0.42, 0.54, 0.66, 0.78].map((f, i) => `<line x1="${x - (90 + (i % 3) * 30) * sc}" y1="${air + h * f}" x2="${x + w * (0.05 + (i % 2) * 0.1)}" y2="${air + h * f}" stroke="rgba(50,40,30,.45)" stroke-width="${(i % 2 ? 1.6 : 2.6) * sc}" stroke-linecap="round"/>`).join('');
+      horses += [[0.07, 0.09], [0.15, 0.16], [0.24, 0.26]].map(([o, dx]) => `<g opacity="${o}">${svgSized(horseSvg(l.look, opts), x - w * dx, air, w, h)}</g>`).join('');
+      horses += [[0.08, 0.86, 4.5], [0.0, 0.78, 3.5], [-0.07, 0.7, 3], [0.16, 0.8, 2.5], [-0.12, 0.84, 2.5], [-0.02, 0.62, 2]].map(([fx, fy, r]) => `<ellipse cx="${x + w * fx}" cy="${air + h * fy}" rx="${r * 1.4 * sc}" ry="${r * sc}" fill="#4a3a28" opacity=".85"/>`).join('');
+      horses += svgSized(horseSvg(l.look, opts), x, air, w, h);
+    }
     badges += `<g transform="translate(${nose + 14} ${y + h * 0.22})"><circle r="${15 * sc}" fill="#fff" stroke="#222" stroke-width="2"/><text y="${6 * sc}" text-anchor="middle" ${serif} font-weight="700" font-size="${18 * sc}" fill="#111">${l.rank}</text></g>`;
   });
   let ruler = '';

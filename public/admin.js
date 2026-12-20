@@ -988,6 +988,31 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Enter' && !$('#next').disabled) $('#next').click();
 });
+// Plein écran : le bouton de la barre du haut, ou la touche F ; Échap (géré par le navigateur) en sort
+const canFullscreen = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+const fullscreenOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function toggleFullscreen() {
+  const el = document.documentElement;
+  if (fullscreenOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else {
+    const asked = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    if (asked && asked.catch) asked.catch(() => {});
+  }
+}
+function markFullscreen() {
+  const on = fullscreenOn();
+  $('#fullscreen').textContent = on ? '⛶ Quitter le plein écran' : '⛶ Plein écran';
+  $('#fullscreen').setAttribute('aria-pressed', on);
+}
+$('#fullscreen').hidden = !canFullscreen || REMOTE;
+$('#fullscreen').onclick = toggleFullscreen;
+document.addEventListener('fullscreenchange', markFullscreen);
+document.addEventListener('webkitfullscreenchange', markFullscreen);
+document.addEventListener('keydown', (e) => {
+  if (!canFullscreen || REMOTE || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'f' && e.key !== 'F')) return;
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+  toggleFullscreen();
+});
 $('#again').onclick = () => { goStep('paddock'); send({ t: 'lobby' }); };
 $('#photo').onclick = () => downloadPhoto(state);
 

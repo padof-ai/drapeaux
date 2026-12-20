@@ -1149,6 +1149,8 @@ function photoFinish(room) {
   const end = (p) => p.score / HURDLE_PTS;
   const start = (p) => (room.questions[room.index] && room.questions[room.index].revealed && Number.isFinite(p.from) ? Math.min(p.from, end(p)) : end(p));
   const finished = !!room.finished;
+  const q = room.questions[room.index];
+  const revealed = !!(q && q.revealed);
   const line = finished ? finish : end(first);
   const s0 = start(first);
   const frac = finished && end(first) > s0 ? Math.min(1, Math.max(0, (finish - s0) / (end(first) - s0))) : 1;
@@ -1156,7 +1158,8 @@ function photoFinish(room) {
     finished,
     lanes: list.map(({ p, rank }) => {
       const at = start(p) + frac * (end(p) - start(p));
-      return { id: p.id, name: p.name, look: p.look, rank, d: Math.round((at - line) * 1000) / 1000 };
+      // gait : le cheval galope (bonne réponse à la dernière question) ou broute (mauvaise réponse)
+      return { id: p.id, name: p.name, look: p.look, rank, d: Math.round((at - line) * 1000) / 1000, gait: revealed && !p.correct ? 'broute' : 'galop' };
     }),
   };
 }

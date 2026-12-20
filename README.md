@@ -275,7 +275,7 @@ L'accueil se fait en trois étapes :
 
 Sur chaque téléphone, **« Ta soirée »** résume les chiffres du joueur : bonnes réponses, meilleure série, réponse la plus rapide, attaques lancées et reçues, arrêts pour brouter.
 
-**La photo finish** (Grand Prix) : à chaque fin de course, le jeu prend la photo de l'arrivée, comme la caméra des hippodromes. C'est une image en sépia, avec la ligne d'arrivée, les chevaux de tête au moment où le vainqueur la touche, leur numéro d'arrivée et l'écart avec le vainqueur (« nez à nez », « à une courte tête », « à une encolure », « à 2 longueurs »…). Si la course est arrêtée avant l'arrivée, la ligne est placée au nez du cheval de tête.
+**La photo finish** (Grand Prix) : à chaque fin de course, le jeu prend la photo de l'arrivée, comme la caméra des hippodromes. C'est une image en sépia, avec la ligne d'arrivée, les chevaux de tête au moment où le vainqueur la touche, leur numéro d'arrivée et l'écart avec le vainqueur (« nez à nez », « à une courte tête », « à une encolure », « à 2 longueurs »…). Si la course est arrêtée avant l'arrivée, la ligne est placée au nez du cheval de tête. Les chevaux qui ont bien répondu à la dernière question sont pris en pleine foulée, en l'air, jambes tendues devant et derrière (flou de bougé, traits de vitesse, poussière, mottes de terre) ; ceux qui ont répondu faux ont la tête dans l'herbe, le jockey boudeur (`gait` dans la photo du serveur, pose figée `still` de `horseSvg`).
 - Elle s'affiche en grand sur la TV pendant 8 secondes dès l'arrivée (un clic la ferme).
 - Elle reste ensuite dans la synthèse finale : une phrase sous le titre (« Coline gagne d'une encolure devant Léa »), et un troisième onglet **📸 Photo finish** dans le panneau de droite, avec l'écart de chaque cheval. Un clic sur la photo l'agrandit.
 - Elle apparaît aussi sur chaque téléphone, avec l'écart du joueur, et en vignette dans l'image souvenir.
@@ -328,6 +328,7 @@ Pendant le choix du thème (à partir de la 2ᵉ question), le grand écran mont
 ### Écran TV et télécommande
 
 Dans les **Paramètres** du PC, rubrique « Écran TV et télécommande » :
+- **⛶ Plein écran** : le bouton de la barre du haut (ou la touche **F**) affiche le jeu sur tout l'écran ; Échap, F ou le même bouton en sortent. Il se combine bien avec le mode écran TV.
 - **Mode écran TV** : pendant la partie, le PC n'affiche que le jeu, sans aucun bouton (le code de la partie reste visible). Bouger la souris fait réapparaître les boutons pendant 4 secondes. L'accueil, avant la partie, reste complet.
 - **Télécommande** : l'animateur scanne le QR code affiché avec **son** téléphone. La télécommande ne doit pas être montrée aux joueurs, car elle donne la main sur la partie.
 
