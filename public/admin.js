@@ -42,7 +42,7 @@ function raceSoundtrack(s, changed) {
   if (lastPhase === 'lobby' && s.phase !== 'lobby') {
     // Ouverture des stalles : la trompette ; sans écran des règles, le départ suit la trompette
     raceStarting = s.phase !== 'rules';
-    RaceSound.play('depart', { then: raceStarting ? () => setTimeout(raceStart, 500) : null });
+    RaceSound.play(NOEL ? 'departNoel' : 'depart', { then: raceStarting ? () => setTimeout(raceStart, 500) : null }); // à Noël : « Jingle Bells »
     if (raceStarting) return;
   }
   if (lastPhase === 'rules' && s.phase !== 'rules') return raceStart();
@@ -155,6 +155,7 @@ const send = connect({
 function render(s) {
   const fresh = s.phase !== lastPhase || s.index !== lastIndex;
   state = s;
+  applyNoel(s);
   setFaces(s);
   syncFaces(s);
   if (s.phase === 'lobby') notedThisGame.clear();

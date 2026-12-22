@@ -1,0 +1,1712 @@
+{
+  "categorie": "Fêtes",
+  "titre": "Noël",
+  "description": "Traditions, anecdotes et curiosités de Noël, d'ici et d'ailleurs",
+  "ordre_affichage": 1,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quel jour fête-t-on Noël en France ?",
+      "reponses": [
+        "Le 6 janvier",
+        "Le 25 décembre",
+        "Le 31 décembre",
+        "Le 24 novembre"
+      ],
+      "bonne": "B",
+      "explication": "Noël célèbre la naissance de Jésus le 25 décembre ; le réveillon a lieu le soir du 24."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel véhicule le Père Noël distribue-t-il ses cadeaux ?",
+      "reponses": [
+        "Un tapis volant",
+        "Une calèche",
+        "Un traîneau",
+        "Une montgolfière"
+      ],
+      "bonne": "C",
+      "explication": "Son traîneau est tiré dans le ciel par des rennes."
+    },
+    {
+      "niveau": 1,
+      "question": "Quels animaux tirent le traîneau du Père Noël ?",
+      "reponses": [
+        "Des chevaux",
+        "Des élans",
+        "Des rennes",
+        "Des chiens de traîneau"
+      ],
+      "bonne": "C",
+      "explication": "Le renne vit dans le Grand Nord : c'est la même espèce que le caribou d'Amérique."
+    },
+    {
+      "niveau": 1,
+      "question": "Par où le Père Noël entre-t-il dans les maisons, selon la tradition ?",
+      "reponses": [
+        "La boîte aux lettres",
+        "La porte de derrière",
+        "La cheminée",
+        "La fenêtre du grenier"
+      ],
+      "bonne": "C",
+      "explication": "Il descend par la cheminée et dépose les cadeaux au pied du sapin ou dans les souliers."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel arbre décore-t-on traditionnellement à Noël ?",
+      "reponses": [
+        "Le sapin",
+        "Le chêne",
+        "Le saule",
+        "Le bouleau"
+      ],
+      "bonne": "A",
+      "explication": "Toujours vert en plein hiver, le sapin symbolise la vie qui continue."
+    },
+    {
+      "niveau": 1,
+      "question": "Que met-on au sommet du sapin, le plus souvent ?",
+      "reponses": [
+        "Une étoile",
+        "Une bougie",
+        "Un bonnet",
+        "Une cloche"
+      ],
+      "bonne": "A",
+      "explication": "Elle rappelle l'étoile de Bethléem qui, selon l'Évangile, guida les Rois mages."
+    },
+    {
+      "niveau": 1,
+      "question": "De quelle couleur est l'habit du Père Noël d'aujourd'hui ?",
+      "reponses": [
+        "Bleu et blanc",
+        "Noir et rouge",
+        "Vert et or",
+        "Rouge et blanc"
+      ],
+      "bonne": "D",
+      "explication": "Il a longtemps porté d'autres couleurs, notamment du vert ; le rouge et blanc s'est imposé au XXe siècle."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appelle le repas de fête du soir du 24 décembre ?",
+      "reponses": [
+        "Le réveillon",
+        "Le banquet",
+        "Le goûter",
+        "La veillée d'armes"
+      ],
+      "bonne": "A",
+      "explication": "Le mot vient de « réveiller » : on veille tard, souvent jusqu'après la messe de minuit."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel gâteau en forme de rondin mange-t-on à Noël ?",
+      "reponses": [
+        "Le fraisier",
+        "Le kouign-amann",
+        "La galette",
+        "La bûche"
+      ],
+      "bonne": "D",
+      "explication": "Elle rappelle la grosse bûche qu'on faisait brûler dans la cheminée pendant les fêtes."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville est né Jésus, selon les Évangiles ?",
+      "reponses": [
+        "Jérusalem",
+        "Rome",
+        "Nazareth",
+        "Bethléem"
+      ],
+      "bonne": "D",
+      "explication": "Bethléem se trouve aujourd'hui en Cisjordanie, à une dizaine de kilomètres de Jérusalem."
+    },
+    {
+      "niveau": 1,
+      "question": "Combien y a-t-il de Rois mages dans la tradition ?",
+      "reponses": [
+        "Quatre",
+        "Trois",
+        "Sept",
+        "Deux"
+      ],
+      "bonne": "B",
+      "explication": "Melchior, Gaspard et Balthazar : l'Évangile ne donne ni leur nombre ni leurs noms, déduits des trois cadeaux."
+    },
+    {
+      "niveau": 1,
+      "question": "Quels cadeaux les Rois mages apportent-ils à l'enfant Jésus ?",
+      "reponses": [
+        "Le pain, le vin et le sel",
+        "L'or, l'encens et la myrrhe",
+        "La soie, les épices et le thé",
+        "L'or, l'argent et le bronze"
+      ],
+      "bonne": "B",
+      "explication": "Trois présents précieux, chacun avec un sens symbolique : la royauté, la divinité et l'humanité."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appelle la représentation de la naissance de Jésus avec des figurines ?",
+      "reponses": [
+        "Le calvaire",
+        "La crèche",
+        "Le vitrail",
+        "Le retable"
+      ],
+      "bonne": "B",
+      "explication": "« Crèche » désignait à l'origine la mangeoire des animaux où l'enfant fut couché."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel calendrier fait patienter jusqu'à Noël, une case par jour ?",
+      "reponses": [
+        "Le calendrier des postes",
+        "Le calendrier lunaire",
+        "Le calendrier républicain",
+        "Le calendrier de l'Avent"
+      ],
+      "bonne": "D",
+      "explication": "Il compte en général 24 cases, du 1er au 24 décembre."
+    },
+    {
+      "niveau": 1,
+      "question": "Que porte-t-on sur la tête pour faire comme le Père Noël ?",
+      "reponses": [
+        "Un chapeau melon",
+        "Une couronne dorée",
+        "Un bonnet rouge à pompon",
+        "Un casque à cornes"
+      ],
+      "bonne": "C",
+      "explication": "Le bonnet bordé de fourrure blanche est devenu le symbole des fêtes."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle plante sous laquelle on s'embrasse accroche-t-on à Noël ou au Nouvel An ?",
+      "reponses": [
+        "La lavande",
+        "Le gui",
+        "Le muguet",
+        "Le lierre"
+      ],
+      "bonne": "B",
+      "explication": "Plante sacrée des druides, on dit encore « Au gui l'an neuf ! »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle plante aux feuilles piquantes et aux baies rouges décore les tables de Noël ?",
+      "reponses": [
+        "Le laurier",
+        "La menthe",
+        "Le houx",
+        "Le romarin"
+      ],
+      "bonne": "C",
+      "explication": "Ses baies rouges sont toxiques : décoratives, mais pas à manger !"
+    },
+    {
+      "niveau": 1,
+      "question": "Qui aide le Père Noël à fabriquer les jouets, selon la légende ?",
+      "reponses": [
+        "Les trolls",
+        "Les lutins",
+        "Les fées clochettes",
+        "Les sirènes"
+      ],
+      "bonne": "B",
+      "explication": "Dans la tradition américaine ce sont des elfes ; en France, on parle plutôt de lutins."
+    },
+    {
+      "niveau": 1,
+      "question": "Où vit le Père Noël, selon la tradition française ?",
+      "reponses": [
+        "Dans les Alpes",
+        "En Laponie, ou au pôle Nord",
+        "En Australie",
+        "Sur la Lune"
+      ],
+      "bonne": "B",
+      "explication": "Les Américains le placent au pôle Nord ; la Finlande revendique sa maison à Rovaniemi, en Laponie."
+    },
+    {
+      "niveau": 1,
+      "question": "Que dépose-t-on au pied du sapin pour recevoir des cadeaux, selon la tradition ancienne ?",
+      "reponses": [
+        "Ses souliers",
+        "Ses gants",
+        "Son bonnet",
+        "Son cartable"
+      ],
+      "bonne": "A",
+      "explication": "En Amérique et au Royaume-Uni, on suspend plutôt de grandes chaussettes à la cheminée."
+    },
+    {
+      "niveau": 1,
+      "question": "Que laissent souvent les enfants américains au Père Noël ?",
+      "reponses": [
+        "Du café et un croissant",
+        "Du lait et des biscuits",
+        "Une soupe chaude",
+        "Du thé et des scones"
+      ],
+      "bonne": "B",
+      "explication": "Et parfois des carottes pour les rennes."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment dit-on « Joyeux Noël » en anglais ?",
+      "reponses": [
+        "Merry Christmas",
+        "Good Night",
+        "Happy Easter",
+        "Happy Holidays Day"
+      ],
+      "bonne": "A",
+      "explication": "« Happy Holidays » existe aussi, pour souhaiter de bonnes fêtes en général."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment dit-on « Joyeux Noël » en espagnol ?",
+      "reponses": [
+        "Feliz Natal",
+        "Feliz Navidad",
+        "Frohe Weihnachten",
+        "Buon Natale"
+      ],
+      "bonne": "B",
+      "explication": "« Buon Natale » est italien, « Frohe Weihnachten » allemand et « Feliz Natal » portugais."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle fête, le 6 janvier, célèbre la visite des Rois mages ?",
+      "reponses": [
+        "L'Épiphanie",
+        "La Chandeleur",
+        "L'Ascension",
+        "La Toussaint"
+      ],
+      "bonne": "A",
+      "explication": "En France, on la fête en partageant la galette des rois."
+    },
+    {
+      "niveau": 1,
+      "question": "Que cache-t-on dans la galette des rois ?",
+      "reponses": [
+        "Une clé",
+        "Une fève",
+        "Une bague",
+        "Une pièce d'or"
+      ],
+      "bonne": "B",
+      "explication": "À l'origine c'était un vrai haricot sec ; les fèves en porcelaine se sont répandues au XIXe siècle."
+    },
+    {
+      "niveau": 1,
+      "question": "Qu'est-ce qu'un « bonhomme de neige » ?",
+      "reponses": [
+        "Un skieur débutant",
+        "Un personnage fait de boules de neige",
+        "Un chant de Noël",
+        "Un gâteau glacé"
+      ],
+      "bonne": "B",
+      "explication": "Avec sa carotte pour nez et son écharpe, c'est la star des jardins enneigés."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chanteur a créé « Petit Papa Noël » ?",
+      "reponses": [
+        "Charles Aznavour",
+        "Johnny Hallyday",
+        "Yves Montand",
+        "Tino Rossi"
+      ],
+      "bonne": "D",
+      "explication": "Il l'a chantée pour la première fois dans le film « Destins », en 1946 ; c'est l'un des disques les plus vendus en France."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans « Maman, j'ai raté l'avion », où part la famille de Kevin sans lui ?",
+      "reponses": [
+        "À Rome",
+        "À Londres",
+        "À Paris",
+        "À Hawaï"
+      ],
+      "bonne": "C",
+      "explication": "Kevin, 8 ans, se retrouve seul dans la maison familiale près de Chicago et doit la défendre contre deux cambrioleurs."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel personnage vert et grincheux veut voler Noël ?",
+      "reponses": [
+        "Le Grinch",
+        "Kermit",
+        "Hulk",
+        "Shrek"
+      ],
+      "bonne": "A",
+      "explication": "Il a été inventé par l'auteur américain Dr. Seuss dans un album de 1957."
+    },
+    {
+      "niveau": 1,
+      "question": "Avec quoi décore-t-on souvent les branches du sapin ?",
+      "reponses": [
+        "Des coquillages et des algues",
+        "Des boules et des guirlandes",
+        "Des citrouilles et des toiles d'araignée",
+        "Des œufs et des plumes"
+      ],
+      "bonne": "B",
+      "explication": "Les guirlandes électriques ont remplacé les vraies bougies, très dangereuses."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jour fête-t-on la Saint-Nicolas ?",
+      "reponses": [
+        "Le 25 décembre",
+        "Le 1er novembre",
+        "Le 14 février",
+        "Le 6 décembre"
+      ],
+      "bonne": "D",
+      "explication": "Saint Nicolas apporte des friandises aux enfants sages, surtout dans l'est de la France, en Belgique et aux Pays-Bas."
+    },
+    {
+      "niveau": 1,
+      "question": "Qui accompagne saint Nicolas pour punir les enfants pas sages, en Lorraine ?",
+      "reponses": [
+        "Le père Fouettard",
+        "Le grand méchant loup",
+        "Le marchand de sable",
+        "Le croque-mitaine"
+      ],
+      "bonne": "A",
+      "explication": "Vêtu de noir, il est armé d'un fouet… ou d'un sac de charbon."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quel pays se trouve Rovaniemi, le « village du Père Noël » ?",
+      "reponses": [
+        "L'Islande",
+        "Le Canada",
+        "La Norvège",
+        "La Finlande"
+      ],
+      "bonne": "D",
+      "explication": "Il est installé exactement sur le cercle polaire arctique."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle volaille est la plus traditionnelle sur la table de Noël en France ?",
+      "reponses": [
+        "La dinde",
+        "La caille",
+        "L'autruche",
+        "Le pigeon"
+      ],
+      "bonne": "A",
+      "explication": "Originaire d'Amérique, elle doit son nom à la « poule d'Inde » : on croyait alors être arrivé aux Indes."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle saison commence aux alentours du 21 décembre dans l'hémisphère Nord ?",
+      "reponses": [
+        "Le printemps",
+        "L'hiver",
+        "L'été",
+        "L'automne"
+      ],
+      "bonne": "B",
+      "explication": "C'est le solstice d'hiver, le jour le plus court de l'année."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle célèbre chanson anglaise parle de grelots, « bells », d'un traîneau ?",
+      "reponses": [
+        "Imagine",
+        "Jingle Bells",
+        "Yesterday",
+        "Let It Be"
+      ],
+      "bonne": "B",
+      "explication": "En France, on la connaît sous le titre « Vive le vent »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le nom du chant « Stille Nacht » en français ?",
+      "reponses": [
+        "Vive le vent",
+        "Douce nuit",
+        "Petit Papa Noël",
+        "Mon beau sapin"
+      ],
+      "bonne": "B",
+      "explication": "Composé en Autriche en 1818, c'est l'un des chants de Noël les plus traduits au monde."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel chant de Noël français commence par un compliment à un arbre ?",
+      "reponses": [
+        "Minuit, chrétiens",
+        "Les anges dans nos campagnes",
+        "Il est né le divin enfant",
+        "Mon beau sapin"
+      ],
+      "bonne": "D",
+      "explication": "C'est l'adaptation du chant allemand « O Tannenbaum »."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle ville française se tient l'un des plus anciens marchés de Noël, depuis 1570 ?",
+      "reponses": [
+        "Marseille",
+        "Lille",
+        "Bordeaux",
+        "Strasbourg"
+      ],
+      "bonne": "D",
+      "explication": "Le « Christkindelsmärik » attire chaque année des millions de visiteurs."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal souffle sur l'enfant dans la crèche, avec l'âne ?",
+      "reponses": [
+        "Le chameau",
+        "Le cheval",
+        "La chèvre",
+        "Le bœuf"
+      ],
+      "bonne": "D",
+      "explication": "Selon la tradition, leur souffle réchauffait l'enfant dans l'étable."
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de rennes tirent le traîneau du Père Noël dans le poème de 1823 qui les a rendus célèbres ?",
+      "reponses": [
+        "Douze",
+        "Dix",
+        "Huit",
+        "Six"
+      ],
+      "bonne": "C",
+      "explication": "Le poème américain « A Visit from St. Nicholas » les nomme : Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner et Blitzen."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel renne au nez rouge a été inventé en 1939 pour un livret publicitaire ?",
+      "reponses": [
+        "Dasher",
+        "Blitzen",
+        "Rudolph",
+        "Comet"
+      ],
+      "bonne": "C",
+      "explication": "Il a été créé par Robert L. May pour la chaîne de magasins Montgomery Ward, puis rendu célèbre par une chanson."
+    },
+    {
+      "niveau": 2,
+      "question": "Les rennes du Père Noël ont des bois en décembre. Qu'en déduisent souvent les biologistes, en plaisantant ?",
+      "reponses": [
+        "Ce sont sans doute des femelles",
+        "Ils portent des bois en plastique",
+        "Ce sont des élans déguisés",
+        "Ce sont des jeunes de moins d'un an"
+      ],
+      "bonne": "A",
+      "explication": "Chez le renne, les deux sexes ont des bois ; les mâles adultes les perdent au début de l'hiver, les femelles les gardent jusqu'au printemps."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel évêque a inspiré le personnage du Père Noël ?",
+      "reponses": [
+        "Saint Nicolas de Myre",
+        "Saint Valentin",
+        "Saint Patrick",
+        "Saint Martin de Tours"
+      ],
+      "bonne": "A",
+      "explication": "Évêque au IVe siècle à Myre (aujourd'hui en Turquie), il était réputé pour sa générosité envers les enfants."
+    },
+    {
+      "niveau": 2,
+      "question": "Le nom « Santa Claus » vient du nom néerlandais de quel personnage ?",
+      "reponses": [
+        "Sinterklaas, saint Nicolas",
+        "Sint-Jan, saint Jean",
+        "Sint-Maarten, saint Martin",
+        "Sint-Joris, saint Georges"
+      ],
+      "bonne": "A",
+      "explication": "Les colons néerlandais de New Amsterdam (future New York) ont apporté la tradition en Amérique."
+    },
+    {
+      "niveau": 2,
+      "question": "Aux Pays-Bas, d'où arrive Sinterklaas en bateau, selon la tradition ?",
+      "reponses": [
+        "De Turquie",
+        "De Norvège",
+        "D'Angleterre",
+        "D'Espagne"
+      ],
+      "bonne": "D",
+      "explication": "Il débarque à la mi-novembre, et le soir du 5 décembre est celui des cadeaux, le « pakjesavond »."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel dessinateur a fixé au XIXe siècle l'image du Père Noël joufflu à barbe blanche ?",
+      "reponses": [
+        "Thomas Nast",
+        "Walt Disney",
+        "Norman Rockwell",
+        "Hergé"
+      ],
+      "bonne": "A",
+      "explication": "Ses dessins dans le magazine Harper's Weekly, à partir de 1863, ont façonné le personnage."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle marque de soda est souvent créditée, à tort, de l'invention du Père Noël rouge ?",
+      "reponses": [
+        "Coca-Cola",
+        "Orangina",
+        "Schweppes",
+        "Pepsi"
+      ],
+      "bonne": "A",
+      "explication": "Ses publicités de 1931 dessinées par Haddon Sundblom l'ont popularisé, mais le Père Noël était déjà souvent habillé de rouge avant."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays la tradition veut-elle qu'on mange du poulet frit d'une grande chaîne américaine à Noël ?",
+      "reponses": [
+        "Le Japon",
+        "L'Inde",
+        "La Corée du Sud",
+        "Le Brésil"
+      ],
+      "bonne": "A",
+      "explication": "Une campagne publicitaire lancée en 1974 a créé cette habitude : il faut parfois commander des semaines à l'avance."
+    },
+    {
+      "niveau": 2,
+      "question": "Où passe-t-on Noël en plein été, souvent à la plage ?",
+      "reponses": [
+        "Au Canada",
+        "En Norvège",
+        "En Russie",
+        "En Australie"
+      ],
+      "bonne": "D",
+      "explication": "Dans l'hémisphère Sud, décembre est le cœur de l'été : barbecue et baignade au programme."
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de desserts sert-on traditionnellement à Noël en Provence ?",
+      "reponses": [
+        "Sept",
+        "Vingt-quatre",
+        "Treize",
+        "Douze"
+      ],
+      "bonne": "C",
+      "explication": "Le chiffre rappelle Jésus et ses douze apôtres ; on y trouve la pompe à l'huile, les mendiants et le nougat."
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s'appellent les petites figurines en argile des crèches provençales ?",
+      "reponses": [
+        "Les santons",
+        "Les grelots",
+        "Les galets",
+        "Les poupons"
+      ],
+      "bonne": "A",
+      "explication": "Leur nom vient du provençal « santoun », « petit saint »."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui aurait créé la première crèche vivante, en 1223, à Greccio en Italie ?",
+      "reponses": [
+        "Jeanne d'Arc",
+        "Saint Augustin",
+        "Saint François d'Assise",
+        "Saint Louis"
+      ],
+      "bonne": "C",
+      "explication": "Il fit installer une mangeoire, un bœuf et un âne pour faire revivre la nuit de la Nativité."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville d'Alsace trouve-t-on l'une des plus anciennes mentions d'un sapin de Noël, en 1521 ?",
+      "reponses": [
+        "Mulhouse",
+        "Haguenau",
+        "Sélestat",
+        "Colmar"
+      ],
+      "bonne": "C",
+      "explication": "Un registre de comptes de la ville mentionne des gardes payés pour surveiller les sapins coupés pour Noël."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle princesse a fait connaître le sapin de Noël à Paris, aux Tuileries, en 1837 ?",
+      "reponses": [
+        "Marie-Antoinette",
+        "L'impératrice Eugénie",
+        "Hélène de Mecklembourg, duchesse d'Orléans",
+        "Joséphine de Beauharnais"
+      ],
+      "bonne": "C",
+      "explication": "Venue d'Allemagne, elle a importé cette coutume de son pays."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel mari de reine a popularisé le sapin de Noël au Royaume-Uni dans les années 1840 ?",
+      "reponses": [
+        "Le roi George III",
+        "Lord Byron",
+        "Le prince Charles",
+        "Le prince Albert"
+      ],
+      "bonne": "D",
+      "explication": "Allemand d'origine, l'époux de la reine Victoria a fait dresser un sapin au château de Windsor."
+    },
+    {
+      "niveau": 2,
+      "question": "Selon la légende, pourquoi les verriers de Meisenthal, en Moselle, ont-ils créé les boules de Noël en verre en 1858 ?",
+      "reponses": [
+        "Ils voulaient imiter des bulles de savon",
+        "Les bougies coûtaient trop cher",
+        "Le roi les avait commandées",
+        "Une sécheresse avait privé les sapins de pommes"
+      ],
+      "bonne": "D",
+      "explication": "On décorait les sapins avec des pommes ; faute de fruits cette année-là, un souffleur de verre en aurait fabriqué en verre."
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année les premières guirlandes électriques ont-elles décoré un sapin ?",
+      "reponses": [
+        "1882",
+        "1950",
+        "1823",
+        "1925"
+      ],
+      "bonne": "A",
+      "explication": "Edward H. Johnson, un associé de Thomas Edison, a illuminé son sapin à New York avec 80 petites ampoules."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays offre chaque année à Londres le grand sapin de Trafalgar Square ?",
+      "reponses": [
+        "Le Canada",
+        "Le Danemark",
+        "La Norvège",
+        "La Suède"
+      ],
+      "bonne": "C",
+      "explication": "Depuis 1947, Oslo remercie ainsi le Royaume-Uni de son aide pendant la Seconde Guerre mondiale."
+    },
+    {
+      "niveau": 2,
+      "question": "Sur quelle place de New York dresse-t-on un immense sapin depuis les années 1930 ?",
+      "reponses": [
+        "Devant la statue de la Liberté",
+        "À Central Park",
+        "Au Rockefeller Center",
+        "À Times Square"
+      ],
+      "bonne": "C",
+      "explication": "Il est éclairé de dizaines de milliers d'ampoules, au-dessus d'une célèbre patinoire."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel organisme militaire américain « suit » chaque année le Père Noël sur ses radars ?",
+      "reponses": [
+        "La CIA",
+        "Le NORAD",
+        "Le FBI",
+        "La NASA"
+      ],
+      "bonne": "B",
+      "explication": "Tout est parti en 1955 d'une publicité qui donnait par erreur le numéro du commandement de la défense aérienne."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel code postal la poste canadienne a-t-elle attribué au Père Noël ?",
+      "reponses": [
+        "N0R 7H1",
+        "H0H 0H0",
+        "X0X 0X0",
+        "P0L 3N0"
+      ],
+      "bonne": "B",
+      "explication": "Il se lit « ho ho ho » : les lettres qui l'utilisent reçoivent une réponse."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle célèbre psychanalyste a écrit la première réponse du « secrétariat du Père Noël » de La Poste, en 1962 ?",
+      "reponses": [
+        "Marie Curie",
+        "Simone Veil",
+        "Françoise Dolto",
+        "Simone de Beauvoir"
+      ],
+      "bonne": "C",
+      "explication": "Ce secrétariat, installé à Libourne (Gironde), répond depuis à des centaines de milliers de lettres chaque année."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel pays la poupée-bûche « Caga Tió » « fait » des cadeaux quand on la tape avec un bâton ?",
+      "reponses": [
+        "En Écosse",
+        "En Bavière",
+        "En Catalogne, en Espagne",
+        "Au Portugal"
+      ],
+      "bonne": "C",
+      "explication": "On la nourrit pendant l'Avent, puis on la frappe en chantant pour qu'elle « dépose » des friandises."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle gentille sorcière apporte les cadeaux aux enfants italiens le 6 janvier ?",
+      "reponses": [
+        "La Pimpa",
+        "La Befana",
+        "La Strega Nona",
+        "La Fata Turchina"
+      ],
+      "bonne": "B",
+      "explication": "Elle vole sur un balai et laisse du charbon aux enfants qui n'ont pas été sages."
+    },
+    {
+      "niveau": 2,
+      "question": "En Islande, combien de lutins farceurs, les « Jólasveinar », descendent des montagnes avant Noël ?",
+      "reponses": [
+        "Trois",
+        "Sept",
+        "Treize",
+        "Vingt-quatre"
+      ],
+      "bonne": "C",
+      "explication": "Un par nuit, chacun avec sa manie : voler les saucisses, claquer les portes, lécher les cuillères…"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel animal islandais dévore, selon la légende, ceux qui n'ont pas reçu de vêtement neuf pour Noël ?",
+      "reponses": [
+        "Un chat géant",
+        "Un loup",
+        "Un ours polaire",
+        "Un renard blanc"
+      ],
+      "bonne": "A",
+      "explication": "Le « Jólakötturinn » encourageait autrefois tout le monde à finir le travail de la laine avant les fêtes."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel personnage cornu punit les enfants pas sages en Autriche et en Bavière, le 5 décembre ?",
+      "reponses": [
+        "Le Krampus",
+        "Le Minotaure",
+        "Le Yéti",
+        "Le Bonhomme Hiver"
+      ],
+      "bonne": "A",
+      "explication": "Mi-bouc, mi-démon, il accompagne saint Nicolas ; des défilés de Krampus ont lieu dans les Alpes."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui accompagne le Grand-Père Gel (Ded Moroz) en Russie ?",
+      "reponses": [
+        "La Mère Noël",
+        "La Reine des neiges, Elsa",
+        "Baba Yaga",
+        "La Fille des neiges, Snegourotchka"
+      ],
+      "bonne": "D",
+      "explication": "En Russie, c'est surtout au Nouvel An qu'ils apportent les cadeaux."
+    },
+    {
+      "niveau": 2,
+      "question": "Pourquoi les chrétiens orthodoxes russes ou serbes fêtent-ils Noël le 7 janvier ?",
+      "reponses": [
+        "En souvenir d'une bataille",
+        "Ils suivent l'ancien calendrier julien",
+        "À cause du décalage horaire",
+        "Par décision d'un tsar en 1900"
+      ],
+      "bonne": "B",
+      "explication": "Le calendrier julien a aujourd'hui 13 jours de retard sur notre calendrier grégorien."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quelle ville suédoise un géant bouc de paille est-il régulièrement incendié par des farceurs ?",
+      "reponses": [
+        "Göteborg",
+        "Malmö",
+        "Gävle",
+        "Stockholm"
+      ],
+      "bonne": "C",
+      "explication": "Installé chaque année depuis 1966, le « Gävlebocken » a brûlé à de nombreuses reprises malgré la surveillance."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel dessin animé regardent des millions de Suédois chaque 24 décembre à 15 heures ?",
+      "reponses": [
+        "Un programme de dessins animés de Donald Duck",
+        "Tintin",
+        "Les Simpson",
+        "Astérix"
+      ],
+      "bonne": "A",
+      "explication": "« Kalle Anka och hans vänner » est diffusé à la même heure depuis 1959 : c'est une institution."
+    },
+    {
+      "niveau": 2,
+      "question": "En Pologne, pourquoi laisse-t-on une assiette vide à la table du réveillon ?",
+      "reponses": [
+        "Pour accueillir un voyageur inattendu",
+        "Pour porter chance aux récoltes",
+        "Pour le chat",
+        "Pour le Père Noël"
+      ],
+      "bonne": "A",
+      "explication": "Le repas de la « Wigilia » compte traditionnellement douze plats, sans viande."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel poisson attend parfois Noël dans la baignoire, en République tchèque ou en Pologne ?",
+      "reponses": [
+        "La truite",
+        "Le saumon",
+        "La carpe",
+        "Le hareng"
+      ],
+      "bonne": "C",
+      "explication": "Achetée vivante, elle est le plat principal du réveillon."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle plante aux feuilles rouges, originaire du Mexique, est appelée « étoile de Noël » ?",
+      "reponses": [
+        "Le cyclamen",
+        "L'amaryllis",
+        "L'hibiscus",
+        "Le poinsettia"
+      ],
+      "bonne": "D",
+      "explication": "Elle porte le nom de Joel Poinsett, diplomate américain au Mexique qui l'a fait connaître aux États-Unis."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel pays a la saison de Noël la plus longue, qui commence dès septembre ?",
+      "reponses": [
+        "L'Italie",
+        "Les Philippines",
+        "Le Brésil",
+        "Le Mexique"
+      ],
+      "bonne": "B",
+      "explication": "On y parle des « mois en -ber » : les décorations sortent dès septembre !"
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ville du Brésil porte le nom de Noël, car elle a été fondée un 25 décembre ?",
+      "reponses": [
+        "Recife",
+        "Belém",
+        "Natal",
+        "Salvador"
+      ],
+      "bonne": "C",
+      "explication": "Fondée le 25 décembre 1599, son nom signifie « Noël » en portugais."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le nom du célèbre jour du 26 décembre au Royaume-Uni, connu pour les soldes ?",
+      "reponses": [
+        "Bank Holiday Monday",
+        "Black Friday",
+        "Pancake Day",
+        "Boxing Day"
+      ],
+      "bonne": "D",
+      "explication": "Le nom viendrait des « boîtes » de cadeaux offertes ce jour-là aux domestiques et commerçants."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le gâteau brioché de Noël originaire de Milan ?",
+      "reponses": [
+        "Le cannolo",
+        "La panna cotta",
+        "Le tiramisu",
+        "Le panettone"
+      ],
+      "bonne": "D",
+      "explication": "Haut et parfumé, il est garni de fruits confits et de raisins secs."
+    },
+    {
+      "niveau": 2,
+      "question": "De quelle ville allemande vient le « Stollen », pain de Noël aux fruits saupoudré de sucre ?",
+      "reponses": [
+        "Dresde",
+        "Hambourg",
+        "Cologne",
+        "Munich"
+      ],
+      "bonne": "A",
+      "explication": "Le Striezelmarkt de Dresde, l'un des plus vieux marchés de Noël d'Allemagne, lui doit son nom."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est l'ingrédient vedette de l'« eggnog », boisson de Noël anglo-saxonne ?",
+      "reponses": [
+        "Le café",
+        "La tomate",
+        "Le chocolat",
+        "Les œufs"
+      ],
+      "bonne": "D",
+      "explication": "Lait, crème, sucre, œufs battus… et souvent un peu d'alcool."
+    },
+    {
+      "niveau": 2,
+      "question": "Que contient un « Christmas cracker » britannique quand on le tire à deux ?",
+      "reponses": [
+        "Une bougie",
+        "Des biscuits salés",
+        "Une petite surprise, une blague et une couronne en papier",
+        "Du riz"
+      ],
+      "bonne": "C",
+      "explication": "Inventé à Londres vers 1847 par le confiseur Tom Smith, il éclate avec un petit « pop »."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a imaginé la couronne de l'Avent, en 1839 ?",
+      "reponses": [
+        "Un pasteur de Hambourg",
+        "Un pâtissier viennois",
+        "Un moine irlandais",
+        "Un roi de Suède"
+      ],
+      "bonne": "A",
+      "explication": "Johann Hinrich Wichern posa des bougies sur une roue de charrette pour aider les enfants de son orphelinat à patienter."
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de dimanches compte la période de l'Avent ?",
+      "reponses": [
+        "Deux",
+        "Quatre",
+        "Six",
+        "Sept"
+      ],
+      "bonne": "B",
+      "explication": "L'Avent commence le quatrième dimanche avant Noël ; on allume une bougie de plus chaque dimanche."
+    },
+    {
+      "niveau": 2,
+      "question": "D'où vient le mot « Noël » ?",
+      "reponses": [
+        "Du latin « natalis », « de la naissance »",
+        "De l'hébreu « nowel », « lumière »",
+        "Du grec « neos », « nouveau »",
+        "Du gaulois « noz », « nuit »"
+      ],
+      "bonne": "A",
+      "explication": "On parlait du « natalis dies », le jour de la naissance."
+    },
+    {
+      "niveau": 2,
+      "question": "Que signifie le X de l'abréviation anglaise « Xmas » ?",
+      "reponses": [
+        "Une croix pour marquer le jour",
+        "Un baiser, comme en fin de lettre",
+        "Le nombre dix, pour dix jours de fête",
+        "La lettre grecque chi, initiale du Christ"
+      ],
+      "bonne": "D",
+      "explication": "En grec, « Christ » s'écrit avec un chi, qui ressemble à notre X."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit « Un chant de Noël », avec l'avare Ebenezer Scrooge, en 1843 ?",
+      "reponses": [
+        "Victor Hugo",
+        "Lewis Carroll",
+        "Charles Dickens",
+        "Jules Verne"
+      ],
+      "bonne": "C",
+      "explication": "Trois esprits de Noël (passé, présent, à venir) rendent visite à Scrooge, qui devient généreux."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel compositeur russe a écrit la musique du ballet « Casse-Noisette » ?",
+      "reponses": [
+        "Rachmaninov",
+        "Stravinsky",
+        "Moussorgski",
+        "Tchaïkovski"
+      ],
+      "bonne": "D",
+      "explication": "Créé en 1892 à Saint-Pétersbourg, ce ballet est joué partout à Noël."
+    },
+    {
+      "niveau": 2,
+      "question": "Qui a écrit les paroles françaises de « Vive le vent » ?",
+      "reponses": [
+        "Jacques Prévert",
+        "Francis Blanche",
+        "Charles Trenet",
+        "Boris Vian"
+      ],
+      "bonne": "B",
+      "explication": "Il a adapté la chanson américaine « Jingle Bells » en 1948."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chanteur a fait de « White Christmas » l'un des disques les plus vendus de l'histoire ?",
+      "reponses": [
+        "Elvis Presley",
+        "Bing Crosby",
+        "Frank Sinatra",
+        "Dean Martin"
+      ],
+      "bonne": "B",
+      "explication": "La chanson d'Irving Berlin, sortie en 1942, s'est vendue à des dizaines de millions d'exemplaires."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle chanteuse a sorti « All I Want for Christmas Is You » en 1994 ?",
+      "reponses": [
+        "Mariah Carey",
+        "Céline Dion",
+        "Whitney Houston",
+        "Madonna"
+      ],
+      "bonne": "A",
+      "explication": "Elle revient en tête des classements presque chaque mois de décembre."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel groupe a chanté « Last Christmas » en 1984 ?",
+      "reponses": [
+        "Wham!",
+        "Queen",
+        "Duran Duran",
+        "ABBA"
+      ],
+      "bonne": "A",
+      "explication": "Le duo de George Michael et Andrew Ridgeley."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans « Le Père Noël est une ordure », où se passe l'essentiel de l'histoire ?",
+      "reponses": [
+        "Dans un commissariat",
+        "Dans un grand magasin",
+        "Dans les locaux de SOS Détresse Amitié",
+        "Dans un chalet de ski"
+      ],
+      "bonne": "C",
+      "explication": "Écrite par la troupe du Splendid, la pièce a été adaptée au cinéma en 1982."
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s'appelle le héros squelette de « L'Étrange Noël de Monsieur Jack » ?",
+      "reponses": [
+        "Jack Torrance",
+        "Jack Frost",
+        "Jack Sparrow",
+        "Jack Skellington"
+      ],
+      "bonne": "D",
+      "explication": "Roi de la ville d'Halloween, il découvre Noël et veut prendre la place du Père Noël."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans « Elfe » (2003), qui joue Buddy, humain élevé par les lutins ?",
+      "reponses": [
+        "Adam Sandler",
+        "Jim Carrey",
+        "Ben Stiller",
+        "Will Ferrell"
+      ],
+      "bonne": "D",
+      "explication": "Trop grand pour l'atelier du Père Noël, il part à New York chercher son vrai père."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans le film « Le Pôle Express », vers où file le train ?",
+      "reponses": [
+        "Le pôle Nord",
+        "La Laponie",
+        "Le pôle Sud",
+        "La Lune"
+      ],
+      "bonne": "A",
+      "explication": "Tiré d'un album de Chris Van Allsburg, le film de 2004 a été tourné en capture de mouvement."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel auteur du « Seigneur des anneaux » a écrit chaque année des lettres du Père Noël à ses enfants ?",
+      "reponses": [
+        "Roald Dahl",
+        "J. K. Rowling",
+        "C. S. Lewis",
+        "J. R. R. Tolkien"
+      ],
+      "bonne": "D",
+      "explication": "Illustrées par lui-même, elles ont été publiées après sa mort sous le titre « Lettres du Père Noël »."
+    },
+    {
+      "niveau": 2,
+      "question": "Que se passa-t-il sur le front de la Première Guerre mondiale à Noël 1914 ?",
+      "reponses": [
+        "Une tempête de neige historique",
+        "Une grande offensive",
+        "Des trêves spontanées entre soldats ennemis",
+        "La fin de la guerre"
+      ],
+      "bonne": "C",
+      "explication": "Par endroits, des soldats sont sortis des tranchées pour échanger chants, cigarettes et parfois un match de football."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel plat de fromage fondu, venu des Alpes, est très prisé l'hiver ?",
+      "reponses": [
+        "La raclette",
+        "Le comté rôti",
+        "Le camembert",
+        "Le roquefort"
+      ],
+      "bonne": "A",
+      "explication": "On la fait fondre et on la racle sur des pommes de terre."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel sapin est le plus vendu en France à Noël, réputé pour garder ses aiguilles ?",
+      "reponses": [
+        "L'épicéa commun",
+        "Le Nordmann",
+        "Le pin parasol",
+        "Le cèdre du Liban"
+      ],
+      "bonne": "B",
+      "explication": "Originaire du Caucase, il perd beaucoup moins ses aiguilles que l'épicéa."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel empereur a été couronné à Rome le jour de Noël de l'an 800 ?",
+      "reponses": [
+        "Jules César",
+        "Napoléon",
+        "Clovis",
+        "Charlemagne"
+      ],
+      "bonne": "D",
+      "explication": "Le pape Léon III l'a couronné empereur dans la basilique Saint-Pierre."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi d'Angleterre venu de Normandie a été couronné le 25 décembre 1066 ?",
+      "reponses": [
+        "Guillaume le Conquérant",
+        "Richard Cœur de Lion",
+        "Jean sans Terre",
+        "Henri VIII"
+      ],
+      "bonne": "A",
+      "explication": "Quelques semaines après la bataille d'Hastings, il est couronné à Westminster."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel grand savant anglais est né le jour de Noël 1642 (selon le calendrier de l'époque) ?",
+      "reponses": [
+        "Isaac Newton",
+        "Stephen Hawking",
+        "Charles Darwin",
+        "William Shakespeare"
+      ],
+      "bonne": "A",
+      "explication": "Le père de la gravitation universelle est né dans le Lincolnshire."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la plus ancienne mention d'une fête de Noël le 25 décembre à Rome ?",
+      "reponses": [
+        "En 800",
+        "En l'an 0",
+        "En 1054",
+        "En 336"
+      ],
+      "bonne": "D",
+      "explication": "Un calendrier romain, le « Chronographe de 354 », indique cette fête pour l'année 336."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle fête romaine de décembre, avec banquets et cadeaux, a précédé Noël ?",
+      "reponses": [
+        "Les Saturnales",
+        "Les Lupercales",
+        "Les Ides de Mars",
+        "Les Vestalia"
+      ],
+      "bonne": "A",
+      "explication": "Dédiées au dieu Saturne, elles commençaient le 17 décembre ; les esclaves y étaient servis par leurs maîtres."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel « soleil » les Romains fêtaient-ils le 25 décembre, juste après le solstice ?",
+      "reponses": [
+        "Sol Invictus, le soleil invaincu",
+        "Janus Bifrons",
+        "Mithra Ier",
+        "Apollon Lycien"
+      ],
+      "bonne": "A",
+      "explication": "On célébrait le retour de la lumière quand les jours recommencent à rallonger."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le nom de l'ancienne fête païenne scandinave du milieu de l'hiver, qui désigne encore Noël en suédois ?",
+      "reponses": [
+        "Walpurgis",
+        "Midsommar",
+        "Samhain",
+        "Jul (Yule)"
+      ],
+      "bonne": "D",
+      "explication": "On souhaite « God Jul » en Suède et en Norvège, « Glædelig Jul » au Danemark."
+    },
+    {
+      "niveau": 3,
+      "question": "Où se trouve la ville de Myre, dont saint Nicolas fut l'évêque ?",
+      "reponses": [
+        "En Égypte",
+        "En Italie",
+        "En Grèce",
+        "En Turquie"
+      ],
+      "bonne": "D",
+      "explication": "Ses reliques ont été emportées à Bari, en Italie, en 1087."
+    },
+    {
+      "niveau": 3,
+      "question": "Qui sont les auteurs de « Douce nuit », créée en 1818 dans un village autrichien ?",
+      "reponses": [
+        "Bach et Haendel",
+        "Joseph Mohr et Franz Xaver Gruber",
+        "Schubert et Brahms",
+        "Mozart et Haydn"
+      ],
+      "bonne": "B",
+      "explication": "Le prêtre Joseph Mohr a écrit les paroles, l'instituteur Franz Xaver Gruber la musique, à Oberndorf près de Salzbourg."
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a composé la musique de « Minuit, chrétiens » en 1847 ?",
+      "reponses": [
+        "Georges Bizet",
+        "Hector Berlioz",
+        "Charles Gounod",
+        "Adolphe Adam"
+      ],
+      "bonne": "D",
+      "explication": "Le compositeur du ballet « Giselle » l'a écrite sur un poème de Placide Cappeau."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel était le titre original de « Jingle Bells », publiée en 1857 ?",
+      "reponses": [
+        "Dashing Through the Snow",
+        "One Horse Open Sleigh",
+        "Winter Ride",
+        "Christmas Bells"
+      ],
+      "bonne": "B",
+      "explication": "Écrite par James Lord Pierpont, elle ne parle d'ailleurs pas de Noël, mais d'une course en traîneau."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle est la première chanson jouée dans l'espace, en décembre 1965 ?",
+      "reponses": [
+        "Douce nuit",
+        "White Christmas",
+        "Jingle Bells",
+        "Mon beau sapin"
+      ],
+      "bonne": "C",
+      "explication": "Les astronautes de Gemini 6 l'ont jouée à l'harmonica et aux clochettes, après avoir signalé un « objet » piloté par… un homme en rouge."
+    },
+    {
+      "niveau": 3,
+      "question": "Que firent les astronautes d'Apollo 8 le soir du 24 décembre 1968, en orbite autour de la Lune ?",
+      "reponses": [
+        "Ils plantèrent un drapeau",
+        "Ils décorèrent un sapin miniature",
+        "Ils lurent le début de la Genèse en direct",
+        "Ils chantèrent Douce nuit"
+      ],
+      "bonne": "C",
+      "explication": "C'était alors l'émission de télévision la plus regardée de l'histoire."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle île de l'océan Indien, rattachée à l'Australie, a été nommée un 25 décembre ?",
+      "reponses": [
+        "L'île de Pâques",
+        "L'île de la Réunion",
+        "L'île Christmas",
+        "L'île Maurice"
+      ],
+      "bonne": "C",
+      "explication": "Le capitaine William Mynors l'a baptisée en passant devant le jour de Noël 1643."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle île du Pacifique est parmi les tout premiers endroits du monde à fêter Noël, grâce à son fuseau horaire ?",
+      "reponses": [
+        "Hawaï",
+        "Bora-Bora",
+        "Kiritimati, aux Kiribati",
+        "Tahiti"
+      ],
+      "bonne": "C",
+      "explication": "Les îles de la Ligne vivent à UTC+14 : elles ont un jour d'avance sur Hawaï, pourtant voisine."
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a fait imprimer la première carte de Noël commerciale, à Londres en 1843 ?",
+      "reponses": [
+        "Charles Dickens",
+        "Rowland Hill",
+        "La reine Victoria",
+        "Sir Henry Cole"
+      ],
+      "bonne": "D",
+      "explication": "Fondateur du Victoria and Albert Museum, il manquait de temps pour écrire à tous ses amis."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans « La Nuit avant Noël » (1823), quels sont les deux derniers rennes cités ?",
+      "reponses": [
+        "Comet et Cupid",
+        "Dasher et Dancer",
+        "Prancer et Vixen",
+        "Donner et Blitzen"
+      ],
+      "bonne": "D",
+      "explication": "Leurs noms signifient « tonnerre » et « éclair » en allemand et en néerlandais."
+    },
+    {
+      "niveau": 3,
+      "question": "Avec combien d'ampoules Edward Johnson a-t-il illuminé le premier sapin électrique, en 1882 ?",
+      "reponses": [
+        "800",
+        "8 000",
+        "8",
+        "80"
+      ],
+      "bonne": "D",
+      "explication": "Des ampoules rouges, blanches et bleues, sur un sapin qui tournait lentement."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans la chanson « Les Douze Jours de Noël », combien de cadeaux reçoit-on en tout ?",
+      "reponses": [
+        "144",
+        "364",
+        "365",
+        "78"
+      ],
+      "bonne": "B",
+      "explication": "Les cadeaux s'accumulent : 1 + 3 + 6 + … jusqu'à 78 le douzième jour, soit 364 au total, presque un par jour de l'année !"
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de temps durent les « douze jours de Noël » ?",
+      "reponses": [
+        "Du 25 décembre à la veille de l'Épiphanie",
+        "Du 13 au 24 décembre",
+        "Du 1er au 12 décembre",
+        "Du 24 décembre au 4 janvier exactement"
+      ],
+      "bonne": "A",
+      "explication": "La « douzième nuit » précède l'Épiphanie du 6 janvier."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le nom du gros tirage de loterie espagnol qui ouvre les fêtes le 22 décembre ?",
+      "reponses": [
+        "La Primitiva",
+        "El Grande",
+        "La Bonoloto",
+        "El Gordo"
+      ],
+      "bonne": "D",
+      "explication": "Les numéros gagnants sont chantés en direct par les élèves d'un collège de Madrid."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle la figurine accroupie, en train de faire ses besoins, cachée dans les crèches catalanes ?",
+      "reponses": [
+        "Le pastoret",
+        "Le caganer",
+        "Le tió",
+        "Le gegant"
+      ],
+      "bonne": "B",
+      "explication": "On en trouve aujourd'hui à l'effigie de footballeurs, de chanteurs ou de dirigeants politiques."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel ornement surprenant décore les sapins en Ukraine, selon une légende ?",
+      "reponses": [
+        "Un épi de blé tressé",
+        "Une coquille d'œuf peinte",
+        "Une plume de paon",
+        "Une toile d'araignée"
+      ],
+      "bonne": "D",
+      "explication": "Une araignée aurait tissé des toiles sur le sapin d'une famille pauvre ; au matin, elles s'étaient changées en or et en argent."
+    },
+    {
+      "niveau": 3,
+      "question": "Selon une légende répandue aux États-Unis, quel ornement caché dans le sapin porte chance à celui qui le trouve ?",
+      "reponses": [
+        "Un cornichon",
+        "Une noix",
+        "Une clé",
+        "Un gland"
+      ],
+      "bonne": "A",
+      "explication": "On la dit allemande, mais la tradition du « Christmas pickle » est presque inconnue en Allemagne !"
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le nom du Père Noël en Finlande, qui signifie « bouc de Noël » ?",
+      "reponses": [
+        "Joulupukki",
+        "Jultomten",
+        "Julenisse",
+        "Tomte"
+      ],
+      "bonne": "A",
+      "explication": "Autrefois, un personnage déguisé en bouc passait dans les maisons pendant les fêtes."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle le dimanche où l'on prépare le Christmas pudding en famille au Royaume-Uni ?",
+      "reponses": [
+        "Stir-up Sunday",
+        "Plum Sunday",
+        "Mix Day",
+        "Advent Sunday Pie"
+      ],
+      "bonne": "A",
+      "explication": "C'est le dernier dimanche avant l'Avent : chacun remue la pâte en faisant un vœu."
+    },
+    {
+      "niveau": 3,
+      "question": "En Éthiopie, comment s'appelle Noël, fêté le 7 janvier ?",
+      "reponses": [
+        "Genna",
+        "Enkutatash",
+        "Timkat",
+        "Meskel"
+      ],
+      "bonne": "A",
+      "explication": "Ce jour-là, on joue aussi à un jeu de crosse qui porte le même nom."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle troupe de comédiens a écrit « Le Père Noël est une ordure » ?",
+      "reponses": [
+        "Le Splendid",
+        "Les Nuls",
+        "Les Robins des Bois",
+        "Les Inconnus"
+      ],
+      "bonne": "A",
+      "explication": "Avec Josiane Balasko, Marie-Anne Chazel, Christian Clavier, Gérard Jugnot, Thierry Lhermitte et Bruno Moynot."
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a réalisé « L'Étrange Noël de Monsieur Jack » (1993) ?",
+      "reponses": [
+        "Henry Selick",
+        "Wes Anderson",
+        "Tim Burton",
+        "Steven Spielberg"
+      ],
+      "bonne": "A",
+      "explication": "Tim Burton en a imaginé l'histoire et l'a produit, mais c'est Henry Selick qui l'a réalisé, image par image."
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année est sorti le premier « Maman, j'ai raté l'avion » ?",
+      "reponses": [
+        "1998",
+        "1990",
+        "1985",
+        "1994"
+      ],
+      "bonne": "B",
+      "explication": "Macaulay Culkin avait 10 ans ; le film est devenu un classique des fêtes."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quel film de Frank Capra (1946) un ange montre-t-il à George Bailey ce que serait le monde sans lui ?",
+      "reponses": [
+        "Miracle sur la 34e rue",
+        "Les Neiges du Kilimandjaro",
+        "La vie est belle",
+        "Le Magicien d'Oz"
+      ],
+      "bonne": "C",
+      "explication": "Échec à sa sortie, il est devenu le grand film de Noël de la télévision américaine."
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de branches a un flocon de neige, presque toujours ?",
+      "reponses": [
+        "Six",
+        "Quatre",
+        "Cinq",
+        "Huit"
+      ],
+      "bonne": "A",
+      "explication": "La forme des molécules d'eau gelées donne au cristal une symétrie à six branches."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel légendaire comique de cinéma est mort le jour de Noël 1977, en Suisse ?",
+      "reponses": [
+        "Charlie Chaplin",
+        "Jacques Tati",
+        "Laurel",
+        "Buster Keaton"
+      ],
+      "bonne": "A",
+      "explication": "Il vivait à Corsier-sur-Vevey depuis 1953."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel acteur de « Casablanca » est né le 25 décembre 1899 ?",
+      "reponses": [
+        "Humphrey Bogart",
+        "Cary Grant",
+        "James Stewart",
+        "Clark Gable"
+      ],
+      "bonne": "A",
+      "explication": "Une naissance de Noël pour l'une des plus grandes stars d'Hollywood."
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année la poste française a-t-elle créé le « secrétariat du Père Noël » ?",
+      "reponses": [
+        "1962",
+        "1989",
+        "1945",
+        "1910"
+      ],
+      "bonne": "A",
+      "explication": "À la demande du ministre Jacques Marette ; il répond aujourd'hui aussi aux courriels."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel sculpteur marseillais est considéré comme le créateur des santons en argile, à la fin du XVIIIe siècle ?",
+      "reponses": [
+        "Jean-Louis Lagnel",
+        "Pierre Puget",
+        "Frédéric Bartholdi",
+        "Auguste Rodin"
+      ],
+      "bonne": "A",
+      "explication": "Il a moulé de petits personnages bon marché, quand les églises étaient fermées sous la Révolution et que chacun faisait sa crèche chez soi."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans la tradition des 13 desserts provençaux, que représentent les « quatre mendiants » ?",
+      "reponses": [
+        "Les quatre points cardinaux",
+        "Les quatre saisons",
+        "Les quatre Évangiles",
+        "Quatre ordres religieux, par la couleur de leurs fruits secs"
+      ],
+      "bonne": "D",
+      "explication": "Figues, amandes, noisettes et raisins secs rappellent les robes des dominicains, carmes, franciscains et augustins."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle la galette des rois dans le sud de la France ?",
+      "reponses": [
+        "La fougasse des mages",
+        "Le gâteau basque",
+        "La couronne ou brioche des rois",
+        "Le pithiviers"
+      ],
+      "bonne": "C",
+      "explication": "Une brioche en couronne, parfumée à la fleur d'oranger et décorée de fruits confits."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans quelle ville est conservée la basilique de la Nativité, l'une des plus anciennes églises du monde ?",
+      "reponses": [
+        "Jérusalem",
+        "Jéricho",
+        "Bethléem",
+        "Nazareth"
+      ],
+      "bonne": "C",
+      "explication": "Construite au IVe siècle sur la grotte où serait né Jésus, elle est inscrite au patrimoine mondial de l'UNESCO."
+    },
+    {
+      "niveau": 3,
+      "question": "En quelle année « Douce nuit » a-t-elle été inscrite au patrimoine culturel immatériel autrichien ?",
+      "reponses": [
+        "2023",
+        "1918",
+        "2011",
+        "1968"
+      ],
+      "bonne": "C",
+      "explication": "Le chant est traduit dans plus de 300 langues et dialectes."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on la fête de Noël en Espagne le soir du 24 décembre ?",
+      "reponses": [
+        "La Nochebuena",
+        "La Noche Blanca",
+        "La Nochevieja",
+        "La Navidadita"
+      ],
+      "bonne": "A",
+      "explication": "« Nochevieja », la « vieille nuit », désigne le 31 décembre."
+    },
+    {
+      "niveau": 3,
+      "question": "Qui a lancé la tradition du calendrier de l'Avent imprimé, au début du XXe siècle ?",
+      "reponses": [
+        "Un chocolatier suisse",
+        "Un imprimeur allemand, Gerhard Lang",
+        "Un instituteur alsacien",
+        "Un pasteur danois"
+      ],
+      "bonne": "B",
+      "explication": "Les premiers calendriers en carton avec petites portes sont apparus à Munich."
+    }
+  ]
+}

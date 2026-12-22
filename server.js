@@ -59,13 +59,13 @@ const randomOf = (list) => list[crypto.randomInt(list.length)];
 const DEFAULTS = {
   mode: 'classique', themes: [FIRST_QUIZ], level: 1, count: 20, imageMode: 'progressif', jokers: true, jokerScope: 'partie',
   voteSeconds: 15, bonus: 'classique', countdown: false, autoNext: false, nextDelay: 8, suspense: 3, phoneSounds: true,
-  rules: true, teams: false, duel: false, voteChoices: 4,
+  rules: true, teams: false, duel: false, voteChoices: 4, noel: false,
 };
 const ALLOWED = {
   mode: ['classique', 'course'], level: [1, 2, 3], count: [5, 10, 15, 20, 25, 30, 40, 50], imageMode: ['progressif', 'direct'],
   jokers: [true, false], jokerScope: ['partie', 'question'], voteSeconds: [10, 15, 20, 30], bonus: ['classique', 'explosif', 'doux', 'aucun'],
   countdown: [true, false], autoNext: [true, false], nextDelay: [5, 8, 12, 20], suspense: [0, 3, 6], phoneSounds: [true, false],
-  rules: [true, false], teams: [true, false], duel: [true, false], voteChoices: [2, 3, 4, 5, 6],
+  rules: [true, false], teams: [true, false], duel: [true, false], voteChoices: [2, 3, 4, 5, 6], noel: [true, false],
 };
 // Réglages qui ne changent qu'entre deux parties
 const BETWEEN_GAMES = ['mode', 'themes', 'level', 'count', 'jokers', 'jokerScope', 'bonus', 'teams', 'duel'];
@@ -645,7 +645,7 @@ const freshAnswer = () => ({
   from: 0, fallAt: 0, fallCause: '', ink: null, effects: [], series: 0, catchUp: false,
 });
 // Statistiques de la soirée (trophées et récap) ; fastMs = 0 : pas encore de bonne réponse
-const freshStats = () => ({ fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0, hits: 0, grazes: 0, answered: 0, fastMs: 0 });
+const freshStats = () => ({ noel: 0, fast: 0, attacks: 0, falls: 0, misses: 0, rights: 0, bestStreak: 0, worst: 0, hits: 0, grazes: 0, answered: 0, fastMs: 0 });
 const freshGame = () => ({ score: 0, streak: 0, move: 0, used: {}, pos: 0, items: [], shield: false, trap: false, rushSafe: false, stats: freshStats() });
 
 // Nombre de questions encore disponibles dans un quiz, pour ce niveau, sans répéter
@@ -697,6 +697,9 @@ function nextQuestion(room) {
   for (const p of room.players.values()) Object.assign(p, freshAnswer());
   room.index++;
   const themes = room.settings.themes.filter((id) => hasQuiz(room, id) && remaining(room, id) > 0);
+  // Option Noël au Grand Prix : le thème Noël est proposé au vote à chaque question, même s'il n'a pas été choisi
+  const noel = noelVote(room);
+  if (noel && !themes.includes(NOEL_QUIZ)) themes.push(NOEL_QUIZ);
   // Duel final : une question tirée au hasard parmi les thèmes, sans vote
   if (room.duel) return themes.length ? ask(room, randomOf(themes)) : endGame(room);
   // La course continue tant qu'aucun cheval n'a franchi toutes les haies (avec une limite de sécurité)
@@ -706,18 +709,23 @@ function nextQuestion(room) {
     return endGame(room);
   }
   if (themes.length === 1) return ask(room, themes[0]);
-  startVote(room, themes);
+  startVote(room, themes, noel);
 }
 
 /* ---------- Vote du thème de la question suivante ---------- */
-function startVote(room, themes) {
+const NOEL_QUIZ = 'noel'; // quiz/noel.json
+const noelVote = (room) => isRace(room) && room.settings.noel && !room.duel && hasQuiz(room, NOEL_QUIZ) && remaining(room, NOEL_QUIZ) > 0;
+function startVote(room, themes, noel = false) {
   // Les thèmes des deux dernières questions ne sont pas proposés (s'il en reste assez)
   const recent = room.history.slice(-2);
   let pool = themes.filter((id) => !recent.includes(id));
   if (pool.length < 2) pool = themes.filter((id) => id !== room.history[room.history.length - 1]);
   if (pool.length < 2) pool = themes;
   const size = room.settings.voteChoices; // réglable dans les Paramètres (2 à 6 thèmes proposés)
-  room.vote = { options: shuffle(pool).slice(0, size), ballots: new Map(), winner: null };
+  let options = shuffle(pool).slice(0, size);
+  // Option Noël : le thème Noël est toujours dans les choix (à la place d'un autre s'il le faut)
+  if (noel && !options.includes(NOEL_QUIZ)) options = shuffle([...options.slice(0, size - 1), NOEL_QUIZ]);
+  room.vote = { options, ballots: new Map(), winner: null };
   room.phase = 'vote';
   schedule(room, room.settings.voteSeconds * 1000, () => closeVote(room));
   pushAll(room);
@@ -767,6 +775,7 @@ function ask(room, themeId) {
   const q = {
     ...built,
     quizName: quiz.name,
+    themeId,
     token: token(),
     cols: tiles ? grid.cols : 0,
     rows: tiles ? grid.rows : 0,
@@ -837,6 +846,7 @@ function reveal(room) {
       if (!room.fastest || p.at < room.fastest.ms) room.fastest = { name: p.name, id: p.id, ms: p.at, title: q.reveal.title };
     }
     if (isRace(room) && !p.correct) p.stats.grazes++;
+    if (p.correct && q.themeId === NOEL_QUIZ) p.stats.noel++;
   }
   if (room.duel) return revealDuel(room, q);
   const all = [...room.players.values()];
@@ -1107,7 +1117,8 @@ function rulesFor(room) {
     if (st.duel && room.players.size >= 3) out.push(['⚔️', 'À la fin, les deux premiers s’affrontent en duel, en trois manches : le vainqueur du duel gagne la partie.']);
   }
   if (themes.some((q) => q.list && q.list.some((x) => x.estimate))) out.push(['🔢', 'Questions « juste nombre » : écris un nombre, le tiers le plus proche a juste.']);
-  if (themes.length > 1) out.push(['🗳️', 'Avant chaque question, votez pour le thème : celui qui a le plus de voix l’emporte.']);
+  if (noelVote(room)) out.push(['🎄', 'Avant chaque question, votez pour le thème : « Noël » est toujours proposé !']);
+  else if (themes.length > 1) out.push(['🗳️', 'Avant chaque question, votez pour le thème : celui qui a le plus de voix l’emporte.']);
   if (st.teams) out.push(['👨‍👩‍👧', 'Par équipes : chaque équipe est classée à la moyenne de ses joueurs, les petites équipes ont donc leur chance.']);
   return out.map(([icon, text]) => ({ icon, text }));
 }
@@ -1125,15 +1136,19 @@ function trophies(room) {
     out.push({ icon, title, ids: who.map((p) => p.id), names: who.map((p) => p.name), detail: detail(top) });
   };
   const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
-  best((p) => p.stats.fast, 2, '⚡', 'L’éclair', (n) => `le plus rapide à répondre juste ${plural(n, 'fois', 'fois')}`);
-  best((p) => p.stats.bestStreak, 3, '🎯', 'Sans faute', (n) => `${n} bonnes réponses d’affilée`);
-  if (bonusOn(room)) best((p) => p.stats.attacks, 1, '💣', 'Roi des attaques', (n) => plural(n, 'attaque lancée', 'attaques lancées'));
-  if (race) best((p) => p.stats.falls, 2, '🤕', 'Le cascadeur', (n) => plural(n, 'chute', 'chutes'));
-  else best((p) => p.stats.misses, 3, '🍀', 'Pas de chance', (n) => plural(n, 'réponse fausse', 'réponses fausses'));
-  if (bonusOn(room)) best((p) => p.stats.hits, 2, '🎯', 'Le plus visé', (n) => plural(n, 'attaque reçue', 'attaques reçues'));
-  if (race) best((p) => p.stats.grazes, 3, '🌿', 'Le gourmand', (n) => `${plural(n, 'arrêt', 'arrêts')} pour brouter`);
+  // Option Noël : les mêmes trophées, rebaptisés pour les fêtes, et un trophée de plus pour le roi du thème « Noël »
+  const N = room.settings.noel;
+  const T = (normal, noel) => (N ? noel : normal);
+  best((p) => p.stats.fast, 2, ...T(['⚡', 'L’éclair'], ['🦌', 'Le renne fusée']), (n) => `le plus rapide à répondre juste ${plural(n, 'fois', 'fois')}`);
+  best((p) => p.stats.bestStreak, 3, ...T(['🎯', 'Sans faute'], ['⭐', 'L’étoile du sapin']), (n) => `${n} bonnes réponses d’affilée`);
+  if (N) best((p) => p.stats.noel, 2, '🎄', 'Le roi de Noël', (n) => plural(n, 'bonne réponse', 'bonnes réponses') + ' sur Noël');
+  if (bonusOn(room)) best((p) => p.stats.attacks, 1, ...T(['💣', 'Roi des attaques'], ['❄️', 'Boules de neige']), (n) => plural(n, 'attaque lancée', 'attaques lancées'));
+  if (race) best((p) => p.stats.falls, 2, ...T(['🤕', 'Le cascadeur'], ['⛸️', 'Roi de la glissade']), (n) => plural(n, 'chute', 'chutes'));
+  else best((p) => p.stats.misses, 3, ...T(['🍀', 'Pas de chance'], ['🪨', 'Du charbon !']), (n) => plural(n, 'réponse fausse', 'réponses fausses'));
+  if (bonusOn(room)) best((p) => p.stats.hits, 2, ...T(['🎯', 'Le plus visé'], ['🧝', 'Cible des lutins']), (n) => plural(n, 'attaque reçue', 'attaques reçues'));
+  if (race) best((p) => p.stats.grazes, 3, ...T(['🌿', 'Le gourmand'], ['🥕', 'Le renne gourmand']), (n) => `${plural(n, 'arrêt', 'arrêts')} pour brouter`);
   const final = new Map(list.map(({ p, rank }) => [p, rank]));
-  best((p) => (p.stats.worst ? p.stats.worst - final.get(p) : 0), 2, '🚀', 'Plus belle remontée', (n) => `${plural(n, 'place gagnée', 'places gagnées')} depuis son plus mauvais classement`);
+  best((p) => (p.stats.worst ? p.stats.worst - final.get(p) : 0), 2, ...T(['🚀', 'Plus belle remontée'], ['🛷', 'Le traîneau fou']), (n) => `${plural(n, 'place gagnée', 'places gagnées')} depuis son plus mauvais classement`);
   return out;
 }
 

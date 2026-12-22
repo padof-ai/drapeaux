@@ -480,7 +480,7 @@ function hurdleSvg() {
 <path d="M0 50c1.6-13 8-19.4 20-19.4S38.4 37 40 50z" fill="url(#${u}h)"/>
 <g fill="#9be39b" opacity=".55"><circle cx="12" cy="38" r="1.3"/><circle cx="18" cy="34.4" r="1.2"/><circle cx="25" cy="35.6" r="1.3"/><circle cx="9" cy="44" r="1.1"/><circle cx="30" cy="40.6" r="1.2"/></g>
 <g fill="#0f4a1e" opacity=".45"><circle cx="16" cy="44.6" r="1.4"/><circle cx="27" cy="46" r="1.3"/><circle cx="33" cy="47" r="1.2"/><circle cx="21" cy="40.6" r="1.1"/></g>
-</g></svg>`;
+${NOEL ? NOEL_HURDLE : ''}</g></svg>`;
 }
 
 
@@ -497,9 +497,24 @@ function riverSvg() {
 <ellipse cx="22" cy="49.3" rx="20" ry="2" fill="rgba(0,0,0,.35)"/>
 <path d="M4 50V20M40 50V20" stroke="#f4f1ea" stroke-width="3.4" stroke-linecap="round"/>
 <g class="bar"><path d="M2 22c3-9 9-13 20-13s17 4 20 13z" fill="url(#${u}h)"/><path d="M6 20l3-7M12 18l2-9M19 16l1-9M26 17l-1-9M33 18l-2-8M38 20l-3-7" stroke="#6b4a1f" stroke-width="1" stroke-linecap="round"/></g>
-<path d="M2 50c1-15 8-24 20-24s19 9 20 24z" fill="url(#${u}h)"/>
+<path d="M2 50c1-15 8-24 20-24s19 9 20 24z" fill="url(#${u}h)"/>${NOEL ? NOEL_SNOWCAP : ''}
 <g class="splash" fill="#dff4ff"><circle cx="58" cy="38" r="2.4"/><circle cx="66" cy="33" r="1.8"/><circle cx="73" cy="38" r="2.2"/><circle cx="62" cy="29" r="1.3"/></g>
 </svg>`;
+}
+// Noël : neige sur la haie, houx en haut des poteaux, nœud rouge sur la barre
+const NOEL_SNOWCAP = '<path d="M5 33.6c3-4.6 9.4-7.4 17-7.4s14 2.8 17 7.4c-2.4-1.2-4.4-.6-6 .6-1.8-1.8-4.4-1.4-6 .2-1.8-1.6-4.6-1.6-6.4 0-1.8-1.4-4.2-1.6-6 0-2.2-1.6-6-1.6-9.6-.8z" fill="#fbfdff"/><path d="M8 32.4c4-3 8.6-4.4 14-4.4" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/>';
+const NOEL_HOLLY = (x, y) => `<path d="M${x} ${y}c-3.2-.4-5-2-5.6-4 2 .6 2.8-.8 4.2-.4-.2-1.6 1-2.6 1.4-3.8.4 1.4 1.8 2.2 1.4 3.8 1.4-.4 2.2 1 4.2.4-.6 2-2.4 3.6-5.6 4z" fill="#1f7a34" stroke="#0e4a1c" stroke-width=".3"/><circle cx="${x - 0.9}" cy="${y - 0.6}" r="1.1" fill="#d1162e"/><circle cx="${x + 0.9}" cy="${y - 0.4}" r="1.1" fill="#e23a3a"/><circle cx="${x}" cy="${y + 0.8}" r="1.1" fill="#b30f26"/>`;
+const NOEL_HURDLE = `${NOEL_SNOWCAP.replace('M5 33.6', 'M1 37').replace('7.4s14', '8.6s14')}${NOEL_HOLLY(4.2, 7)}${NOEL_HOLLY(36, 7)}
+<path d="M20 11c-3-3.6-7-3.4-6.6-.4.3 2.2 3.6 2.2 6.6.4zM20 11c3-3.6 7-3.4 6.6-.4-.3 2.2-3.6 2.2-6.6.4z" fill="#d1162e" stroke="#7a0a19" stroke-width=".4"/><path d="M19.4 11.4l-2.6 6.2M20.6 11.4l2.6 6.2" stroke="#d1162e" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="11" r="1.5" fill="#a50d24"/>`;
+// Noël : le mur est une pile de paquets cadeaux, coiffée de neige
+function giftWall() {
+  const colors = ['#d1162e', '#1f8a3b', '#f2c14e', '#2f6fff', '#ffffff', '#8e44ad'];
+  const ribbon = ['#f2c14e', '#d1162e', '#d1162e', '#f2c14e', '#d1162e', '#f2c14e'];
+  const boxes = [[2, 36, 16, 14], [18, 34, 15, 16], [33, 37, 17, 13], [4, 22, 13, 14], [17, 20, 17, 14], [34, 24, 15, 13]];
+  return boxes.map(([x, y, w, h], k) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".8" fill="${colors[k]}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>`
+    + `<rect x="${x + w / 2 - 1.1}" y="${y}" width="2.2" height="${h}" fill="${ribbon[k]}"/><rect x="${x}" y="${y + h / 2 - 1.1}" width="${w}" height="2.2" fill="${ribbon[k]}"/>`
+    + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".8" fill="url(#gwshade)" opacity=".35"/>`).join('')
+    + '<defs><linearGradient id="gwshade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs>';
 }
 // Le mur : un mur de briques coiffé de briques blanches, qui tombent quand un cheval s'y heurte
 function wallSvg() {
@@ -509,14 +524,14 @@ function wallSvg() {
     const x = 2 + c * 12 + (r % 2 ? 6 : 0);
     const x1 = Math.max(2, x);
     const x2 = Math.min(50, x + 11.4);
-    if (x2 - x1 > 1) bricks += `<rect x="${x1}" y="${20 + r * 5}" width="${x2 - x1}" height="4.4" rx=".6" fill="url(#${u}b)"/>`;
+    if (x2 - x1 > 1 && !NOEL) bricks += `<rect x="${x1}" y="${20 + r * 5}" width="${x2 - x1}" height="4.4" rx=".6" fill="url(#${u}b)"/>`;
   }
   return `<svg viewBox="0 0 52 50" aria-hidden="true"><defs>
 <linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9765a"/><stop offset="1" stop-color="#8e3a24"/></linearGradient>
 <linearGradient id="${u}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b5ab"/></linearGradient></defs>
 <ellipse cx="27" cy="49.4" rx="25" ry="2.2" fill="rgba(0,0,0,.35)"/>
-<rect x="2" y="19.5" width="48" height="30.5" fill="#efe6d6"/>${bricks}
-<g class="bar"><rect x="1" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"/><rect x="18" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"/><rect x="35" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"/></g>
+${NOEL ? giftWall() : `<rect x="2" y="19.5" width="48" height="30.5" fill="#efe6d6"/>${bricks}`}
+<g class="bar">${NOEL ? '<path d="M1 19.6c1-5 4-7.2 8-7.4 2.4-2.4 6-2.6 8.4-.6 2.6-2 6.4-1.8 8.8.4 2.6-1.8 6.4-1.6 8.6.6 3.4-1 7.6.6 8.6 4.2.8 1.4 1 2.4 1 2.8z" fill="#fbfdff" stroke="#c9d6e2" stroke-width=".5"/>' : ''}<rect x="1" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"${NOEL ? ' opacity="0"' : ''}/><rect x="18" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"${NOEL ? ' opacity="0"' : ''}/><rect x="35" y="12" width="16" height="7" rx="1.2" fill="url(#${u}t)"${NOEL ? ' opacity="0"' : ''}/></g>
 </svg>`;
 }
 
@@ -558,6 +573,16 @@ function jumpAnimation(runner, { duration = 1000 } = {}) {
   each('.nibble', jumpRot(JUMP.neck));
   each('.tail', jumpRot(JUMP.tail));
   each('.jockey', JUMP.rider.map(([offset, x, y, a]) => ({ offset, transform: `translate(${x}px, ${y}px) rotate(${a}deg)` })));
+}
+
+// Option « Décor de Noël » : la classe « noel » sur la page (neige, guirlandes, décor) et NOEL pour les dessins des chevaux
+function applyNoel(s) {
+  const on = !!(s && s.settings && s.settings.noel);
+  if (on !== NOEL) {
+    NOEL = on;
+    document.querySelectorAll('.lanes').forEach((b) => { delete b.dataset.key; }); // redessiner les chevaux
+  }
+  document.body.classList.toggle('noel', on);
 }
 
 /* La chute, en plusieurs temps : le cheval prend son appel, les antérieurs accrochent la barre, il pique du nez
@@ -911,10 +936,15 @@ function hippoPoint(f, offset) {
   // Décalage vers l'intérieur ou l'extérieur de la piste (chaque joueur a son couloir)
   return { x: p.x - (dy / n) * offset, y: p.y + (dx / n) * offset };
 }
+// Noël : la piste enneigée, des sapins décorés au milieu et dans les coins, des traces de sabots dans la neige
+const HIPPO_NOEL = (() => {
+  const fir = (x, y, h) => `<path d="M${x} ${y - h}l${h * 0.32} ${h * 0.5}h${-h * 0.14}l${h * 0.24} ${h * 0.4}h${-h * 0.84}l${h * 0.24} ${-h * 0.4}h${-h * 0.14}z" fill="#1f6e35"/><path d="M${x} ${y - h}l${h * 0.16} ${h * 0.25}h${-h * 0.32}z" fill="#fff"/><rect x="${x - 1}" y="${y - h * 0.1}" width="2" height="${h * 0.14}" fill="#5a3a1e"/><circle cx="${x - h * 0.12}" cy="${y - h * 0.3}" r="1.3" fill="#e23a3a"/><circle cx="${x + h * 0.14}" cy="${y - h * 0.22}" r="1.3" fill="#f2c14e"/><path d="M${x} ${y - h - 3}l.9 1.8 2 .2-1.5 1.3.5 2-1.9-1.1-1.9 1.1.5-2-1.5-1.3 2-.2z" fill="#ffd23f"/>`;
+  return `<g class="h-noel">${fir(150, 92, 20)}${fir(250, 92, 20)}${fir(165, 128, 14)}${fir(235, 128, 14)}${fir(-1, 30, 16)}${fir(401, 30, 16)}${fir(4, 196, 14)}${fir(396, 196, 14)}</g>`;
+})();
 function renderHippodrome(box, players, total, { me = null, animate = false, key = '' } = {}) {
   box.hidden = !players.length;
   if (!players.length) return;
-  const shape = JSON.stringify([total, players.map((p) => [p.id || p.name, p.look, p.avatar])]);
+  const shape = JSON.stringify([total, NOEL, players.map((p) => [p.id || p.name, p.look, p.avatar])]);
   if (box.dataset.shape !== shape) {
     box.dataset.shape = shape;
     const ticks = [];
@@ -927,8 +957,8 @@ function renderHippodrome(box, players, total, { me = null, animate = false, key
       if (total <= 20 || k % 5 === 0) ticks.push(`<text x="${t.x.toFixed(1)}" y="${(t.y + 3).toFixed(1)}" class="h-num">${k}</text>`);
     }
     box.innerHTML = `<svg class="hippo-track" viewBox="-6 -6 412 212" aria-hidden="true">
-      <defs><linearGradient id="hgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae5f"/><stop offset="1" stop-color="#23783d"/></linearGradient>
-      <linearGradient id="hturf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset="1" stop-color="#9a6d3c"/></linearGradient></defs>
+      <defs><linearGradient id="hgrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NOEL ? '#f3f8fc' : '#3fae5f'}"/><stop offset="1" stop-color="${NOEL ? '#cddbe8' : '#23783d'}"/></linearGradient>
+      <linearGradient id="hturf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NOEL ? '#e4ebf2' : '#c79a62'}"/><stop offset="1" stop-color="${NOEL ? '#b7c6d4' : '#9a6d3c'}"/></linearGradient></defs>
       <rect x="-6" y="-6" width="412" height="212" rx="40" fill="url(#hgrass)"/>
       <path d="${HIPPO_PATH}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="40" transform="translate(0 4)"/>
       <path d="${HIPPO_PATH}" fill="none" stroke="url(#hturf)" stroke-width="38"/>
@@ -938,7 +968,7 @@ function renderHippodrome(box, players, total, { me = null, animate = false, key
       <path d="M128 70 h144 a30 30 0 0 1 0 60 h-144 a30 30 0 0 1 0 -60 z" fill="rgba(255,255,255,.08)"/>
       ${ticks.join('')}
       <g class="h-finish"><rect x="196" y="152" width="8" height="40" fill="#fff"/><path d="M196 152h4v5h-4zM200 157h4v5h-4zM196 162h4v5h-4zM200 167h4v5h-4zM196 172h4v5h-4zM200 177h4v5h-4zM196 182h4v5h-4zM200 187h4v5h-4z" fill="#111"/></g>
-      <text x="200" y="104" class="h-label">ARRIVÉE APRÈS ${total} HAIES</text>
+      <text x="200" y="104" class="h-label">ARRIVÉE APRÈS ${total} HAIES</text>${NOEL ? HIPPO_NOEL : ''}
     </svg>`;
     box.markers = new Map();
     players.forEach((p, i) => {
@@ -1051,6 +1081,28 @@ async function urlAsData(url) {
   });
 }
 // top : les trois premiers (name, score, look, avatar) ; me : { name, rank, count } pour l'image d'un joueur
+// Option Noël : l'image souvenir prend un cadre de fête (guirlande de houx et d'ampoules, flocons, « Joyeux Noël ! »)
+function noelFrame(W, H, race) {
+  let x = '';
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 70; i++) {
+    const fx = rnd() * W;
+    const fy = rnd() * (race ? 330 : H - 420);
+    x += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="#fff" opacity="${(0.5 + rnd() * 0.45).toFixed(2)}"/>`;
+  }
+  let wave = 'M0 8';
+  for (let k = 0; k < W / 100; k++) wave += ` Q${k * 100 + 50} 34 ${k * 100 + 100} 8`;
+  x += `<path d="${wave}" fill="none" stroke="#14592a" stroke-width="18" stroke-linecap="round"/><path d="${wave}" fill="none" stroke="#2e8b45" stroke-width="7" stroke-dasharray="6 9" stroke-linecap="round"/>`;
+  const bulbs = ['#ff3b3b', '#ffd23f', '#3ddc84', '#4da3ff', '#ff7ad9'];
+  for (let k = 0; k < W / 100; k++) {
+    const bx = k * 100 + 50;
+    x += `<circle cx="${bx}" cy="30" r="12" fill="${bulbs[k % 5]}" opacity=".3"/><circle cx="${bx}" cy="30" r="7" fill="${bulbs[k % 5]}"/><rect x="${bx - 3.5}" y="19" width="7" height="5" fill="#2b3a2b"/>`;
+    x += `<circle cx="${bx + 50}" cy="10" r="5.5" fill="#d1162e"/><circle cx="${bx + 57}" cy="13" r="5.5" fill="#b30f26"/>`;
+  }
+  x += `<text x="${W / 2}" y="152" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="38" fill="#c8102e" stroke="#fff" stroke-width="6" paint-order="stroke">Joyeux Noël !</text>`;
+  return x;
+}
 async function souvenirBlob(s, { top, trophies = [], recap = [], me = null, photo = null }) {
   const race = isRace(s);
   const W = 1600;
@@ -1112,6 +1164,7 @@ async function souvenirBlob(s, { top, trophies = [], recap = [], me = null, phot
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg}`
     + `<text x="800" y="105" text-anchor="middle" ${serif} font-style="italic" font-weight="700" font-size="84" fill="${race ? '#0d3b22' : '#ffd86b'}">${title}</text>${art}${band}`
     + `<rect y="${H - 80}" width="${W}" height="80" fill="#fbf7ec"/><text x="40" y="${H - 30}" ${serif} font-style="italic" font-size="30" fill="#333">${race ? 'Le Grand Prix' : 'Qui veut gagner des millions'} · Carré Drapeau</text>${mine}<text x="${W - 40}" y="${H - 30}" text-anchor="end" ${serif} font-style="italic" font-size="30" fill="#333">${date}</text></svg>`;
+  if (NOEL) svg = svg.replace(/<\/svg>$/, `${noelFrame(W, H, race)}</svg>`);
   // Les visages (photos ajoutées par l'animateur) doivent être intégrés à l'image
   const urls = [...new Set([...svg.matchAll(/href="(\/visage\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
   for (const u of urls) svg = svg.split(esc(u)).join(await urlAsData(u));

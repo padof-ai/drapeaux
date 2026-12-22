@@ -60,8 +60,26 @@ let svgUid = 0;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hashOf = (t) => [...String(t)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
+/* Décor de Noël (option des Paramètres) : les jockeys portent un pull de Noël et un bonnet à pompon,
+   les chevaux des bois de renne, un collier de grelots, un tapis de selle rouge et un nœud dans la queue.
+   NOEL est mis à jour par le PC et les téléphones d'après les réglages de la partie. */
+var NOEL = false;
+// Le pull de Noël : la couleur du joueur, tricotée d'un zigzag blanc, de flocons et d'une bande de sa deuxième couleur
+function sweaterDef(id, look, size) {
+  const { c1, c2 } = look;
+  const s = Math.max(10, size * 2.5);
+  const pale = parseInt(c1.slice(1, 3), 16) > 220 && parseInt(c1.slice(3, 5), 16) > 220;
+  const ink = pale ? '#c8102e' : '#fff';
+  const band = c2 === c1 || (pale && c2 === '#ffffff') ? '#1f8a3b' : c2;
+  const k = s / 10;
+  return `<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${c1}"/>`
+    + `<rect y="${7.6 * k}" width="${s}" height="${1.6 * k}" fill="${band}"/>`
+    + `<path d="M0 ${5 * k} L${2.5 * k} ${3 * k} L${5 * k} ${5 * k} L${7.5 * k} ${3 * k} L${s} ${5 * k}" fill="none" stroke="${ink}" stroke-width="${0.9 * k}"/>`
+    + `<g fill="${ink}"><circle cx="${2.5 * k}" cy="${1.1 * k}" r="${0.55 * k}"/><circle cx="${7.5 * k}" cy="${1.1 * k}" r="${0.55 * k}"/><circle cx="${5 * k}" cy="${8.4 * k}" r="${0.45 * k}"/><circle cx="0" cy="${8.4 * k}" r="${0.45 * k}"/><circle cx="${s}" cy="${8.4 * k}" r="${0.45 * k}"/></g></pattern>`;
+}
 // Motif de la casaque (et du casque) : uni, rayures, pois ou multicolore
 function motifDef(id, look, size) {
+  if (NOEL) return sweaterDef(id, look, size);
   const { c1, c2, motif } = look;
   const s = size;
   const h = s / 2;
@@ -74,11 +92,18 @@ function motifDef(id, look, size) {
   }
   return '';
 }
-const paint = (id, look) => (look.motif === 'unie' || !MOTIFS.includes(look.motif) ? look.c1 : `url(#${id})`);
+const paint = (id, look) => (!NOEL && (look.motif === 'unie' || !MOTIFS.includes(look.motif)) ? look.c1 : `url(#${id})`);
 
 // Casque de jockey posé sur la tête : fit = [centre, haut du crâne, bas du casque, demi-largeur], en unités du visage
 function capSvg(fit, fill, c2) {
   const [cx, top, by, hw] = fit || GENERIC_FIT;
+  if (NOEL) {
+    // Bonnet de Noël tricoté : il retombe sur le côté, bordure de fourrure blanche et gros pompon
+    const ty = top - 8;
+    return `<path d="M${cx - hw} ${by} C${cx - hw * 0.9} ${ty + 6} ${cx - hw * 0.2} ${ty - 6} ${cx + hw * 0.55} ${ty - 4} C${cx + hw * 1.05} ${ty - 2} ${cx + hw * 1.35} ${ty + 10} ${cx + hw * 1.42} ${ty + 22} C${cx + hw * 1.2} ${ty + 16} ${cx + hw * 0.95} ${ty + 12} ${cx + hw * 0.8} ${ty + 14} C${cx + hw * 0.95} ${by - 14} ${cx + hw} ${by - 6} ${cx + hw} ${by}Z" fill="${fill}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/>`
+      + `<rect x="${cx - hw * 1.08}" y="${by - 7}" width="${hw * 2.16}" height="13" rx="6.5" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>`
+      + `<circle cx="${cx + hw * 1.42}" cy="${ty + 25}" r="8" fill="#fff" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>`;
+  }
   const ty = top - 6;
   const side = ty + (by - ty) * 0.4;
   return `<path d="M${cx - hw} ${by} C${cx - hw} ${side} ${cx - hw * 0.62} ${ty} ${cx} ${ty} C${cx + hw * 0.62} ${ty} ${cx + hw} ${side} ${cx + hw} ${by}Z" fill="${fill}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/>`
@@ -143,7 +168,8 @@ function faceInner(look, f, { cap = true, mood = 'joie', seed = '', capFill = '#
 function faceSvg(look, f, { cap = false, mood = 'joie', seed = '' } = {}) {
   const id = `fm${++svgUid}`;
   const L = look || { c1: '#999', c2: '#fff', motif: 'unie' };
-  return `<svg class="face-svg" viewBox="-16 -18 132 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${cap ? motifDef(id, L, 16) : ''}</defs>${faceInner(L, f, { cap, mood, seed, capFill: paint(id, L), c2: L.c2 })}</svg>`;
+  const hat = cap || NOEL; // à Noël, tout le monde a son bonnet
+  return `<svg class="face-svg" viewBox="-16 -18 132 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${hat ? motifDef(id, L, 16) : ''}</defs>${faceInner(L, f, { cap: hat, mood, seed, capFill: paint(id, L), c2: L.c2 })}</svg>`;
 }
 
 /* Cheval et jockey vus de profil, tournés vers la droite : un pur-sang en relief.
@@ -282,7 +308,7 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   ${leg('far back', 44, 50, BACK, BACK_HOOF, 'legF', false, 3.5, 41.4, 64.8, 'b')}
   <!-- Queue : mèches qui flottent, plus fines vers le bout -->
   <g class="tail" style="transform-origin:38px 37px"${rot(still && still.tail)}><path d="M38 36 C29 36.6 22 44 18 55 C15.6 62 14.4 69 15.4 75 C18.4 69.6 21.4 64.8 25 61 C22.6 67 22 72.6 23.4 78 C26.6 70.6 30.6 62.6 35.6 55 C35 49 36 42 38 36 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
-  <path d="M35.4 40 C28 45 23 53 20 63.4 M36 45.6 C31 52.4 27.6 60 26 68.6 M34.4 50 C30.6 56 28.6 62 27.6 70" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".7"/></g>
+  <path d="M35.4 40 C28 45 23 53 20 63.4 M36 45.6 C31 52.4 27.6 60 26 68.6 M34.4 50 C30.6 56 28.6 62 27.6 70" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".7"/>${NOEL ? NOEL_BOW : ''}</g>
   ${leg('near front', 90, 50, FRONT, FRONT_HOOF, 'legN', true, 1.5, 93.2, 69.4, 'f')}
   ${leg('near back', 46, 50, BACK, BACK_HOOF, 'legN', true, 1.5, 41.4, 64.8, 'b')}
   <!-- Corps, encolure et tête : contour d'un seul tenant, puis le pelage éclairé -->
@@ -340,15 +366,16 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   <path d="M101 4.6 C96.6 8.8 92.6 14.6 88.8 20.6 C86 25 84 28.2 82 31.4 C79 29.4 77 26.2 76.2 22.6 C79.8 22.2 82.8 19.8 85.2 16.2 C82.2 16.8 80.2 15.6 79.4 13.2 C83.4 13.6 86.8 11.6 89.4 8.6 C87.4 8.2 86.2 6.8 86.2 4.8 C90.8 6 96 4.4 101 4.6 Z" fill="url(#${u}mane)" stroke="rgba(20,10,5,.5)" stroke-width=".6"/>
   <path d="M98.6 6.4 C92.6 9.8 87.6 15.4 83.6 21.8 M95.6 6 C89.6 8.4 85.6 12.2 82.2 16.8 M92 5.6 C88 7 85 9 83 11.6" fill="none" stroke="${maneLight}" stroke-width=".55" opacity=".75"/>
   <path d="M103.6 3.2 C106.6 2.4 108.8 3.8 109.6 6.6 C107.4 5.8 105.2 5.8 103.4 7 Z" fill="url(#${u}mane)"/>
+  ${NOEL ? NOEL_HEAD : ''}
   </g></g>
   ${standing ? '' : `<path class="tuft" d="M108 88.6 l1.4 -5 l1 4.6 l1.6 -6 l1.2 5.8 l1.8 -5.2 l.8 5.6 l1.8 -4.4 l.6 4.6 Z" fill="#3c9a4e" stroke="#226b31" stroke-width=".5" opacity="${gz ? 1 : 0}"/>`}
   <!-- Tapis de selle numéroté, selle, sangle -->
   <g ${lit}>
-    <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="#fbfbf8" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>
+    <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="${NOEL ? '#c8102e' : '#fbfbf8'}" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>${NOEL ? '<path d="M51 45 C58.6 46 66 46 74 45 L74 47.4 C66 48.4 58.6 48.4 51 47.4 Z" fill="#fff"/>' : ''}
     <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L73 35.2 C65 36 58 35.6 51.2 34.4 Z" fill="${silk}"/>
   </g>
   <path d="M51.4 30.8 C58 32 65 32.6 72.6 31.8 L74 46.4 C66 47.4 58.6 47.4 51 46.4 Z" fill="url(#${u}fold)" opacity=".8"/>
-  <text x="62.4" y="44.2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.6" fill="#1a1a1a" opacity=".85">${num}</text>
+  <text x="62.4" y="44.2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.6" fill="${NOEL ? '#fff' : '#1a1a1a'}" opacity=".9">${num}</text>
   <path d="M56.8 30.6 C61 28.6 67 28.6 71.2 30.2 L70.8 33.6 C66 32.6 62 32.6 57.4 33.6 Z" fill="url(#${u}leather)" stroke="#2a170b" stroke-width=".5"/>
   <path d="M58 30.4 C62 29.2 66.6 29.2 70 30.2" fill="none" stroke="#fff" stroke-width=".5" opacity=".4"/>
   <path d="M71 33 L73.6 55.4" stroke="#2a170b" stroke-width="2.4" opacity=".85"/>
@@ -356,6 +383,16 @@ function horseSvg(look, { rider = true, pose = 'course', face = null, seed = '',
   </g>
 </svg>`;
 }
+// Noël : bois de renne (l'un derrière l'oreille, l'autre devant) et collier rouge à grelots dorés
+const NOEL_HEAD = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M103 1.4 C101.2 -3.6 98.6 -7.6 95.4 -11.4 M100.6 -4.6 C102.6 -7.6 103.6 -10 104 -13.2 M97.8 -8.4 C97.8 -11.4 98.2 -13.8 99 -16.4 M95.4 -11.4 C94 -13 92.6 -14 90.8 -14.6" stroke="#5e3a1a" stroke-width="1.7"/>
+  <path d="M107.4 0.6 C106.6 -4.4 104.8 -8.8 102.4 -13.4 M105.6 -5.2 C108.2 -7.4 109.8 -9.8 110.6 -12.8 M103.8 -9.8 C105.2 -12.4 106 -14.8 106.2 -17.6 M102.4 -13.4 C101.2 -15.4 99.8 -16.8 97.8 -17.8" stroke="#8a5a2b" stroke-width="2"/>
+  <path d="M107 -0.6 C106.2 -4.6 104.8 -8.4 102.8 -12.2" stroke="#c08a55" stroke-width=".6" opacity=".8"/></g>
+  <path d="M86.6 19.6 C91 24.6 97 27.6 103.8 27.8" fill="none" stroke="#a50d24" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M86.6 19.6 C91 24.6 97 27.6 103.8 27.8" fill="none" stroke="#e23a3a" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+  ${[[90.4, 24.4], [94.8, 27], [99.4, 28.4]].map(([x, y]) => `<circle cx="${x}" cy="${y + 1.6}" r="1.75" fill="#f2c14e" stroke="#8a6410" stroke-width=".4"/><circle cx="${x - 0.5}" cy="${y + 1}" r=".5" fill="#fff6c8"/><path d="M${x - 0.9} ${y + 2.4} h1.8" stroke="#6b4a08" stroke-width=".45"/>`).join('')}`;
+// Noël : un nœud rouge à la naissance de la queue
+const NOEL_BOW = '<path d="M37.6 36.8 C34 33.4 31 34.6 31.6 37.4 C32 39.6 35 39 37.6 36.8 Z M38.4 36.8 C41.4 32.8 44.6 33.4 44.4 36.2 C44.2 38.6 41 38.6 38.4 36.8 Z" fill="#d1162e" stroke="#7a0a19" stroke-width=".4"/><path d="M37.8 37.4 L35.4 43 M38.4 37.4 L40.4 43.2" stroke="#d1162e" stroke-width="1.3" stroke-linecap="round"/><circle cx="38" cy="37" r="1.2" fill="#a50d24"/>';
 // Pur-sang : poitrine profonde, ventre qui remonte vers les flancs, encolure longue et tête fine
 const HORSE_BODY = 'M44 29 C53 27.5 61 31 70 31.2 C77 31.4 81 28.2 86.5 28.4 C93 29 98.6 33.6 99.6 40.6 C100.4 47 97.6 52.4 91.8 55.4 C86 58 78 58.6 70 57.8 C62 57 56 54.6 51 53.4 C46 55 40 53.6 37 49.6 C33.6 44.6 34.8 31.4 44 29 Z';
 const HORSE_NECK = 'M79 33.5 C83 23 90 11.6 101 3.6 L110.4 7.2 C108.6 16.4 104.4 28 100.6 41 C93.6 41 85.6 38.2 79 33.5 Z';

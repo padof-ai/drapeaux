@@ -400,6 +400,7 @@ const bonusOnFor = (s) => isRace(s) && s.settings.bonus !== 'aucun';
 
 function render(s, local) {
   state = s;
+  applyNoel(s);
   setFaces(s);
   const { me, q } = s;
   const answered = s.phase === 'question' && me.answer !== null;

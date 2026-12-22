@@ -5,7 +5,9 @@
      galop.wav   le galop, une boucle sans couture de 7,2 s (en WAV : un MP3 laisse un petit blanc à chaque tour) ;
      saut.mp3    le saut d'une haie, joué par chaque cheval qui décolle à la correction ;
      chute.mp3, chute-riviere.mp3, chute-mur.mp3  la chute (haie, rivière, mur), avec le hennissement, au choc ;
-     broute.mp3  l'arrêt et le broutage (6,5 s, avec un petit hennissement content), quand le premier cheval ralentit.
+     broute.mp3  l'arrêt et le broutage (6,5 s, avec un petit hennissement content), quand le premier cheval ralentit ;
+     option Noël : depart-noel.mp3 (la trompette sur l'air de « Jingle Bells ») et grelots.wav (grelots de traîneau,
+     une boucle de 7,2 s jouée en même temps que le galop).
    Tout passe par WebAudio : seul moyen d'enchaîner les tours du galop sans blanc. Le volume général,
    la coupure du son et la pause du jeu (Sound.setVolume, setMuted, hold) s'appliquent aussi à ces sons. */
 const RaceSound = (() => {
@@ -13,8 +15,10 @@ const RaceSound = (() => {
   const FILES = {
     depart: 'depart.mp3', starter: 'starter.mp3', galop: 'galop.wav', saut: 'saut.mp3',
     chute: 'chute.mp3', plouf: 'chute-riviere.mp3', mur: 'chute-mur.mp3', broute: 'broute.mp3',
+    departNoel: 'depart-noel.mp3', grelots: 'grelots.wav',
   };
-  const LEVEL = { depart: 0.9, starter: 0.75, galop: 0.55, saut: 0.8, chute: 0.9, plouf: 0.9, mur: 0.9, broute: 0.8 }; // équilibre entre les sons
+  const LEVEL = { depart: 0.9, starter: 0.75, galop: 0.55, saut: 0.8, chute: 0.9, plouf: 0.9, mur: 0.9, broute: 0.8, departNoel: 0.9, grelots: 0.6 }; // équilibre entre les sons
+  const noel = () => typeof NOEL !== 'undefined' && NOEL;
   const buffers = {};
   let ctx = null;
   let out = null;
@@ -78,13 +82,26 @@ const RaceSound = (() => {
     gain.gain.setValueAtTime(0, c.currentTime);
     gain.gain.linearRampToValueAtTime(LEVEL.galop, c.currentTime + fadeIn);
     src.connect(gain).connect(out);
-    src.start(0, Math.random() * buffers.galop.duration); // pas toujours le même début
+    const at = Math.random() * buffers.galop.duration; // pas toujours le même début
+    src.start(0, at);
     gallop = { src, gain };
+    // Option Noël : des grelots de traîneau, au même rythme que le galop
+    if (noel() && buffers.grelots) {
+      const bells = c.createBufferSource();
+      bells.buffer = buffers.grelots;
+      bells.loop = true;
+      const level = c.createGain();
+      level.gain.value = LEVEL.grelots / LEVEL.galop;
+      bells.connect(level).connect(gain);
+      bells.start(0, at % buffers.grelots.duration);
+      gallop.bells = bells;
+    }
   }
   function stopGallop(fade) {
     if (!gallop) return;
-    const { src, gain } = gallop;
+    const { src, gain, bells } = gallop;
     gallop = null;
+    if (bells) bells.stop(ctx.currentTime + fade + 0.05);
     const now = ctx.currentTime;
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(gain.gain.value, now);

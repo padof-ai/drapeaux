@@ -432,6 +432,17 @@ Avec **Duel final** coché (3 joueurs ou plus), les deux premiers s'affrontent a
 
 Pendant la partie, **🚩 Signaler cette question** (sous les boutons de l'animateur) note la question sur le PC. La liste se retrouve dans le menu Paramètres, à télécharger pour corriger les fichiers ensuite.
 
+## 🎄 Le décor de Noël
+
+Une option des Paramètres (rubrique « La soirée », et dans les réglages de l'accueil) habille les deux jeux pour les fêtes, sur le PC comme sur les téléphones :
+- **partout** : la neige tombe doucement sur l'écran, une guirlande lumineuse clignote sous la barre du haut, tous les visages portent un bonnet à pompon ; au jeu « Qui veut gagner des millions », une rangée de sapins enneigés borde le bas de l'écran ;
+- **au Grand Prix** : les jockeys portent un pull de Noël tricoté dans leurs couleurs et un bonnet, les chevaux des bois de renne, un collier de grelots, un tapis de selle rouge et un nœud dans la queue ; l'hippodrome est enneigé (tribunes illuminées « Joyeux Noël », sapins décorés, lices de houx et d'ampoules, piste saupoudrée de neige), les haies portent du houx et un nœud, le mur devient une pile de paquets cadeaux, la piste vue de dessus est enneigée ;
+- **le vote** : au Grand Prix, le thème **Noël** (142 questions et anecdotes, dans `quiz/noel.json`) est proposé au vote à chaque question, même s'il n'a pas été coché ;
+- **les sons** (Grand Prix) : la trompette de départ joue « Jingle Bells » (mélodie de 1857, libre de droits), et des grelots de traîneau accompagnent le galop ;
+- **la fin de partie** : les trophées prennent des noms de fête (🦌 Le renne fusée, ⭐ L'étoile du sapin, ⛸️ Roi de la glissade, 🥕 Le renne gourmand, 🛷 Le traîneau fou, 🪨 Du charbon !…), plus 🎄 **Le roi de Noël** pour le plus de bonnes réponses sur le thème Noël ; l'image souvenir a un cadre de fête (guirlande, flocons, « Joyeux Noël ! »).
+
+Pour les modifier : `outils-noel/quiz.py` refait le quiz, `outils-noel/decor.py` refait le bloc « Décor de Noël » de `public/style.css` ; les dessins de Noël des chevaux et des jockeys sont dans `public/horses.js` (`NOEL`, `sweaterDef`, `NOEL_HEAD`, `NOEL_BOW`), ceux des haies et de la piste dans `public/common.js` (`NOEL_HURDLE`, `giftWall`, `HIPPO_NOEL`, `noelFrame`) ; les sons dans `outils-sons/noel.py`.
+
 ## Le menu Paramètres
 
 **Chaque jeu a son propre menu** : « Paramètres de Qui veut gagner des millions » (jokers, duel final…) et « Paramètres du Grand Prix » (nombre de haies, bonus, sons de course…). On les ouvre depuis l'accueil (sous chaque carte de jeu) ou avec le bouton Paramètres, qui montre celui du jeu choisi. **Chaque jeu garde ses réglages à part sur le PC** : 25 questions pour les millions et 10 haies pour la course, par exemple, sans avoir à tout refaire en changeant de jeu. Les deux menus ont des boutons « Écouter » pour essayer les sons.
