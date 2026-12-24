@@ -115,6 +115,8 @@ Ouvre ensuite http://localhost:3000/admin. Les téléphones connectés au même 
 | Géographie | Monuments du monde | `quiz/monuments-du-monde.json` |
 | Géographie | Régions et départements français | `quiz/regions-et-departements.json` |
 | Géographie | Records de la planète | `quiz/records-de-la-planete.json` |
+| Fêtes | Noël (142 questions et anecdotes) | `quiz/noel.json` |
+| Géographie | La Géorgie (133 questions : langue, histoire, légendes, cuisine, traditions) | `quiz/georgie.json` |
 | Histoire | Hommes et femmes célèbres de l'histoire (55 personnages, avec un indice) | `quiz/personnages-celebres.json` |
 | Histoire | Dates clés | `quiz/dates-cles.json` |
 | Histoire | Inventions | `quiz/inventions.json` |

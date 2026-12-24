@@ -1,0 +1,1604 @@
+{
+  "categorie": "Géographie",
+  "titre": "La Géorgie",
+  "description": "Le pays du Caucase : langue, histoire, légendes, cuisine et traditions",
+  "ordre_affichage": 8,
+  "questions": [
+    {
+      "niveau": 1,
+      "question": "Quelle est la capitale de la Géorgie ?",
+      "reponses": [
+        "Bakou",
+        "Tbilissi",
+        "Erevan",
+        "Batoumi"
+      ],
+      "bonne": "B",
+      "explication": "Tbilissi compte environ un tiers des habitants du pays. Erevan est la capitale de l'Arménie, Bakou celle de l'Azerbaïdjan."
+    },
+    {
+      "niveau": 1,
+      "question": "Dans quelle région du monde se trouve la Géorgie ?",
+      "reponses": [
+        "Les Alpes",
+        "Les Balkans",
+        "La Scandinavie",
+        "Le Caucase"
+      ],
+      "bonne": "D",
+      "explication": "Elle est située entre l'Europe et l'Asie, au pied des montagnes du Grand Caucase."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle mer borde la Géorgie à l'ouest ?",
+      "reponses": [
+        "La mer Noire",
+        "La mer Rouge",
+        "La mer Méditerranée",
+        "La mer Caspienne"
+      ],
+      "bonne": "A",
+      "explication": "Ses plages et la ville de Batoumi attirent de nombreux vacanciers l'été."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelles couleurs a le drapeau géorgien ?",
+      "reponses": [
+        "Rouge et noir",
+        "Vert et blanc",
+        "Bleu et jaune",
+        "Blanc et rouge"
+      ],
+      "bonne": "D",
+      "explication": "Un fond blanc, une grande croix rouge et quatre petites croix rouges."
+    },
+    {
+      "niveau": 1,
+      "question": "Combien de croix y a-t-il sur le drapeau géorgien ?",
+      "reponses": [
+        "Une",
+        "Sept",
+        "Cinq",
+        "Trois"
+      ],
+      "bonne": "C",
+      "explication": "Une grande croix au centre et quatre petites croix dans les coins : on l'appelle le « drapeau aux cinq croix »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle langue parle-t-on en Géorgie ?",
+      "reponses": [
+        "Le turc",
+        "Le russe",
+        "Le géorgien",
+        "Le grec"
+      ],
+      "bonne": "C",
+      "explication": "C'est une langue très ancienne, qui ne ressemble à aucune langue d'Europe."
+    },
+    {
+      "niveau": 1,
+      "question": "Le géorgien s'écrit avec…",
+      "reponses": [
+        "L'alphabet latin",
+        "L'alphabet cyrillique",
+        "Les idéogrammes chinois",
+        "Son propre alphabet"
+      ],
+      "bonne": "D",
+      "explication": "Ses lettres toutes rondes, comme ა, ბ, გ, ne ressemblent à aucune autre écriture."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment dit-on « bonjour » en géorgien ?",
+      "reponses": [
+        "Gamarjoba",
+        "Shalom",
+        "Privet",
+        "Merhaba"
+      ],
+      "bonne": "A",
+      "explication": "Gamarjoba (გამარჯობა) veut dire mot à mot « victoire » !"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment dit-on « merci » en géorgien ?",
+      "reponses": [
+        "Grazie",
+        "Spasibo",
+        "Danke",
+        "Madloba"
+      ],
+      "bonne": "D",
+      "explication": "Madloba (მადლობა). On peut dire aussi « didi madloba », « grand merci »."
+    },
+    {
+      "niveau": 1,
+      "question": "En géorgien, que veut dire le mot « deda » ?",
+      "reponses": [
+        "Bébé",
+        "Grand-mère",
+        "Maman",
+        "Papa"
+      ],
+      "bonne": "C",
+      "explication": "Deda veut dire maman… et « mama » veut dire papa ! De quoi bien rire en français."
+    },
+    {
+      "niveau": 1,
+      "question": "En géorgien, que veut dire le mot « mama » ?",
+      "reponses": [
+        "Mamie",
+        "Maman",
+        "Tonton",
+        "Papa"
+      ],
+      "bonne": "D",
+      "explication": "Mama (მამა) veut dire papa, et maman se dit « deda »."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appelle la monnaie de la Géorgie ?",
+      "reponses": [
+        "L'euro",
+        "Le lari",
+        "La livre",
+        "Le rouble"
+      ],
+      "bonne": "B",
+      "explication": "Le lari existe depuis 1995 ; son symbole ₾ est apparu en 2014."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel pays est le grand voisin de la Géorgie au nord ?",
+      "reponses": [
+        "La Chine",
+        "La Russie",
+        "La Turquie",
+        "L'Iran"
+      ],
+      "bonne": "B",
+      "explication": "La chaîne du Grand Caucase forme une grande partie de la frontière entre les deux pays."
+    },
+    {
+      "niveau": 1,
+      "question": "Lequel de ces pays n'est PAS un voisin de la Géorgie ?",
+      "reponses": [
+        "L'Azerbaïdjan",
+        "La Turquie",
+        "L'Arménie",
+        "La Grèce"
+      ],
+      "bonne": "D",
+      "explication": "Les quatre voisins de la Géorgie sont la Russie, la Turquie, l'Arménie et l'Azerbaïdjan."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le plat géorgien le plus célèbre, un pain fourré au fromage fondu ?",
+      "reponses": [
+        "Le khatchapouri",
+        "La quiche",
+        "Le burek",
+        "La pizza"
+      ],
+      "bonne": "A",
+      "explication": "Il en existe plusieurs sortes ; le plus connu ressemble à une petite barque garnie de fromage, d'un œuf et de beurre."
+    },
+    {
+      "niveau": 1,
+      "question": "Que met-on au milieu du khatchapouri d'Adjarie, en forme de barque ?",
+      "reponses": [
+        "Du chocolat",
+        "Un œuf et du beurre",
+        "Une tomate",
+        "Du poisson"
+      ],
+      "bonne": "B",
+      "explication": "On mélange l'œuf, le beurre et le fromage, puis on trempe les bords du pain dedans."
+    },
+    {
+      "niveau": 1,
+      "question": "Que sont les khinkali, très aimés en Géorgie ?",
+      "reponses": [
+        "De gros raviolis remplis de bouillon et de viande",
+        "Des crêpes sucrées",
+        "Des gâteaux à la crème",
+        "Des brochettes de poisson"
+      ],
+      "bonne": "A",
+      "explication": "On les tient par leur petite « queue » de pâte, on croque et on aspire le bouillon… sans se brûler !"
+    },
+    {
+      "niveau": 1,
+      "question": "Comment mange-t-on les khinkali, selon la tradition ?",
+      "reponses": [
+        "Avec des baguettes",
+        "Avec les doigts, en les tenant par le haut",
+        "À la cuillère",
+        "Avec un couteau et une fourchette"
+      ],
+      "bonne": "B",
+      "explication": "Et on laisse dans l'assiette le petit chapeau de pâte : ça permet de compter combien on en a mangé !"
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle friandise géorgienne ressemble à une longue bougie, avec des noix enrobées de jus de raisin ?",
+      "reponses": [
+        "Le nougat",
+        "La guimauve",
+        "Le pain d'épices",
+        "La tchourtchkhéla"
+      ],
+      "bonne": "D",
+      "explication": "On enfile des noix sur un fil, puis on les trempe plusieurs fois dans du jus de raisin épaissi."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle grande chaîne de montagnes traverse le nord de la Géorgie ?",
+      "reponses": [
+        "Les Andes",
+        "Les Pyrénées",
+        "L'Himalaya",
+        "Le Grand Caucase"
+      ],
+      "bonne": "D",
+      "explication": "Plusieurs de ses sommets dépassent 5 000 mètres."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle ville géorgienne au bord de la mer est connue pour ses gratte-ciel et sa longue promenade ?",
+      "reponses": [
+        "Koutaïssi",
+        "Batoumi",
+        "Gori",
+        "Tbilissi"
+      ],
+      "bonne": "B",
+      "explication": "Capitale de l'Adjarie, c'est la grande station balnéaire du pays."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle est la religion de la plupart des Géorgiens ?",
+      "reponses": [
+        "Le christianisme orthodoxe",
+        "Le bouddhisme",
+        "Le shintoïsme",
+        "L'hindouisme"
+      ],
+      "bonne": "A",
+      "explication": "La Géorgie est l'un des premiers pays au monde à avoir adopté le christianisme, au IVe siècle."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel jour les Géorgiens fêtent-ils Noël ?",
+      "reponses": [
+        "Le 6 décembre",
+        "Le 7 janvier",
+        "Le 1er janvier",
+        "Le 25 décembre"
+      ],
+      "bonne": "B",
+      "explication": "L'Église orthodoxe de Géorgie suit l'ancien calendrier, qui a 13 jours de décalage avec le nôtre."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel saint, vainqueur d'un dragon, est très aimé en Géorgie ?",
+      "reponses": [
+        "Saint Pierre",
+        "Saint Patrick",
+        "Saint Georges",
+        "Saint Nicolas"
+      ],
+      "bonne": "C",
+      "explication": "On le voit sur les armoiries du pays, terrassant le dragon, et sa croix orne le drapeau."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle boisson les Géorgiens se vantent-ils de fabriquer depuis 8 000 ans ?",
+      "reponses": [
+        "Le thé",
+        "Le vin",
+        "Le café",
+        "La bière"
+      ],
+      "bonne": "B",
+      "explication": "Des jarres de l'époque néolithique, avec des traces de vin, ont été retrouvées en Géorgie : c'est l'un des berceaux du vin."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appelle le grand repas de fête géorgien, avec beaucoup de plats et de discours ?",
+      "reponses": [
+        "Le banquet royal",
+        "La supra",
+        "Le pique-nique",
+        "La fiesta"
+      ],
+      "bonne": "B",
+      "explication": "La table est couverte de plats, et le repas peut durer des heures."
+    },
+    {
+      "niveau": 1,
+      "question": "Qui porte les toasts pendant une supra géorgienne ?",
+      "reponses": [
+        "Le maire",
+        "Le plus jeune",
+        "Le tamada",
+        "Le chef cuisinier"
+      ],
+      "bonne": "C",
+      "explication": "Le tamada, le maître des toasts, choisit les thèmes : la paix, les parents, les amis, les disparus…"
+    },
+    {
+      "niveau": 1,
+      "question": "Que crie-t-on en levant son verre en Géorgie, comme notre « Santé ! » ?",
+      "reponses": [
+        "Cheers !",
+        "Gaumarjos !",
+        "Prost !",
+        "Na zdorovie !"
+      ],
+      "bonne": "B",
+      "explication": "Gaumarjos veut dire « à ta victoire » ; on répond « Gagvimarjos ! », « à notre victoire »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel animal est souvent représenté avec saint Georges sur les armoiries géorgiennes ?",
+      "reponses": [
+        "Des ours",
+        "Des lions",
+        "Des aigles",
+        "Des loups"
+      ],
+      "bonne": "B",
+      "explication": "Deux lions couronnés tiennent le bouclier de saint Georges terrassant le dragon."
+    },
+    {
+      "niveau": 1,
+      "question": "La Géorgie est-elle plus grande ou plus petite que la France ?",
+      "reponses": [
+        "Beaucoup plus grande",
+        "Deux fois plus grande",
+        "Presque pareille",
+        "Beaucoup plus petite"
+      ],
+      "bonne": "D",
+      "explication": "Avec environ 70 000 km², elle est presque huit fois plus petite que la France métropolitaine."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel sport collectif, avec un ballon ovale, passionne les Géorgiens ?",
+      "reponses": [
+        "Le hockey sur glace",
+        "Le rugby",
+        "Le baseball",
+        "Le cricket"
+      ],
+      "bonne": "B",
+      "explication": "L'équipe nationale, surnommée les « Lelos », joue régulièrement la Coupe du monde."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel footballeur géorgien, surnommé « Kvaradona », a gagné la Ligue des champions avec le PSG en 2025 ?",
+      "reponses": [
+        "Khvicha Kvaratskhelia",
+        "Lionel Messi",
+        "Kylian Mbappé",
+        "Ousmane Dembélé"
+      ],
+      "bonne": "A",
+      "explication": "Arrivé de Naples en janvier 2025, l'ailier est devenu une star en France comme en Géorgie."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appellent les Géorgiens dans leur langue ?",
+      "reponses": [
+        "Les Gorgiens",
+        "Les Kartvelebi",
+        "Les Georgianos",
+        "Les Caucasiens"
+      ],
+      "bonne": "B",
+      "explication": "Et leur pays s'appelle « Sakartvelo », le pays des Kartvels."
+    },
+    {
+      "niveau": 1,
+      "question": "Comment s'appelle la Géorgie dans sa propre langue ?",
+      "reponses": [
+        "Grouzia",
+        "Georgia",
+        "Gurjistan",
+        "Sakartvelo"
+      ],
+      "bonne": "D",
+      "explication": "En russe, on dit « Grouzia » ; « Sakartvelo » veut dire « le pays des Kartvels »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quel fruit pousse en grandes vignes dans la région de Kakhétie ?",
+      "reponses": [
+        "L'ananas",
+        "La banane",
+        "La mangue",
+        "Le raisin"
+      ],
+      "bonne": "D",
+      "explication": "La Kakhétie, à l'est du pays, est la grande région du vin géorgien."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle statue domine Tbilissi, une femme tenant une épée et une coupe ?",
+      "reponses": [
+        "La Victoire de Samothrace",
+        "La Petite Sirène",
+        "La Mère de Géorgie",
+        "La statue de la Liberté"
+      ],
+      "bonne": "C",
+      "explication": "La coupe de vin est pour accueillir les amis, l'épée pour chasser les ennemis."
+    },
+    {
+      "niveau": 1,
+      "question": "Que tient la Mère de Géorgie dans sa main pour accueillir les amis ?",
+      "reponses": [
+        "Un pain",
+        "Une clé",
+        "Une coupe de vin",
+        "Un bouquet de fleurs"
+      ],
+      "bonne": "C",
+      "explication": "Et dans l'autre main, une épée pour les ennemis : la Géorgie est accueillante… mais fière !"
+    },
+    {
+      "niveau": 1,
+      "question": "Dans les danses traditionnelles géorgiennes, sur quoi les danseurs tournent-ils de façon spectaculaire ?",
+      "reponses": [
+        "Sur des échasses",
+        "Sur des patins à roulettes",
+        "Sur la tête",
+        "Sur la pointe des pieds, sans chaussons de pointe"
+      ],
+      "bonne": "D",
+      "explication": "Les hommes dansent sur la pointe des pieds dans de simples bottes souples : c'est spectaculaire !"
+    },
+    {
+      "niveau": 1,
+      "question": "Quel est le prénom de la reine la plus célèbre de l'histoire géorgienne ?",
+      "reponses": [
+        "Élisabeth",
+        "Tamar",
+        "Cléopâtre",
+        "Catherine"
+      ],
+      "bonne": "B",
+      "explication": "La reine Tamar a régné à la fin du XIIe siècle, l'âge d'or de la Géorgie ; on l'appelait même « le roi Tamar »."
+    },
+    {
+      "niveau": 1,
+      "question": "Quelle chanteuse britannique très connue est née à Koutaïssi, en Géorgie ?",
+      "reponses": [
+        "Amy Winehouse",
+        "Katie Melua",
+        "Adele",
+        "Dua Lipa"
+      ],
+      "bonne": "B",
+      "explication": "Née en 1984, elle a passé son enfance en Géorgie avant de partir vivre en Irlande du Nord puis en Angleterre."
+    },
+    {
+      "niveau": 2,
+      "question": "Que veut dire « Tbilissi » ?",
+      "reponses": [
+        "La chaude",
+        "La blanche",
+        "La haute",
+        "La nouvelle"
+      ],
+      "bonne": "A",
+      "explication": "Le nom vient du mot « tbili », « chaud », à cause des sources d'eau chaude de la ville."
+    },
+    {
+      "niveau": 2,
+      "question": "Selon la légende, quel animal a fait découvrir les sources chaudes de Tbilissi au roi Vakhtang Gorgassali ?",
+      "reponses": [
+        "Un loup",
+        "Un cheval",
+        "Un faisan",
+        "Un ours"
+      ],
+      "bonne": "C",
+      "explication": "Le faisan, blessé par son faucon, serait tombé dans une source chaude et en serait ressorti cuit !"
+    },
+    {
+      "niveau": 2,
+      "question": "Pour quoi le quartier d'Abanotoubani, à Tbilissi, est-il célèbre ?",
+      "reponses": [
+        "Ses gratte-ciel",
+        "Ses bains d'eau chaude soufrée",
+        "Son port",
+        "Son marché aux poissons"
+      ],
+      "bonne": "B",
+      "explication": "Ses bains aux coupoles de brique sont alimentés par des sources chaudes qui sentent le soufre."
+    },
+    {
+      "niveau": 2,
+      "question": "Combien de lettres compte l'alphabet géorgien moderne ?",
+      "reponses": [
+        "26",
+        "18",
+        "33",
+        "40"
+      ],
+      "bonne": "C",
+      "explication": "Et il n'a pas de majuscules au sens habituel : toutes les lettres s'écrivent de la même façon."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle particularité a l'écriture géorgienne de tous les jours ?",
+      "reponses": [
+        "Elle n'a pas de voyelles",
+        "Elle s'écrit de haut en bas",
+        "Il n'y a pas de majuscules",
+        "Elle s'écrit de droite à gauche"
+      ],
+      "bonne": "C",
+      "explication": "On écrit de gauche à droite, comme en français, mais sans distinguer majuscules et minuscules."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle sainte a apporté le christianisme en Géorgie au IVe siècle ?",
+      "reponses": [
+        "Sainte Jeanne",
+        "Sainte Thérèse",
+        "Sainte Nino",
+        "Sainte Lucie"
+      ],
+      "bonne": "C",
+      "explication": "Venue de Cappadoce, elle portait une croix faite de deux sarments de vigne, attachés avec ses propres cheveux."
+    },
+    {
+      "niveau": 2,
+      "question": "De quoi était faite la croix de sainte Nino, selon la tradition ?",
+      "reponses": [
+        "D'or et d'argent",
+        "De pierre taillée",
+        "De sarments de vigne attachés avec ses cheveux",
+        "D'os de baleine"
+      ],
+      "bonne": "C",
+      "explication": "Cette croix aux bras un peu tombants est devenue un symbole de l'Église géorgienne."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle région antique, à l'ouest de la Géorgie, est le pays de la Toison d'or ?",
+      "reponses": [
+        "La Gaule",
+        "La Colchide",
+        "La Mésopotamie",
+        "La Thrace"
+      ],
+      "bonne": "B",
+      "explication": "Dans la légende grecque, Jason et les Argonautes y viennent chercher la Toison d'or."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel héros grec part avec les Argonautes chercher la Toison d'or en Colchide ?",
+      "reponses": [
+        "Achille",
+        "Jason",
+        "Hercule seul",
+        "Ulysse"
+      ],
+      "bonne": "B",
+      "explication": "Il y rencontre Médée, la fille du roi de Colchide, qui l'aide à s'emparer de la toison."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle magicienne de la mythologie grecque est une princesse de Colchide ?",
+      "reponses": [
+        "Circé",
+        "Médée",
+        "Pandore",
+        "Pénélope"
+      ],
+      "bonne": "B",
+      "explication": "Fille du roi Éétès, elle aide Jason grâce à ses pouvoirs, puis part avec lui."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle pratique ancienne aurait inspiré la légende de la Toison d'or ?",
+      "reponses": [
+        "Teindre la laine en jaune",
+        "Récolter les paillettes d'or des rivières avec des peaux de mouton",
+        "Élever des moutons dorés",
+        "Coudre de l'or sur les manteaux"
+      ],
+      "bonne": "B",
+      "explication": "En Svanétie, on plongeait des peaux de mouton dans les torrents : les paillettes d'or s'y accrochaient."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel dirigeant soviétique est né à Gori, en Géorgie, en 1878 ?",
+      "reponses": [
+        "Gorbatchev",
+        "Staline",
+        "Lénine",
+        "Khrouchtchev"
+      ],
+      "bonne": "B",
+      "explication": "De son vrai nom Iossif Djougachvili ; une maison-musée lui est consacrée à Gori."
+    },
+    {
+      "niveau": 2,
+      "question": "Que signifie souvent la fin de nom « -chvili » (comme dans Djougachvili) ?",
+      "reponses": [
+        "Ami de",
+        "Ville de",
+        "Enfant de",
+        "Roi de"
+      ],
+      "bonne": "C",
+      "explication": "Les noms géorgiens finissent souvent par -chvili (« enfant de ») ou -dzé (« fils de »)."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle grande épopée a écrite le poète Chota Roustavéli au XIIe siècle ?",
+      "reponses": [
+        "Les Mille et Une Nuits",
+        "L'Iliade",
+        "La Chanson de Roland",
+        "Le Chevalier à la peau de tigre"
+      ],
+      "bonne": "D",
+      "explication": "C'est le chef-d'œuvre de la littérature géorgienne ; la grande avenue de Tbilissi porte le nom de son auteur."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel roi géorgien est surnommé « le Bâtisseur » ?",
+      "reponses": [
+        "David IV",
+        "Georges V",
+        "Héraclius II",
+        "Vakhtang Ier"
+      ],
+      "bonne": "A",
+      "explication": "Au début du XIIe siècle, il a unifié et agrandi le royaume, et fondé le monastère de Ghélati."
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s'appellent les grandes jarres d'argile enterrées où l'on fait le vin géorgien ?",
+      "reponses": [
+        "Les amphores romaines",
+        "Les cuves en inox",
+        "Les tonneaux",
+        "Les qvevri"
+      ],
+      "bonne": "D",
+      "explication": "Cette méthode ancestrale est inscrite au patrimoine culturel immatériel de l'UNESCO depuis 2013."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel chant traditionnel géorgien est inscrit au patrimoine de l'UNESCO ?",
+      "reponses": [
+        "Le fado",
+        "Le chant tyrolien",
+        "Le gospel",
+        "Le chant polyphonique"
+      ],
+      "bonne": "D",
+      "explication": "Plusieurs voix chantent chacune une mélodie différente, qui s'entremêlent de façon étonnante."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle région de montagne est célèbre pour ses tours de défense médiévales en pierre ?",
+      "reponses": [
+        "La Svanétie",
+        "L'Iméréthie",
+        "La Kakhétie",
+        "L'Adjarie"
+      ],
+      "bonne": "A",
+      "explication": "Chaque famille avait sa tour pour se protéger ; la Haute-Svanétie est inscrite au patrimoine mondial de l'UNESCO."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel village de Svanétie, vers 2 100 mètres d'altitude, est l'un des plus hauts villages habités d'Europe ?",
+      "reponses": [
+        "Sighnaghi",
+        "Mestia",
+        "Ouchgouli",
+        "Borjomi"
+      ],
+      "bonne": "C",
+      "explication": "Ses tours de pierre sur fond de montagnes enneigées en font l'une des images les plus célèbres du pays."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle célèbre église se dresse sur une colline au pied du mont Kazbek ?",
+      "reponses": [
+        "Sainte-Sophie",
+        "La cathédrale Notre-Dame",
+        "L'église de la Trinité de Guerguéti",
+        "Le Sacré-Cœur"
+      ],
+      "bonne": "C",
+      "explication": "Perchée à plus de 2 000 mètres, elle offre une vue spectaculaire sur le glacier du Kazbek."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle ancienne capitale, près de Tbilissi, abrite la cathédrale de Svétitskhovéli ?",
+      "reponses": [
+        "Zougdidi",
+        "Batoumi",
+        "Mtskheta",
+        "Koutaïssi"
+      ],
+      "bonne": "C",
+      "explication": "Ses monuments sont inscrits au patrimoine mondial de l'UNESCO."
+    },
+    {
+      "niveau": 2,
+      "question": "Qu'est-ce que Vardzia ?",
+      "reponses": [
+        "Un lac de montagne",
+        "Une danse",
+        "Une ville-monastère creusée dans la falaise",
+        "Un vin rouge"
+      ],
+      "bonne": "C",
+      "explication": "Creusée au XIIe siècle sous la reine Tamar, elle comptait des centaines de pièces dans la roche."
+    },
+    {
+      "niveau": 2,
+      "question": "Pour quoi la ville de Borjomi est-elle connue dans toute l'ancienne Union soviétique ?",
+      "reponses": [
+        "Ses voitures",
+        "Son fromage",
+        "Ses chocolats",
+        "Son eau minérale"
+      ],
+      "bonne": "D",
+      "explication": "Elle jaillit des sources de la région, dans un grand parc national."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel célèbre pont en verre et en acier, en forme de vague, enjambe la rivière à Tbilissi ?",
+      "reponses": [
+        "Le pont des Soupirs",
+        "Le pont de la Paix",
+        "Le Golden Gate",
+        "Le pont des Arts"
+      ],
+      "bonne": "B",
+      "explication": "Inauguré en 2010, il a été dessiné par l'architecte italien Michele De Lucchi et s'illumine la nuit."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle rivière traverse Tbilissi ?",
+      "reponses": [
+        "La Volga",
+        "La Koura",
+        "Le Danube",
+        "Le Rhin"
+      ],
+      "bonne": "B",
+      "explication": "Elle prend sa source en Turquie, traverse la Géorgie puis l'Azerbaïdjan jusqu'à la mer Caspienne."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle forteresse domine la vieille ville de Tbilissi ?",
+      "reponses": [
+        "Le Kremlin",
+        "Narikala",
+        "L'Alhambra",
+        "La Bastille"
+      ],
+      "bonne": "B",
+      "explication": "Ses remparts datent du IVe siècle ; un téléphérique y monte depuis le bord de la rivière."
+    },
+    {
+      "niveau": 2,
+      "question": "À Batoumi, que font les deux grandes statues d'acier « Ali et Nino » ?",
+      "reponses": [
+        "Elles chantent",
+        "Elles crachent de l'eau",
+        "Elles changent de couleur au soleil",
+        "Elles bougent et se traversent l'une l'autre"
+      ],
+      "bonne": "D",
+      "explication": "Inspirées d'un roman d'amour, elles se rapprochent, se fondent l'une dans l'autre puis s'éloignent."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le nom du célèbre fromage géorgien, salé et un peu élastique ?",
+      "reponses": [
+        "La mozzarella",
+        "Le comté",
+        "Le soulougouni",
+        "Le roquefort"
+      ],
+      "bonne": "C",
+      "explication": "Il vient de la région de Mingrélie ; on le met dans le khatchapouri ou on le mange grillé."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle sauce aigre-douce géorgienne est faite avec des prunes ?",
+      "reponses": [
+        "Le ketchup",
+        "Le tkemali",
+        "La mayonnaise",
+        "Le pesto"
+      ],
+      "bonne": "B",
+      "explication": "On la sert avec les viandes grillées, les mtsvadi."
+    },
+    {
+      "niveau": 2,
+      "question": "Que sont les mtsvadi ?",
+      "reponses": [
+        "Des gâteaux au miel",
+        "Des salades de fruits",
+        "Des soupes froides",
+        "Des brochettes de viande grillée"
+      ],
+      "bonne": "D",
+      "explication": "Grillés au feu de bois de vigne, ils sont incontournables lors des pique-niques géorgiens."
+    },
+    {
+      "niveau": 2,
+      "question": "Dans quel four rond en argile cuit-on le pain géorgien « shoti » ?",
+      "reponses": [
+        "Le toné",
+        "Le tandoor indien",
+        "Le four à pizza",
+        "Le four à micro-ondes"
+      ],
+      "bonne": "A",
+      "explication": "Le boulanger colle la pâte sur la paroi brûlante du four, creusé dans le sol."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle forme a le pain « shoti » ?",
+      "reponses": [
+        "Un cube",
+        "Une couronne",
+        "Une étoile",
+        "Une pirogue allongée"
+      ],
+      "bonne": "D",
+      "explication": "Il est long, pointu aux deux bouts et doré, comme une petite barque."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle eau-de-vie forte les Géorgiens fabriquent-ils avec le marc de raisin ?",
+      "reponses": [
+        "La vodka",
+        "La tchatcha",
+        "Le rhum",
+        "Le whisky"
+      ],
+      "bonne": "B",
+      "explication": "On la sert en petits verres, et certains la trouvent… très, très forte !"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le cépage rouge le plus célèbre de Géorgie ?",
+      "reponses": [
+        "Le pinot noir",
+        "Le saperavi",
+        "Le merlot",
+        "Le cabernet"
+      ],
+      "bonne": "B",
+      "explication": "Sa peau et sa chair sont rouges : son nom veut dire à peu près « qui donne de la couleur »."
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s'appelle le manteau traditionnel des hommes géorgiens, avec des étuis à cartouches sur la poitrine ?",
+      "reponses": [
+        "La tchokha",
+        "Le kilt",
+        "Le poncho",
+        "Le kimono"
+      ],
+      "bonne": "A",
+      "explication": "On la porte encore pour les mariages et les fêtes ; les étuis s'appellent des « gaziri »."
+    },
+    {
+      "niveau": 2,
+      "question": "Que fait-on en Géorgie le 7 janvier lors de l'« Alilo » ?",
+      "reponses": [
+        "Un grand feu de joie",
+        "Une course de chevaux",
+        "Une procession joyeuse dans les rues pour Noël",
+        "Une bataille de neige"
+      ],
+      "bonne": "C",
+      "explication": "Les gens défilent en chantant des chants de Noël et recueillent des friandises pour les enfants."
+    },
+    {
+      "niveau": 2,
+      "question": "Qu'est-ce que le « tchitchilaki » ?",
+      "reponses": [
+        "Une bougie géante",
+        "Un chant de Noël",
+        "Un petit arbre de Noël en copeaux de bois",
+        "Un gâteau de Noël"
+      ],
+      "bonne": "C",
+      "explication": "Fait de fins copeaux de noisetier ou de noyer qui ressemblent à une barbe blanche, on le brûle ensuite pour éloigner les soucis."
+    },
+    {
+      "niveau": 2,
+      "question": "Comment s'appelle le Père Noël géorgien, qui porte une tchokha et une cape de feutre ?",
+      "reponses": [
+        "Tovlis Babua",
+        "Joulupukki",
+        "Ded Moroz",
+        "Sinterklaas"
+      ],
+      "bonne": "A",
+      "explication": "Son nom veut dire « grand-père des neiges »."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle friandise de Nouvel An est faite de noix caramélisées dans du miel ?",
+      "reponses": [
+        "Le nougat",
+        "Le turron",
+        "Le gozinaki",
+        "Le baklava"
+      ],
+      "bonne": "C",
+      "explication": "On la découpe en petits losanges ; c'est le dessert indispensable du réveillon du Nouvel An."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel plat à la sauce aux noix, souvent avec de la dinde, se mange au Nouvel An en Géorgie ?",
+      "reponses": [
+        "Le couscous",
+        "Le satsivi",
+        "Le pot-au-feu",
+        "La paella"
+      ],
+      "bonne": "B",
+      "explication": "Sa sauce épaisse aux noix est parfumée à l'ail et aux épices, et se sert froide."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel fruit sec est le roi de la cuisine géorgienne, dans les sauces comme dans les desserts ?",
+      "reponses": [
+        "La noix de coco",
+        "La pistache",
+        "La noix",
+        "La cacahuète"
+      ],
+      "bonne": "C",
+      "explication": "On en met partout : dans le badridjani aux aubergines, le pkhali aux épinards, la tchourtchkhéla…"
+    },
+    {
+      "niveau": 2,
+      "question": "Quel célèbre chorégraphe américain, fondateur du New York City Ballet, était d'origine géorgienne ?",
+      "reponses": [
+        "Maurice Béjart",
+        "Michael Jackson",
+        "Rudolf Noureev",
+        "George Balanchine"
+      ],
+      "bonne": "D",
+      "explication": "De son vrai nom Guiorgui Balantchivadzé ; son père était compositeur géorgien."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel peintre géorgien, autodidacte, peignait des tableaux naïfs sur des toiles cirées de taverne ?",
+      "reponses": [
+        "Niko Pirosmani",
+        "Pablo Picasso",
+        "Henri Rousseau",
+        "Marc Chagall"
+      ],
+      "bonne": "A",
+      "explication": "Pauvre de son vivant, il est aujourd'hui le peintre le plus aimé de Géorgie."
+    },
+    {
+      "niveau": 2,
+      "question": "Quelle championne géorgienne a été la première femme à recevoir le titre de grand maître des échecs ?",
+      "reponses": [
+        "Judit Polgár",
+        "Marie Curie",
+        "Serena Williams",
+        "Nona Gaprindachvili"
+      ],
+      "bonne": "D",
+      "explication": "Elle l'a reçu en 1978, après avoir été championne du monde pendant seize ans."
+    },
+    {
+      "niveau": 2,
+      "question": "En 2024, quel exploit a réalisé l'équipe de Géorgie de football ?",
+      "reponses": [
+        "Elle a battu le Brésil en finale",
+        "Elle a joué son premier Euro et passé le premier tour",
+        "Elle a gagné la Coupe du monde",
+        "Elle a marqué 10 buts en un match"
+      ],
+      "bonne": "B",
+      "explication": "Pour sa toute première grande compétition, elle a même battu le Portugal de Cristiano Ronaldo 2 à 0."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel gardien de but géorgien a rejoint Liverpool en 2025 ?",
+      "reponses": [
+        "Mike Maignan",
+        "Manuel Neuer",
+        "Gianluigi Donnarumma",
+        "Guiorgui Mamardachvili"
+      ],
+      "bonne": "D",
+      "explication": "Il s'était révélé à Valence et pendant l'Euro 2024, où il a multiplié les arrêts."
+    },
+    {
+      "niveau": 2,
+      "question": "Combien d'habitants compte la Géorgie, environ ?",
+      "reponses": [
+        "12 millions",
+        "37 millions",
+        "3,7 millions",
+        "370 000"
+      ],
+      "bonne": "C",
+      "explication": "À peu près autant que la région Bretagne ; plus d'un million vivent à Tbilissi."
+    },
+    {
+      "niveau": 2,
+      "question": "Depuis quelle date la Géorgie est-elle indépendante de l'Union soviétique ?",
+      "reponses": [
+        "1991",
+        "2004",
+        "1968",
+        "1945"
+      ],
+      "bonne": "A",
+      "explication": "Elle a déclaré son indépendance le 9 avril 1991."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel jour les Géorgiens fêtent-ils leur fête de l'Indépendance ?",
+      "reponses": [
+        "Le 1er janvier",
+        "Le 9 novembre",
+        "Le 26 mai",
+        "Le 14 juillet"
+      ],
+      "bonne": "C",
+      "explication": "Elle rappelle la première indépendance, proclamée le 26 mai 1918."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel grand monastère, fondé par David le Bâtisseur près de Koutaïssi, est connu pour ses mosaïques ?",
+      "reponses": [
+        "Le mont Athos",
+        "Le Mont-Saint-Michel",
+        "Ghélati",
+        "Cluny"
+      ],
+      "bonne": "C",
+      "explication": "Fondé en 1106, ce fut aussi une grande académie, où l'on enseignait la philosophie et les sciences."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel sommet du Caucase, haut de plus de 5 000 mètres, est un ancien volcan visible depuis la route militaire géorgienne ?",
+      "reponses": [
+        "Le Kilimandjaro",
+        "L'Elbrouz",
+        "Le Kazbek",
+        "Le mont Blanc"
+      ],
+      "bonne": "C",
+      "explication": "Il culmine à 5 054 mètres, au-dessus du village de Stepantsminda."
+    },
+    {
+      "niveau": 2,
+      "question": "Quels sports d'hiver peut-on pratiquer à Goudaouri et Bakouriani ?",
+      "reponses": [
+        "Le ski et le snowboard",
+        "Le golf",
+        "Le surf",
+        "La plongée"
+      ],
+      "bonne": "A",
+      "explication": "Ce sont les deux grandes stations de ski du pays, très prisées en hiver."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le surnom de l'équipe de Géorgie de rugby ?",
+      "reponses": [
+        "Les All Blacks",
+        "Les Lelos",
+        "Les Pumas",
+        "Les Springboks"
+      ],
+      "bonne": "B",
+      "explication": "Le nom vient du « lelo burti », un jeu de ballon traditionnel très ancien, joué entre deux villages."
+    },
+    {
+      "niveau": 2,
+      "question": "Quel est le nom de l'hymne national géorgien, adopté en 2004 ?",
+      "reponses": [
+        "Dieu sauve le roi",
+        "Tavisoupleba (« Liberté »)",
+        "Hymne à la joie",
+        "La Marseillaise"
+      ],
+      "bonne": "B",
+      "explication": "Sa musique s'inspire d'opéras du compositeur géorgien Zakaria Paliachvili."
+    },
+    {
+      "niveau": 2,
+      "question": "En quelle année la Géorgie a-t-elle adopté son drapeau aux cinq croix ?",
+      "reponses": [
+        "1918",
+        "2004",
+        "1950",
+        "1991"
+      ],
+      "bonne": "B",
+      "explication": "C'était un drapeau historique, qui rappelle celui du royaume médiéval."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le plus haut sommet de Géorgie ?",
+      "reponses": [
+        "L'Elbrouz",
+        "Le Chkhara",
+        "L'Ararat",
+        "Le Kazbek"
+      ],
+      "bonne": "B",
+      "explication": "Il culmine à 5 193 mètres, à la frontière avec la Russie, au-dessus du village d'Ouchgouli."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel héros de la mythologie géorgienne, enchaîné dans le Caucase, ressemble au Prométhée des Grecs ?",
+      "reponses": [
+        "Sindbad",
+        "Beowulf",
+        "Gilgamesh",
+        "Amirani"
+      ],
+      "bonne": "D",
+      "explication": "Pour avoir défié Dieu, il est enchaîné dans une grotte de la montagne."
+    },
+    {
+      "niveau": 3,
+      "question": "Selon la mythologie grecque, sur quelles montagnes Prométhée fut-il enchaîné ?",
+      "reponses": [
+        "Les Alpes",
+        "Les Pyrénées",
+        "Le Caucase",
+        "L'Olympe"
+      ],
+      "bonne": "C",
+      "explication": "Un aigle venait chaque jour lui dévorer le foie, jusqu'à ce qu'Hercule le délivre."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle découverte a rendu célèbre le site de Dmanissi, en Géorgie ?",
+      "reponses": [
+        "Le plus ancien bateau du monde",
+        "Une cité engloutie",
+        "Les plus anciens fossiles humains hors d'Afrique",
+        "Des œufs de dinosaures"
+      ],
+      "bonne": "C",
+      "explication": "Des crânes vieux d'environ 1,8 million d'années y ont été retrouvés."
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de systèmes d'écriture géorgiens sont inscrits ensemble au patrimoine immatériel de l'UNESCO ?",
+      "reponses": [
+        "Cinq",
+        "Trois",
+        "Deux",
+        "Un"
+      ],
+      "bonne": "B",
+      "explication": "L'assomtavrouli, le noukhsouri et le mkhédrouli, l'écriture d'aujourd'hui, ont été inscrits en 2016."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle l'écriture géorgienne utilisée aujourd'hui ?",
+      "reponses": [
+        "L'arménien",
+        "Le cyrillique",
+        "Le mkhédrouli",
+        "Le glagolitique"
+      ],
+      "bonne": "C",
+      "explication": "Son nom vient de « mkhédari », le cavalier : c'était l'écriture des laïcs et des militaires."
+    },
+    {
+      "niveau": 3,
+      "question": "À quelle famille de langues appartient le géorgien ?",
+      "reponses": [
+        "Les langues kartvéliennes",
+        "Les langues turques",
+        "Les langues slaves",
+        "Les langues romanes"
+      ],
+      "bonne": "A",
+      "explication": "Cette petite famille du Caucase compte aussi le mingrélien, le laze et le svane."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi aurait fondé Tbilissi au Ve siècle ?",
+      "reponses": [
+        "Héraclius II",
+        "Pharnavaz",
+        "Vakhtang Gorgassali",
+        "David le Bâtisseur"
+      ],
+      "bonne": "C",
+      "explication": "Sa statue équestre domine la rivière, près de l'église de Metekhi."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle bataille célèbre a remportée David le Bâtisseur en 1121 ?",
+      "reponses": [
+        "Poitiers",
+        "Hastings",
+        "Didgori",
+        "Austerlitz"
+      ],
+      "bonne": "C",
+      "explication": "Malgré une armée bien plus petite, il a battu une immense armée seldjoukide et repris Tbilissi."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel grand général russe de la guerre de 1812, mort après la bataille de la Moskova (Borodino), était un prince géorgien ?",
+      "reponses": [
+        "Ivan Le Terrible",
+        "Piotr Bagration",
+        "Alexandre Souvorov",
+        "Mikhaïl Koutouzov"
+      ],
+      "bonne": "B",
+      "explication": "Il descendait de la famille royale des Bagrationi, qui a régné sur la Géorgie pendant des siècles."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelait la dynastie royale qui a régné sur la Géorgie pendant près de mille ans ?",
+      "reponses": [
+        "Les Romanov",
+        "Les Bourbons",
+        "Les Bagrationi",
+        "Les Habsbourg"
+      ],
+      "bonne": "C",
+      "explication": "Ses rois ont régné du IXe siècle jusqu'au début du XIXe siècle."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel roi de Géorgie a signé en 1783 le traité de Guéorguievsk avec la Russie ?",
+      "reponses": [
+        "Georges XII",
+        "Héraclius II",
+        "Vakhtang VI",
+        "David IV"
+      ],
+      "bonne": "B",
+      "explication": "Ce traité plaçait le royaume de Karthli-Kakhétie sous la protection de la Russie."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel écrivain français a voyagé en Géorgie en 1858-1859 et en a tiré le récit « Le Caucase » ?",
+      "reponses": [
+        "Alexandre Dumas",
+        "Jules Verne",
+        "Victor Hugo",
+        "Gustave Flaubert"
+      ],
+      "bonne": "A",
+      "explication": "L'auteur des « Trois Mousquetaires » a adoré Tbilissi et ses bains."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel cinéaste franco-géorgien a réalisé « Les Favoris de la lune » (1984) ?",
+      "reponses": [
+        "Jean-Luc Godard",
+        "Sergueï Paradjanov",
+        "François Truffaut",
+        "Otar Iosseliani"
+      ],
+      "bonne": "D",
+      "explication": "Né à Tbilissi, il s'est installé en France dans les années 1980."
+    },
+    {
+      "niveau": 3,
+      "question": "Selon la légende qui a inspiré la chanson russe « Un million de roses », qu'aurait fait le peintre Pirosmani par amour ?",
+      "reponses": [
+        "Il aurait peint un million de roses",
+        "Il aurait planté un jardin de roses",
+        "Il aurait vendu ses tableaux contre des roses",
+        "Il aurait couvert de roses la place devant l'hôtel d'une actrice française"
+      ],
+      "bonne": "D",
+      "explication": "Amoureux de l'actrice Marguerite, il aurait tout vendu pour lui offrir une mer de fleurs."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel haltérophile géorgien est champion olympique et détenteur de records du monde chez les super-lourds ?",
+      "reponses": [
+        "Lasha Talakhadze",
+        "Teddy Riner",
+        "Michael Phelps",
+        "Usain Bolt"
+      ],
+      "bonne": "A",
+      "explication": "Champion olympique en 2016 et en 2021, il soulève plus de 260 kilos à l'épaulé-jeté."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle grotte, près de Koutaïssi, porte le nom d'un héros de la mythologie grecque ?",
+      "reponses": [
+        "La grotte d'Hercule",
+        "La grotte de Prométhée",
+        "La grotte d'Ulysse",
+        "La grotte de Zeus"
+      ],
+      "bonne": "B",
+      "explication": "On la visite en partie en barque, sur une rivière souterraine."
+    },
+    {
+      "niveau": 3,
+      "question": "Que peut-on voir à la réserve de Sataplia, près de Koutaïssi ?",
+      "reponses": [
+        "Des empreintes de dinosaures",
+        "Des volcans actifs",
+        "Des pyramides",
+        "Des geysers"
+      ],
+      "bonne": "A",
+      "explication": "Des traces fossilisées de dinosaures, vieilles de plus de 100 millions d'années, y sont protégées."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle danse guerrière géorgienne, venue d'Adjarie, imite des soldats en reconnaissance ?",
+      "reponses": [
+        "La polka",
+        "Le sirtaki",
+        "Le khoroumi",
+        "La tarentelle"
+      ],
+      "bonne": "C",
+      "explication": "Les danseurs avancent prudemment, comme des éclaireurs, avant une grande charge finale."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle la danse de couple géorgienne où l'homme ne touche jamais sa partenaire ?",
+      "reponses": [
+        "La salsa",
+        "La kartouli",
+        "La valse",
+        "Le tango"
+      ],
+      "bonne": "B",
+      "explication": "Elle montre le respect du cavalier pour sa dame, qui semble glisser sur le sol."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel est le célèbre ballet national géorgien, fondé en 1945 par un couple de danseurs ?",
+      "reponses": [
+        "Le Royal Ballet",
+        "Le ballet Soukhichvili",
+        "Le Bolchoï",
+        "Le ballet de l'Opéra de Paris"
+      ],
+      "bonne": "B",
+      "explication": "Fondé par Nino Ramishvili et Iliko Soukhichvili, il a dansé dans le monde entier."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle route historique traverse le Caucase de Tbilissi jusqu'à Vladikavkaz, en Russie ?",
+      "reponses": [
+        "La route de la soie",
+        "La route 66",
+        "La Nationale 7",
+        "La route militaire géorgienne"
+      ],
+      "bonne": "D",
+      "explication": "Elle franchit le col de Djvari, à plus de 2 300 mètres."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel compositeur a écrit le premier grand opéra géorgien, « Abesalom et Eteri » (1919) ?",
+      "reponses": [
+        "Zakaria Paliachvili",
+        "Aram Khatchatourian",
+        "Piotr Tchaïkovski",
+        "Giuseppe Verdi"
+      ],
+      "bonne": "A",
+      "explication": "L'opéra de Tbilissi porte aujourd'hui son nom."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel légume est au cœur du badridjani, entrée géorgienne roulée avec une pâte de noix ?",
+      "reponses": [
+        "Le poivron",
+        "L'aubergine",
+        "La carotte",
+        "La courgette"
+      ],
+      "bonne": "B",
+      "explication": "Des tranches d'aubergine frites, roulées autour d'une pâte de noix et décorées de grains de grenade."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel fruit, très cultivé en Géorgie, fait du pays l'un des grands exportateurs mondiaux ?",
+      "reponses": [
+        "La noisette",
+        "L'orange",
+        "La banane",
+        "La datte"
+      ],
+      "bonne": "A",
+      "explication": "La Géorgie en exporte beaucoup, notamment vers l'Europe, pour les pâtes à tartiner et les chocolats."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel cépage blanc est le plus cultivé en Géorgie ?",
+      "reponses": [
+        "Le chardonnay",
+        "Le rkatsiteli",
+        "Le riesling",
+        "Le sauvignon"
+      ],
+      "bonne": "B",
+      "explication": "Son nom veut dire « sarment rouge » ; il donne les célèbres vins « ambrés » vinifiés en qvevri."
+    },
+    {
+      "niveau": 3,
+      "question": "Pourquoi certains vins blancs géorgiens sont-ils appelés vins « orange » ou « ambrés » ?",
+      "reponses": [
+        "On les vieillit au soleil",
+        "On y ajoute du jus d'orange",
+        "Le jus fermente longtemps avec la peau des raisins",
+        "On les filtre avec du miel"
+      ],
+      "bonne": "C",
+      "explication": "Dans les qvevri, la peau, les pépins et parfois les rafles restent des mois avec le vin, qui prend une couleur ambrée."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville géorgienne, perchée sur une colline et entourée de remparts, est surnommée « la ville de l'amour » ?",
+      "reponses": [
+        "Gori",
+        "Roustavi",
+        "Poti",
+        "Sighnaghi"
+      ],
+      "bonne": "D",
+      "explication": "En Kakhétie, on peut s'y marier à toute heure du jour et de la nuit, ce qui lui vaut son surnom."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel monastère fortifié, sur une crête au-dessus de Mtskheta, regarde le confluent de deux rivières ?",
+      "reponses": [
+        "Djvari",
+        "Ghélati",
+        "David Garedja",
+        "Vardzia"
+      ],
+      "bonne": "A",
+      "explication": "Il a été construit vers l'an 600 à l'endroit où sainte Nino aurait planté sa croix."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel ensemble de monastères creusés dans la roche se trouve dans le semi-désert, à la frontière de l'Azerbaïdjan ?",
+      "reponses": [
+        "Mtskheta",
+        "Ananouri",
+        "David Garedja",
+        "Ouplistsikhé"
+      ],
+      "bonne": "C",
+      "explication": "Fondé au VIe siècle par saint David, l'un des treize pères assyriens, il est orné de fresques anciennes."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle ville troglodyte, creusée dans la roche près de Gori, date de l'âge du fer ?",
+      "reponses": [
+        "Ouplistsikhé",
+        "Cappadoce",
+        "Pétra",
+        "Matera"
+      ],
+      "bonne": "A",
+      "explication": "Son nom veut dire « la forteresse du Seigneur » ; elle a été habitée pendant plus de 2 000 ans."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment s'appelle le grand chien de berger du Caucase, utilisé en Géorgie pour protéger les troupeaux ?",
+      "reponses": [
+        "Le nagazi",
+        "Le husky",
+        "Le chihuahua",
+        "Le dalmatien"
+      ],
+      "bonne": "A",
+      "explication": "Énorme et très protecteur, il défend les moutons contre les loups et les ours."
+    },
+    {
+      "niveau": 3,
+      "question": "Quel animal sauvage, sorte de bouquetin aux cornes recourbées, vit dans les montagnes du Caucase ?",
+      "reponses": [
+        "L'antilope saïga",
+        "Le mouflon de Corse",
+        "Le tour du Caucase",
+        "Le chamois des Alpes"
+      ],
+      "bonne": "C",
+      "explication": "Il vit sur les pentes rocheuses à haute altitude et grimpe avec une agilité incroyable."
+    },
+    {
+      "niveau": 3,
+      "question": "Dans le roman d'amour « Ali et Nino » (1937), qui a inspiré les statues de Batoumi, d'où vient Nino ?",
+      "reponses": [
+        "De Turquie",
+        "De Russie",
+        "D'Arménie",
+        "De Géorgie"
+      ],
+      "bonne": "D",
+      "explication": "Le roman raconte l'amour d'Ali, un jeune musulman de Bakou, et de Nino, une jeune chrétienne géorgienne."
+    },
+    {
+      "niveau": 3,
+      "question": "Combien de temps de décalage horaire y a-t-il entre Paris et Tbilissi en hiver ?",
+      "reponses": [
+        "Aucun décalage",
+        "3 heures de plus à Tbilissi",
+        "1 heure de plus",
+        "6 heures de plus"
+      ],
+      "bonne": "B",
+      "explication": "La Géorgie est à UTC+4 toute l'année : en été, l'écart avec la France tombe à 2 heures."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle mer intérieure se trouve à l'est de la Géorgie, de l'autre côté de l'Azerbaïdjan ?",
+      "reponses": [
+        "La mer Morte",
+        "La mer Baltique",
+        "La mer Caspienne",
+        "La mer d'Aral"
+      ],
+      "bonne": "C",
+      "explication": "La Géorgie est ainsi coincée entre deux mers : la mer Noire à l'ouest et la Caspienne plus loin à l'est."
+    },
+    {
+      "niveau": 3,
+      "question": "Comment appelle-t-on la grande famille de chants des fêtes de Noël en Géorgie, chantés lors de la procession du 7 janvier ?",
+      "reponses": [
+        "Kalanda",
+        "Mravalzhamieri",
+        "Suliko",
+        "Alilo"
+      ],
+      "bonne": "D",
+      "explication": "« Alilo » est à la fois le nom des chants et celui de la procession."
+    },
+    {
+      "niveau": 3,
+      "question": "Quelle chanson géorgienne traditionnelle, qui veut dire « longue vie », se chante pour souhaiter le bonheur à table ?",
+      "reponses": [
+        "Mravalzhamieri",
+        "Alilo",
+        "Katioucha",
+        "Tavisoupleba"
+      ],
+      "bonne": "A",
+      "explication": "C'est l'un des chants polyphoniques les plus connus, entonné lors des supras."
+    }
+  ]
+}
